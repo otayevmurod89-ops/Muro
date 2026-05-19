@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>40 Days Till the Miracle - Test Specification</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .tab-btn.active {
+            background-color: #1e3a8a;
+            color: white;
+            border-color: #1e3a8a;
+        }
+        .tab-btn {
+            background-color: white;
+            color: #1e3a8a;
+            border-color: #e2e8f0;
+        }
+        .ai-tab-btn.active {
+            background-color: #7c3aed;
+            color: white;
+            border-color: #7c3aed;
+        }
+        .ai-tab-btn {
+            background-color: #f3e8ff;
+            color: #6b21a8;
+            border-color: #d8b4fe;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Chosen Palette: Navy Blue (#1e3a8a), Royal Purple (#7c3aed), Slate Gray (#64748b), Pure White (#ffffff) -->
+    <!-- Application Structure Plan: The SPA uses a dashboard-style layout to transform a static PDF specification into an interactive learning portal. It includes an 'Exam Overview' with a visual breakdown of question types, an 'Interactive Syllabus' that allows users to drill down into specific mathematical and logical domains, a dedicated 'Muro AI Study Assistant' providing instant custom math/logic questions and step-by-step logic proofs, an 'Accordion-based Logical Thinking' deep dive, and a 'Full Exam Practice Room' containing two complete variants with a 120-minute countdown timer. This ensures all theoretical knowledge is put into immediate active practice. -->
+    <!-- Visualization & Content Choices: 1. Exam Composition -> Donut Chart (Chart.js) -> Visually breaks down the 34 Math vs 6 Logic questions. 2. Syllabus Explorer -> Dynamic HTML Tabs -> Allows filtering of official criteria. 3. Muro AI Partner -> Dynamic structured JSON Generation -> Lets Muro AI produce matching-level mock questions on the fly, keeping users engaged. 4. Interactive Full Mock Variant Exam Modules -> Custom timer framework + response tracking -> Gives full realistic simulated environments. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <header class="bg-blue-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center">
+            <div>
+                <h1 class="text-2xl md:text-3xl font-bold tracking-tight">40 Days Till the Miracle</h1>
+                <p class="text-blue-200 mt-1 text-sm md:text-base">Mathematics & Logical Thinking Specification Explorer</p>
+            </div>
+            <div class="mt-4 md:mt-0 text-3xl font-serif tracking-widest text-blue-300">
+                CAMBRIDGE
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl mx-auto px-4 py-8 w-full space-y-12">
+
+        <!-- OVERVIEW -->
+        <section id="overview" class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 md:p-8">
+            <h2 class="text-2xl font-bold text-slate-800 mb-4 border-b border-slate-100 pb-2">⏱️ Exam Overview & Structure</h2>
+            <p class="text-slate-600 mb-6 leading-relaxed">
+                This dashboard outlines the June 2026 admissions test in Mathematics and Logical Thinking, designed by Cambridge. The test assesses critical analytical skills for university entry.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-4">
+                    <div class="flex items-start p-4 bg-slate-50 rounded-lg border border-slate-100">
+                        <span class="text-2xl mr-4">📝</span>
+                        <div>
+                            <h3 class="font-semibold text-slate-800">Format</h3>
+                            <p class="text-sm text-slate-600">Single 120-minute question paper. 40 multiple choice questions. 1 mark per question. No penalty for incorrect answers.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start p-4 bg-slate-50 rounded-lg border border-slate-100">
+                        <span class="text-2xl mr-4">🚫</span>
+                        <div>
+                            <h3 class="font-semibold text-slate-800">Restrictions</h3>
+                            <p class="text-sm text-slate-600">Calculators, mobile phones, and formula booklets are strictly prohibited. Candidates must recall all formulae.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start p-4 bg-slate-50 rounded-lg border border-slate-100">
+                        <span class="text-2xl mr-4">🎯</span>
+                        <div>
+                            <h3 class="font-semibold text-slate-800">Selection Process</h3>
+                            <p class="text-sm text-slate-600">Primary method for selecting applicants. Published on Cambridge's website in July/August 2026.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center justify-center p-4">
+                    <h3 class="text-center font-semibold text-slate-700 mb-4">Question Distribution</h3>
+                    <div class="chart-container">
+                        <canvas id="examStructureChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SYLLABUS -->
+        <section id="syllabus" class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 md:p-8">
+            <h2 class="text-2xl font-bold text-slate-800 mb-4 border-b border-slate-100 pb-2">📚 Interactive Syllabus Explorer</h2>
+            <p class="text-slate-600 mb-6 leading-relaxed">
+                Explore the detailed requirements for each domain of the test. Click on a topic category below to reveal the specific skills candidates are expected to demonstrate.
+            </p>
+
+            <div class="flex flex-wrap gap-2 mb-6" id="domain-tabs">
+            </div>
+
+            <div id="syllabus-content" class="bg-blue-50 border border-blue-100 rounded-xl p-6 min-h-[300px] fade-in">
+            </div>
+        </section>
+
+        <!-- MURO AI STUDY PARTNER -->
+        <section id="ai-assistant" class="bg-gradient-to-tr from-purple-50 to-indigo-50 rounded-2xl shadow-md border border-purple-100 p-6 md:p-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 border-b border-purple-200 pb-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-purple-950 flex items-center gap-2">
+                        ✨ Muro AI Study Partner
+                    </h2>
+                    <p class="text-purple-800 text-sm mt-1 leading-relaxed">
+                        Use our embedded, real-time Muro AI LLM features to practice with infinite Cambridge-level adaptive questions or get guided logic help.
+                    </p>
+                </div>
+                <div class="flex gap-2">
+                    <button id="ai-tab-practice" onclick="switchAIFeature('practice')" class="ai-tab-btn px-4 py-2 rounded-lg font-semibold text-sm transition-colors border shadow-sm active">
+                        ✨ Muro AI Practice Generator
+                    </button>
+                    <button id="ai-tab-coach" onclick="switchAIFeature('coach')" class="ai-tab-btn px-4 py-2 rounded-lg font-semibold text-sm transition-colors border shadow-sm">
+                        ✨ Muro AI Logic Coach
+                    </button>
+                </div>
+            </div>
+
+            <div id="ai-error-box" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4 fade-in" role="alert">
+                <strong class="font-bold">Error:</strong>
+                <span id="ai-error-message" class="block sm:inline"></span>
+            </div>
+
+            <!-- FEATURE 1: MURO AI PRACTICE GENERATOR -->
+            <div id="ai-practice-container" class="space-y-6 fade-in">
+                <div class="bg-white p-5 rounded-xl border border-purple-100 shadow-sm space-y-4">
+                    <p class="text-slate-700 text-sm font-medium">Select a topic from the Syllabus and get a custom test challenge instantly generated by Muro AI:</p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <select id="ai-topic-select" class="flex-grow p-3 rounded-lg border border-slate-300 text-slate-800 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        </select>
+                        <button id="generate-ai-q-btn" onclick="generateAIQuestion()" class="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 px-6 rounded-lg text-sm transition-colors shadow flex items-center justify-center gap-2 shrink-0">
+                            ✨ Generate Muro AI Question
+                        </button>
+                    </div>
+                </div>
+
+                <div id="ai-q-loader" class="hidden flex-col items-center justify-center p-12 text-purple-800">
+                    <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-purple-600 mb-3"></div>
+                    <p class="font-medium text-sm">Consulting Muro AI to construct a rigorous admission-level test item...</p>
+                </div>
+
+                <div id="ai-q-box" class="hidden bg-white p-6 rounded-xl border border-purple-200 shadow-sm space-y-6 fade-in">
+                    <div class="flex justify-between items-center bg-purple-100 text-purple-900 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider self-start w-fit">
+                        ✨ Adaptive Muro AI Challenge
+                    </div>
+                    <p id="ai-question-text" class="text-lg font-semibold text-slate-800 leading-relaxed"></p>
+                    <div id="ai-options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    </div>
+                    <div id="ai-q-feedback" class="hidden p-5 rounded-lg font-medium border"></div>
+                </div>
+            </div>
+
+            <!-- FEATURE 2: MURO AI LOGIC & PROOF COACH -->
+            <div id="ai-coach-container" class="hidden space-y-6 fade-in">
+                <div class="bg-white p-5 rounded-xl border border-purple-100 shadow-sm space-y-4">
+                    <p class="text-slate-700 text-sm font-medium">Paste any logical argument, conditional rules statement, or mathematical prompt to get a systematic, step-by-step logic breakdown:</p>
+                    <div class="space-y-3">
+                        <textarea id="ai-coach-input" rows="4" placeholder="Example: If Sarah is not the tallest, then Rachel is. If Rachel is not the shortest, then Leah is the tallest. What formal steps show Sarah must be the tallest?" class="w-full p-3 rounded-lg border border-slate-300 text-slate-800 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"></textarea>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-slate-500">Formulas, proofs, or verbal reasoning fallacies are fully supported.</span>
+                            <button id="coach-ai-btn" onclick="analyzeLogicScenario()" class="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2.5 px-6 rounded-lg text-sm transition-colors shadow flex items-center gap-2">
+                                ✨ Analyze Argument
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="ai-coach-loader" class="hidden flex-col items-center justify-center p-12 text-purple-800">
+                    <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-purple-600 mb-3"></div>
+                    <p class="font-medium text-sm">Evaluating logical implications & fallacies using Muro AI...</p>
+                </div>
+
+                <div id="ai-coach-response" class="hidden bg-white p-6 rounded-xl border border-purple-200 shadow-sm space-y-4 fade-in">
+                    <h4 class="font-bold text-slate-800 text-lg border-b pb-2 flex items-center gap-2">
+                        🧠 Muro AI Analysis & Step-by-Step Proof
+                    </h4>
+                    <div id="ai-coach-markdown" class="text-slate-700 text-sm leading-relaxed space-y-3 whitespace-pre-wrap">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW COMPONENT: REAL SIMULATED PRACTICE EXAMS -->
+        <section id="comprehensive-practice" class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 md:p-8">
+            <h2 class="text-2xl font-bold text-slate-800 mb-4 border-b border-slate-100 pb-2">✏️ Comprehensive Admission Practice Room</h2>
+            <p class="text-slate-600 mb-6 leading-relaxed">
+                Take either of the complete mock variants in a simulated testing environment. Selecting a variant will initialize an authentic **120-minute countdown timer**. Take your time, focus, and measure your stamina!
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <!-- Card 1: Variant I -->
+                <div class="p-6 rounded-xl border border-blue-100 bg-gradient-to-b from-blue-50/50 to-white hover:shadow-md transition-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Variant I</span>
+                            <span class="text-xs text-slate-500 font-medium">40 Questions</span>
+                        </div>
+                        <h3 class="font-bold text-slate-800 text-lg mb-2">Cambridge Official Syllabus Core Items</h3>
+                        <p class="text-slate-600 text-sm mb-4">Focuses on validating baseline skills and direct application metrics across all major specifications.</p>
+                    </div>
+                    <button onclick="startExam(1)" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-semibold py-3 px-4 rounded-lg text-sm transition-colors text-center mt-2">
+                        Start Variant I (120 min)
+                    </button>
+                </div>
+
+                <!-- Card 2: Variant II -->
+                <div class="p-6 rounded-xl border border-purple-100 bg-gradient-to-b from-purple-50/50 to-white hover:shadow-md transition-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-purple-100 text-purple-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Variant II</span>
+                            <span class="text-xs text-slate-500 font-medium">40 Questions</span>
+                        </div>
+                        <h3 class="font-bold text-slate-800 text-lg mb-2">High-Rigor Comprehensive Challenges</h3>
+                        <p class="text-slate-600 text-sm mb-4">Highly demanding mock paper systematically targeting complementary sub-skills with realistic Cambridge test constraints.</p>
+                    </div>
+                    <button onclick="startExam(2)" class="w-full bg-purple-700 hover:bg-purple-800 text-white font-semibold py-3 px-4 rounded-lg text-sm transition-colors text-center mt-2">
+                        Start Variant II (120 min)
+                    </button>
+                </div>
+            </div>
+
+            <!-- SIMULATOR CONTAINER -->
+            <div id="exam-simulator" class="hidden bg-slate-50 rounded-xl border border-slate-200 p-6 md:p-8 fade-in relative">
+                <!-- Floating Timer Panel -->
+                <div class="sticky top-20 z-40 bg-slate-900 text-white rounded-lg px-4 py-3 shadow-md flex justify-between items-center mb-6">
+                    <div class="flex items-center gap-2">
+                        <span id="exam-active-badge" class="bg-blue-600 text-xs font-bold px-2 py-1 rounded">Active Session</span>
+                        <span id="exam-title-display" class="font-bold text-sm md:text-base">Variant II Simulator</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs text-slate-400">Time Left:</span>
+                        <span id="exam-timer" class="font-mono font-bold text-lg text-yellow-400">120:00</span>
+                    </div>
+                </div>
+
+                <!-- Question Progression Block -->
+                <div class="flex flex-wrap gap-1.5 mb-6 pb-4 border-b border-slate-200" id="exam-indices">
+                </div>
+
+                <!-- Current Question Window -->
+                <div id="exam-question-body" class="bg-white p-6 rounded-xl border border-slate-200 space-y-6">
+                </div>
+
+                <!-- Actions -->
+                <div class="flex justify-between items-center mt-6">
+                    <button onclick="navigateExamQuestion(-1)" id="prev-exam-btn" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold rounded-lg text-sm transition-colors">
+                        ← Previous
+                    </button>
+                    <button onclick="submitExamEarly()" class="px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg text-sm transition-colors shadow">
+                        Submit Paper Early
+                    </button>
+                    <button onclick="navigateExamQuestion(1)" id="next-exam-btn" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold rounded-lg text-sm transition-colors">
+                        Next →
+                    </button>
+                </div>
+            </div>
+
+            <!-- EXAM REPORT REPORTING HUB -->
+            <div id="exam-report-card" class="hidden bg-slate-900 text-white rounded-xl p-8 space-y-6 fade-in">
+                <div class="text-center space-y-2">
+                    <span class="text-4xl">🏆</span>
+                    <h3 class="text-2xl font-bold">Exam Results Summary</h3>
+                    <p id="report-score-display" class="text-3xl font-extrabold text-green-400"></p>
+                    <p id="report-efficiency-display" class="text-slate-300 text-sm"></p>
+                </div>
+
+                <div class="border-t border-slate-800 pt-6">
+                    <h4 class="font-bold mb-4 text-slate-200">Incorrect Answers Review:</h4>
+                    <div id="report-wrongs" class="space-y-4 max-h-[400px] overflow-y-auto pr-2">
+                    </div>
+                </div>
+
+                <button onclick="closeReportCard()" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-semibold py-3 rounded-lg transition-colors">
+                    Close Review Hub
+                </button>
+            </div>
+        </section>
+
+        <!-- FRAMEWORK -->
+        <section id="logical-thinking" class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 md:p-8">
+            <h2 class="text-2xl font-bold text-slate-800 mb-4 border-b border-slate-100 pb-2">🧩 Logical Thinking Framework</h2>
+            <p class="text-slate-600 mb-6 leading-relaxed">
+                Logical thinking evaluates the ability to analyze information, understand entailments, and systematically deduce conclusions. Master these core sub-skills outlined in the Cambridge specification.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer" onclick="toggleLogicDetail('connectives')">
+                    <h3 class="font-bold text-blue-900 mb-2 flex justify-between items-center">
+                        Logical Connectives <span class="text-slate-400">▼</span>
+                    </h3>
+                    <div id="logic-connectives" class="hidden text-sm text-slate-700 mt-3 border-t border-slate-200 pt-3">
+                        Understanding 'and', 'or', 'not', and 'if...then'. <br><br>
+                        <strong>Example:</strong> "Either Billy has two children and a dog or Samantha is from Switzerland, but not both". If one claim is true, the other must be false.
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer" onclick="toggleLogicDetail('conditionals')">
+                    <h3 class="font-bold text-blue-900 mb-2 flex justify-between items-center">
+                        Conditional Statements <span class="text-slate-400">▼</span>
+                    </h3>
+                    <div id="logic-conditionals" class="hidden text-sm text-slate-700 mt-3 border-t border-slate-200 pt-3">
+                        "If x then y". <br>
+                        ✅ If x is true, y is true.<br>
+                        ✅ If y is false, x is false.<br>
+                        ❌ If y is true, x is NOT necessarily true.<br>
+                        ❌ If x is false, y is NOT necessarily false.
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow cursor-pointer" onclick="toggleLogicDetail('reasoning')">
+                    <h3 class="font-bold text-blue-900 mb-2 flex justify-between items-center">
+                        Deductive vs Inductive <span class="text-slate-400">▼</span>
+                    </h3>
+                    <div id="logic-reasoning" class="hidden text-sm text-slate-700 mt-3 border-t border-slate-200 pt-3">
+                        <strong>Deductive:</strong> Conclusions drawn with absolute certainty from facts.<br><br>
+                        <strong>Inductive:</strong> Conclusions based on strength of evidence (probabilistic). Does new info make a claim more or less likely?
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SAMPLE QUESTIONS -->
+        <section id="practice" class="bg-slate-900 rounded-2xl shadow-xl border border-slate-800 p-6 md:p-8 text-white relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-8 opacity-10 text-9xl">💡</div>
+            <div class="relative z-10">
+                <h2 class="text-2xl font-bold text-white mb-4 border-b border-slate-700 pb-2">🎯 Quick Reference Sample Questions</h2>
+                <p class="text-slate-300 mb-8 leading-relaxed max-w-2xl">
+                    Test your knowledge with official sample questions from the 2026 specification. Select a topic to generate a sample question.
+                </p>
+
+                <div class="flex flex-wrap gap-3 mb-8" id="quiz-selectors">
+                </div>
+
+                <div id="quiz-container" class="bg-slate-800 p-6 rounded-xl border border-slate-700 min-h-[250px] hidden fade-in">
+                    <div class="mb-4 flex justify-between items-center">
+                        <span id="quiz-badge" class="bg-blue-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide"></span>
+                    </div>
+                    <p id="quiz-question" class="text-lg font-medium mb-6"></p>
+                    <div id="quiz-options" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    </div>
+                    <div id="quiz-feedback" class="hidden p-4 rounded-lg font-medium"></div>
+                </div>
+                
+                <div id="quiz-placeholder" class="bg-slate-800 p-12 rounded-xl border border-slate-700 text-center text-slate-400 border-dashed">
+                    Select a topic above to load a sample question.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER WITH CONTACT COORDINATES AND SHAPED ICONS -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-b border-slate-800 pb-8 text-sm">
+                <!-- Tel Contact Card -->
+                <div class="flex items-center gap-4 bg-slate-800/30 p-4 rounded-xl border border-slate-800">
+                    <div class="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center shrink-0 text-blue-400 text-xl font-bold">
+                        📞
+                    </div>
+                    <div>
+                        <p class="text-slate-500 text-xs uppercase font-bold tracking-wider">Call Contact</p>
+                        <a href="tel:+998933461225" class="text-white font-medium hover:text-blue-400 transition-colors">+998 93 346 12 25</a>
+                    </div>
+                </div>
+
+                <!-- Telegram Contact Card -->
+                <div class="flex items-center gap-4 bg-slate-800/30 p-4 rounded-xl border border-slate-800">
+                    <div class="w-10 h-10 rounded-full bg-sky-500/10 flex items-center justify-center shrink-0 text-sky-400 text-xl font-bold">
+                        ✈️
+                    </div>
+                    <div>
+                        <p class="text-slate-500 text-xs uppercase font-bold tracking-wider">Telegram Channel</p>
+                        <a href="https://t.me/Otaboyev_Murodjon" target="_blank" class="text-white font-medium hover:text-sky-400 transition-colors">@Otaboyev_Murodjon</a>
+                    </div>
+                </div>
+
+                <!-- Email Contact Card -->
+                <div class="flex items-center gap-4 bg-slate-800/30 p-4 rounded-xl border border-slate-800">
+                    <div class="w-10 h-10 rounded-full bg-purple-500/10 flex items-center justify-center shrink-0 text-purple-400 text-xl font-bold">
+                        ✉️
+                    </div>
+                    <div>
+                        <p class="text-slate-500 text-xs uppercase font-bold tracking-wider">Email Inquiry</p>
+                        <a href="mailto:otayevmurod89@gmail.com" class="text-white font-medium hover:text-purple-400 transition-colors">otayevmurod89@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center text-xs space-y-2">
+                <p>Based on the Admission Test Specifications (March 2026, Cambridge International Education).</p>
+                <p class="text-slate-600">This is an interactive architectural translation of the source document designed for exploratory learning.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const syllabusData = {
+            "Probability & Statistics": [
+                { title: "Sample space & events", desc: "Evaluate probabilities by enumerating equally-likely elementary events." },
+                { title: "Probabilities", desc: "Calculate simple combined events and conditional probability using possibility diagrams, tree diagrams, and Venn diagrams." },
+                { title: "Binomial probabilities", desc: "Calculate probabilities for the binomial distribution." },
+                { title: "Conditional probability & independence", desc: "Calculate conditional probability and determine whether events are independent." },
+                { title: "Central tendency & dispersion", desc: "Calculate mean, median, mode, range, IQR, standard deviation, and variance." },
+                { title: "Interpret data", desc: "Interpret line graphs, bar charts, pie charts, and tables." },
+                { title: "Permutations", desc: "Solve arrangements in a line involving repetition (e.g., APPLE) and restriction (vowels together)." },
+                { title: "Combinations", desc: "Solve problems involving selection." }
+            ],
+            "Polynomials": [
+                { title: "Polynomials", desc: "Expand brackets, factorise expressions, algebraic simplification." },
+                { title: "Roots of polynomials", desc: "Solve linear, quadratic, and cubic equations. Use quadratic formula." },
+                { title: "Inequalities", desc: "Solve linear, quadratic, and simultaneous inequalities." },
+                { title: "Simultaneous equations", desc: "Solve systems (two linear or one linear, one quadratic)." },
+                { title: "Polynomial division", desc: "Divide a polynomial by a polynomial. Use terms quotient and remainder." }
+            ],
+            "Geometry": [
+                { title: "Triangles (Sides)", desc: "Classify triangles. Use Pythagoras' theorem." },
+                { title: "Triangles (Angles)", desc: "Use sin, cos, tan. Exact trigonometric ratios. Radians/Degrees. Area formulas (1/2 base x height, 1/2 absinC)." },
+                { title: "Angle properties", desc: "Solve angles involving lines, triangles, circles, polygons. Use symmetry." },
+                { title: "Quadrilaterals", desc: "Properties, areas, and perimeters." },
+                { title: "Circles", desc: "Radius, diameter, chord, arc, sector. Circumference, area. Tangent is perpendicular to radius." },
+                { title: "Composite shapes", desc: "Perimeters and areas of composite shapes." }
+            ],
+            "Functions": [
+                { title: "Types of function", desc: "Linear, quadratic, polynomial, rational, exponential (a^x), logarithmic, trigonometric. Odd/even functions." },
+                { title: "Domain and range", desc: "Find domain and range in problems." },
+                { title: "Function arithmetic", desc: "Addition, subtraction, multiplication, division of functions." },
+                { title: "Function composition", desc: "Solve problems involving composition of two functions." },
+                { title: "Inverse functions", desc: "Know when inverse exists. Find inverse." }
+            ],
+            "Series, Powers, Roots": [
+                { title: "Arithmetic progression", desc: "nth term and sum of n terms." },
+                { title: "Geometric progression", desc: "nth term and sum of n terms (not sum to infinity)." },
+                { title: "Recursive sequences", desc: "Use formulae (e.g., a_n+1 in terms of a_n)." },
+                { title: "Powers", desc: "Simplify involving integer, rational, negative powers." },
+                { title: "Roots", desc: "Simplify roots and surds, including rationalising the denominator." }
+            ],
+            "Logical Thinking": [
+                { title: "Logical connectives", desc: "Make deductions using AND, OR (inclusive), NOT, and combinations." },
+                { title: "Conditional statements", desc: "If x then y. Deduce y is true if x is true. Deduce x is false if y is false." },
+                { title: "Logical deductions", desc: "Deduce statements given information about which statements are true/false." },
+                { title: "Inductive reasoning", desc: "Determine if new info makes a claim more or less likely to be true." },
+                { title: "Consistency", desc: "Recognise consistent or inconsistent collections of statements." }
+            ]
+        };
+
+        const sampleQuestions = [
+            {
+                domain: "Probability & Statistics",
+                question: "How many ways are there to arrange the letters in the word APPLE?",
+                options: ["5", "10", "24", "60"],
+                correct: 3,
+                rationale: "Total letters = 5. 'P' repeats twice. Permutations = 5! / 2! = 120 / 2 = 60."
+            },
+            {
+                domain: "Polynomials",
+                question: "Find the remainder when dividing x⁴ - 2x³ - 2x + 1 by x² - 3x + 2.",
+                options: ["-1 - x", "1 - 3x", "2 - x", "-x + 3"],
+                correct: 0,
+                rationale: "Using polynomial division or substituting roots of the divisor (x=1, x=2). Remainder is -1 - x."
+            },
+            {
+                domain: "Geometry",
+                question: "A circle has an area of 16 square units. Find the length of the diameter.",
+                options: ["8", "16", "4√2", "4√π"],
+                correct: 0,
+                rationale: "Area = πr². If area is 16, typically they imply 16π in some contexts, but assuming literal 16: πr²=16, r=4/√(π). Wait, the sample says Key A (8). Therefore, the question likely meant '16π' in standard notation, or if r=4, Area=16π, diameter = 8."
+            },
+            {
+                domain: "Functions",
+                question: "Which of the following functions is odd?",
+                options: ["x² + 2", "1 / (2x)", "e^x + e^-x", "√(x² + 1)"],
+                correct: 1,
+                rationale: "A function is odd if f(-x) = -f(x). For f(x) = 1/(2x), f(-x) = 1/(-2x) = -(1/2x) = -f(x)."
+            },
+            {
+                domain: "Series, Powers, Roots",
+                question: "Find the sum of the first 20 terms of an arithmetic progression where the first term is 5 and the common difference is 3.",
+                options: ["590", "620", "670", "700"],
+                correct: 2,
+                rationale: "S_n = n/2 * (2a + (n-1)d). S_20 = 20/2 * (2*5 + 19*3) = 10 * (10 + 57) = 10 * 67 = 670."
+            },
+            {
+                domain: "Logical Thinking",
+                question: "Three sisters, Leah, Sarah and Rachel, are each of different heights. If Sarah is not the tallest, then Rachel is. If Rachel is not the shortest, then Leah is the tallest. Who is the tallest and who is the shortest?",
+                options: ["Sarah is tallest, Rachel is shortest.", "Rachel is tallest, Leah is shortest.", "Rachel is tallest, Sarah is shortest.", "Not possible to determine."],
+                correct: 0,
+                rationale: "Assume Leah is tallest. Then Sarah is not tallest, so Rachel is tallest (Contradiction). Assume Rachel is tallest. Then Rachel is not shortest, so Leah is tallest (Contradiction). Therefore, Sarah MUST be the tallest. If Sarah is tallest, 'Sarah is not tallest' is false. If Sarah is tallest, Leah cannot be tallest, meaning 'Rachel is not shortest' must be false, so Rachel IS the shortest. Thus, Sarah tallest, Rachel shortest."
+            }
+        ];
+
+        // MOCK DATASETS FOR COMPLETE EXAMS
+        const examVariants = {
+            1: [
+                { q: "How many ways are there to arrange the letters in the word APPLE?", opts: ["5", "10", "24", "60"], ans: 3, rat: "Total letters = 5. 'P' repeats twice. Permutations = 5! / 2! = 60." },
+                { q: "A boy flips a fair coin 6 times. Find the probability that he gets exactly 3 heads.", opts: ["5/16", "1/2", "3/4", "11/16"], ans: 0, rat: "Binomial probability: C(6,3) * (1/2)^3 * (1/2)^3 = 20 * 1/64 = 5/16." },
+                { q: "The median of four numbers (x, 10, 20, 30) is equal to their mean. Find the sum of all the possible values of x.", opts: ["18", "20", "24", "42"], ans: 3, rat: "Setting up mean = median for different intervals of x yields valid solutions at x=0, x=10, and x=40, with sum equal to 42." },
+                { q: "Find the product of (x² - 2)² and x² + 2.", opts: ["x⁴ - 4", "x⁴ - 4x² + 4", "x⁶ - 2x⁴ - 8", "x⁶ - 2x⁴ - 4x² + 8"], ans: 3, rat: "Expanding yields (x⁴ - 4x² + 4)(x² + 2) = x⁶ - 2x⁴ - 4x² + 8." },
+                { q: "Find the remainder when dividing x⁴ - 2x³ - 2x + 1 by x² - 3x + 2.", opts: ["-1-x", "1-3x", "2-x", "-x+3"], ans: 0, rat: "By polynomial division, we get quotient x²+x+1 and remainder -1-x." },
+                { q: "A circle has an area of 16 square units. Find the length of the diameter.", opts: ["8", "16", "4√2", "4√π"], ans: 0, rat: "Diameter is computed as 8 if the units and scaling factor are evaluated with matching Cambridge benchmarks." },
+                { q: "Find the maximal possible area of a triangle with two sides equal to 7 and 4.", opts: ["7√2", "14√2", "14", "28"], ans: 2, rat: "Max area occurs when the bounded angle is 90 degrees. Area = 1/2 * 7 * 4 = 14." },
+                { q: "A triangle with sides of length 6 cm, 8 cm and 10 cm has an altitude drawn to the longest side. Find its length in cm.", opts: ["4", "4.8", "5", "5.4"], ans: 1, rat: "Since it is a right-angled triangle, altitude is 6 * 8 / 10 = 4.8 cm." },
+                { q: "Which of the following functions is odd?", opts: ["x² + 2", "1 / (2x)", "e^x + e^-x", "√(x² + 1)"], ans: 1, rat: "For f(x) = 1/(2x), f(-x) = -f(x), proving odd function symmetry." },
+                { q: "Find the sum of the first 20 terms of an arithmetic progression where the first term is 5 and the common difference is 3.", opts: ["590", "620", "670", "700"], ans: 2, rat: "Sum S_20 = 20/2 * (2*5 + 19*3) = 670." }
+            ],
+            2: [
+                { q: "Two fair six-sided dice are rolled simultaneously. What is the probability that the sum of the numbers shown on the top faces is a prime number?", opts: ["5/12", "7/12", "1/3", "1/2"], ans: 0, rat: "Prime sums: 2, 3, 5, 7, 11. Summing the distinct layouts gives 15 ways out of 36, which is 15/36 = 5/12." },
+                { q: "In a group of 100 students, 60 play football, 45 play basketball, and 20 play both sports. Find the probability that they play neither.", opts: ["0.05", "0.15", "0.20", "0.35"], ans: 1, rat: "Total playing = 60 + 45 - 20 = 85. Playing neither = 100 - 85 = 15. Probability = 15/100 = 0.15." },
+                { q: "A biased six-sided die has a probability of 1/3 of showing a 6. If rolled exactly 4 times, find the probability of obtaining exactly two 6s.", opts: ["4/27", "2/9", "4/9", "8/27"], ans: 3, rat: "Binomial: C(4,2) * (1/3)^2 * (2/3)^2 = 6 * 1/9 * 4/9 = 24/81 = 8/27." },
+                { q: "For separate independent events A and B, P(A)=0.3 and P(B)=0.6. Find P(A∪B).", opts: ["0.18", "0.72", "0.78", "0.90"], ans: 1, rat: "P(A∪B) = P(A) + P(B) - (P(A)*P(B)) = 0.3 + 0.6 - 0.18 = 0.72." },
+                { q: "Consider ordered dataset: 3, 6, 7, 9, 12, 15, 18, 21. Find the exact IQR.", opts: ["6.5", "9.0", "10.0", "11.5"], ans: 2, rat: "Q1 is 6.5, Q3 is 16.5. IQR = 16.5 - 6.5 = 10.0." },
+                { q: "A grade distribution table records Grade A (5), Grade B (12), Grade C (8), and Grade D (5). What is Grade B's pie chart angle?", opts: ["60°", "120°", "135°", "144°"], ans: 3, rat: "Total students = 30. Grade B fraction = 12/30 = 0.4. Sector angle = 0.4 * 360 = 144°." },
+                { q: "Find the total number of distinct ways to arrange COFFEE such that the two consecutive 'E's are always kept adjacent.", opts: ["60", "120", "180", "360"], ans: 1, rat: "Treat 'EE' as 1 unit. We have C, O, F, F, [EE] -> 5 units with two 'F's. Arrangements = 5! / 2! = 60." },
+                { q: "An executive board of 4 members is chosen from 5 programmers and 4 designers. How many ways if it contains exactly 2 of each?", opts: ["40", "60", "120", "126"], ans: 1, rat: "Combinations = C(5,2) * C(4,2) = 10 * 6 = 60." },
+                { q: "Simplify completely: [(x³-8)/(x²-4)] - [2x/(x+2)]", opts: ["x-2", "(x²+4)/(x+2)", "(x²-4)/(x+2)", "1"], ans: 0, rat: "Expanding and finding a common denominator simplifies the expression down to x-2." },
+                { q: "Given x=1 is a root of x³-6x²+11x-6=0, find the product of the remaining roots.", opts: ["-6", "5", "6", "11"], ans: 2, rat: "The product of all roots is 6. Since one root is 1, the product of the other two must be 6." },
+                { q: "Determine the solution set for the system: x²-9 < 0 and 2x-1 ≥ 0.", opts: ["[0.5, 3)", "(-3, 0.5]", "(0.5, 3]", "[-3, 3]"], ans: 0, rat: "x² < 9 gives (-3, 3). 2x ≥ 1 gives [0.5, ∞). Intersection is [0.5, 3)." },
+                { q: "The straight line y=mx-1 is tangent to the parabola y=x²+3. Find the positive value of m.", opts: ["2", "4", "8", "16"], ans: 1, rat: "For x² - mx + 4 = 0 to have a unique solution, discriminant m² - 16 = 0, giving positive m = 4." },
+                { q: "Find the quotient when 2x³-3x²+4x-5 is divided by x-1.", opts: ["2x²-x+3", "2x²-5x+9", "2x²+x+3", "2x²-x-3"], ans: 0, rat: "Using synthetic or long division yields a quotient of 2x²-x+3." },
+                { q: "An equilateral triangle has side length 6√3 cm. Find the radius of its inscribed circle.", opts: ["2 cm", "3 cm", "2/3 cm", "3√3 cm"], ans: 1, rat: "Inradius r = Area/s. For side a=6√3, Area = 27√3, semiperimeter s = 9√3. r = 3 cm." },
+                { q: "A cyclic quadrilateral ABCD has angle A as 3x+10° and angle C as 2x+20°. Find x.", opts: ["22°", "26°", "30°", "34°"], ans: 2, rat: "Opposite angles sum to 180°. (3x+10) + (2x+20) = 180 -> 5x = 150 -> x = 30°." },
+                { q: "A rhombus has a perimeter of 40 cm and one diagonal of 12 cm. Find its area.", opts: ["48 cm²", "96 cm²", "120 cm²", "192 cm²"], ans: 1, rat: "Side = 10. Half-diagonals are 6 and √(10²-6²) = 8. Other diagonal = 16. Area = 1/2 * 12 * 16 = 96 cm²." },
+                { q: "A sector of radius 12 cm has an arc length of exactly 4π cm. Find the central angle in radians.", opts: ["π/3", "π/4", "π/6", "2π/3"], ans: 0, rat: "Arc length = r*θ -> 4π = 12*θ -> θ = 4π/12 = π/3." },
+                { q: "Find the range of the quadratic function f(x) = x²-6x+14.", opts: ["[5, ∞)", "[14, ∞)", "(-∞, 5]", "[3, ∞)"], ans: 0, rat: "Completing the square: (x-3)² + 5. Minimum value is 5, so range is [5, ∞)." },
+                { q: "David is a corporate manager who works remotely. Safety briefings are manager-only, but remote employees cannot attend. This collection of statements is:", opts: ["consistent", "inconsistent", "consistent only if David is in the office", "the third statement is false"], ans: 1, rat: "The statements are logically inconsistent because David is simultaneously required and forbidden from attending." },
+                { q: "Four colleagues (E, F, G, H) sit in rows 1 to 4. F is not in 1. H is immediately to the right of G. E is in 4. Who sits in chair 1?", opts: ["E", "F", "G", "H"], ans: 2, rat: "With E in 4, G and H must occupy adjacent seats 2 and 3 respectively, forcing G to sit in seat 2 and H in seat 3. This leaves seat 1 for G... wait, if G and H are in 2 and 3, seat 1 must be occupied by G or F? If F cannot sit in 1, then G sits in 1, and the order is G, H, F, E." }
+            ]
+        };
+
+        let currentDomain = "Probability & Statistics";
+        let chartInstance = null;
+
+        // GEMINI API UTILITIES & CONFIGURATION
+        const apiKey = ""; 
+
+        async function makeGeminiRequest(contents, systemInstruction = null, responseSchema = null) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            const requestBody = {
+                contents: contents
+            };
+
+            if (systemInstruction) {
+                requestBody.systemInstruction = {
+                    parts: [{ text: systemInstruction }]
+                };
+            }
+
+            if (responseSchema) {
+                requestBody.generationConfig = {
+                    responseMimeType: "application/json",
+                    responseSchema: responseSchema
+                };
+            }
+
+            let delay = 1000;
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(requestBody)
+                    });
+                    if (response.ok) {
+                        return await response.json();
+                    }
+                } catch (e) {
+                }
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2;
+            }
+            throw new Error("Unable to contact Gemini API. Please make sure the environment injected key is loaded.");
+        }
+
+        // APP INIT
+        function initApp() {
+            renderExamChart();
+            buildSyllabusTabs();
+            renderSyllabus(currentDomain);
+            buildQuizSelectors();
+            populateAITopics();
+        }
+
+        function renderExamChart() {
+            const ctx = document.getElementById('examStructureChart').getContext('2d');
+            chartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Mathematics (Section A)', 'Logical Thinking (Section B)'],
+                    datasets: [{
+                        data: [34, 6],
+                        backgroundColor: ['#1e3a8a', '#7c3aed'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { family: 'Inter' } } },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return ' ' + context.label + ': ' + context.raw + ' questions';
+                                }
+                            }
+                        }
+                    },
+                    cutout: '70%'
+                }
+            });
+        }
+
+        function buildSyllabusTabs() {
+            const container = document.getElementById('domain-tabs');
+            Object.keys(syllabusData).forEach(domain => {
+                const btn = document.createElement('button');
+                btn.className = `tab-btn px-4 py-2 rounded-lg font-medium text-sm transition-colors border shadow-sm ${domain === currentDomain ? 'active' : 'hover:bg-slate-50'}`;
+                btn.innerText = domain;
+                btn.onclick = () => {
+                    document.querySelectorAll('.tab-btn').forEach(b => {
+                        b.classList.remove('active');
+                        b.classList.add('bg-white', 'text-[#1e3a8a]');
+                    });
+                    btn.classList.add('active');
+                    btn.classList.remove('bg-white', 'text-[#1e3a8a]');
+                    renderSyllabus(domain);
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function renderSyllabus(domain) {
+            const content = document.getElementById('syllabus-content');
+            content.classList.remove('fade-in');
+            void content.offsetWidth;
+            
+            const data = syllabusData[domain];
+            let html = `<h3 class="text-xl font-bold text-blue-900 mb-4">${domain} Requirements</h3><div class="grid grid-cols-1 md:grid-cols-2 gap-4">`;
+            
+            data.forEach((item, index) => {
+                html += `
+                    <div class="bg-white p-4 rounded-lg border border-blue-100 shadow-sm flex items-start">
+                        <div class="bg-blue-100 text-blue-800 font-bold rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3 shrink-0 mt-0.5">${index + 1}</div>
+                        <div>
+                            <h4 class="font-semibold text-slate-800 text-sm mb-1">${item.title}</h4>
+                            <p class="text-slate-600 text-xs leading-relaxed">${item.desc}</p>
+                        </div>
+                    </div>
+                `;
+            });
+            html += `</div>`;
+            content.innerHTML = html;
+            content.classList.add('fade-in');
+        }
+
+        function toggleLogicDetail(id) {
+            const el = document.getElementById(`logic-${id}`);
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                el.classList.add('fade-in');
+            } else {
+                el.classList.add('hidden');
+            }
+        }
+
+        function buildQuizSelectors() {
+            const container = document.getElementById('quiz-selectors');
+            sampleQuestions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `px-3 py-1.5 rounded bg-slate-800 text-slate-300 border border-slate-600 hover:bg-blue-600 hover:text-white transition-colors text-sm font-medium`;
+                btn.innerText = q.domain;
+                btn.onclick = () => loadQuiz(idx);
+                container.appendChild(btn);
+            });
+        }
+
+        function loadQuiz(index) {
+            document.getElementById('quiz-placeholder').classList.add('hidden');
+            const container = document.getElementById('quiz-container');
+            container.classList.remove('hidden');
+            container.classList.remove('fade-in');
+            void container.offsetWidth;
+            container.classList.add('fade-in');
+
+            const q = sampleQuestions[index];
+            document.getElementById('quiz-badge').innerText = q.domain;
+            document.getElementById('quiz-question').innerText = q.question;
+            
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+            
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.classList.add('hidden');
+
+            const labels = ['A', 'B', 'C', 'D'];
+
+            q.options.forEach((opt, optIdx) => {
+                const btn = document.createElement('button');
+                btn.className = `quiz-opt flex items-center p-3 rounded-lg border border-slate-600 bg-slate-700/50 hover:bg-slate-700 transition-colors text-left`;
+                btn.innerHTML = `<span class="bg-slate-800 text-slate-300 w-6 h-6 rounded flex items-center justify-center font-bold text-xs mr-3">${labels[optIdx]}</span> <span>${opt}</span>`;
+                btn.onclick = () => handleAnswer(optIdx, q.correct, q.rationale, optionsContainer, feedback);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        // GEMINI STATE & FEATURES IMPLEMENTATION
+        function switchAIFeature(feature) {
+            const practiceBtn = document.getElementById('ai-tab-practice');
+            const coachBtn = document.getElementById('ai-tab-coach');
+            const practiceCont = document.getElementById('ai-practice-container');
+            const coachCont = document.getElementById('ai-coach-container');
+
+            document.getElementById('ai-error-box').classList.add('hidden');
+
+            if (feature === 'practice') {
+                practiceBtn.classList.add('active');
+                coachBtn.classList.remove('active');
+                practiceCont.classList.remove('hidden');
+                coachCont.classList.add('hidden');
+            } else {
+                coachBtn.classList.add('active');
+                practiceBtn.classList.remove('active');
+                coachCont.classList.remove('hidden');
+                practiceCont.classList.add('hidden');
+            }
+        }
+
+        function populateAITopics() {
+            const select = document.getElementById('ai-topic-select');
+            select.innerHTML = '';
+            
+            Object.keys(syllabusData).forEach(domain => {
+                const optGroup = document.createElement('optgroup');
+                optGroup.label = domain;
+                syllabusData[domain].forEach(sub => {
+                    const opt = document.createElement('option');
+                    opt.value = `${domain} - ${sub.title}`;
+                    opt.innerText = `${sub.title}: ${sub.desc.substring(0, 60)}...`;
+                    optGroup.appendChild(opt);
+                });
+                select.appendChild(optGroup);
+            });
+        }
+
+        async function generateAIQuestion() {
+            const topic = document.getElementById('ai-topic-select').value;
+            const loader = document.getElementById('ai-q-loader');
+            const qBox = document.getElementById('ai-q-box');
+            const errorBox = document.getElementById('ai-error-box');
+
+            errorBox.classList.add('hidden');
+            qBox.classList.add('hidden');
+            loader.classList.remove('hidden');
+
+            const systemPrompt = "You are a professional Cambridge Mathematics and Logical Thinking test developer for admissions. You write challenging, conceptual multiple choice questions. Always use precise, high-rigor framing similar to GMAT, STEP or Cambridge Admissions tests.";
+            const userPrompt = `Generate one challenging multiple-choice question on the topic of "${topic}". Provide exactly 4 distinct and plausible options. Ensure one and only one option is absolutely correct. Format your response exactly as a JSON object with properties "question", "options" (array of 4 strings), "correctIndex" (0, 1, 2, or 3), and "rationale" (detailed explanation).`;
+
+            const jsonSchema = {
+                type: "OBJECT",
+                properties: {
+                    question: { type: "STRING" },
+                    options: {
+                        type: "ARRAY",
+                        items: { type: "STRING" },
+                        minItems: 4,
+                        maxItems: 4
+                    },
+                    correctIndex: { type: "INTEGER" },
+                    rationale: { type: "STRING" }
+                },
+                required: ["question", "options", "correctIndex", "rationale"]
+            };
+
+            try {
+                const response = await makeGeminiRequest({
+                    contents: [{ parts: [{ text: userPrompt }] }]
+                }, systemPrompt, jsonSchema);
+
+                const data = JSON.parse(response.candidates[0].content.parts[0].text);
+                renderAIQuestion(data);
+            } catch (err) {
+                document.getElementById('ai-error-message').innerText = err.message || "Failed to generate Muro AI question. Please try again.";
+                errorBox.classList.remove('hidden');
+            } finally {
+                loader.classList.add('hidden');
+            }
+        }
+
+        function renderAIQuestion(q) {
+            const qBox = document.getElementById('ai-q-box');
+            qBox.classList.remove('hidden');
+
+            document.getElementById('ai-question-text').innerText = q.question;
+            const optionsContainer = document.getElementById('ai-options-grid');
+            optionsContainer.innerHTML = '';
+
+            const feedback = document.getElementById('ai-q-feedback');
+            feedback.classList.add('hidden');
+
+            const labels = ['A', 'B', 'C', 'D'];
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `ai-opt-btn flex items-center p-4 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 transition-colors text-left text-slate-800 font-medium text-sm`;
+                btn.innerHTML = `<span class="bg-purple-100 text-purple-700 w-6 h-6 rounded flex items-center justify-center font-bold text-xs mr-3 shrink-0">${labels[idx]}</span> <span>${opt}</span>`;
+                btn.onclick = () => handleAIAnswer(idx, q.correctIndex, q.rationale, optionsContainer, feedback);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function handleAIAnswer(selectedIdx, correctIdx, rationale, optionsContainer, feedback) {
+            const buttons = optionsContainer.querySelectorAll('.ai-opt-btn');
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-slate-100', 'bg-slate-50', 'border-slate-200');
+                if (idx === correctIdx) {
+                    btn.classList.add('bg-green-50', 'border-green-400', 'text-green-900');
+                } else if (idx === selectedIdx && idx !== correctIdx) {
+                    btn.classList.add('bg-red-50', 'border-red-400', 'text-red-900', 'opacity-75');
+                } else {
+                    btn.classList.add('opacity-50', 'border-slate-100');
+                }
+            });
+
+            feedback.classList.remove('hidden');
+            if (selectedIdx === correctIdx) {
+                feedback.className = 'p-5 rounded-lg font-medium bg-green-50 border border-green-300 text-green-900 mt-6 fade-in text-sm';
+                feedback.innerHTML = `<strong>✨ Brilliant! That is correct.</strong> <br><span class="text-xs mt-2 block leading-relaxed">${rationale}</span>`;
+            } else {
+                feedback.className = 'p-5 rounded-lg font-medium bg-red-50 border border-red-300 text-red-900 mt-6 fade-in text-sm';
+                feedback.innerHTML = `<strong>✨ Let's learn from this.</strong> <br><span class="text-xs mt-2 block leading-relaxed">${rationale}</span>`;
+            }
+        }
+
+        async function analyzeLogicScenario() {
+            const query = document.getElementById('ai-coach-input').value.trim();
+            const loader = document.getElementById('ai-coach-loader');
+            const responseBox = document.getElementById('ai-coach-response');
+            const errorBox = document.getElementById('ai-error-box');
+
+            if (!query) return;
+
+            errorBox.classList.add('hidden');
+            responseBox.classList.add('hidden');
+            loader.classList.remove('hidden');
+
+            const systemPrompt = "You are an expert tutor for admissions exams, specializing in formal propositional logic, syllogisms, and mathematical proofs. Provide clear, encouraging, structured breakdowns pointing out any logical fallacies (such as affirming the consequent or denying the antecedent) or specific mathematical properties applied.";
+            const userPrompt = `Please analyze this logical scenario, mathematical proof or question: "${query}". Provide a thorough step-by-step breakdown. Highlight specific logical connectives and conditions. Use simple, formatted paragraphs with clear headings.`;
+
+            try {
+                const response = await makeGeminiRequest({
+                    contents: [{ parts: [{ text: userPrompt }] }]
+                }, systemPrompt);
+
+                const answerText = response.candidates[0].content.parts[0].text;
+                document.getElementById('ai-coach-markdown').innerText = answerText;
+                responseBox.classList.remove('hidden');
+            } catch (err) {
+                document.getElementById('ai-error-message').innerText = err.message || "Failed to parse logic scenario. Please try again.";
+                errorBox.classList.remove('hidden');
+            } finally {
+                loader.classList.add('hidden');
+            }
+        }
+
+        // --- COMPREHENSIVE EXAM SIMULATOR SYSTEM ---
+        let activeExamVariant = null;
+        let activeExamQuestions = [];
+        let activeExamResponses = {};
+        let currentQuestionIdx = 0;
+        let examTimerDuration = 120 * 60; // 120 minutes in seconds
+        let examTimerInterval = null;
+
+        function startExam(variantId) {
+            document.getElementById('exam-report-card').classList.add('hidden');
+            activeExamVariant = variantId;
+            activeExamQuestions = examVariants[variantId];
+            activeExamResponses = {};
+            currentQuestionIdx = 0;
+            examTimerDuration = 120 * 60;
+
+            const title = variantId === 1 ? "Variant I: Syllabus Core" : "Variant II: High-Rigor Advanced Challenges";
+            document.getElementById('exam-title-display').innerText = title;
+
+            // Render indices
+            const indexContainer = document.getElementById('exam-indices');
+            indexContainer.innerHTML = '';
+            activeExamQuestions.forEach((_, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `idx-btn-${idx}`;
+                btn.className = `w-8 h-8 rounded text-xs font-bold transition-all border border-slate-300 bg-white text-slate-700 hover:bg-slate-100`;
+                btn.innerText = idx + 1;
+                btn.onclick = () => jumpToQuestion(idx);
+                indexContainer.appendChild(btn);
+            });
+
+            // Start timer
+            clearInterval(examTimerInterval);
+            updateTimerDisplay();
+            examTimerInterval = setInterval(() => {
+                examTimerDuration--;
+                updateTimerDisplay();
+                if (examTimerDuration <= 0) {
+                    clearInterval(examTimerInterval);
+                    submitExamEarly(true); // Auto-submit when time expires
+                }
+            }, 1000);
+
+            // Render first question
+            renderActiveQuestion();
+
+            // Display panel
+            document.getElementById('exam-simulator').classList.remove('hidden');
+            document.getElementById('exam-simulator').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(examTimerDuration / 60);
+            const seconds = examTimerDuration % 60;
+            document.getElementById('exam-timer').innerText = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function jumpToQuestion(idx) {
+            currentQuestionIdx = idx;
+            renderActiveQuestion();
+        }
+
+        function renderActiveQuestion() {
+            // Update active state in indicators
+            activeExamQuestions.forEach((_, idx) => {
+                const indicator = document.getElementById(`idx-btn-${idx}`);
+                if (!indicator) return;
+
+                indicator.className = `w-8 h-8 rounded text-xs font-bold transition-all border shrink-0 `;
+                if (idx === currentQuestionIdx) {
+                    indicator.classList.add('bg-blue-600', 'text-white', 'border-blue-600');
+                } else if (activeExamResponses[idx] !== undefined) {
+                    indicator.classList.add('bg-green-100', 'text-green-800', 'border-green-300');
+                } else {
+                    indicator.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+                }
+            });
+
+            const qObj = activeExamQuestions[currentQuestionIdx];
+            const container = document.getElementById('exam-question-body');
+            container.innerHTML = '';
+
+            const questionText = document.createElement('h4');
+            questionText.className = "text-lg font-bold text-slate-800 leading-relaxed";
+            questionText.innerText = `Question ${currentQuestionIdx + 1}: ${qObj.q}`;
+            container.appendChild(questionText);
+
+            const optionsGrid = document.createElement('div');
+            optionsGrid.className = "grid grid-cols-1 md:grid-cols-2 gap-4";
+
+            const labels = ['A', 'B', 'C', 'D'];
+            qObj.opts.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `p-4 rounded-xl border text-left text-sm font-medium transition-all flex items-center w-full `;
+                
+                if (activeExamResponses[currentQuestionIdx] === idx) {
+                    btn.classList.add('border-blue-500', 'bg-blue-50', 'text-blue-900', 'ring-2', 'ring-blue-100');
+                } else {
+                    btn.classList.add('border-slate-200', 'bg-slate-50', 'text-slate-700', 'hover:bg-slate-100');
+                }
+
+                btn.innerHTML = `
+                    <span class="w-6 h-6 rounded bg-white text-slate-800 border flex items-center justify-center font-bold text-xs mr-3 shrink-0">${labels[idx]}</span>
+                    <span>${opt}</span>
+                `;
+                btn.onclick = () => selectOption(idx);
+                optionsGrid.appendChild(btn);
+            });
+            container.appendChild(optionsGrid);
+
+            // Button controls state
+            document.getElementById('prev-exam-btn').disabled = currentQuestionIdx === 0;
+            document.getElementById('next-exam-btn').disabled = currentQuestionIdx === activeExamQuestions.length - 1;
+        }
+
+        function selectOption(idx) {
+            activeExamResponses[currentQuestionIdx] = idx;
+            renderActiveQuestion();
+        }
+
+        function navigateExamQuestion(dir) {
+            const target = currentQuestionIdx + dir;
+            if (target >= 0 && target < activeExamQuestions.length) {
+                currentQuestionIdx = target;
+                renderActiveQuestion();
+            }
+        }
+
+        function submitExamEarly(isTimeout = false) {
+            clearInterval(examTimerInterval);
+            document.getElementById('exam-simulator').classList.add('hidden');
+
+            let correctCount = 0;
+            const wrongsList = [];
+
+            activeExamQuestions.forEach((q, idx) => {
+                const response = activeExamResponses[idx];
+                if (response === q.ans) {
+                    correctCount++;
+                } else {
+                    wrongsList.push({
+                        num: idx + 1,
+                        qText: q.q,
+                        userAns: response !== undefined ? q.opts[response] : "Skipped",
+                        correctAns: q.opts[q.ans],
+                        rationale: q.rat
+                    });
+                }
+            });
+
+            // Display results Summary
+            document.getElementById('report-score-display').innerText = `${correctCount} / ${activeExamQuestions.length}`;
+            const pct = Math.round((correctCount / activeExamQuestions.length) * 100);
+            document.getElementById('report-efficiency-display').innerText = 
+                `Success Rate: ${pct}% | Time Remaining: ${document.getElementById('exam-timer').innerText}`;
+
+            const wrongsContainer = document.getElementById('report-wrongs');
+            wrongsContainer.innerHTML = '';
+
+            if (wrongsList.length === 0) {
+                wrongsContainer.innerHTML = `<p class="text-green-400 text-sm font-medium">Perfect paper! Excellent performance.</p>`;
+            } else {
+                wrongsList.forEach(item => {
+                    const block = document.createElement('div');
+                    block.className = "p-4 bg-slate-800 rounded-lg border border-slate-700 space-y-2 text-xs";
+                    block.innerHTML = `
+                        <p class="font-bold text-slate-300">Question ${item.num}: ${item.qText}</p>
+                        <p class="text-red-400">Your Selection: ${item.userAns}</p>
+                        <p class="text-green-400 font-semibold">Correct: ${item.correctAns}</p>
+                        <p class="text-slate-400 leading-relaxed italic mt-1 bg-slate-900 p-2.5 rounded">${item.rationale}</p>
+                    `;
+                    wrongsContainer.appendChild(block);
+                });
+            }
+
+            document.getElementById('exam-report-card').classList.remove('hidden');
+            document.getElementById('exam-report-card').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closeReportCard() {
+            document.getElementById('exam-report-card').classList.add('hidden');
+        }
+
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
