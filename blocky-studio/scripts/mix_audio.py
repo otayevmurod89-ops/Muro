@@ -15,7 +15,7 @@ import numpy as np, imageio_ffmpeg
 SR = 48000
 ap = argparse.ArgumentParser()
 ap.add_argument("narration"); ap.add_argument("words"); ap.add_argument("out")
-ap.add_argument("--music"); ap.add_argument("--sounds"); ap.add_argument("--bed-db", type=float, default=7.0); ap.add_argument("--sfx-dir", default="sfx")
+ap.add_argument("--music"); ap.add_argument("--sounds"); ap.add_argument("--bed-db", type=float, default=7.0); ap.add_argument("--sfx-dir", default="sfx"); ap.add_argument("--no-music", action="store_true", help="no bed at all: voice and sound effects only")
 a = ap.parse_args()
 
 def load(path):
@@ -37,7 +37,8 @@ else:
     bed *= 1 + 0.05 * np.sin(2 * np.pi * 0.2 * t)
 rms = lambda x: float(np.sqrt((x[np.abs(x) > 1e-4] ** 2).mean() + 1e-12))
 voice *= 0.25 / rms(voice)                      # voice to about -12 dBFS RMS while speaking
-bed *= (0.25 / rms(bed)) * 10 ** (-a.bed_db / 20)
+if a.no_music: bed = np.zeros(n, np.float32)
+else: bed *= (0.25 / rms(bed)) * 10 ** (-a.bed_db / 20)
 bed[: int(0.05 * SR)] *= np.linspace(0, 1, int(0.05 * SR))   # no click at the start; the END is a hard stop on purpose
 
 def hit():
@@ -83,4 +84,4 @@ over = np.abs(mix) > 0.7                              # untouched below 0.7; onl
 mix[over] = np.sign(mix[over]) * (0.7 + 0.27 * np.tanh((np.abs(mix[over]) - 0.7) / 0.27))
 with wave.open(a.out, "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
-print(f"wrote {a.out}: {n / SR:.2f} s, bed {a.bed_db} dB under the voice, {count} sounds, {'music file' if a.music else 'synthesised pad'}")
+print(f"wrote {a.out}: {n / SR:.2f} s, bed {a.bed_db} dB under the voice, {count} sounds, {'no music' if a.no_music else 'music file' if a.music else 'synthesised pad'}")
