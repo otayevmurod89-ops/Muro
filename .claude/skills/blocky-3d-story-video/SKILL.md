@@ -98,10 +98,11 @@ If the user gives a recording that holds many sounds, split it into numbered cli
 You cannot hear the mix. Tell the user which sounds are where and ask them to listen. To change only the sound of a finished video, re-mix and attach it without re-rendering: `ffmpeg -i out/<name>.mp4 -i public/audio/<name>.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k out/<name>_sfx.mp4`.
 The project is now render-ready (`projects/<name>/final.json` + the mixed audio). Tell the user it is ready, how long the render will take (about 10 seconds of start-up plus roughly 0.15 seconds per frame), and **ask them to tell you to render on this computer**. Give them the command too, in case they want to run it themselves:
 ```
-npx remotion render src/index.ts Final out/<name>.mp4 --props=projects/<name>/final.json --gl=angle --crf=16 --concurrency=2 --timeout=180000
+.venv/Scripts/python scripts/render_chunks.py projects/<name>
 ```
 
 ### 7. Render
+Always render with `scripts/render_chunks.py`: it renders 500-frame chunks, each in a fresh browser (one long render crashed the browser at frame 1491), resumes after a crash or stop, and adds the mixed audio. Budget about 20 minutes per 500 textured frames on a machine without a GPU.
 Run the command when the user says so. Use relative paths and always `--gl=angle`.
 
 ### 8. Quality review
