@@ -58,6 +58,27 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       hand.add(g);
     }
     const size = def.scale ?? 1;
+    if (a.prop && a.prop !== "spear") {
+      // stone-age props held at the end of the right arm; they move with the arm
+      const hand = av.handAnchor("R"), g = new THREE.Group(), m = (c: string, r = 0.85) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
+      const add = (geo: THREE.BufferGeometry, mm: THREE.Material, x: number, y: number, z: number, rx = 0) => { const o = new THREE.Mesh(geo, mm); o.position.set(x, y, z); o.rotation.x = rx; g.add(o); return o; };
+      if (a.prop === "club") {          // a knobbly wooden club pointing out of the fist
+        add(new THREE.CylinderGeometry(0.22, 0.32, 3.2, 8), m("#6a4a2e"), 0, -1.2, 0.35, -0.25);
+        add(new THREE.IcosahedronGeometry(0.75, 0), m("#7a5636"), 0, -2.9, 0.8);
+      } else if (a.prop === "shoe") {   // one white sneaker with a teal stripe and a dark sole
+        add(new THREE.BoxGeometry(0.8, 0.55, 1.6), m(a.propColor ?? "#f4f4f0"), 0, -0.1, 0.5);
+        add(new THREE.BoxGeometry(0.82, 0.2, 1.66), m("#2a2a30"), 0, -0.42, 0.5);
+        add(new THREE.BoxGeometry(0.84, 0.16, 0.9), m("#1f8f8a"), 0, 0.02, 0.45);
+      } else if (a.prop === "shoebox") { // an orange shoe box hugged in front of the chest
+        add(new THREE.BoxGeometry(1.9, 0.9, 1.1), m(a.propColor ?? "#e8742a"), 0.95, 0.1, 0.55);
+        add(new THREE.BoxGeometry(1.98, 0.18, 1.18), m("#f2ece0"), 0.95, 0.6, 0.55);
+      } else if (a.prop === "stoneSpear") { // a long wooden spear with a grey stone head, standing beside the hand
+        add(new THREE.CylinderGeometry(0.13, 0.13, 8.5, 8), m("#7a5636"), 0, 2.3, 0.66);
+        add(new THREE.ConeGeometry(0.3, 1.1, 5), m("#8a8a90", 0.6), 0, 7.1, 0.66);
+      }
+      g.traverse((o) => { o.castShadow = true; });
+      hand.add(g);
+    }
     const blob = contactShadow(3.4 * size, a.contactShadow ?? 0.7);
     blob.position.set(a.pos[0], 0.02, a.pos[1]);
     scene.add(blob);

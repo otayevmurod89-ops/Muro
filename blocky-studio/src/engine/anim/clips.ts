@@ -31,6 +31,9 @@ clips.add("castForward", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 7,
 clips.add("castUpBoth", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 4, v: 150, ease: "snap" }]), ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 4, v: 25, ease: "snap" }]) } });
 clips.add("reachForward", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 3, v: 62, ease: "snap" }] } }); // arm held forward and down, as in S24
 clips.add("presentPlate", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 14, v: 80, ease: "smooth" }] } });
+clips.add("kick", { tracks: { "R.hipPitch": [{ f: 0, v: 0 }, { f: 3, v: 75, ease: "snap" }, { f: 12, v: 75 }, { f: 15, v: 0, ease: "snap" }], torsoPitch: [{ f: 0, v: 0 }, { f: 3, v: -12, ease: "snap" }, { f: 12, v: -12 }, { f: 15, v: 0, ease: "snap" }], ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 3, v: 35, ease: "snap" }, { f: 12, v: 35 }, { f: 15, v: 0, ease: "snap" }]) } });
+clips.add("hug", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 3, v: 38, ease: "snap" }]), "L.shoulderRoll": [{ f: 0, v: 0 }, { f: 3, v: -18, ease: "snap" }], "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 3, v: -18, ease: "snap" }] } });
+clips.add("sitLanded", { tracks: { rootY: [{ f: 0, v: -1.7 }], ...both("hipPitch", [{ f: 0, v: 88 }]), torsoPitch: [{ f: 0, v: -6 }] } });
 clips.add("cheerLoop", {
   loop: true, period: 12,
   tracks: {

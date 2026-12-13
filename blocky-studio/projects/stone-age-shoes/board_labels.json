@@ -1,0 +1,532 @@
+[
+ {
+  "n": 1,
+  "id": "01_shop",
+  "t": 0,
+  "dur": 1.6,
+  "line": "I accidentally travelled",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 38 %, pan/whip"
+ },
+ {
+  "n": 2,
+  "id": "02_back",
+  "t": 1.6,
+  "dur": 1.57,
+  "line": "40,000 years back",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "very wide, push-in 39 %, pan/whip"
+ },
+ {
+  "n": 3,
+  "id": "03_working",
+  "t": 3.17,
+  "dur": 2.77,
+  "line": "while working at a shoe shop.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up"
+ },
+ {
+  "n": 4,
+  "id": "04_landed",
+  "t": 5.93,
+  "dur": 2.1,
+  "line": "I landed in a cave,",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "medium, push-in 21 %, shake"
+ },
+ {
+  "n": 5,
+  "id": "05_hugging",
+  "t": 8.03,
+  "dur": 2.13,
+  "line": "hugging a box of sneakers.",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "close-up"
+ },
+ {
+  "n": 6,
+  "id": "06_huge",
+  "t": 10.17,
+  "dur": 2.03,
+  "line": "A huge caveman named Grub",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "medium, push-in 25 %"
+ },
+ {
+  "n": 7,
+  "id": "07_club",
+  "t": 12.2,
+  "dur": 1.73,
+  "line": "raised his club.",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "medium, push-in 24 %, shake"
+ },
+ {
+  "n": 8,
+  "id": "08_naturally",
+  "t": 13.93,
+  "dur": 1.57,
+  "line": "So, naturally,",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 9,
+  "id": "09_trained",
+  "t": 15.5,
+  "dur": 1.97,
+  "line": "I did what I was trained to do.",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "medium, push-in 22 %"
+ },
+ {
+  "n": 10,
+  "id": "10_tryon",
+  "t": 17.47,
+  "dur": 1.73,
+  "line": "\"Would you like to try these on?\"",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "medium, push-in 25 %"
+ },
+ {
+  "n": 11,
+  "id": "11_sniffed",
+  "t": 19.2,
+  "dur": 1.97,
+  "line": "Grub sniffed one shoe,",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "medium, push-in 25 %"
+ },
+ {
+  "n": 12,
+  "id": "12_licked",
+  "t": 21.17,
+  "dur": 0.67,
+  "line": "licked it,",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "close-up, push-in 27 %"
+ },
+ {
+  "n": 13,
+  "id": "13_hat",
+  "t": 21.83,
+  "dur": 2.4,
+  "line": "and proudly wore it as a hat.",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "medium, push-in 25 %"
+ },
+ {
+  "n": 14,
+  "id": "14_foot",
+  "t": 24.23,
+  "dur": 1.5,
+  "line": "I moved it to his foot,",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "medium, push-in 20 %"
+ },
+ {
+  "n": 15,
+  "id": "15_attack",
+  "t": 25.73,
+  "dur": 1.97,
+  "line": "which he took as an attack.",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "medium, push-in 24 %, shake"
+ },
+ {
+  "n": 16,
+  "id": "16_kicked",
+  "t": 27.7,
+  "dur": 1.83,
+  "line": "He kicked, missed, and",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "medium, push-in 26 %"
+ },
+ {
+  "n": 17,
+  "id": "17_rock",
+  "t": 29.53,
+  "dur": 2.47,
+  "line": "booted a sharp rock instead.",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "close-up, shake"
+ },
+ {
+  "n": 18,
+  "id": "18_hurt",
+  "t": 32,
+  "dur": 0.97,
+  "line": "It didn't hurt,",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "close-up, push-in 26 %"
+ },
+ {
+  "n": 19,
+  "id": "19_magic",
+  "t": 32.97,
+  "dur": 2.93,
+  "line": "so Grub decided his foot was now magic.",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "medium, push-in 25 %"
+ },
+ {
+  "n": 20,
+  "id": "20_tribe",
+  "t": 35.9,
+  "dur": 1.73,
+  "line": "Suddenly, the whole tribe",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "wide, whip-in, push-in 34 %"
+ },
+ {
+  "n": 21,
+  "id": "21_wanted",
+  "t": 37.63,
+  "dur": 1.53,
+  "line": "wanted magic feet.",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "medium, push-in 25 %"
+ },
+ {
+  "n": 22,
+  "id": "22_onepair",
+  "t": 39.17,
+  "dur": 1.43,
+  "line": "I only had one pair,",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 23,
+  "id": "23_promised",
+  "t": 40.6,
+  "dur": 2.93,
+  "line": "so I somehow promised forty more.",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "medium, push-in 24 %"
+ },
+ {
+  "n": 24,
+  "id": "24_stones",
+  "t": 43.53,
+  "dur": 1.6,
+  "line": "They paid me in stones,",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "close-up, push-in 27 %"
+ },
+ {
+  "n": 25,
+  "id": "25_fish",
+  "t": 45.13,
+  "dur": 0.6,
+  "line": "fish,",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 26,
+  "id": "26_goose",
+  "t": 45.73,
+  "dur": 1.83,
+  "line": "and one angry goose.",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "close-up, push-in 6 %, shake"
+ },
+ {
+  "n": 27,
+  "id": "27_bark",
+  "t": 47.57,
+  "dur": 2.17,
+  "line": "I tied tree bark to their feet.",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "close-up, push-in 18 %"
+ },
+ {
+  "n": 28,
+  "id": "28_snapped",
+  "t": 49.73,
+  "dur": 1.43,
+  "line": "The bark snapped.",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "medium, push-in 11 %, shake"
+ },
+ {
+  "n": 29,
+  "id": "29_cried",
+  "t": 51.17,
+  "dur": 1.47,
+  "line": "Grub cried.",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "medium, push-in 24 %"
+ },
+ {
+  "n": 30,
+  "id": "30_mudworse",
+  "t": 52.63,
+  "dur": 1.43,
+  "line": "Mud was worse.",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "wide, push-in 24 %"
+ },
+ {
+  "n": 31,
+  "id": "31_stuck",
+  "t": 54.07,
+  "dur": 1.67,
+  "line": "Everyone got stuck.",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "medium, push-in 25 %"
+ },
+ {
+  "n": 32,
+  "id": "32_leaves",
+  "t": 55.73,
+  "dur": 3.03,
+  "line": "Then I wrapped their feet in big wet leaves.",
+  "look": "NIGHT_EMBER",
+  "set": "cave",
+  "camera": "medium, push-in 28 %"
+ },
+ {
+  "n": 33,
+  "id": "33_morning",
+  "t": 58.77,
+  "dur": 0.8,
+  "line": "By morning,",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "wide, push-in 16 %"
+ },
+ {
+  "n": 34,
+  "id": "34_sliding",
+  "t": 59.57,
+  "dur": 1.83,
+  "line": "the chief was sliding downhill",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "medium, pan/whip"
+ },
+ {
+  "n": 35,
+  "id": "35_into",
+  "t": 61.4,
+  "dur": 1.87,
+  "line": "into a sleeping mammoth.",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "wide, push-in 25 %"
+ },
+ {
+  "n": 36,
+  "id": "36_woke",
+  "t": 63.27,
+  "dur": 1.67,
+  "line": "The mammoth woke up.",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "wide, push-in 18 %, shake"
+ },
+ {
+  "n": 37,
+  "id": "37_thorns",
+  "t": 64.93,
+  "dur": 1.73,
+  "line": "Everyone ran over thorns,",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "wide, push-in 25 %, shake"
+ },
+ {
+  "n": 38,
+  "id": "38_except",
+  "t": 66.67,
+  "dur": 1.07,
+  "line": "except Grub,",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "wide, pan/whip"
+ },
+ {
+  "n": 39,
+  "id": "39_strolled",
+  "t": 67.73,
+  "dur": 2.4,
+  "line": "who strolled along in my sneakers.",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "medium, pan/whip"
+ },
+ {
+  "n": 40,
+  "id": "40_saw",
+  "t": 70.13,
+  "dur": 1,
+  "line": "The chief saw this",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 41,
+  "id": "41_pointed",
+  "t": 71.13,
+  "dur": 1.33,
+  "line": "and pointed at me.",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 42,
+  "id": "42_shoeman",
+  "t": 72.47,
+  "dur": 1.93,
+  "line": "\"Shoe man,\" he said,",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 43,
+  "id": "43_handed",
+  "t": 74.4,
+  "dur": 1.73,
+  "line": "and handed me his spear.",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "medium, push-in 25 %"
+ },
+ {
+  "n": 44,
+  "id": "44_thought",
+  "t": 76.13,
+  "dur": 2.17,
+  "line": "He thought I had planned everything to",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "medium, push-in 27 %"
+ },
+ {
+  "n": 45,
+  "id": "45_test",
+  "t": 78.3,
+  "dur": 1.53,
+  "line": "test his hunters.",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "close-up"
+ },
+ {
+  "n": 46,
+  "id": "46_charging",
+  "t": 79.83,
+  "dur": 2.1,
+  "line": "Now the mammoth was charging.",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "wide, push-in 13 %, shake"
+ },
+ {
+  "n": 47,
+  "id": "47_hid",
+  "t": 81.93,
+  "dur": 2.2,
+  "line": "Forty people hid behind me.",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "medium, push-in 18 %, shake"
+ },
+ {
+  "n": 48,
+  "id": "48_panicked",
+  "t": 84.13,
+  "dur": 1.23,
+  "line": "So I panicked,",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "close-up, push-in 6 %, shake"
+ },
+ {
+  "n": 49,
+  "id": "49_closed",
+  "t": 85.37,
+  "dur": 1.1,
+  "line": "closed my eyes,",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "close-up"
+ },
+ {
+  "n": 50,
+  "id": "50_threw",
+  "t": 86.47,
+  "dur": 2.1,
+  "line": "and threw the only thing I had left,",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 51,
+  "id": "51_angrygoose",
+  "t": 88.57,
+  "dur": 2.4,
+  "line": "which was the very angry goose.",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "medium, push-in 25 %"
+ },
+ {
+  "n": 52,
+  "id": "52_accident",
+  "t": 90.97,
+  "dur": 2.97,
+  "line": "And that's how, completely by accident,",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "wide, push-in 21 %, shake"
+ },
+ {
+  "n": 53,
+  "id": "53_became",
+  "t": 93.93,
+  "dur": 3.13,
+  "line": "I became the first man who ever...",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "medium, push-in 25 %, shake"
+ }
+]

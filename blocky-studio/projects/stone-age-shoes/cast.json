@@ -135,5 +135,75 @@
         "shoes": "#d29a6c"
       }
     }
+  },
+  "chiefLeaves": {
+    "skin": "#a87150",
+    "hair": {
+      "style": "tufts",
+      "color": "#dcd6cc"
+    },
+    "outfit": {
+      "torso": {
+        "kind": "coat",
+        "color": "#5e5a55",
+        "trim": "#e8dfc0"
+      },
+      "sleeves": {
+        "color": "#5e5a55",
+        "length": 0
+      },
+      "legs": {
+        "color": "#45403b",
+        "length": 0.5,
+        "shoes": "#4f7a2a"
+      }
+    }
+  },
+  "hunterABark": {
+    "skin": "#9a6440",
+    "hair": {
+      "style": "ponytail",
+      "color": "#1e1410"
+    },
+    "outfit": {
+      "torso": {
+        "kind": "plaid",
+        "color": "#a77a45",
+        "color2": "#6e4a26"
+      },
+      "sleeves": {
+        "color": "#a77a45",
+        "length": 0
+      },
+      "legs": {
+        "color": "#5a3a1e",
+        "length": 0.45,
+        "shoes": "#5a3a22"
+      }
+    }
+  },
+  "hunterBLeaves": {
+    "skin": "#d29a6c",
+    "hair": {
+      "style": "long",
+      "color": "#6a3a1a"
+    },
+    "outfit": {
+      "torso": {
+        "kind": "stripes",
+        "color": "#c9a46a",
+        "color2": "#7a5530",
+        "bands": 4
+      },
+      "sleeves": {
+        "color": "#c9a46a",
+        "length": 0
+      },
+      "legs": {
+        "color": "#7a5530",
+        "length": 0.45,
+        "shoes": "#4f7a2a"
+      }
+    }
   }
 }
