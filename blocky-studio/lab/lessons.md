@@ -84,3 +84,8 @@ Earlier:
 
 - **Scenes are too still / frames too empty** (first two tests): push-ins of 15-25 %, crowds and effects in every shot. Camera rose from 48 to 78 and detail from 50-56 to 75 on rain-liars. Now the default in the story helpers (`projects/rain-liars/make_story.py`).
 - **Pauses too long:** `scripts/tighten_pauses.py` shortens them in the recording.
+
+## stone-age-shoes (63.2)
+- Scaled characters (scale 1.35) leave the frame top in walk/track shots: frame them with their own head height, not the default.
+- A slow voice-over (154 wpm) stretches shots to 2.3 s; split long sentences into more shots to keep ~40 cuts/min.
+- Camera motion was far below target (1.74 vs 9.62): default push-ins are too gentle for this target.
