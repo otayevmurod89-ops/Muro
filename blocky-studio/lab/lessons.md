@@ -89,3 +89,15 @@ Earlier:
 - Scaled characters (scale 1.35) leave the frame top in walk/track shots: frame them with their own head height, not the default.
 - A slow voice-over (154 wpm) stretches shots to 2.3 s; split long sentences into more shots to keep ~40 cuts/min.
 - Camera motion was far below target (1.74 vs 9.62): default push-ins are too gentle for this target.
+
+## rome-pizza (71.9: measured 71.8, visual 72)
+- Long renders crash the headless browser (~frame 1490, heavy textured sets): render in 500-frame chunks with
+  `--frames` and `--muted`, join with ffmpeg concat, then mux the mixed audio. Budget about 20 min per 500 frames
+  for textured scenes, not 0.15 s per frame.
+- Detail stays the weakest (57, edge density 8.4 % vs 13.6 %). Smooth plaster walls lowered it; keep busy surfaces
+  (shutters, crowds, stalls, props) behind every close-up.
+- Camera 66: push-ins of 0.3 helped (from 1.7 to 3.7 frame change) but the target is 9.6; add more whip-ins and
+  tracking moves.
+- Fast flying objects (the dough in "flew") vanish in motion blur with a close tracking camera: frame the object
+  against sky from 10+ units away and keep the camera slower than the object.
+- Narrator arms in the foreground ("bricks"): keep actors at least 7 units from the camera unless it is a close-up on them.
