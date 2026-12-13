@@ -11,6 +11,9 @@ export const PALETTES: Record<string, { shirts: string[]; legs: string[]; flag: 
   // stone-age tribe: furs and hides; spears have no flag
   tribe: { shirts: ["#8a5a2b", "#a77a45", "#c9a46a", "#6e4a26", "#5e5a55", "#b58a50", "#7a6a58", "#d8c49a"], legs: ["#5a3a1e", "#6b4a2a", "#45403b", "#7a5530"], flag: null,
            skins: ["#c98f66", "#a87150", "#8d5a3b", "#d7a07c", "#6e4430", "#e0b08a"], hairs: ["#17120f", "#2e1d12", "#4a2c18", "#6a3a1a", "#8a8378"] },
+  // ancient Rome: plain tunics in off-white, terracotta, ochre, olive and dusty blue (no teal: that is the narrator's)
+  roman: { shirts: ["#e9e1cf", "#c2633a", "#d6a548", "#7d8a4a", "#a8452f", "#d8cfb8", "#8a6a9a", "#6a85a0"], legs: ["#e9e1cf", "#d8b98a", "#8a6a4a", "#c9a46a"], flag: null,
+           skins: ["#e8c6a2", "#d7a07c", "#c98f66", "#a87150", "#f0d2b4", "#8d5a3b"], hairs: ["#17120f", "#2e1d12", "#4a2c18", "#7a4a2a", "#8a8378"] },
   fire: { shirts: ["#b3262a", "#f2d31c", "#1c1a1a", "#7a1218", "#8e1622", "#efe9e2", "#c0502a"], legs: ["#2b2726", "#5a3a22", "#3a3d44", "#7a3d22"], flag: "#c8201c" },
   water: { shirts: ["#35b890", "#178a86", "#7ad0e0", "#f2f2f2", "#6a3f9c", "#a8c9a8", "#2a6aa8"], legs: ["#2b2726", "#0a359c", "#577586", "#6c6768"], flag: "#1f7a70" },
 };
@@ -26,7 +29,7 @@ export const MOODS: Record<string, string[]> = {
 };
 
 export type CrowdSpec = {
-  palette: "fire" | "water" | "tribe";
+  palette: "fire" | "water" | "tribe" | "roman";
   count: number;
   /** ground rectangle [x0, z0, x1, z1] */
   area: [number, number, number, number];

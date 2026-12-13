@@ -1,7 +1,7 @@
 // Hair and hats: separate faceted low-poly meshes sitting on the head (head: radius 0.6, height 1.2, origin at the chin).
 import * as THREE from "three";
 
-export type HairStyle = "sidePart" | "bob" | "long" | "ponytail" | "tufts" | "bun" | "curly" | "spikyTop" | "bald" | "beanie" | "rainHat";
+export type HairStyle = "sidePart" | "bob" | "long" | "ponytail" | "tufts" | "bun" | "curly" | "spikyTop" | "bald" | "beanie" | "rainHat" | "helmet" | "laurel";
 
 const cap = (r: number, h: number, seg = 9) => {
   // faceted dome covering the top of the head
@@ -72,6 +72,27 @@ export const buildHair = (style: HairStyle, color: string) => {
       add(grp, cap(R + 0.04, 0.6, 20), mat, [0, 0.8, 0]);
       add(grp, new THREE.CylinderGeometry(R + 0.42, R + 0.5, 0.09, 24), mat, [0, 0.82, -0.06], [-0.12, 0, 0]);
       break;
+    case "helmet": { // Roman soldier's helmet: metal dome (color), neck guard, cheek guards, red crest front to back
+      const metal = new THREE.MeshStandardMaterial({ color, roughness: 0.38, metalness: 0.55 });
+      const crest = new THREE.MeshStandardMaterial({ color: "#b3262e", roughness: 0.8, flatShading: true });
+      add(grp, cap(R + 0.05, 0.66, 20), metal, [0, 0.78, 0]);
+      add(grp, new THREE.CylinderGeometry(R + 0.1, R + 0.1, 0.12, 20), metal, [0, 0.8, 0]);
+      add(grp, box, metal, [0, 0.62, -0.58], [0.35, 0, 0], [1.25, 0.34, 0.12]); // neck guard
+      for (const sx of [-1, 1]) add(grp, box, metal, [sx * 0.66, 0.5, 0.18], [0, 0, 0], [0.08, 0.6, 0.42]); // cheek guards
+      add(grp, box, crest, [0, 1.62, -0.02], [0, 0, 0], [0.16, 0.42, 1.3]); // crest
+      for (let i = -2; i <= 2; i++) add(grp, box, crest, [0, 1.84, i * 0.24], [0, 0, 0], [0.14, 0.12, 0.2]);
+      break;
+    }
+    case "laurel": { // short hair (color) with a green laurel wreath
+      const leaf = new THREE.MeshStandardMaterial({ color: "#5f8f35", roughness: 0.7, flatShading: true });
+      add(grp, cap(R, 0.36), mat, [0, 0.92, 0]);
+      for (let i = 0; i < 14; i++) {
+        const a = (i / 14) * Math.PI * 2;
+        if (Math.cos(a) > 0.95) continue; // a gap at the front
+        add(grp, new THREE.IcosahedronGeometry(0.18, 0), leaf, [Math.sin(a) * 0.7, 1.02 + (i % 2) * 0.05, Math.cos(a) * 0.69], [0, a, 0.5], [0.7, 0.45, 1.5]);
+      }
+      break;
+    }
     case "beanie": // H11
       mat.flatShading = false;
       add(grp, cap(R + 0.03, 0.62, 20), mat, [0, 0.78, 0]);
