@@ -46,7 +46,7 @@ sets.add("waterStreet", street(WATER_STREET));
 sets.add("romeStreet", street({
   ...WATER_STREET, seed: 37,
   ground: { stone: "#e2d3b4", stoneDark: "#c2ae8a", gap: "#8a7a5e", repeat: 20, sett: 12 },
-  houses: { ...WATER_STREET.houses, wall: "#e6d2aa", wallDark: "#c7aa7c", roofColor: "#b5532e", roofDark: "#8a3a22", window: "#4a3a2c", windowLit: "#d8b488", lit: 0, trim: "#f2e8d4" },
+  houses: { ...WATER_STREET.houses, wall: "#e6d2aa", wallDark: "#c7aa7c", roofColor: "#b5532e", roofDark: "#8a3a22", window: "#4a3a2c", windowLit: "#d8b488", lit: 0, trim: "#f2e8d4", plaster: true },
   bowls: null,
 }));
 sets.add("colosseum", (scene, p, seed) => buildColosseum(scene, { ...COLOSSEUM_DEFAULTS, ...(p as Partial<ColosseumParams>) }, seed));

@@ -33,6 +33,36 @@ const at = (m: THREE.Mesh, x: number, y: number, z: number) => { m.position.set(
 const shade = <T extends THREE.Object3D>(m: T) => { m.traverse((o) => { o.castShadow = true; o.receiveShadow = true; }); return m; };
 const mat = (c: string, rough = 0.9) => new THREE.MeshStandardMaterial({ color: c, roughness: rough });
 
+/** travertine blocks: warm pitted stone in courses, weathered darker toward the bottom */
+const stoneCanvas = new Map<string, HTMLCanvasElement>();
+const travertine = (base: string, repeat: [number, number], seed: number, rows = 4, cols = 4) => {
+  const key = `${base}${seed}${rows}${cols}`;
+  let c = stoneCanvas.get(key);
+  if (!c) {
+    const S = 512; c = document.createElement("canvas"); c.width = c.height = S;
+    const g = c.getContext("2d")!, r = rng(seed), col = new THREE.Color(base), tmp = new THREE.Color(), h = S / rows, w = S / cols;
+    for (let row = 0; row < rows; row++) {
+      const off = (row % 2) * w / 2;
+      for (let x = -w; x < S + w; x += w) {
+        tmp.copy(col).multiplyScalar(0.86 + r() * 0.2); g.fillStyle = `#${tmp.getHexString()}`; g.fillRect(x + off, row * h, w, h);
+      }
+    }
+    for (let i = 0; i < 2600; i++) { // pits and grain
+      tmp.copy(col).multiplyScalar(0.55 + r() * 0.3); g.fillStyle = `#${tmp.getHexString()}`;
+      g.fillRect(r() * S, r() * S, 1 + r() * 5, 1 + r() * 1.6);
+    }
+    for (let i = 0; i < 900; i++) { tmp.copy(col).multiplyScalar(1.08 + r() * 0.1); g.fillStyle = `#${tmp.getHexString()}`; g.fillRect(r() * S, r() * S, 2 + r() * 6, 1); }
+    g.strokeStyle = "rgba(60,46,32,0.55)"; g.lineWidth = 3;
+    for (let row = 0; row <= rows; row++) { g.beginPath(); g.moveTo(0, row * h); g.lineTo(S, row * h); g.stroke(); }
+    for (let row = 0; row < rows; row++) for (let x = (row % 2) * w / 2; x <= S; x += w) { g.beginPath(); g.moveTo(x, row * h); g.lineTo(x, row * h + h); g.stroke(); }
+    const grad = g.createLinearGradient(0, 0, 0, S); grad.addColorStop(0, "rgba(40,30,20,0)"); grad.addColorStop(1, "rgba(40,30,20,0.18)");
+    g.fillStyle = grad; g.fillRect(0, 0, S, S);
+    stoneCanvas.set(key, c);
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...repeat); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return new THREE.MeshStandardMaterial({ map: t, roughness: 0.92 });
+};
+
 /** a canvas with speckled sand */
 const sandTexture = (base: string, seed: number) => {
   const S = 512, c = document.createElement("canvas"); c.width = c.height = S;
@@ -77,14 +107,15 @@ export const buildColosseum = (scene: THREE.Scene, P: ColosseumParams, seed: num
   const effects: Vfx[] = [];
   if (P.view === "outside") {
     // paved plaza
-    const plaza = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), mat("#cdbf9f"));
+    const plaza = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), travertine("#cdbf9f", [80, 80], seed + 4, 3, 2));
     plaza.rotation.x = -Math.PI / 2; plaza.receiveShadow = true; grp.add(plaza);
     const R = P.outerRadius, cz = -R - 20, bld = new THREE.Group(); bld.position.set(0, 0, cz); grp.add(bld);
-    const wall = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 44, 120, 1, true), stone);
+    const wall = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 44, 120, 1, true), travertine(P.stone, [48, 6], seed + 1));
     wall.position.y = 22; (wall.material as THREE.Material).side = THREE.DoubleSide; bld.add(wall);
     const lvl = 11;
-    for (let k = 0; k < 3; k++) arcade(bld, R + 0.1, 1 + k * lvl, lvl, 64, false, dark, stoneDark);
-    const attic = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.3, R + 0.3, 8, 120, 1, true), stoneDark);
+    const pierT = travertine(P.stoneDark, [1, 2], seed + 2, 6, 2);
+    for (let k = 0; k < 3; k++) arcade(bld, R + 0.1, 1 + k * lvl, lvl, 64, false, dark, pierT);
+    const attic = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.3, R + 0.3, 8, 120, 1, true), travertine(P.stoneDark, [48, 1], seed + 3));
     attic.position.y = 3 * lvl + 6; bld.add(attic);
     for (let i = 0; i < 64; i++) { // small square windows in the attic
       const a = (i / 64) * Math.PI * 2 + 0.05;
@@ -99,7 +130,7 @@ export const buildColosseum = (scene: THREE.Scene, P: ColosseumParams, seed: num
   const sand = new THREE.Mesh(new THREE.CircleGeometry(R + 0.5, 96), new THREE.MeshStandardMaterial({ map: sandTexture(P.sand, seed), roughness: 1 }));
   sand.rotation.x = -Math.PI / 2; sand.receiveShadow = true; grp.add(sand);
   // podium wall with dark gates at +-X and +Z
-  const podium = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.6, R + 0.6, P.podium, 120, 1, true), stone);
+  const podium = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.6, R + 0.6, P.podium, 120, 1, true), travertine(P.stone, [40, 1.5], seed + 5));
   podium.position.y = P.podium / 2; (podium.material as THREE.Material).side = THREE.DoubleSide; grp.add(podium);
   const band = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.3, R + 0.3, 0.5, 120, 1, true), mat("#8a3a2a"));
   band.position.y = P.podium - 0.6; grp.add(band);
@@ -115,13 +146,13 @@ export const buildColosseum = (scene: THREE.Scene, P: ColosseumParams, seed: num
   }
   const top = P.podium + P.tiers * P.tierRise, rTop = R + 0.6 + P.tiers * P.tierDepth;
   pts.push(new THREE.Vector2(rTop, 0));
-  const seats = new THREE.Mesh(new THREE.LatheGeometry(pts, 120), stone); (seats.material as THREE.Material).side = THREE.DoubleSide; grp.add(seats);
+  const seats = new THREE.Mesh(new THREE.LatheGeometry(pts, 120), travertine(P.stone, [80, 6], seed + 7, 2, 3)); (seats.material as THREE.Material).side = THREE.DoubleSide; grp.add(seats);
   for (let i = 0; i < P.tiers; i++) { // dark seat lines for texture
     const ln = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.62 + i * P.tierDepth, R + 0.62 + i * P.tierDepth, 0.2, 120, 1, true), stoneDark);
     ln.position.y = P.podium + (i + 1) * P.tierRise - 0.1; grp.add(ln);
   }
   // the top wall with arches facing in
-  const wallH = 12, outer = new THREE.Mesh(new THREE.CylinderGeometry(rTop + 0.5, rTop + 0.5, wallH, 120, 1, true), stone);
+  const wallH = 12, outer = new THREE.Mesh(new THREE.CylinderGeometry(rTop + 0.5, rTop + 0.5, wallH, 120, 1, true), travertine(P.stone, [60, 2.5], seed + 6));
   outer.position.y = top + wallH / 2; (outer.material as THREE.Material).side = THREE.DoubleSide; grp.add(outer);
   arcade(grp, rTop + 0.1, top + 0.5, wallH - 1.5, 56, true, dark, stoneDark);
   // emperor's box on the -Z side: a projecting platform with columns, a canopy and purple drapes over the podium

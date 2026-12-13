@@ -10,7 +10,7 @@
 | 4 | 4.30 | 1.87 | I landed in a Roman market, | romeStreet | DAY_SUN | me [hollowShock → blank] (sitLanded) | 22 roman crowd, tower, stall, stall, props | medium, push-in 40 %, shake | hit |
 | 5 | 6.17 | 1.60 | still holding the box. | romeStreet | DAY_SUN | me [blank → nervous] (sitLanded) | 22 roman crowd, props | close-up | — |
 | 6 | 7.77 | 1.07 | A guard named Tullo | romeStreet | DAY_SUN | tullo [angryFrown → grittedAngry] | 18 roman crowd, stall, props | medium, whip-in, push-in 34 % | whoosh, whoosh_quick |
-| 7 | 8.83 | 1.57 | pointed his sword at it. | romeStreet | DAY_SUN | tullo [grittedAngry → angryTalk] (reachForward); me [nervous → worried] | 18 roman crowd, props | medium, push-in 34 % | — |
+| 7 | 8.83 | 1.57 | pointed his sword at it. | romeStreet | DAY_SUN | tullo [grittedAngry → angryTalk] (reachForward); me [nervous → worried] | 18 roman crowd, props | close-up, push-in 37 % | — |
 | 8 | 10.40 | 1.07 | So, naturally, | romeStreet | DAY_SUN | me [smug] | 18 roman crowd, props | close-up, push-in 6 % | pop_soft_in |
 | 9 | 11.47 | 1.47 | I opened the lid and said, | romeStreet | DAY_SUN | me [bigHappy → laugh] (presentPlate); tullo [blank → worried] | 20 roman crowd, props | medium, push-in 38 % | — |
 | 10 | 12.93 | 2.20 | "Large pepperoni, extra cheese." | romeStreet | DAY_SUN | me [bigHappy → laugh] (presentPlate) | 20 roman crowd, props | close-up, push-in 6 % | — |
@@ -35,7 +35,7 @@
 | 29 | 43.67 | 2.40 | my second as flat as a sandal. | romeStreet | DAY_SUN | tullo [deadpan → angryFrown] (presentPlate) | pizza, props | close-up | — |
 | 30 | 46.07 | 1.97 | So I spun the dough in the air, | romeStreet | DAY_SUN | me [smug → happyArcs] (castUpBoth) | 34 roman crowd, 11 roman crowd, pizza, props | close-up, push-in 40 % | — |
 | 31 | 48.03 | 1.63 | like pizza guys on TV. | romeStreet | DAY_SUN | me [bigHappy → laugh] (castUpBoth) | pizza, props | medium | — |
-| 32 | 49.67 | 1.27 | It flew over the crowd | romeStreet | DAY_SUN | — | 34 roman crowd, 11 roman crowd, pizza, props | close-up, push-in 87 % | whoosh, whoosh_air |
+| 32 | 49.67 | 1.27 | It flew over the crowd | romeStreet | DAY_SUN | — | 34 roman crowd, 11 roman crowd, pizza, props | close-up, push-in 83 %, rising | whoosh, whoosh_air |
 | 33 | 50.93 | 2.30 | onto the Emperor's face. | romeStreet | DAY_SUN | emperor [blank → hollowShock]; guard [blank → worried]; guard [blank → worried] | pizza, props | medium, push-in 18 %, shake | hit |
 | 34 | 53.23 | 1.43 | Every guard drew his sword. | romeStreet | DAY_SUN | guard [grittedAngry → angryTalk] (reachForward); guard [grittedAngry → angryTalk] (reachForward); tullo [angryFrown → angryTalk] (reachForward) | props | close-up, push-in 40 %, shake | hit |
 | 35 | 54.67 | 2.20 | The Emperor peeled it off, | romeStreet | DAY_SUN | emperor [blank → deadpan] (reachForward) | pizza, props | close-up | — |
@@ -52,11 +52,11 @@
 | 46 | 71.97 | 0.67 | the gladiators | colosseum | NIGHT_EMBER | gladiator [grittedAngry] (castForward); gladiator [angryTalk] (castForward) | — | medium, push-in 40 %, shake | hit, crowd_cheer |
 | 47 | 72.63 | 2.33 | immediately stopped fighting to eat. | colosseum | NIGHT_EMBER | gladiator [bigHappy → laugh] (presentPlate); gladiator [laugh → bigHappy] (presentPlate) | pizzaStack | medium, push-in 38 % | — |
 | 48 | 74.97 | 1.30 | The Emperor made pizza | colosseum | NIGHT_EMBER | emperor [smug → bigHappy] (armsUp); tullo [bigHappy → laugh] | — | close-up, push-in 40 % | — |
-| 49 | 76.27 | 1.90 | the official food of Rome. | colosseum | NIGHT_EMBER | — | pizzaStack | very wide, push-in 32 %, rising | crowd_cheer, hit, crowd_cheer |
+| 49 | 76.27 | 1.90 | the official food of Rome. | colosseum | NIGHT_EMBER | emperor [bigHappy → laugh] (armsUp) | pizzaStack, pizzaStack, pizzaStack, pizzaStack, pizzaStack, pizzaStack, pizzaStack, pizzaStack, pizzaStack | medium, push-in 37 % | crowd_cheer, hit, crowd_cheer |
 | 50 | 78.17 | 1.20 | He sent my leaning tower | romeStreet | DAY_SUN | me [smug → nervous] | tower, props, props | wide, push-in 21 % | — |
 | 51 | 79.37 | 1.70 | to a little town called Pisa, | cave | DAY_SUN | — | tower, props | wide, push-in 39 % | whoosh, transition |
 | 52 | 81.07 | 1.43 | and my fish sauce recipe | romeStreet | DAY_SUN | me [smug → happyArcs] (presentPlate) | props, props | close-up, push-in 6 % | — |
-| 53 | 82.50 | 1.27 | all the way to Naples. | cave | DAY_SUN | — | props | very wide, pull-back x1.2, pan/whip | — |
+| 53 | 82.50 | 1.27 | all the way to Naples. | cave | DAY_SUN | — | props, props | very wide, pull-back x1.2, pan/whip | — |
 | 54 | 83.77 | 1.00 | Which is how, | kitchen | INTERIOR_NEUTRAL | me [deadpan → blank] | props | close-up, push-in 6 % | whoosh, transition, clock_tick |
 | 55 | 84.77 | 1.73 | 2,000 years later, | kitchen | INTERIOR_NEUTRAL | me [blank → worried] | props | medium, push-in 37 % | clock_tick |
 | 56 | 86.50 | 2.40 | I got a job delivering... | kitchen | INTERIOR_NEUTRAL | me [nervous → hollowShock] | props | close-up, push-in 6 %, shake | — |

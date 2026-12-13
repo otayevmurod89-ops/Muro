@@ -67,7 +67,7 @@
   "line": "pointed his sword at it.",
   "look": "DAY_SUN",
   "set": "romeStreet",
-  "camera": "medium, push-in 34 %"
+  "camera": "close-up, push-in 37 %"
  },
  {
   "n": 8,
@@ -317,7 +317,7 @@
   "line": "It flew over the crowd",
   "look": "DAY_SUN",
   "set": "romeStreet",
-  "camera": "close-up, push-in 87 %"
+  "camera": "close-up, push-in 83 %, rising"
  },
  {
   "n": 33,
@@ -487,7 +487,7 @@
   "line": "the official food of Rome.",
   "look": "NIGHT_EMBER",
   "set": "colosseum",
-  "camera": "very wide, push-in 32 %, rising"
+  "camera": "medium, push-in 37 %"
  },
  {
   "n": 50,

@@ -74,14 +74,10 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
         add(new THREE.BoxGeometry(1.9, 0.9, 1.1), m(a.propColor ?? "#e8742a"), 0.95, 0.1, 0.55);
         add(new THREE.BoxGeometry(1.98, 0.18, 1.18), m("#f2ece0"), 0.95, 0.6, 0.55);
       } else if (a.prop === "pizzabox") { // a flat cardboard pizza box carried level in front of the chest
-        add(new THREE.BoxGeometry(2.3, 0.34, 2.3), m(a.propColor ?? "#cfa66a"), 1.0, 0.25, 1.0);
-        add(new THREE.BoxGeometry(0.9, 0.02, 0.9), m("#b8322a"), 1.0, 0.43, 1.0);
+        const bx = vfx.get("pizzaStack")({ count: 1, size: 1.05 }, 7).object; bx.position.set(1.0, 0.09, 1.0); g.add(bx);
       } else if (a.prop === "pizza") {  // a pizza balanced on the palm: flat and on top when the arm is held forward (presentPlate)
         const pz = new THREE.Group(); pz.position.set(0, -0.6, 0.4); pz.rotation.x = Math.PI / 2; g.add(pz);
-        const put = (geo: THREE.BufferGeometry, mm: THREE.Material, x: number, y: number, z: number) => { const o = new THREE.Mesh(geo, mm); o.position.set(x, y, z); pz.add(o); };
-        put(new THREE.CylinderGeometry(0.85, 0.82, 0.18, 24), m("#e0a85a"), 0, 0, 0);
-        put(new THREE.CylinderGeometry(0.72, 0.72, 0.06, 24), m("#f2cf6a"), 0, 0.11, 0);
-        for (const [dx, dz] of [[0.3, 0.15], [-0.25, 0.3], [0.05, -0.33], [-0.33, -0.12], [0.35, -0.25]]) put(new THREE.CylinderGeometry(0.12, 0.12, 0.05, 10), m("#b8322a"), dx, 0.15, dz);
+        const pv = vfx.get("pizza")({ pos: [0, 0, 0], size: 0.85, kind: a.propColor === "#2a1f1a" ? "burnt" : "pepperoni" }, 3); pv.update(0, undefined as any); pz.add(pv.object);
       } else if (a.prop === "sword") {  // a short Roman sword pointing forward out of the fist
         add(new THREE.BoxGeometry(0.22, 0.5, 0.22), m("#5a3a22"), 0, -0.5, 0.2);
         add(new THREE.BoxGeometry(0.7, 0.14, 0.24), m("#b08a3a", 0.5), 0, -0.78, 0.2);

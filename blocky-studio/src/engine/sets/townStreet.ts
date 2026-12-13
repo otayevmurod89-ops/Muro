@@ -21,6 +21,8 @@ export type TownStreetParams = {
     rightX?: number; rightZ0?: number;
     width: [number, number]; depth: number; height: [number, number]; roof: [number, number];
     wall: string; wallDark: string; roofColor: string; roofDark: string; window: string; windowLit: string; lit: number; trim: string;
+    /** smooth lime plaster with patches fallen off to show brick, a darker plinth band and wooden shutters (Roman / Mediterranean) */
+    plaster?: boolean;
   };
   kerb: { x: number; height: number; color: string } | null;
   bowls: { x: number; z0: number; z1: number; step: number; pedestal: string; bowl: string; scale?: number } | null;
@@ -91,6 +93,32 @@ const wallStone = (h: TownStreetParams["houses"], seed: number) => {
   }
   return { S, rgb, height };
 };
+/** lime plaster: soft colour clouds, damp stains at the foot, patches fallen off to show the brick behind */
+const plasterStone = (h: TownStreetParams["houses"], seed: number) => {
+  const S = 512, cloud = noiseField(S, seed, 6, 5), grain = noiseField(S, seed + 9, 90, 2), r = rng(seed);
+  const a = new THREE.Color(h.wallDark), b = new THREE.Color(h.wall), brickA = new THREE.Color("#a5583a"), brickB = new THREE.Color("#7a3c26"), mortar = new THREE.Color("#c8b89a");
+  const rgb = new Uint8ClampedArray(S * S * 4), height = { data: new Float32Array(S * S), size: S } as Field;
+  const patches: [number, number, number, number][] = [];
+  for (let k = 0; k < 0; k++) patches.push([r() * S, S * 0.55 + r() * S * 0.4, 18 + r() * 22, 12 + r() * 14]);
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    const k = y * S + x;
+    let t = Math.min(1, Math.max(0, 0.7 + (cloud.data[k] - 0.5) * 1.1 + (grain.data[k] - 0.5) * 0.25));
+    const c = a.clone().lerp(b, t);
+    const foot = Math.max(0, (y / S - 0.8) / 0.2);                                  // damp stain up from the ground
+    c.multiplyScalar(1 - foot * 0.22 * (0.6 + cloud.data[k] * 0.8));
+    let hh = 0.75 + (grain.data[k] - 0.5) * 0.08;
+    for (const [px, py, rx, ry] of patches) {
+      const d = ((x - px) / rx) ** 2 + ((y - py) / ry) ** 2 + (cloud.data[k] - 0.5) * 0.9;
+      if (d < 1) {
+        const row = Math.floor(y / 9), col = Math.floor((x + (row % 2) * 10) / 20), jy = y % 9 < 1.6, jx = (x + (row % 2) * 10) % 20 < 1.6;
+        if (jy || jx) { c.copy(mortar); hh = 0.25; } else { c.copy(brickB).lerp(brickA, hash01(row * 131 + col, seed)); hh = 0.45; }
+      } else if (d < 1.12) { c.multiplyScalar(0.78); hh = 0.85; }                     // broken plaster edge
+    }
+    rgb[k * 4] = c.r * 255; rgb[k * 4 + 1] = c.g * 255; rgb[k * 4 + 2] = c.b * 255; rgb[k * 4 + 3] = 255;
+    height.data[k] = hh;
+  }
+  return { S, rgb, height };
+};
 const facade = (h: TownStreetParams["houses"], stone: ReturnType<typeof wallStone>, cols: number, rows: number, seed: number, repeat: [number, number]) => {
   const S = stone.S, { canvas, ctx } = makeCanvas(S), r = rng(seed * 3 + 1);
   ctx.putImageData(new ImageData(new Uint8ClampedArray(stone.rgb), S, S), 0, 0);
@@ -105,6 +133,17 @@ const facade = (h: TownStreetParams["houses"], stone: ReturnType<typeof wallSton
       ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.fillRect(x - 4, y - 4, ww + 8, wh + 8);
       ctx.fillStyle = r() < h.lit ? h.windowLit : h.window; ctx.fillRect(x, y, ww, wh);
       flat(x - 4, y - 4, ww + 8, wh + 8, 0.2); // the opening sits back in the wall
+      if (h.plaster) {
+        // wooden shutters either side, a stone sill and lintel
+        for (const sx of [-1, 1]) {
+          const shx = sx < 0 ? x - ww * 0.55 - 6 : x + ww + 6, shade = 0.75 + r() * 0.25;
+          ctx.fillStyle = `rgb(${110 * shade},${70 * shade},${40 * shade})`; ctx.fillRect(shx, y - 2, ww * 0.55, wh + 4);
+          ctx.fillStyle = "rgba(0,0,0,0.3)"; for (let k = 1; k < 6; k++) ctx.fillRect(shx, y - 2 + (k * (wh + 4)) / 6, ww * 0.55, 1.5);
+          flat(shx, y - 2, ww * 0.55, wh + 4, 0.9);
+        }
+        ctx.fillStyle = h.trim; ctx.fillRect(x - 8, y + wh + 3, ww + 16, 6); ctx.fillRect(x - 6, y - 10, ww + 12, 6);
+        flat(x - 8, y + wh + 3, ww + 16, 6, 1); flat(x - 6, y - 10, ww + 12, 6, 1);
+      }
     }
   return reliefMaterial(canvas, height, { repeat, strength: 3, cavity: 0.3, roughness: 0.85 });
 };
@@ -120,8 +159,12 @@ export const buildTownStreet = (scene: THREE.Scene, p: TownStreetParams) => {
 
   const h = p.houses;
   const roofMat = new THREE.MeshStandardMaterial({ map: toTexture(noiseCanvas({ size: 256, seed: 5, dark: h.roofDark, light: h.roofColor, baseCells: 24, octaves: 3, contrast: 1.4, grain: 0.3 }), [3, 2]), roughness: 0.85 });
-  const stone = wallStone(h, p.seed + 40);
-  const side = rubbleMaterial({ seed: p.seed + 41, size: 512, courses: HOUSE_COURSES, light: h.wall, dark: h.wallDark, mortar: "#" + new THREE.Color(h.wallDark).multiplyScalar(0.45).getHexString(), repeat: [2, 2], strength: 3, variation: 1.3 }).material;
+  const stone = h.plaster ? plasterStone(h, p.seed + 40) : wallStone(h, p.seed + 40);
+  const side = h.plaster ? (() => {
+    const { canvas, ctx } = makeCanvas(stone.S);
+    ctx.putImageData(new ImageData(new Uint8ClampedArray(stone.rgb), stone.S, stone.S), 0, 0);
+    return reliefMaterial(canvas, { data: new Float32Array(stone.height.data), size: stone.S }, { repeat: [1, 1], strength: 3, cavity: 0.3, roughness: 0.9 });
+  })() : rubbleMaterial({ seed: p.seed + 41, size: 512, courses: HOUSE_COURSES, light: h.wall, dark: h.wallDark, mortar: "#" + new THREE.Color(h.wallDark).multiplyScalar(0.45).getHexString(), repeat: [2, 2], strength: 3, variation: 1.3 }).material;
   const chimney = new THREE.MeshStandardMaterial({ color: h.wallDark, roughness: 0.95 });
   for (const s of h.sides) {
     const sx = s === "left" ? -1 : 1, hx = s === "right" ? h.rightX ?? h.x : h.x;

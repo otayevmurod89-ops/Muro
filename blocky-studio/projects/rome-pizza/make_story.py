@@ -15,7 +15,7 @@ DUSK = {"sky": {"top": "#6f6aa8", "horizon": "#f2a27a", "gradientHeight": 0.55, 
         "fog": {"color": "#e0a890", "density": 0.003},
         "lights": {"hemi": {"sky": "#d8a6a8", "ground": "#5a3a34", "intensity": 1.15}, "key": {"color": "#ffc89a", "intensity": 2.8, "from": [0.45, 0.4, 0.8], "shadow": True}}}
 NIGHT_POST = {"toneMapping": "none", "exposure": 1, "bloom": {"strength": 0.36, "radius": 0.8, "threshold": 0.92}, "ao": {"radius": 1.5, "intensity": 1}, "grade": {"saturation": 1.0, "contrast": 1.0, "lift": [0, 0, 0], "gain": [1.0, 0.97, 0.95], "gamma": 1, "vignette": 0}}
-NIGHT_L = {"post": NIGHT_POST, "lights": {"hemi": {"sky": "#8a6a70", "ground": "#2a1a18", "intensity": 1.5}, "key": {"color": "#ffd8c0", "intensity": 2.6, "from": [0.35, 0.6, 0.8], "shadow": True}}}
+NIGHT_L = {"post": NIGHT_POST, "lights": {"hemi": {"sky": "#8a6a70", "ground": "#2a1a18", "intensity": 2.3}, "key": {"color": "#ffd8c0", "intensity": 3.4, "from": [0.25, 0.55, 0.9], "shadow": True}}}
 SHOP_L = {"lights": {"hemi": {"sky": "#f6efe6", "ground": "#8a7a70", "intensity": 2.0}, "key": {"color": "#fff2e2", "intensity": 1.9, "from": [0.5, 0.8, 0.7], "shadow": True}}}
 LATE = {"sky": {**BLUE_SKY, "top": "#5a7cc0", "horizon": "#f4c8a0", "haze": "#f6d8bc", "cloudLight": "#fff0dc", "cloudDark": "#c8a8b0"}, "fog": {"color": "#efd2b8", "density": 0.003},
         "lights": {"hemi": {"sky": "#f0d8c4", "ground": "#8a7462", "intensity": 1.0}, "key": {"color": "#ffcf9e", "intensity": 3.0, "from": [0.5, 0.45, 0.7], "shadow": True}}}
@@ -156,8 +156,8 @@ S("holding", at(16), "market", [A("me", 0, 2, 10, "blank", faces=[(18, "nervous"
   cam([0, 2.9, 2], [1.6, 3.4, 9.5], push=0.05), crowds=[crowd([-10, -14, 10, -4], 22, 0, 0, 2, mood="stunned")], sfx=[E("pop_soft", 18)])
 S("guard", at(20), "market", [A("tullo", 2, -2, -20, "angryFrown", faces=[(23, "grittedAngry")], prop="sword")],
   cam([2, 5.4, -2], [3.6, 5.6, 7.4], push=0.05, whip=-8), vfx=[stall(-6, -14, 70, "#c2633a")], crowds=[crowd([-8, -22, 10, -10], 18, 0, 0, 3, mood="worried")], sound="whoosh", sfx=[E("whoosh_quick"), E("sword_draw", 24)])
-S("pointed", at(24), "market", [A("tullo", 2, -3, -25, "grittedAngry", prop="sword", clips=[("reachForward", 24)]), A("me", -3.5, 3, 150, "nervous", prop="pizzabox", talk=False)],
-  cam([1, 4.2, -1], [-6.5, 5.4, 9], push=P), crowds=[crowd([-8, -22, 10, -10], 18, 0, 0, 3, mood="worried")], sfx=[E("pop_c", 26)])
+S("pointed", at(24), "market", [A("tullo", 2, -3, -25, "grittedAngry", prop="sword", clips=[("reachForward", 24)]), A("me", -4.5, -1, 120, "nervous", prop="pizzabox", talk=False)],
+  cam([0, 4.4, -1.5], [-3, 5.2, 10], push=P), crowds=[crowd([-8, -22, 10, -10], 18, 0, 0, 3, mood="worried")], sfx=[E("pop_c", 26)])
 
 # ================================================================ 2. the first bite (29-57)
 S("naturally", at(29), "market", [A("me", 0, 0, 10, "smug", prop="pizzabox")], close(0, 0, side=1.4), crowds=[crowd([-8, -22, 10, -10], 18, 0, 0, 3, mood="worried")], sfx=[E("pop_soft_in")])
@@ -201,9 +201,9 @@ S("loved", at(90), "market", [A("tullo", 3, -1, -15, "bigHappy", faces=[(92, "la
 S("oven", at(95), "market", [A("me", 0, 2, -20, "neutralTalk", faces=[(97, "smug")])], med(0, 1, side=3, push=P), vfx=[oven(-6, -4, 20, glow=0, fire=False), TOWER_BG()], sfx=[E("pop_soft_in")])
 S("bricks", at(98), "market", [A("me", 2.5, -6, -40, "smug", faces=[(103, "nervous")], clips=[("reachForward", 99)])],
   cam([0, 3, -9], [7, 3.4, 3], push=P), vfx=[tower(-1, -11, 0, 5, radius=3.2)], sfx=[E("stone_scrape", 99), E("rocks_drop", 101, gain=-6), E("pop_b", 104)])
-S("lean", at(107), "market", [A("me", 4, 2, 180, "hollowShock", look=[0, -0.05])],
+S("lean", at(107), "market", [A("me", 8, -4, -140, "hollowShock", look=[0, -0.05])],
   cam([0, 14, -12], [9, 2.5, 14], push=0.12, shake=RUMBLE(0, 40)), vfx=[tower(-1, -12, leans=[(-1, 0), (109, 0), (111, 7)], missing=5, radius=3.2)],
-  crowds=[crowd([-10, -2, 12, 8], 18, 180, 0, 12, mood="panic")], sound="hit", sfx=[E("rumble", 108), E("stone_creak", 109), E("crowd_panic", 110, dur="shot", gain=-8)])
+  crowds=[crowd([-12, -9, 12, -1], 18, 180, 0, 12, mood="panic")], sound="hit", sfx=[E("rumble", 108), E("stone_creak", 109), E("crowd_panic", 110, dur="shot", gain=-8)])
 S("black", at(112), "market", [A("me", -4.5, 0, 120, "blank", faces=[(117, "deadpan")])], cam([-2, 3.4, -2], [3, 4.4, 8], push=0.15),
   vfx=[oven(-1, -4, 0), pizza(-1, 3.3, -0.9, "burnt", tilt=[25, 0]), {"type": "steam", "pos": [-1, 3.8, -1], "count": 14, "spread": 0.8, "rise": 0.06, "size": 0.9, "color": "#3a3634", "opacity": 0.7}],
   sfx=[E("sizzle", dur="shot", gain=-8), E("pop_c", 117)])
@@ -215,8 +215,8 @@ S("tv", at(133), "market", [A("me", 0, 0, 0, "bigHappy", faces=[(136, "laugh")],
   vfx=[pizza(0, 7.6, 0.3, "dough", spin=30, size=1.3)], sfx=[E("pop_b", 136)])
 
 # ================================================================ 5. the emperor (138-172)
-S("flew", at(138), "market", [], cam([0, 8, -14], [10, 7, 6], to=[2, 7.5, -12]),
-  vfx=[pizza(0, 8, 2, "dough", spin=30, size=1.3, arc={"f0": 0, "f1": L(143), "from": [0, 8, 2], "to": [0, 7, -24], "height": 4})], crowds=LINE(13, x=0, z0=-4, mood="worried"),
+S("flew", at(138), "market", [], cam([0, 10, -11], [5, 6, 6], to=[0, 10, -14]),
+  vfx=[pizza(0, 8, 2, "dough", spin=30, size=2.0, tilt=[35, 0], arc={"f0": 0, "f1": L(143), "from": [0, 8, 2], "to": [0, 7, -24], "height": 4})], crowds=LINE(13, x=0, z0=-4, mood="worried"),
   sound="whoosh", sfx=[E("whoosh_air"), E("crowd_gasp", 140)])
 S("face", at(143), "market", [A("emperor", 0, -4, 0, "blank", faces=[(145, "hollowShock")], blink=False), A("guard", -3.5, -6, 15, "blank"), A("guard", 3.5, -6, -15, "blank")],
   med(0, -4, side=2.5, dist=12.5, ty=4.6, push=0.15, shake=IMPACT(L(145))),
@@ -260,20 +260,40 @@ S("eat", at(197), "arena", [A("gladiator", -2.5, 0, 40, "bigHappy", faces=[(200,
 # ================================================================ 7. the coda (202-242)
 S("official", at(202), "arena", [A("emperor", 0, 0, 0, "smug", faces=[(205, "bigHappy")], talk=True, prop="pizza", clips=[("armsUp", 206)]), A("tullo", -4, -2, 20, "bigHappy", prop="sword")],
   med(0, 0, side=3, dist=13, ty=4.6, push=P), sfx=[E("pop_b", 204), E("crowd_cheer", 206, dur="shot", gain=-4)])
-S("food", at(206), "arena", [], cam([0, 18, -40], [0, 6, 22], push=0.25), vfx=[{"type": "pizzaStack", "pos": [0, 0, 0], "count": 14}], sound="hit", sfx=[E("crowd_cheer", dur="shot", gain=-2), E("bell_pop", 208)])
-S("sent", at(211), "market", [A("me", 3, 4, 200, "smug", faces=[(214, "nervous")])], cam([-1, 12, -12], [8, 3.5, 12], push=0.15),
+S("food", at(206), "arena", [A("emperor", 0, 4.5, 0, "bigHappy", faces=[(208, "laugh")], clips=[("armsUp", 206)])], cam([0, 5, 0], [4, 5.5, 16], push=0.3),
+  vfx=[{"type": "pizzaStack", "pos": [x, 0, z], "count": c} for x, z, c in [(0, 0, 16), (-2.6, -0.4, 12), (2.6, -0.3, 13), (-1.3, 2.2, 9), (1.4, 2.3, 10), (-4.6, 1, 7), (4.5, 1.2, 8), (-3.8, -3, 14), (3.8, -3, 15)]], sound="hit", sfx=[E("crowd_cheer", dur="shot", gain=-2), E("bell_pop", 208)])
+S("sent", at(211), "market", [A("me", 7, -2, 220, "smug", faces=[(214, "nervous")])], cam([-1, 12, -12], [8, 3.5, 12], push=0.15),
   vfx=[tower(-1, -12, 7, 5, radius=3.2, leans=[(-1, 7), (215, 7), (216, 9)]), {"type": "props", "items": [dict(shape="box", pos=[-1, 0.5, -6.5], size=[8, 0.5, 2.5], color="#7a5636"), dict(shape="cyl", pos=[-4.5, 0.7, -5.4], size=[0.9, 0.4], color="#5a3a22", rotX=90), dict(shape="cyl", pos=[2.5, 0.7, -5.4], size=[0.9, 0.4], color="#5a3a22", rotX=90)]}],
   sfx=[E("cart", 213, gain=-4), E("whoosh_air", 215)])
+
+import random as _rnd
+def TOWN(cx, cz, n, seed, spread=22, keep=None):
+    """a little Italian town: plastered houses of different sizes with tiled roofs, cypress trees, a town wall"""
+    R = _rnd.Random(seed); items = []
+    walls = ["#e6d2aa", "#efe0c0", "#e2b890", "#d9a878", "#f0e6d0", "#e8c89a"]; roofs = ["#b5532e", "#a8482a", "#c0603a", "#9a4226"]
+    for k in range(n):
+        x = cx + R.uniform(-spread, spread); z = cz + R.uniform(-spread * 0.9, spread * 0.3)
+        if keep and abs(x - keep[0]) < keep[2] and abs(z - keep[1]) < keep[2]: continue
+        w = R.uniform(4, 7); d = R.uniform(4, 6); h = R.choice([4, 5, 6, 7, 9])
+        items.append(dict(shape="box", pos=[x, h / 2, z], size=[w, h, d], color=R.choice(walls)))
+        items.append(dict(shape="box", pos=[x, h + 0.5, z], size=[w + 0.5, 1.0, d + 0.5], color=R.choice(roofs)))
+        for wx in (-w * 0.25, w * 0.25):  # two dark windows on the side facing the camera
+            items.append(dict(shape="box", pos=[x + wx, h * 0.6, z - d / 2 - 0.05], size=[0.8, 1.1, 0.1], color="#4a3424"))
+    for k in range(n // 2):  # cypress trees
+        x = cx + R.uniform(-spread * 1.3, spread * 1.3); z = cz + R.uniform(-spread, spread * 0.3)
+        if keep and abs(x - keep[0]) < keep[2] and abs(z - keep[1]) < keep[2]: continue
+        hh = R.uniform(6, 10)
+        items.append(dict(shape="cyl", pos=[x, hh / 2, z], size=[0.25, hh, 1.1], color="#2f4a26"))
+    items.append(dict(shape="box", pos=[cx, 1.5, cz - spread * 0.55], size=[spread * 2.2, 3, 1.2], color="#cdb58e"))  # town wall
+    return {"type": "props", "items": items}
 S("pisa", at(216), "country", [], wide(0, 60, side=8, dist=50, h=10, ty=10, push=P),
-  vfx=[tower(0, 60, 5), {"type": "props", "items": [dict(shape="box", pos=[x, 2.5, z], size=[6, 5, 5], color="#e6d2aa") for x, z in [(-14, 56), (12, 58), (-8, 70), (16, 72)]] +
-                                                     [dict(shape="box", pos=[x, 5.6, z], size=[6.4, 1.2, 5.4], color="#b5532e") for x, z in [(-14, 56), (12, 58), (-8, 70), (16, 72)]]}],
+  vfx=[tower(0, 60, 5), TOWN(0, 64, 30, 7, keep=(3, 68, 11))],
   sound="whoosh", sfx=[E("transition"), E("bell_pop", 221)])
 S("recipe", at(222), "market", [A("me", 0, 0, 10, "smug", faces=[(225, "happyArcs")], clips=[HELD("presentPlate")])], close(0, 0, side=1.4),
   vfx=[{"type": "props", "items": [dict(shape="box", pos=[1.1, 3.0, 1.3], size=[1.4, 1.8, 0.08], color="#efe2c0", rotY=-10), dict(shape="cyl", pos=[1.1, 3.95, 1.3], size=[0.12, 1.6], color="#c9a46a", rotZ=90), dict(shape="cyl", pos=[1.1, 2.05, 1.3], size=[0.12, 1.6], color="#c9a46a", rotZ=90)]}],
   sfx=[E("paper", 223), E("pop_soft", 226)])
 S("naples", at(227), "country", [], {"fov": 50, "keys": [{"u": 0, "pos": [0, 30, -10], "target": [0, 2, 60]}, {"u": 1, "pos": [0, 22, 20], "target": [0, 2, 110], "ease": "linear"}]},
-  vfx=[{"type": "props", "items": [dict(shape="box", pos=[x, 2.5, z], size=[6, 5, 5], color="#e6d2aa") for x, z in [(-12, 120), (10, 122), (-4, 134), (14, 136), (-18, 140), (4, 148)]] +
-                                   [dict(shape="box", pos=[x, 5.6, z], size=[6.4, 1.2, 5.4], color="#b5532e") for x, z in [(-12, 120), (10, 122), (-4, 134), (14, 136), (-18, 140), (4, 148)]]}],
+  vfx=[TOWN(0, 125, 40, 11, spread=28), {"type": "props", "items": [dict(shape="box", pos=[0, 0.05, 200], size=[600, 0.1, 90], color="#3f7fa8"), dict(shape="cyl", pos=[-40, 22, 210], size=[3, 44, 60], color="#6e5e52"), dict(shape="cyl", pos=[-40, 45, 210], size=[2.4, 2, 3], color="#3a3430")]}],
   sfx=[E("whoosh_air", 228), E("pop_c", 231)])
 S("which", at(232), "pizzeria", [A("me", -2, -2, 20, "deadpan", faces=[(234, "blank")], prop="pizzabox")], close(-2, -2, side=-1.4), sound="whoosh", sfx=[E("transition"), E("clock_tick", gain=-6)])
 S("later", at(235), "pizzeria", [A("me", -2, -2, 25, "blank", prop="pizzabox")], wide(-2, -4, side=6, dist=18, h=6, ty=4, push=P), sfx=[E("clock_tick", dur="shot", gain=-4)])
