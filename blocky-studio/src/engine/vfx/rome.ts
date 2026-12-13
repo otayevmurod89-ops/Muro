@@ -169,10 +169,10 @@ vfx.add("oven", (p, seed) => {
 vfx.add("stall", (p, seed) => {
   const outer = new THREE.Group(), wood = mat("#7a5636"), r = rng(seed + 11);
   outer.add(mesh(new THREE.BoxGeometry(5, 1.6, 2.2), wood, 0, 0.8, 0));                                 // counter
-  for (const sx of [-2.3, 2.3]) for (const sz of [-0.9, 0.9]) outer.add(mesh(new THREE.BoxGeometry(0.2, 4.6, 0.2), wood, sx, 2.3, sz));
+  for (const sx of [-2.3, 2.3]) for (const sz of [-0.9, 0.9]) outer.add(mesh(new THREE.BoxGeometry(0.2, 6.6, 0.2), wood, sx, 3.3, sz));
   const stripes = 6, aw = p.awning ?? "#c2633a", st = p.stripe ?? "#efe6d2";
   for (let i = 0; i < stripes; i++) {
-    const s = mesh(new THREE.BoxGeometry(5.6 / stripes, 0.14, 3.0), mat(i % 2 ? st : aw), -2.8 + (i + 0.5) * (5.6 / stripes), 4.75, 0.3);
+    const s = mesh(new THREE.BoxGeometry(5.6 / stripes, 0.14, 3.0), mat(i % 2 ? st : aw), -2.8 + (i + 0.5) * (5.6 / stripes), 6.75, 0.3);
     s.rotation.x = -0.22;
     outer.add(s);
   }

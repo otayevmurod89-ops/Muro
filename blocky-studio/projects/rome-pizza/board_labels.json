@@ -1,0 +1,562 @@
+[
+ {
+  "n": 1,
+  "id": "01_delivering",
+  "t": 0,
+  "dur": 1.27,
+  "line": "I accidentally travelled",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 42 %, pan/whip"
+ },
+ {
+  "n": 2,
+  "id": "02_back",
+  "t": 1.27,
+  "dur": 1.3,
+  "line": "2,000 years back",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "very wide, push-in 40 %, pan/whip"
+ },
+ {
+  "n": 3,
+  "id": "03_while",
+  "t": 2.57,
+  "dur": 1.73,
+  "line": "while delivering a pizza.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up"
+ },
+ {
+  "n": 4,
+  "id": "04_landed",
+  "t": 4.3,
+  "dur": 1.87,
+  "line": "I landed in a Roman market,",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "medium, push-in 40 %, shake"
+ },
+ {
+  "n": 5,
+  "id": "05_holding",
+  "t": 6.17,
+  "dur": 1.6,
+  "line": "still holding the box.",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 6,
+  "id": "06_guard",
+  "t": 7.77,
+  "dur": 1.07,
+  "line": "A guard named Tullo",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "medium, whip-in, push-in 34 %"
+ },
+ {
+  "n": 7,
+  "id": "07_pointed",
+  "t": 8.83,
+  "dur": 1.57,
+  "line": "pointed his sword at it.",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "medium, push-in 34 %"
+ },
+ {
+  "n": 8,
+  "id": "08_naturally",
+  "t": 10.4,
+  "dur": 1.07,
+  "line": "So, naturally,",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 9,
+  "id": "09_opened",
+  "t": 11.47,
+  "dur": 1.47,
+  "line": "I opened the lid and said,",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "medium, push-in 38 %"
+ },
+ {
+  "n": 10,
+  "id": "10_large",
+  "t": 12.93,
+  "dur": 2.2,
+  "line": "\"Large pepperoni, extra cheese.\"",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 11,
+  "id": "11_bite",
+  "t": 15.13,
+  "dur": 1.2,
+  "line": "Tullo took one bite",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "medium"
+ },
+ {
+  "n": 12,
+  "id": "12_crying",
+  "t": 16.33,
+  "dur": 1.93,
+  "line": "and started crying.",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "close-up, push-in 6 %, shake"
+ },
+ {
+  "n": 13,
+  "id": "13_noon",
+  "t": 18.27,
+  "dur": 1.5,
+  "line": "By noon, half of Rome",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "medium, pull-back x5.1, pan/whip, rising"
+ },
+ {
+  "n": 14,
+  "id": "14_line",
+  "t": 19.77,
+  "dur": 1.67,
+  "line": "stood in line behind him.",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "medium, pan/whip"
+ },
+ {
+  "n": 15,
+  "id": "15_only",
+  "t": 21.43,
+  "dur": 1.27,
+  "line": "I only had one pizza,",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 16,
+  "id": "16_promised",
+  "t": 22.7,
+  "dur": 1.57,
+  "line": "so I somehow promised",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "close-up, push-in 40 %"
+ },
+ {
+  "n": 17,
+  "id": "17_shop",
+  "t": 24.27,
+  "dur": 1.37,
+  "line": "to open a shop.",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "medium, whip-in, push-in 25 %"
+ },
+ {
+  "n": 18,
+  "id": "18_problem",
+  "t": 25.63,
+  "dur": 0.57,
+  "line": "One problem.",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 19,
+  "id": "19_tomatoes",
+  "t": 26.2,
+  "dur": 1.83,
+  "line": "Tomatoes wouldn't reach Italy",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "close-up, push-in 37 %"
+ },
+ {
+  "n": 20,
+  "id": "20_another",
+  "t": 28.03,
+  "dur": 3.07,
+  "line": "for another 1,500 years.",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "wide, push-in 40 %"
+ },
+ {
+  "n": 21,
+  "id": "21_grapes",
+  "t": 31.1,
+  "dur": 1.17,
+  "line": "I tried grapes.",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "medium"
+ },
+ {
+  "n": 22,
+  "id": "22_spat",
+  "t": 32.27,
+  "dur": 1.27,
+  "line": "Everyone spat.",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "medium, push-in 40 %"
+ },
+ {
+  "n": 23,
+  "id": "23_fish",
+  "t": 33.53,
+  "dur": 1.23,
+  "line": "I tried fish sauce,",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "medium"
+ },
+ {
+  "n": 24,
+  "id": "24_loved",
+  "t": 34.77,
+  "dur": 1.87,
+  "line": "and somehow they loved it.",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "medium, push-in 40 %"
+ },
+ {
+  "n": 25,
+  "id": "25_oven",
+  "t": 36.63,
+  "dur": 0.83,
+  "line": "For an oven,",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "close-up, push-in 37 %"
+ },
+ {
+  "n": 26,
+  "id": "26_bricks",
+  "t": 37.47,
+  "dur": 2.47,
+  "line": "I pulled bricks from the bottom of a tower.",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "medium, push-in 42 %"
+ },
+ {
+  "n": 27,
+  "id": "27_lean",
+  "t": 39.93,
+  "dur": 1.8,
+  "line": "The tower started to lean.",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "wide, push-in 15 %, shake"
+ },
+ {
+  "n": 28,
+  "id": "28_black",
+  "t": 41.73,
+  "dur": 1.93,
+  "line": "My first pizza came out black,",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "medium, push-in 23 %"
+ },
+ {
+  "n": 29,
+  "id": "29_sandal",
+  "t": 43.67,
+  "dur": 2.4,
+  "line": "my second as flat as a sandal.",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 30,
+  "id": "30_spun",
+  "t": 46.07,
+  "dur": 1.97,
+  "line": "So I spun the dough in the air,",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "close-up, push-in 40 %"
+ },
+ {
+  "n": 31,
+  "id": "31_tv",
+  "t": 48.03,
+  "dur": 1.63,
+  "line": "like pizza guys on TV.",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "medium"
+ },
+ {
+  "n": 32,
+  "id": "32_flew",
+  "t": 49.67,
+  "dur": 1.27,
+  "line": "It flew over the crowd",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "close-up, push-in 87 %"
+ },
+ {
+  "n": 33,
+  "id": "33_face",
+  "t": 50.93,
+  "dur": 2.3,
+  "line": "onto the Emperor's face.",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "medium, push-in 18 %, shake"
+ },
+ {
+  "n": 34,
+  "id": "34_drew",
+  "t": 53.23,
+  "dur": 1.43,
+  "line": "Every guard drew his sword.",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "close-up, push-in 40 %, shake"
+ },
+ {
+  "n": 35,
+  "id": "35_peeled",
+  "t": 54.67,
+  "dur": 2.2,
+  "line": "The Emperor peeled it off,",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 36,
+  "id": "36_chewed",
+  "t": 56.87,
+  "dur": 1.07,
+  "line": "chewed slowly,",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 37,
+  "id": "37_pointed2",
+  "t": 57.93,
+  "dur": 0.8,
+  "line": "and pointed at",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "close-up, push-in 37 %"
+ },
+ {
+  "n": 38,
+  "id": "38_me",
+  "t": 58.73,
+  "dur": 0.57,
+  "line": "me.",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "close-up, whip-in, push-in 38 %, shake"
+ },
+ {
+  "n": 39,
+  "id": "39_thisman",
+  "t": 59.3,
+  "dur": 1.83,
+  "line": "\"This man,\" he said,",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 40,
+  "id": "40_plate",
+  "t": 61.13,
+  "dur": 2.5,
+  "line": "\"invented a plate you can eat.\"",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "close-up, push-in 40 %"
+ },
+ {
+  "n": 41,
+  "id": "41_ordered",
+  "t": 63.63,
+  "dur": 1.7,
+  "line": "He ordered 500 pizzas",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "medium, push-in 35 %"
+ },
+ {
+  "n": 42,
+  "id": "42_colosseum",
+  "t": 65.33,
+  "dur": 2.27,
+  "line": "for the Colosseum by sunset.",
+  "look": "DAY_SUN",
+  "set": "colosseum",
+  "camera": "medium, pull-back x7.3, pan/whip, rising"
+ },
+ {
+  "n": 43,
+  "id": "43_guarded",
+  "t": 67.6,
+  "dur": 1.43,
+  "line": "So Tullo guarded the fire",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "close-up, push-in 37 %"
+ },
+ {
+  "n": 44,
+  "id": "44_kneaded",
+  "t": 69.03,
+  "dur": 2.27,
+  "line": "while the whole line kneaded dough.",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "medium, push-in 40 %"
+ },
+ {
+  "n": 45,
+  "id": "45_night",
+  "t": 71.3,
+  "dur": 0.67,
+  "line": "That night,",
+  "look": "NIGHT_EMBER",
+  "set": "colosseum",
+  "camera": "very wide, push-in 32 %, pan/whip"
+ },
+ {
+  "n": 46,
+  "id": "46_gladiators",
+  "t": 71.97,
+  "dur": 0.67,
+  "line": "the gladiators",
+  "look": "NIGHT_EMBER",
+  "set": "colosseum",
+  "camera": "medium, push-in 40 %, shake"
+ },
+ {
+  "n": 47,
+  "id": "47_eat",
+  "t": 72.63,
+  "dur": 2.33,
+  "line": "immediately stopped fighting to eat.",
+  "look": "NIGHT_EMBER",
+  "set": "colosseum",
+  "camera": "medium, push-in 38 %"
+ },
+ {
+  "n": 48,
+  "id": "48_official",
+  "t": 74.97,
+  "dur": 1.3,
+  "line": "The Emperor made pizza",
+  "look": "NIGHT_EMBER",
+  "set": "colosseum",
+  "camera": "close-up, push-in 40 %"
+ },
+ {
+  "n": 49,
+  "id": "49_food",
+  "t": 76.27,
+  "dur": 1.9,
+  "line": "the official food of Rome.",
+  "look": "NIGHT_EMBER",
+  "set": "colosseum",
+  "camera": "very wide, push-in 32 %, rising"
+ },
+ {
+  "n": 50,
+  "id": "50_sent",
+  "t": 78.17,
+  "dur": 1.2,
+  "line": "He sent my leaning tower",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "wide, push-in 21 %"
+ },
+ {
+  "n": 51,
+  "id": "51_pisa",
+  "t": 79.37,
+  "dur": 1.7,
+  "line": "to a little town called Pisa,",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "wide, push-in 39 %"
+ },
+ {
+  "n": 52,
+  "id": "52_recipe",
+  "t": 81.07,
+  "dur": 1.43,
+  "line": "and my fish sauce recipe",
+  "look": "DAY_SUN",
+  "set": "romeStreet",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 53,
+  "id": "53_naples",
+  "t": 82.5,
+  "dur": 1.27,
+  "line": "all the way to Naples.",
+  "look": "DAY_SUN",
+  "set": "cave",
+  "camera": "very wide, pull-back x1.2, pan/whip"
+ },
+ {
+  "n": 54,
+  "id": "54_which",
+  "t": 83.77,
+  "dur": 1,
+  "line": "Which is how,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 55,
+  "id": "55_later",
+  "t": 84.77,
+  "dur": 1.73,
+  "line": "2,000 years later,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 37 %"
+ },
+ {
+  "n": 56,
+  "id": "56_delivering2",
+  "t": 86.5,
+  "dur": 2.4,
+  "line": "I got a job delivering...",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 6 %, shake"
+ }
+]
