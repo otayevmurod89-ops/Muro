@@ -7,6 +7,12 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From building the stone-age pieces (2026-12-13):
+- **`lookOverrides.post` replaces the whole post group**, so a bloom-only override crashes the render (`post.grade` is undefined).
+  To change bloom, copy the look's full `post` from `src/engine/looks/index.ts` and edit `bloom` inside it.
+- **New engine pieces exist**: `cave` set (inside/outside), `mammoth` and `goose` effects, `scale` on characters, `tribe` crowd
+  palette. They are untuned against the target; check them on the storyboard.
+
 From the user's sound pack (2026-11-21):
 - **Use the user's 18 labelled sounds in every video**, as `sfx/usage.md` says: pops and clicks on appearances and changes,
   whooshes on whips, risers ending on reveals (`lead` = the riser's length), `transition` on changes of place or time,

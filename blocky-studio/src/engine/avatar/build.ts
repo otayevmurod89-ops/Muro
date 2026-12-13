@@ -39,6 +39,7 @@ export class Avatar {
   constructor(readonly def: CharacterDef, expression = "neutralTalk") {
     const { skin, outfit } = def;
     this.root.add(this.lean);
+    this.root.scale.setScalar(def.scale ?? 1);
     const shadow = (m: THREE.Mesh) => { m.castShadow = true; m.receiveShadow = true; return m; };
 
     // torso material order: +x, -x, +y, -y, +z (front), -z

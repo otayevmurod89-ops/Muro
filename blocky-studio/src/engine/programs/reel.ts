@@ -14,6 +14,7 @@ import { applyLook, contactShadow, looks } from "../looks";
 import { sets } from "../sets";
 import { buildCrowd } from "../avatar/crowd";
 import { vfx } from "../vfx";
+import "../vfx/animals"; // registers the mammoth and goose effects
 import { hash01 } from "../core/rng";
 import type { Mouth } from "../avatar/faces";
 
@@ -56,7 +57,8 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       g.traverse((o) => { o.castShadow = true; });
       hand.add(g);
     }
-    const blob = contactShadow(3.4, a.contactShadow ?? 0.7);
+    const size = def.scale ?? 1;
+    const blob = contactShadow(3.4 * size, a.contactShadow ?? 0.7);
     blob.position.set(a.pos[0], 0.02, a.pos[1]);
     scene.add(blob);
     // where the actor is at local frame f, and how far they have travelled by then
@@ -94,7 +96,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       const pose: Pose = {};
       for (const c of [...(a.clips ?? [])].sort((p, q) => p.at - q.at)) if (local >= c.at) {
         // a walker's steps follow the ground: the loop advances with the distance covered, not with time
-        const t = path && STRIDE[c.clip] ? (dist / STRIDE[c.clip]) * (clips.get(c.clip).period ?? 20) : local - c.at;
+        const t = path && STRIDE[c.clip] ? (dist / (STRIDE[c.clip] * (av.def.scale ?? 1))) * (clips.get(c.clip).period ?? 20) : local - c.at;
         Object.assign(pose, evalClip(c.clip, t));
       }
       const k = Math.ceil(local);                                   // faces change on whole frames

@@ -7,7 +7,10 @@ import { hash01, rng } from "../core/rng";
 import { headGeometry } from "./build";
 import { headTexture } from "./outfits";
 
-export const PALETTES: Record<string, { shirts: string[]; legs: string[]; flag: string }> = {
+export const PALETTES: Record<string, { shirts: string[]; legs: string[]; flag: string | null; skins?: string[]; hairs?: string[] }> = {
+  // stone-age tribe: furs and hides; spears have no flag
+  tribe: { shirts: ["#8a5a2b", "#a77a45", "#c9a46a", "#6e4a26", "#5e5a55", "#b58a50", "#7a6a58", "#d8c49a"], legs: ["#5a3a1e", "#6b4a2a", "#45403b", "#7a5530"], flag: null,
+           skins: ["#c98f66", "#a87150", "#8d5a3b", "#d7a07c", "#6e4430", "#e0b08a"], hairs: ["#17120f", "#2e1d12", "#4a2c18", "#6a3a1a", "#8a8378"] },
   fire: { shirts: ["#b3262a", "#f2d31c", "#1c1a1a", "#7a1218", "#8e1622", "#efe9e2", "#c0502a"], legs: ["#2b2726", "#5a3a22", "#3a3d44", "#7a3d22"], flag: "#c8201c" },
   water: { shirts: ["#35b890", "#178a86", "#7ad0e0", "#f2f2f2", "#6a3f9c", "#a8c9a8", "#2a6aa8"], legs: ["#2b2726", "#0a359c", "#577586", "#6c6768"], flag: "#1f7a70" },
 };
@@ -23,7 +26,7 @@ export const MOODS: Record<string, string[]> = {
 };
 
 export type CrowdSpec = {
-  palette: "fire" | "water";
+  palette: "fire" | "water" | "tribe";
   count: number;
   /** ground rectangle [x0, z0, x1, z1] */
   area: [number, number, number, number];
@@ -46,6 +49,7 @@ export type CrowdSpec = {
 
 export const buildCrowd = (spec: CrowdSpec) => {
   const n = spec.count, seed = spec.seed ?? 1, r = rng(seed), pal = PALETTES[spec.palette];
+  const skins = pal.skins ?? SKINS, hairs = pal.hairs ?? HAIRS;
   const g = new THREE.Group();
   const m = (roughness = 0.85) => new THREE.MeshStandardMaterial({ roughness });
   const mk = (geo: THREE.BufferGeometry, count = n) => {
@@ -67,7 +71,7 @@ export const buildCrowd = (spec: CrowdSpec) => {
     return {
       x: x0 + r() * W, z: z0 + r() * D, yaw: baseYaw + (r() - 0.5) * 0.5, walking, travel: walkYaw + (back ? Math.PI : 0),
       cheer: !walking && r() < (spec.cheer ?? 0.15), spear: r() < (spec.spears ?? 0), phase: r() * 12, rate: 0.8 + r() * 0.45, i,
-      skin: Math.floor(r() * SKINS.length), face: Math.floor(r() * faces.length), slot: 0,
+      skin: Math.floor(r() * skins.length), face: Math.floor(r() * faces.length), slot: 0,
     };
   });
   const c = new THREE.Color();
@@ -75,7 +79,7 @@ export const buildCrowd = (spec: CrowdSpec) => {
     const shirt = pal.shirts[Math.floor(r() * pal.shirts.length)], legc = pal.legs[Math.floor(r() * pal.legs.length)];
     torso.setColorAt(i, c.set(shirt)); armL.setColorAt(i, c.set(shirt)); armR.setColorAt(i, c.set(shirt));
     legL.setColorAt(i, c.set(legc)); legR.setColorAt(i, c.set(legc));
-    hair.setColorAt(i, c.set(HAIRS[Math.floor(r() * HAIRS.length)]));
+    hair.setColorAt(i, c.set(hairs[Math.floor(r() * hairs.length)]));
   });
   // heads: one instanced mesh per (skin, face), so every member has a drawn face and the group can blink
   const groups = new Map<string, { im: THREE.InstancedMesh; mat: THREE.MeshStandardMaterial; skin: string; face: string; k: number }>();
@@ -83,17 +87,18 @@ export const buildCrowd = (spec: CrowdSpec) => {
   for (const w of who) { const key = w.skin + ":" + w.face; w.slot = tally.get(key) ?? 0; tally.set(key, w.slot + 1); }
   let gi = 0;
   for (const [key, count] of tally) {
-    const [s, f] = key.split(":").map(Number), mat = new THREE.MeshStandardMaterial({ roughness: 0.7, map: headTexture(SKINS[s], faces[f]) });
+    const [s, f] = key.split(":").map(Number), mat = new THREE.MeshStandardMaterial({ roughness: 0.7, map: headTexture(skins[s], faces[f]) });
     const im = new THREE.InstancedMesh(headGeometry(), mat, count);
     im.castShadow = true; im.frustumCulled = false; g.add(im);
-    groups.set(key, { im, mat, skin: SKINS[s], face: faces[f], k: gi++ });
+    groups.set(key, { im, mat, skin: skins[s], face: faces[f], k: gi++ });
   }
   // spears: pole + square flag, standing beside the carrier
   const carriers = who.filter((w) => w.spear && !w.walking);
   if (carriers.length) {
     const poles = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09, 0.09, 8.5, 6).translate(0, 4.25, 0), new THREE.MeshStandardMaterial({ color: "#6a4a32", roughness: 0.8 }), carriers.length);
-    const flags = new THREE.InstancedMesh(new THREE.BoxGeometry(1.3, 0.9, 0.05).translate(0.7, 7.7, 0), new THREE.MeshStandardMaterial({ color: pal.flag, roughness: 0.8 }), carriers.length);
-    const tips = new THREE.InstancedMesh(new THREE.ConeGeometry(0.2, 0.8, 5).translate(0, 8.9, 0), new THREE.MeshStandardMaterial({ color: "#2a2422", roughness: 0.5 }), carriers.length);
+    const flags = new THREE.InstancedMesh(new THREE.BoxGeometry(1.3, 0.9, 0.05).translate(0.7, 7.7, 0), new THREE.MeshStandardMaterial({ color: pal.flag ?? "#000000", roughness: 0.8 }), carriers.length);
+    flags.visible = pal.flag !== null;
+    const tips = new THREE.InstancedMesh(new THREE.ConeGeometry(0.2, 0.8, 5).translate(0, 8.9, 0), new THREE.MeshStandardMaterial({ color: pal.flag === null ? "#8a8a90" : "#2a2422", roughness: 0.5 }), carriers.length);
     const M = new THREE.Matrix4();
     carriers.forEach((w, k) => {
       M.makeRotationY(w.yaw).setPosition(w.x + Math.cos(w.yaw) * 1.6, 0, w.z - Math.sin(w.yaw) * 1.6);

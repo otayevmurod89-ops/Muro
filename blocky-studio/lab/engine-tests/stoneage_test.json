@@ -1,0 +1,501 @@
+{
+ "shots": {
+  "fps": 30,
+  "width": 720,
+  "height": 960,
+  "shots": [
+   {
+    "id": "cave_in",
+    "frames": 30,
+    "set": "cave",
+    "setParams": {
+     "view": "inside",
+     "fire": [
+      4,
+      -6
+     ]
+    },
+    "look": "DAY_SUN",
+    "lookOverrides": {
+     "fog": {
+      "color": "#c4d2ec",
+      "density": 0.004
+     }
+    },
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -4
+     ],
+     "extent": 40
+    },
+    "actors": [
+     {
+      "character": "me",
+      "pos": [
+       -2.5,
+       2
+      ],
+      "yaw": 30,
+      "faces": [
+       {
+        "f": 0,
+        "v": "nervous"
+       }
+      ]
+     },
+     {
+      "character": "grub",
+      "pos": [
+       3,
+       -1
+      ],
+      "yaw": -30,
+      "faces": [
+       {
+        "f": 0,
+        "v": "angryFrown"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "handUpQuick",
+        "at": 0
+       }
+      ]
+     }
+    ],
+    "vfx": [
+     {
+      "type": "goose",
+      "pos": [
+       -5,
+       0,
+       4
+      ],
+      "yaw": 40,
+      "state": "angry"
+     }
+    ],
+    "camera": {
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        0,
+        6,
+        16
+       ],
+       "target": [
+        0,
+        4,
+        -2
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "valley",
+    "frames": 30,
+    "set": "cave",
+    "setParams": {
+     "view": "outside",
+     "thorns": [
+      [
+       0,
+       -8,
+       10,
+       3
+      ]
+     ],
+     "mud": [
+      [
+       -8,
+       4,
+       4
+      ]
+     ]
+    },
+    "look": "DAY_SUN",
+    "lookOverrides": {
+     "fog": {
+      "color": "#c4d2ec",
+      "density": 0.004
+     }
+    },
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      -10
+     ],
+     "extent": 70
+    },
+    "actors": [
+     {
+      "character": "chief",
+      "pos": [
+       -4,
+       6
+      ],
+      "yaw": 20
+     }
+    ],
+    "crowds": [
+     {
+      "palette": "tribe",
+      "count": 14,
+      "area": [
+       -16,
+       -2,
+       8,
+       10
+      ],
+      "facing": 0,
+      "spears": 0.3,
+      "mood": "panic"
+     }
+    ],
+    "vfx": [
+     {
+      "type": "mammoth",
+      "pos": [
+       14,
+       0,
+       -14
+      ],
+      "yaw": -40,
+      "state": "sleep"
+     }
+    ],
+    "camera": {
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        2,
+        9,
+        36
+       ],
+       "target": [
+        2,
+        5,
+        -6
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "mammoth_wake",
+    "frames": 30,
+    "set": "cave",
+    "setParams": {
+     "view": "outside",
+     "hill": null
+    },
+    "look": "DAY_SUN",
+    "lookOverrides": {
+     "fog": {
+      "color": "#c4d2ec",
+      "density": 0.004
+     }
+    },
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      0
+     ],
+     "extent": 40
+    },
+    "actors": [],
+    "vfx": [
+     {
+      "type": "mammoth",
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "yaw": 25,
+      "state": "awake"
+     }
+    ],
+    "camera": {
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        6,
+        7,
+        30
+       ],
+       "target": [
+        0,
+        8,
+        0
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "mammoth_charge",
+    "frames": 30,
+    "set": "cave",
+    "setParams": {
+     "view": "outside",
+     "hill": null
+    },
+    "look": "DAY_SUN",
+    "lookOverrides": {
+     "fog": {
+      "color": "#c4d2ec",
+      "density": 0.004
+     }
+    },
+    "shadow": {
+     "focus": [
+      0,
+      0,
+      0
+     ],
+     "extent": 50
+    },
+    "actors": [
+     {
+      "character": "me",
+      "pos": [
+       0,
+       16
+      ],
+      "yaw": 180,
+      "faces": [
+       {
+        "f": 0,
+        "v": "scream"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "castForward",
+        "at": 0
+       }
+      ]
+     }
+    ],
+    "vfx": [
+     {
+      "type": "mammoth",
+      "pos": [
+       0,
+       0,
+       -20
+      ],
+      "state": "charge",
+      "path": [
+       {
+        "f": 0,
+        "pos": [
+         0,
+         -20
+        ]
+       },
+       {
+        "f": 30,
+        "pos": [
+         0,
+         -6
+        ]
+       }
+      ]
+     },
+     {
+      "type": "goose",
+      "state": "fly",
+      "arc": {
+       "f0": 0,
+       "f1": 30,
+       "from": [
+        0,
+        5,
+        16
+       ],
+       "to": [
+        0,
+        8,
+        -4
+       ],
+       "height": 3
+      }
+     }
+    ],
+    "camera": {
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        7,
+        5,
+        28
+       ],
+       "target": [
+        0,
+        6,
+        0
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "cast": {
+   "me": {
+    "skin": "#e0b08a",
+    "hair": {
+     "style": "sidePart",
+     "color": "#3b2a1e"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "plain",
+      "color": "#1f8f8a"
+     },
+     "sleeves": {
+      "color": "#1f8f8a",
+      "length": 0.4
+     },
+     "legs": {
+      "color": "#23304a",
+      "shoes": "#141826"
+     }
+    }
+   },
+   "grub": {
+    "skin": "#8d5a3b",
+    "hair": {
+     "style": "curly",
+     "color": "#2e1d12"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "plain",
+      "color": "#d4a72c"
+     },
+     "sleeves": {
+      "color": "#d4a72c",
+      "length": 0
+     },
+     "legs": {
+      "color": "#6e4f17",
+      "length": 0.45,
+      "shoes": "#8d5a3b"
+     }
+    },
+    "scale": 1.35
+   },
+   "grubShod": {
+    "skin": "#8d5a3b",
+    "hair": {
+     "style": "curly",
+     "color": "#2e1d12"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "plain",
+      "color": "#d4a72c"
+     },
+     "sleeves": {
+      "color": "#d4a72c",
+      "length": 0
+     },
+     "legs": {
+      "color": "#6e4f17",
+      "length": 0.45,
+      "shoes": "#f4f4f0"
+     }
+    },
+    "scale": 1.35
+   },
+   "chief": {
+    "skin": "#a87150",
+    "hair": {
+     "style": "tufts",
+     "color": "#dcd6cc"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "coat",
+      "color": "#5e5a55",
+      "trim": "#e8dfc0"
+     },
+     "sleeves": {
+      "color": "#5e5a55",
+      "length": 0
+     },
+     "legs": {
+      "color": "#45403b",
+      "length": 0.5,
+      "shoes": "#a87150"
+     }
+    }
+   },
+   "hunterA": {
+    "skin": "#9a6440",
+    "hair": {
+     "style": "ponytail",
+     "color": "#1e1410"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "plaid",
+      "color": "#a77a45",
+      "color2": "#6e4a26"
+     },
+     "sleeves": {
+      "color": "#a77a45",
+      "length": 0
+     },
+     "legs": {
+      "color": "#5a3a1e",
+      "length": 0.45,
+      "shoes": "#9a6440"
+     }
+    }
+   },
+   "hunterB": {
+    "skin": "#d29a6c",
+    "hair": {
+     "style": "long",
+     "color": "#6a3a1a"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "stripes",
+      "color": "#c9a46a",
+      "color2": "#7a5530",
+      "bands": 4
+     },
+     "sleeves": {
+      "color": "#c9a46a",
+      "length": 0
+     },
+     "legs": {
+      "color": "#7a5530",
+      "length": 0.45,
+      "shoes": "#d29a6c"
+     }
+    }
+   }
+  }
+ },
+ "captions": [
+  {
+   "w": "",
+   "f": 0
+  }
+ ]
+}

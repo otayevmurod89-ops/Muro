@@ -70,7 +70,7 @@ Units are **studs**: an avatar is 5.2 tall, 2 wide (4 with arms). Ground is y = 
 ```
 Every crowd member has a drawn face and blinks. Optional: `"mood"`: `calm` (default), `worried`, `panic`, `cheer`, `stunned`; `"walk"`: fraction that walk (0 to 1) along `"walkDir"` (degrees, default = `facing`), both ways with `"bothWays": true`, turning round at the ends of the rectangle; `"run": true`; `"speed"` in studs per frame.
 
-`area` is a ground rectangle [x0, z0, x1, z1]. `palette`: `"fire"` (reds, yellows, black) or `"water"` (teals, blues, white, purple). `cheer` and `spears` are fractions of the crowd. Most members stand still; that is correct for the style.
+`area` is a ground rectangle [x0, z0, x1, z1]. `palette`: `"fire"` (reds, yellows, black) , `"water"` (teals, blues, white, purple) or `"tribe"` (furs and hides in browns, tans and greys, stone-age skins and hair; spears without flags). `cheer` and `spears` are fractions of the crowd. Most members stand still; that is correct for the style.
 
 ## Camera
 ```json

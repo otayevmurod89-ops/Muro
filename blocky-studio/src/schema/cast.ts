@@ -14,6 +14,8 @@ const torso = z.discriminatedUnion("kind", [
 
 export const characterDef = z.object({
   skin: hex,
+  /** overall size; 1 = the standard 5.2-stud avatar (1.35 = a huge caveman) */
+  scale: z.number().min(0.4).max(2.5).optional(),
   hair: z.object({ style: z.enum(HAIR_STYLES), color: hex }).strict(),
   outfit: z.object({
     torso,
