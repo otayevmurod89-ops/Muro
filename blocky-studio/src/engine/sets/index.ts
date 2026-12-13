@@ -12,6 +12,7 @@ import { buildVolcano, VOLCANO_DEFAULTS, type VolcanoParams } from "./volcano";
 import { buildKitchen, KITCHEN_DEFAULTS, type KitchenParams } from "./kitchen";
 import { buildNightField, NIGHT_FIELD_DEFAULTS, type NightFieldParams } from "./nightField";
 import { buildCave, CAVE_DEFAULTS, type CaveParams } from "./cave";
+import { buildColosseum, COLOSSEUM_DEFAULTS, type ColosseumParams } from "./colosseum";
 
 /** a set may return effects it placed itself (e.g. flames on its fire bowls); the shot updates them every frame */
 export type SetBuilder = (scene: THREE.Scene, params: Record<string, unknown>, seed: number) => void | Vfx[];
@@ -40,7 +41,15 @@ const street = (base: TownStreetParams): SetBuilder => (scene, p, seed) => {
   });
 };
 sets.add("fireStreet", street(FIRE_STREET));
-sets.add("waterStreet", street(WATER_STREET));
+sets.add("waterStreet", street(WATER_STREET));
+// ancient Rome: warm plaster houses with terracotta roofs, pale paving, no fire bowls
+sets.add("romeStreet", street({
+  ...WATER_STREET, seed: 37,
+  ground: { stone: "#e2d3b4", stoneDark: "#c2ae8a", gap: "#8a7a5e", repeat: 20, sett: 12 },
+  houses: { ...WATER_STREET.houses, wall: "#e6d2aa", wallDark: "#c7aa7c", roofColor: "#b5532e", roofDark: "#8a3a22", window: "#4a3a2c", windowLit: "#d8b488", lit: 0, trim: "#f2e8d4" },
+  bowls: null,
+}));
+sets.add("colosseum", (scene, p, seed) => buildColosseum(scene, { ...COLOSSEUM_DEFAULTS, ...(p as Partial<ColosseumParams>) }, seed));
 sets.add("kitchen", (scene, p) => {
   const q = p as Partial<KitchenParams>;
   buildKitchen(scene, { ...KITCHEN_DEFAULTS, ...q, window: { ...KITCHEN_DEFAULTS.window, ...q.window }, table: q.table === null ? null : { ...KITCHEN_DEFAULTS.table!, ...q.table } });
