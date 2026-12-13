@@ -1,0 +1,108 @@
+[
+ {
+  "name": "goose_honk",
+  "query": "goose honk",
+  "kind": "oneshot",
+  "min": 0.3,
+  "max": 8,
+  "keep": 1.2,
+  "avoid": [
+   "duck",
+   "voice",
+   "mouth",
+   "imitation",
+   "toy",
+   "horn",
+   "car"
+  ]
+ },
+ {
+  "name": "elephant_trumpet",
+  "query": "elephant trumpet",
+  "kind": "oneshot",
+  "min": 0.5,
+  "max": 15,
+  "keep": 2.5,
+  "avoid": [
+   "instrument",
+   "brass",
+   "music",
+   "voice",
+   "mouth",
+   "rhinoceros",
+   "rhino",
+   "alien",
+   "fox",
+   "door",
+   "khủng",
+   "dinosaur"
+  ]
+ },
+ {
+  "name": "stomp_heavy",
+  "query": "stomp",
+  "kind": "oneshot",
+  "min": 0.3,
+  "max": 15,
+  "keep": 1.5,
+  "avoid": [
+   "voice",
+   "music"
+  ]
+ },
+ {
+  "name": "wood_snap",
+  "query": "stick snap",
+  "kind": "oneshot",
+  "min": 0.1,
+  "max": 5,
+  "keep": 0.8,
+  "avoid": [
+   "finger",
+   "voice",
+   "music",
+   "bone",
+   "crunch",
+   "snare",
+   "drum",
+   "flare"
+  ]
+ },
+ {
+  "name": "rocks_drop",
+  "query": "rocks falling",
+  "kind": "oneshot",
+  "min": 0.3,
+  "max": 8,
+  "keep": 1.5,
+  "avoid": [
+   "music",
+   "voice"
+  ]
+ },
+ {
+  "name": "mud_squelch",
+  "query": "mud squelch",
+  "kind": "oneshot",
+  "min": 0.2,
+  "max": 6,
+  "keep": 1.0,
+  "avoid": [
+   "voice",
+   "mouth",
+   "slayer"
+  ]
+ },
+ {
+  "name": "snore",
+  "query": "man snoring",
+  "kind": "oneshot",
+  "min": 1,
+  "max": 15,
+  "keep": 3.0,
+  "avoid": [
+   "music",
+   "dog"
+  ]
+ }
+]

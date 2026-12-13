@@ -182,7 +182,7 @@ S("kicked", at(72), "cave", [A("grub", 2, -2, -60, "grittedAngry", clips=[("kick
   cam([-0.5, 3.5, 0], [1, 4.5, 15], push=0.2), sfx=[E("whoosh_air", 73), E("whoosh_short", 74)])
 S("rock", at(76), "cave", [A("grub", 1.5, -2, -80, "grittedAngry", clips=[("kick", 76)])], cam([-1, 1.4, -1.5], [-3, 2.2, 6], push=0.05, shake=IMPACT(L(79))),
   vfx=[props(dict(shape="box", pos=[-1.6, 0.8, -1.5], size=[1.6, 1.6, 1.4], color="#7a7068", rotY=30), dict(shape="box", pos=[-1.4, 1.8, -1.4], size=[0.6, 1.0, 0.6], color="#8a8078", rotY=40, rotZ=15))],
-  sound="hit", sfx=[E("pop_b", 79)])
+  sound="hit", sfx=[E("pop_b", 79), E("rocks_drop", 79, gain=-2)])
 S("hurt", at(81), "cave", [A("grub", 2, -2, -10, "hollowShock", faces=[(83, "blank")], look=[0, 0.05])], gclose(2, -2, side=-1.2), sfx=[E("pop_soft", 83)])
 S("magic", at(84), "cave", [A("grub", 2, -2, 0, "blank", faces=[(86, "bigHappy"), (90, "laugh")], clips=[("armsUp", 88)])], gmed(2, -2, side=2.5),
   vfx=[{"type": "embers", "count": 40, "box": [3, 3, 3], "centre": [2.6, 0.8, -1.2], "size": 0.16, "gain": 2.4, "rise": 0.8}], sfx=[E("bell_pop", 88), E("riser", 91, lead=1.84, gain=-4)])
@@ -196,37 +196,37 @@ S("onepair", at(99), "valley", [A("me", 0, 2, 0, "nervous", faces=[(102, "worrie
 S("promised", at(104), "valley", [A("me", 0, 2, 10, "smug", faces=[(107, "bigHappy")], clips=[("shrugOut", 106)])], med(0, 2, side=2.5),
   crowds=TRIBE(4, mood="cheer", cheer=0.8, z0=-20, z1=-6), sfx=[E("crowd_cheer", 108, dur="shot", gain=-3), E("click", 107)])
 S("stones", at(110), "valley", [A("me", 0, 2, 15, "blank", faces=[(114, "happyArcs")]), A("hunterB", 4.5, 0.5, -60, "happyArcs", clips=[("reachForward", 112)])],
-  cam([1.5, 2.6, 2.5], [-3.5, 4.2, 12], push=0.18), vfx=[props(*STONES(1.6, 4.2))], sfx=[E("money", 114), E("pop_soft_in", 114)])
+  cam([1.5, 2.6, 2.5], [-3.5, 4.2, 12], push=0.18), vfx=[props(*STONES(1.6, 4.2))], sfx=[E("money", 114), E("rocks_drop", 114, gain=-6)])
 S("fish", at(115), "valley", [A("me", 0, 2, 15, "disgust", faces=[(116, "deadpan")]), A("hunterA", 4.5, 0.5, -60, "bigHappy", clips=[("reachForward", 115)])],
   cam([1.5, 2.6, 2.5], [-3.5, 4.2, 12], push=0.15), vfx=[props(*STONES(1.6, 4.2), *FISH(1.2, 4.6))], sfx=[E("pop_b", 115)])
 S("goose", at(116), "valley", [A("me", -1.5, 0, 20, "hollowShock", faces=[(119, "scream")], clips=[("armsUp", 119)])],
   cam([0.6, 1.8, 2.8], [1.4, 2.2, 9.5], push=0.05, shake=IMPACT(L(119))), vfx=[goose(1.2, 0, 3.0, 200, "stand", states=[{"f": L(118), "v": "angry"}, {"f": L(119), "v": "flap"}])],
-  sound="hit", sfx=[E("pop_c", 118), E("whoosh_quick", 119)])
+  sound="hit", sfx=[E("pop_c", 118), E("whoosh_quick", 119), E("goose_honk", 118), E("goose_honk", 119, gain=-3)])
 
 # ================================================================ 4. the fixes (120-146)
 S("bark", at(120), "valley", [A("me", -2, 1, 60, "neutralTalk", clips=[("reachForward", 121)]), A("hunterABark", 1.5, 0, -50, "happyArcs", faces=[(125, "bigHappy")])],
   cam([0, 2.4, 0.5], [-1, 3.6, 10], push=0.15), vfx=[props(*bark(1.5, 0))], sfx=[E("loading_soft", 121, gain=-4)])
 S("snapped", at(127), "valley", [A("hunterA", 0.5, 0, 10, "hollowShock", faces=[(129, "scream")], clips=[("armsUp", 129)])], cam([0.5, 3.2, 0], [1.8, 3.6, 10.5], push=0.08, shake=IMPACT(L(129))),
-  vfx=[props(*bark(0.5, 0, True))], sound="hit", sfx=[E("click", 129), E("pop_b", 129)])
+  vfx=[props(*bark(0.5, 0, True))], sound="hit", sfx=[E("wood_snap", 129, gain=2), E("pop_b", 129)])
 S("cried", at(130), "valley", [A("grub", 1, -2, 0, "worried", faces=[(131, "scream")])], gclose(1, -2), vfx=[{"type": "steam", "pos": [1.4, 5.9, -0.9], "count": 6, "spread": 0.5, "rise": -3, "size": 0.35, "color": "#8ac8f0", "opacity": 0.8}],
   sfx=[E("drip", 131), E("drip", at=L(131) + 8)])
 S("mudworse", at(132), "mud", [A("hunterB", -2, -4, 15, "worried", faces=[(134, "nervous")]), A("hunterA", 2, -3.5, -15, "nervous")],
-  wide(0, -6, side=4, dist=22, h=7, push=0.18), crowds=[crowd([-12, -14, 12, -8], 14, 0, 0, 7, mood="worried")], sfx=[E("splash", 133, gain=-4)])
+  wide(0, -6, side=4, dist=22, h=7, push=0.18), crowds=[crowd([-12, -14, 12, -8], 14, 0, 0, 7, mood="worried")], sfx=[E("splash", 133, gain=-6), E("mud_squelch", 134)])
 S("stuck", at(135), "mud", [A("hunterA", -1.8, -4, 10, "scream", clips=[HELD("runLeaning")]), A("hunterB", 2.2, -4, -10, "nervous", faces=[(137, "hollowShock")], clips=[HELD("armsUp")])],
   med(0, -4, side=1.5, dist=12, ty=3.2), vfx=[{"type": "steam", "pos": [0, 0.3, -4], "count": 8, "spread": 4, "rise": 0.6, "size": 1.2, "color": "#4a3624", "opacity": 0.5}],
-  sfx=[E("splash", 136, gain=-6), E("drip", 137)])
+  sfx=[E("mud_squelch", 135), E("mud_squelch", 137, gain=-3), E("drip", 137)])
 S("leaves", at(138), "caveN", [A("me", -2.5, 0.5, 60, "neutralTalk", faces=[(144, "smug")], clips=[("reachForward", 140)]), A("hunterBLeaves", 1.5, -0.5, -40, "blank", faces=[(145, "happyArcs")])],
   cam([0, 2.8, 0], [-3.5, 4, 11], push=0.2), vfx=[props(*leaves(1.5, -0.5))], sound="whoosh", sfx=[E("transition"), E("drip", 145), E("pop_soft_in", 146)])
 
 # ================================================================ 5. the mammoth (147-173)
 S("morning", at(147), "dawn", [], {"fov": 50, "keys": [{"u": 0, "pos": [34, 14, 34], "target": [12, 4, -6]}, {"u": 1, "pos": [30, 12, 28], "target": [12, 4, -6], "ease": "easeOutQuad"}]},
-  vfx=[mammoth(16, -6, -90, "sleep")], sound="whoosh", sfx=[E("transition"), E("clock_tick", gain=-6)])
+  vfx=[mammoth(16, -6, -90, "sleep")], sound="whoosh", sfx=[E("transition"), E("clock_tick", gain=-8), E("snore", 148, gain=-2)])
 S("sliding", at(149), "dawn", [A("chiefLeaves", -14, 2, 35, "scream", clips=[HELD("armsUp")], path=[{"u": 0, "pos": [-14, 2]}, {"u": 1, "pos": [2, -2]}])],
   track([-13, 3.4, 2], [-9, 5.0, 17], [15, 0, -4], roll=-6), sfx=[E("whoosh_air", 152), E("whoosh_quick", 153)])
 S("into", at(154), "dawn", [A("chiefLeaves", 6, -5, 90, "hollowShock", faces=[(157, "scream")], clips=[HELD("armsUp")], path=[{"u": 0, "pos": [2, -4]}, {"word": 157, "pos": [7.5, -5.5]}, {"u": 1, "pos": [7.5, -5.5]}])],
-  wide(10, -6, side=-4, dist=26, h=6, ty=5), vfx=[mammoth(16, -6, -90, "sleep")], sfx=[E("pop_b", 157)])
+  wide(10, -6, side=-4, dist=26, h=6, ty=5), vfx=[mammoth(16, -6, -90, "sleep")], sfx=[E("pop_b", 157), E("snore", 154, gain=-4)])
 S("woke", at(158), "dawn", [], cam([14, 8, -6], [-6, 6, 14], push=0.12, shake=IMPACT(L(160))), vfx=[mammoth(16, -6, -60, "sleep", states=[(160, "awake")])],
-  sound="hit", sfx=[E("riser_fear", 160, lead=7.15, gain=-3), E("bell_pop", 160)])
+  sound="hit", sfx=[E("riser_fear", 160, lead=7.15, gain=-3), E("elephant_trumpet", 160, gain=2)])
 S("thorns", at(162), "thorns", [], wide(0, -4, side=8, dist=28, h=8, push=0.2, shake=RUMBLE(0, 40)),
   crowds=[crowd([-22, -8, 22, 3], 26, 90, 0, 9, mood="panic", walk=1.0, walkDir=90, run=True, speed=0.5), crowd([-26, -14, 26, -9], 12, 90, 0, 10, mood="panic", walk=1.0, walkDir=90, run=True)],
   sfx=[E("crowd_panic", dur="shot", gain=2), E("whoosh_air")])
@@ -249,21 +249,21 @@ S("test", at(198), "plain", [A("me", 0, 1, 10, "nervous", faces=[(200, "worried"
 
 # ================================================================ 7. the charge (201-243)
 S("charging", at(201), "plain", [], cam([0, 7, 40], [5, 2.6, 6], push=0.1, shake=RUMBLE(0, 60)),
-  vfx=[mammoth(0, 64, 180, "charge", path=[{"f": 0, "pos": [0, 64]}, {"f": L(206), "pos": [0, 44]}])], sound="hit", sfx=[E("whoosh_air")])
+  vfx=[mammoth(0, 64, 180, "charge", path=[{"f": 0, "pos": [0, 64]}, {"f": L(206), "pos": [0, 44]}])], sound="hit", sfx=[E("whoosh_air"), E("elephant_trumpet", 203, gain=2), E("stomp_heavy"), E("stomp_heavy", 204), E("stomp_heavy", 205)])
 S("hid", at(206), "plain", [A("me", 0, 0, 0, "hollowShock", faces=[(208, "nervous")], prop="stoneSpear")], wide(0, -4, side=3, dist=17, h=5.6, ty=4, push=0.15, shake=RUMBLE(0, 40)),
-  crowds=[crowd([-5, -9, 5, -2], 40, 0, 0, 14, mood="panic"), crowd([-9, -16, 9, -9], 12, 0, 0, 15, mood="panic")], sfx=[E("crowd_panic", dur="shot", gain=-2)])
+  crowds=[crowd([-5, -9, 5, -2], 40, 0, 0, 14, mood="panic"), crowd([-9, -16, 9, -9], 12, 0, 0, 15, mood="panic")], sfx=[E("crowd_panic", dur="shot", gain=-2), E("stomp_heavy", 207, gain=-3), E("stomp_heavy", 209, gain=-3)])
 S("panicked", at(211), "plain", [A("me", 0, 0, 0, "scream", faces=[(213, "hollowShock")], prop="stoneSpear")], close(0, 0, side=1.4, shake=TREMBLE(L(213), 20)), sfx=[E("pop_c", 213)])
 S("closed", at(214), "plain", [A("me", 0, 0, 0, "deadpan", faces=[(216, "eyesClosedTalk")], clips=[HELD("hug")], blink=False)], close(0, 0, side=-1.4),
-  vfx=[goose(1.9, 1.6, 0.9, 40, "held")], sfx=[E("click", 216)])
+  vfx=[goose(1.9, 1.6, 0.9, 40, "held")], sfx=[E("click", 216), E("goose_honk", 215, gain=-4)])
 S("threw", at(217), "plain", [A("me", 0, 0, 0, "deadpan", faces=[(218, "scream")], clips=[HELD("hug"), ("castForward", 218)])], cam([0, 4.5, 6], [6, 5, -9], push=0.1),
   vfx=[goose(1.1, 2.4, 1.2, 0, "held", states=[{"f": L(218) + 7, "v": "fly"}], arc={"f0": L(218) + 7, "f1": L(225), "from": [0.8, 4.6, 1.8], "to": [0, 9, 26], "height": 5})],
-  sfx=[E("whoosh_air", at=L(218) + 6)])
+  sfx=[E("whoosh_air", at=L(218) + 6), E("goose_honk", 221)])
 S("angrygoose", at(225), "plain", [], cam([0, 9, 30], [6, 6, 10], push=0.2),
   vfx=[goose(0, 9, 22, 0, "fly", arc={"f0": 0, "f1": L(230), "from": [0, 9, 20], "to": [0, 13.5, 33.5], "height": 3}), mammoth(0, 40, 180, "charge", path=[{"f": 0, "pos": [0, 44]}, {"f": L(230), "pos": [0, 40]}])],
-  sound="whoosh", sfx=[E("whoosh_short", 229), E("pop_b", 230)])
+  sound="whoosh", sfx=[E("whoosh_short", 229), E("goose_honk", 227), E("goose_honk", 230, gain=2)])
 S("accident", at(231), "plain", [], cam([0, 9, 40], [9, 6, 18], push=0.15, shake=IMPACT(0)),
   vfx=[mammoth(0, 40, 180, "awake", path=[{"f": 0, "pos": [0, 40]}, {"f": L(236), "pos": [0, 56]}]),
-       goose(0, 13.7, 33.6, 180, "angry", path=[{"f": 0, "pos": [0, 33.6]}, {"f": L(236), "pos": [0, 49.6]}])], sound="hit", sfx=[E("pop_c", 233), E("crowd_cheer", 235, dur="shot", gain=-4)])
+       goose(0, 13.7, 33.6, 180, "angry", path=[{"f": 0, "pos": [0, 33.6]}, {"f": L(236), "pos": [0, 49.6]}])], sound="hit", sfx=[E("goose_honk", 231, gain=2), E("elephant_trumpet", 233), E("crowd_cheer", 235, dur="shot", gain=-4)])
 S("became", at(237), "plain", [A("me", 0, 0, 0, "blank", faces=[(240, "smug")], prop="stoneSpear"), A("grubShod", -4.5, -3, 15, "bigHappy", clips=[HELD("cheerLoop")])],
   med(-1, -0.5, side=1.5, dist=14, shake=TREMBLE(L(242), 25)), crowds=TRIBE(16, mood="cheer", cheer=0.8, z0=-18, z1=-6, spears=0.3), sfx=[E("crowd_cheer", dur="shot", gain=-2), E("camera_shutter", 243)])
 

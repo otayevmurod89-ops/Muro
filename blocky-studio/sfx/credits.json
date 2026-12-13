@@ -270,5 +270,82 @@
   "seconds": 0.77,
   "what": "transition sound",
   "where": "transitions and cuts to a new place or time"
+ },
+ "goose_honk": {
+  "title": "Bird Honk - 3.wav",
+  "creator": "SpaceJoe",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/SpaceJoe/sounds/510938",
+  "source": "freesound",
+  "query": "goose honk",
+  "kind": "oneshot",
+  "seconds": 1.16,
+  "check": "event stands 45 dB above the quiet parts, at 0.39 s"
+ },
+ "elephant_trumpet": {
+  "title": "Angry Elephant.aiff",
+  "creator": "Danjocross",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Danjocross/sounds/507467",
+  "source": "freesound",
+  "query": "elephant trumpet",
+  "kind": "oneshot",
+  "seconds": 2.5,
+  "check": "event stands 65 dB above the quiet parts, at 1.43 s"
+ },
+ "wood_snap": {
+  "title": "twig snap classic.wav",
+  "creator": "martian",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/martian/sounds/251464",
+  "source": "freesound",
+  "query": "stick snap",
+  "kind": "oneshot",
+  "seconds": 0.34,
+  "check": "event stands 60 dB above the quiet parts, at 0.05 s"
+ },
+ "rocks_drop": {
+  "title": "rock falls with cracking.mp3",
+  "creator": "SoundCollectah",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/SoundCollectah/sounds/157804",
+  "source": "freesound",
+  "query": "rocks falling",
+  "kind": "oneshot",
+  "seconds": 1.5,
+  "check": "event stands 46 dB above the quiet parts, at 0.25 s"
+ },
+ "mud_squelch": {
+  "title": "SFX_SQUELCH_squeeze_long_01.wav",
+  "creator": "MrFossy",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/MrFossy/sounds/589524",
+  "source": "freesound",
+  "query": "mud squelch",
+  "kind": "oneshot",
+  "seconds": 1.0,
+  "check": "event stands 62 dB above the quiet parts, at 0.03 s"
+ },
+ "snore": {
+  "title": "snoring",
+  "creator": "Podcapocalipsis",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Podcapocalipsis/sounds/577384",
+  "source": "freesound",
+  "query": "man snoring",
+  "kind": "oneshot",
+  "seconds": 3.0,
+  "check": "event stands 25 dB above the quiet parts, at 0.17 s"
+ },
+ "stomp_heavy": {
+  "title": "Stomping on wood",
+  "creator": "takeabeat",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/takeabeat/sounds/464125",
+  "source": "freesound",
+  "query": "stomp",
+  "kind": "oneshot",
+  "seconds": 1.5,
+  "check": "event stands 113 dB above the quiet parts, at 4.82 s"
  }
 }

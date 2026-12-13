@@ -6123,6 +6123,11 @@
      "word": 79
     },
     {
+     "type": "rocks_drop",
+     "word": 79,
+     "gain": -2
+    },
+    {
      "type": "fire",
      "at": 0,
      "dur": "shot",
@@ -9010,8 +9015,9 @@
      "word": 114
     },
     {
-     "type": "pop_soft_in",
-     "word": 114
+     "type": "rocks_drop",
+     "word": 114,
+     "gain": -6
     }
    ]
   },
@@ -10011,6 +10017,15 @@
     {
      "type": "whoosh_quick",
      "word": 119
+    },
+    {
+     "type": "goose_honk",
+     "word": 118
+    },
+    {
+     "type": "goose_honk",
+     "word": 119,
+     "gain": -3
     }
    ]
   },
@@ -10978,8 +10993,9 @@
    "sound": "hit",
    "sfx": [
     {
-     "type": "click",
-     "word": 129
+     "type": "wood_snap",
+     "word": 129,
+     "gain": 2
     },
     {
      "type": "pop_b",
@@ -11879,7 +11895,11 @@
     {
      "type": "splash",
      "word": 133,
-     "gain": -4
+     "gain": -6
+    },
+    {
+     "type": "mud_squelch",
+     "word": 134
     }
    ]
   },
@@ -12352,9 +12372,13 @@
    ],
    "sfx": [
     {
-     "type": "splash",
-     "word": 136,
-     "gain": -6
+     "type": "mud_squelch",
+     "word": 135
+    },
+    {
+     "type": "mud_squelch",
+     "word": 137,
+     "gain": -3
     },
     {
      "type": "drip",
@@ -13122,7 +13146,12 @@
     {
      "type": "clock_tick",
      "at": 0,
-     "gain": -6
+     "gain": -8
+    },
+    {
+     "type": "snore",
+     "word": 148,
+     "gain": -2
     }
    ]
   },
@@ -14015,6 +14044,11 @@
     {
      "type": "pop_b",
      "word": 157
+    },
+    {
+     "type": "snore",
+     "word": 154,
+     "gain": -4
     }
    ]
   },
@@ -14442,8 +14476,9 @@
      "gain": -3
     },
     {
-     "type": "bell_pop",
-     "word": 160
+     "type": "elephant_trumpet",
+     "word": 160,
+     "gain": 2
     }
    ]
   },
@@ -18964,6 +18999,23 @@
     {
      "type": "whoosh_air",
      "at": 0
+    },
+    {
+     "type": "elephant_trumpet",
+     "word": 203,
+     "gain": 2
+    },
+    {
+     "type": "stomp_heavy",
+     "at": 0
+    },
+    {
+     "type": "stomp_heavy",
+     "word": 204
+    },
+    {
+     "type": "stomp_heavy",
+     "word": 205
     }
    ]
   },
@@ -19422,6 +19474,16 @@
      "at": 0,
      "dur": "shot",
      "gain": -2
+    },
+    {
+     "type": "stomp_heavy",
+     "word": 207,
+     "gain": -3
+    },
+    {
+     "type": "stomp_heavy",
+     "word": 209,
+     "gain": -3
     }
    ]
   },
@@ -20278,6 +20340,11 @@
     {
      "type": "click",
      "word": 216
+    },
+    {
+     "type": "goose_honk",
+     "word": 215,
+     "gain": -4
     }
    ]
   },
@@ -20733,6 +20800,10 @@
     {
      "type": "whoosh_air",
      "at": 10
+    },
+    {
+     "type": "goose_honk",
+     "word": 221
     }
    ]
   },
@@ -21181,8 +21252,13 @@
      "word": 229
     },
     {
-     "type": "pop_b",
-     "word": 230
+     "type": "goose_honk",
+     "word": 227
+    },
+    {
+     "type": "goose_honk",
+     "word": 230,
+     "gain": 2
     }
    ]
   },
@@ -21640,7 +21716,12 @@
    "sound": "hit",
    "sfx": [
     {
-     "type": "pop_c",
+     "type": "goose_honk",
+     "word": 231,
+     "gain": 2
+    },
+    {
+     "type": "elephant_trumpet",
      "word": 233
     },
     {
