@@ -1377,6 +1377,12 @@
     {
      "type": "pop_b",
      "word": 11
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -8
     }
    ]
   },
@@ -1804,6 +1810,10 @@
     {
      "type": "whoosh_quick",
      "at": 0
+    },
+    {
+     "type": "sword_draw",
+     "word": 24
     }
    ]
   },
@@ -2851,6 +2861,10 @@
    ],
    "sfx": [
     {
+     "type": "crunch",
+     "word": 43
+    },
+    {
      "type": "pop_soft",
      "word": 44
     }
@@ -3075,6 +3089,12 @@
      "cheer": 0,
      "seed": 4,
      "mood": "stunned"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "sob",
+     "word": 46
     }
    ]
   },
@@ -3336,6 +3356,12 @@
     {
      "type": "whoosh_air",
      "at": 0
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ]
   },
@@ -4408,7 +4434,13 @@
      ]
     }
    ],
-   "sound": "hit"
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "hit_low",
+     "word": 72
+    }
+   ]
   },
   {
    "id": "19_tomatoes",
@@ -5314,6 +5346,10 @@
    ],
    "sfx": [
     {
+     "type": "spit",
+     "word": 85
+    },
+    {
      "type": "pop_c",
      "word": 85
     }
@@ -6148,6 +6184,10 @@
    ],
    "sfx": [
     {
+     "type": "stone_scrape",
+     "word": 99
+    },
+    {
      "type": "rocks_drop",
      "word": 101,
      "gain": -6
@@ -6390,6 +6430,14 @@
    "sound": "hit",
    "sfx": [
     {
+     "type": "rumble",
+     "word": 108
+    },
+    {
+     "type": "stone_creak",
+     "word": 109
+    },
+    {
      "type": "crowd_panic",
      "word": 110,
      "dur": "shot",
@@ -6607,6 +6655,12 @@
    ],
    "sfx": [
     {
+     "type": "sizzle",
+     "at": 0,
+     "dur": "shot",
+     "gain": -8
+    },
+    {
      "type": "pop_c",
      "word": 117
     }
@@ -6804,6 +6858,10 @@
     {
      "type": "pop_soft",
      "word": 121
+    },
+    {
+     "type": "slap",
+     "word": 123
     }
    ]
   },
@@ -7453,6 +7511,10 @@
     {
      "type": "whoosh_air",
      "at": 0
+    },
+    {
+     "type": "crowd_gasp",
+     "word": 140
     }
    ]
   },
@@ -7707,7 +7769,18 @@
      ]
     }
    ],
-   "sound": "hit"
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "splat",
+     "word": 145
+    },
+    {
+     "type": "crowd_gasp",
+     "word": 146,
+     "gain": -4
+    }
+   ]
   },
   {
    "id": "34_drew",
@@ -7950,7 +8023,18 @@
      ]
     }
    ],
-   "sound": "hit"
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "sword_draw",
+     "word": 148
+    },
+    {
+     "type": "sword_draw",
+     "word": 149,
+     "gain": -3
+    }
+   ]
   },
   {
    "id": "35_peeled",
@@ -8145,6 +8229,10 @@
     }
    ],
    "sfx": [
+    {
+     "type": "peel",
+     "word": 154
+    },
     {
      "type": "pop_soft",
      "word": 156
@@ -8341,6 +8429,10 @@
     }
    ],
    "sfx": [
+    {
+     "type": "chew",
+     "word": 157
+    },
     {
      "type": "clock_tick",
      "at": 0,
@@ -10409,6 +10501,10 @@
    "sound": "hit",
    "sfx": [
     {
+     "type": "sword_clash",
+     "word": 196
+    },
+    {
      "type": "crowd_cheer",
      "at": 0,
      "dur": "shot",
@@ -10575,6 +10671,17 @@
       1.5
      ],
      "count": 9
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crunch",
+     "word": 199
+    },
+    {
+     "type": "crowd_laugh",
+     "word": 200,
+     "gain": -4
     }
    ]
   },
@@ -11203,6 +11310,11 @@
     }
    ],
    "sfx": [
+    {
+     "type": "cart",
+     "word": 213,
+     "gain": -9
+    },
     {
      "type": "whoosh_air",
      "word": 215
@@ -13023,6 +13135,10 @@
     }
    ],
    "sfx": [
+    {
+     "type": "paper",
+     "word": 223
+    },
     {
      "type": "pop_soft",
      "word": 226

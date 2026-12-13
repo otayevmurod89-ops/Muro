@@ -264,7 +264,7 @@ S("food", at(206), "arena", [A("emperor", 0, 4.5, 0, "bigHappy", faces=[(208, "l
   vfx=[{"type": "pizzaStack", "pos": [x, 0, z], "count": c} for x, z, c in [(0, 0, 16), (-2.6, -0.4, 12), (2.6, -0.3, 13), (-1.3, 2.2, 9), (1.4, 2.3, 10), (-4.6, 1, 7), (4.5, 1.2, 8), (-3.8, -3, 14), (3.8, -3, 15)]], sound="hit", sfx=[E("crowd_cheer", dur="shot", gain=-2), E("bell_pop", 208)])
 S("sent", at(211), "market", [A("me", 7, -2, 220, "smug", faces=[(214, "nervous")])], cam([-1, 12, -12], [8, 3.5, 12], push=0.15),
   vfx=[tower(-1, -12, 7, 5, radius=3.2, leans=[(-1, 7), (215, 7), (216, 9)]), {"type": "props", "items": [dict(shape="box", pos=[-1, 0.5, -6.5], size=[8, 0.5, 2.5], color="#7a5636"), dict(shape="cyl", pos=[-4.5, 0.7, -5.4], size=[0.9, 0.4], color="#5a3a22", rotX=90), dict(shape="cyl", pos=[2.5, 0.7, -5.4], size=[0.9, 0.4], color="#5a3a22", rotX=90)]}],
-  sfx=[E("cart", 213, gain=-4), E("whoosh_air", 215)])
+  sfx=[E("cart", 213, gain=-9), E("whoosh_air", 215)])
 
 import random as _rnd
 def TOWN(cx, cz, n, seed, spread=22, keep=None):

@@ -1,0 +1,152 @@
+[
+ {
+  "name": "cart",
+  "query": "wagon wheels",
+  "kind": "oneshot",
+  "min": 0.1,
+  "max": 20,
+  "keep": 2.5
+ },
+ {
+  "name": "chew",
+  "query": "chewing food mouth",
+  "kind": "oneshot",
+  "min": 0.1,
+  "max": 8,
+  "keep": 1.2
+ },
+ {
+  "name": "crowd_gasp",
+  "query": "crowd gasp",
+  "kind": "oneshot",
+  "min": 0.1,
+  "max": 8,
+  "keep": 1.5
+ },
+ {
+  "name": "crowd_laugh",
+  "query": "crowd laughter",
+  "kind": "oneshot",
+  "min": 0.1,
+  "max": 15,
+  "keep": 2.5
+ },
+ {
+  "name": "crowd_murmur",
+  "query": "crowd murmur ambience",
+  "kind": "loop",
+  "min": 5,
+  "max": 120
+ },
+ {
+  "name": "crunch",
+  "query": "crunch bite",
+  "kind": "oneshot",
+  "min": 0.1,
+  "max": 4,
+  "keep": 0.6
+ },
+ {
+  "name": "hit_low",
+  "query": "body punch thud",
+  "kind": "oneshot",
+  "min": 0.1,
+  "max": 6,
+  "keep": 1.0
+ },
+ {
+  "name": "paper",
+  "query": "paper rustle",
+  "kind": "oneshot",
+  "min": 0.1,
+  "max": 6,
+  "keep": 1.0
+ },
+ {
+  "name": "peel",
+  "query": "peel tape sticky",
+  "kind": "oneshot",
+  "min": 0.1,
+  "max": 6,
+  "keep": 0.8
+ },
+ {
+  "name": "rumble",
+  "query": "rumble earthquake",
+  "kind": "oneshot",
+  "min": 0.1,
+  "max": 20,
+  "keep": 3.0
+ },
+ {
+  "name": "sizzle",
+  "query": "sizzle cooking",
+  "kind": "loop",
+  "min": 5,
+  "max": 120
+ },
+ {
+  "name": "slap",
+  "query": "face slap",
+  "kind": "oneshot",
+  "min": 0.1,
+  "max": 3,
+  "keep": 0.5
+ },
+ {
+  "name": "sob",
+  "query": "crying sob",
+  "kind": "oneshot",
+  "min": 0.1,
+  "max": 8,
+  "keep": 1.5
+ },
+ {
+  "name": "spit",
+  "query": "spit mouth",
+  "kind": "oneshot",
+  "min": 0.1,
+  "max": 3,
+  "keep": 0.6
+ },
+ {
+  "name": "splat",
+  "query": "splat wet",
+  "kind": "oneshot",
+  "min": 0.1,
+  "max": 3,
+  "keep": 0.6
+ },
+ {
+  "name": "stone_creak",
+  "query": "stone grinding",
+  "kind": "oneshot",
+  "min": 0.1,
+  "max": 10,
+  "keep": 2.0
+ },
+ {
+  "name": "stone_scrape",
+  "query": "stone drag",
+  "kind": "oneshot",
+  "min": 0.1,
+  "max": 8,
+  "keep": 1.2
+ },
+ {
+  "name": "sword_clash",
+  "query": "sword clash metal",
+  "kind": "oneshot",
+  "min": 0.1,
+  "max": 4,
+  "keep": 0.8
+ },
+ {
+  "name": "sword_draw",
+  "query": "sword unsheathe",
+  "kind": "oneshot",
+  "min": 0.1,
+  "max": 4,
+  "keep": 1.0
+ }
+]
