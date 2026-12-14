@@ -283,6 +283,12 @@
      "type": "clock_tick",
      "at": 0,
      "gain": -8
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -554,6 +560,12 @@
     {
      "type": "crowd_gasp",
      "word": 17
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -649,6 +661,12 @@
     {
      "type": "bell_pop",
      "word": 23
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -776,6 +794,12 @@
     {
      "type": "pop_c",
      "word": 28
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -919,6 +943,12 @@
     {
      "type": "pop_b",
      "word": 33
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -1004,6 +1034,12 @@
     {
      "type": "pop_soft_in",
      "at": 0
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -1100,6 +1136,12 @@
     {
      "type": "bell_pop",
      "word": 40
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -1250,6 +1292,12 @@
     {
      "type": "pop_c",
      "word": 47
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -1334,6 +1382,12 @@
     {
      "type": "pop_soft",
      "word": 51
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -1434,6 +1488,12 @@
     {
      "type": "pop_b",
      "word": 56
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -1540,9 +1600,19 @@
    "sound": "hit",
    "sfx": [
     {
+     "type": "scream",
+     "word": 58
+    },
+    {
      "type": "riser_burst",
      "at": 0,
      "gain": -6
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -1675,6 +1745,12 @@
     {
      "type": "whoosh_air",
      "word": 64
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -1753,8 +1829,20 @@
      "gain": -6
     },
     {
+     "type": "snow_steps",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
      "type": "stomp_heavy",
      "word": 71
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -1868,6 +1956,12 @@
     {
      "type": "crowd_gasp",
      "word": 78
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -1958,6 +2052,12 @@
     {
      "type": "pop_b",
      "word": 83
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -2071,6 +2171,12 @@
     {
      "type": "stomp_heavy",
      "word": 87
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -2187,6 +2293,12 @@
     {
      "type": "whoosh_air",
      "word": 89
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -2274,6 +2386,12 @@
     {
      "type": "pop_soft",
      "word": 100
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -2402,6 +2520,12 @@
     {
      "type": "pop_b",
      "word": 107
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -2489,6 +2613,12 @@
     {
      "type": "hit_low",
      "word": 110
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -2585,6 +2715,12 @@
     {
      "type": "pop_c",
      "word": 115
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -2678,6 +2814,12 @@
     {
      "type": "click",
      "word": 119
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -2790,8 +2932,18 @@
      "at": 0
     },
     {
+     "type": "goat",
+     "word": 124
+    },
+    {
      "type": "stomp_heavy",
      "word": 125
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -2921,6 +3073,12 @@
     {
      "type": "chew",
      "word": 129
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -3001,6 +3159,12 @@
     {
      "type": "pop_c",
      "word": 133
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -3104,6 +3268,12 @@
     {
      "type": "pop_soft",
      "word": 139
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -3268,7 +3438,7 @@
    ],
    "sfx": [
     {
-     "type": "crunch",
+     "type": "ice_crack",
      "word": 143
     },
     {
@@ -3280,6 +3450,12 @@
      "type": "crowd_laugh",
      "word": 145,
      "gain": -8
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -3362,6 +3538,12 @@
      "type": "riser_fear",
      "word": 147,
      "gain": -8
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -3494,6 +3676,12 @@
     {
      "type": "crowd_gasp",
      "word": 153
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -3625,6 +3813,12 @@
     {
      "type": "pop_b",
      "word": 158
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -3728,6 +3922,12 @@
     {
      "type": "pop_c",
      "word": 161
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -3803,6 +4003,12 @@
     {
      "type": "pop_soft",
      "word": 164
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -3914,6 +4120,12 @@
     {
      "type": "stomp_heavy",
      "word": 170
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -4041,6 +4253,12 @@
    ],
    "sfx": [
     {
+     "type": "snow_steps",
+     "at": 0,
+     "dur": "shot",
+     "gain": -8
+    },
+    {
      "type": "pop_b",
      "word": 173
     },
@@ -4051,6 +4269,12 @@
     {
      "type": "pop_c",
      "word": 178
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -4142,6 +4366,12 @@
     {
      "type": "pop_b",
      "word": 182
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -4271,6 +4501,10 @@
    "sound": "hit",
    "sfx": [
     {
+     "type": "scream",
+     "word": 188
+    },
+    {
      "type": "crowd_panic",
      "word": 188,
      "dur": "shot"
@@ -4279,6 +4513,12 @@
      "type": "riser_burst",
      "at": 0,
      "gain": -4
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -4386,6 +4626,12 @@
     {
      "type": "pop_soft",
      "word": 193
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -4450,12 +4696,24 @@
    ],
    "sfx": [
     {
+     "type": "oars",
+     "at": 0,
+     "gain": -6,
+     "dur": "shot"
+    },
+    {
      "type": "splash",
      "word": 195
     },
     {
      "type": "wood_snap",
      "word": 196
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -4589,6 +4847,12 @@
     {
      "type": "splash",
      "word": 199
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -4775,9 +5039,21 @@
      "gain": -3
     },
     {
+     "type": "oars",
+     "at": 0,
+     "dur": "shot",
+     "gain": -10
+    },
+    {
      "type": "splash",
      "word": 203,
      "gain": -6
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -5003,6 +5279,12 @@
      "word": 211,
      "dur": "shot",
      "gain": -3
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -5123,6 +5405,12 @@
      "type": "crowd_cheer",
      "word": 221,
      "gain": -4
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -5270,6 +5558,17 @@
     {
      "type": "chew",
      "word": 225
+    },
+    {
+     "type": "scream",
+     "word": 227,
+     "gain": -4
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -5369,6 +5668,12 @@
      "type": "clock_tick",
      "at": 0,
      "gain": -6
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   },
@@ -5502,6 +5807,12 @@
     {
      "type": "camera_shutter",
      "word": 244
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -17
     }
    ]
   }

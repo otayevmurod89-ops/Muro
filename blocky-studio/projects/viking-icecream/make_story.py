@@ -88,7 +88,7 @@ def S(id, cue, scene, actors, camera, vfx=(), crowds=(), sound=None, sfx=(), **o
         if isinstance(v, dict) and isinstance(s.get(k), dict): s[k] = {**s[k], **v}
         else: s[k] = v
     out = list(sfx)
-    if scene in ("village", "shore", "dusk"): out.append({"type": "wind", "at": 0, "dur": "shot", "gain": -14})
+    if scene in ("village", "shore", "dusk"): out.append({"type": "wind", "at": 0, "dur": "shot", "gain": -17})
     out = [x for x in out if os.path.exists(os.path.join(HERE, "..", "..", "sfx", x["type"] + ".wav"))]
     if out: s["sfx"] = out
     shots.append(s)
@@ -125,7 +125,7 @@ S("screamed", at(58), "village", [A("ulf", 0, 0, 0, "scream", clips=[HELD("grabH
 S("roofs", at(62), "village", [], cam([-14, 8, -22], [4, 6, 6], push=P, shake=RUMBLE(0, 40)),
   vfx=[roofsnow(-16, 9.5, -10), roofsnow(-16, 9.5, -30), roofsnow(16, 9.5, -16), roofsnow(16, 9.5, -36)], sfx=[E("rumble", 62), E("whoosh_air", 64)])
 S("running", at(67), "village", [], track([0, 4, -10], [2, 5, 10], [0, 0, -6]),
-  crowds=[crowd([-9, -30, 9, -6], 34, 180, 0, 7, mood="worried", walk=1.0, run=True, walkDir=0)], sound="whoosh", sfx=[E("crowd_panic", dur="shot", gain=-6), E("stomp_heavy", 71)])
+  crowds=[crowd([-9, -30, 9, -6], 34, 180, 0, 7, mood="worried", walk=1.0, run=True, walkDir=0)], sound="whoosh", sfx=[E("crowd_panic", dur="shot", gain=-6), E("snow_steps", dur="shot", gain=-4), E("stomp_heavy", 71)])
 
 # ================================================================ 3. the cold is inside me (74-108)
 S("pointed", at(74), "village", [A("ulf", 0, -1, 10, "bigHappy", faces=[(80, "angryTalk")], clips=[("pointUp", 75)])], med(0, -1, side=3, k=U, push=P),
@@ -151,7 +151,7 @@ S("sheep", at(131), "village", [A("ulf", 0, -1, 0, "disgust", prop="spoon", clip
 S("stirred", at(134), "village", [A("me", -2.5, 0.5, 70, "bigHappy", prop="spoon", clips=[HELD("presentPlate")]), A("ulf", 1.2, 0, -80, "nervous", talk=False)],
   med(-0.6, 0, side=0.5, dist=15, h=5.6, ty=4.8, push=0.15), sfx=[E("stone_scrape", 136), E("pop_soft", 139)])
 S("froze", at(141), "village", [A("ulf", 0, -1, 0, "blank", faces=[(143, "hollowShock")])], close(0, -1, side=-1.4, k=U, shake=TREMBLE(L(143), 20)),
-  vfx=[ICEHELM(0, 6.9, -1), frost(0, 7.0, -1)], sfx=[E("crunch", 143), E("hiss", 143, gain=-6), E("crowd_laugh", 145, gain=-8)])
+  vfx=[ICEHELM(0, 6.9, -1), frost(0, 7.0, -1)], sfx=[E("ice_crack", 143), E("hiss", 143, gain=-6), E("crowd_laugh", 145, gain=-8)])
 
 # ================================================================ 5. enemy ships (147-170): the light turns to dusk
 S("horn", at(147), "shore", [A("chief", -2, -60, 180, "angryTalk", prop="horn", clips=[("handUpQuick", 148)])], cam([-2, 7.4, -60], [1.5, 7.4, -73], push=0.1),
@@ -170,21 +170,21 @@ S("warriors", at(167), "dusk", [A("chief", 0, -2, 10, "angryTalk", clips=[("reac
 # ================================================================ 6. fifty spoonfuls (171-208)
 LINE = lambda seed=14, mood="calm", cheer=0.0: [crowd([-14, -9, 14, -7], 26, 0, cheer, seed, mood=mood), crowd([-14, -13, 14, -11], 24, 0, cheer, seed + 1, mood=mood)]
 S("gave", at(171), "dusk", [A("me", -8, -3, 0, "bigHappy", prop="spoon", clips=[HELD("presentPlate")], path=[{"f": 0, "pos": [-8, -3]}, {"f": 84, "pos": [6, -3]}])],
-  track([-8, 4.4, -5], [-6, 5.6, 7], [14, 0, 0]), crowds=LINE(14, "worried"), sfx=[E("pop_b", 173), E("pop_soft", 176), E("pop_c", 178)])
+  track([-8, 4.4, -5], [-6, 5.6, 7], [14, 0, 0]), crowds=LINE(14, "worried"), sfx=[E("snow_steps", dur="shot", gain=-8), E("pop_b", 173), E("pop_soft", 176), E("pop_c", 178)])
 S("same", at(179), "dusk", [], crane([0, 3, -10], [0, 30, 14], [0, 24, 8]), crowds=LINE(15, "worried"), sfx=[E("clock_tick", 179, gain=-4), E("pop_b", 182)])
 S("screamed2", at(183), "dusk", [], wide(0, -10, side=4, dist=22, h=6, ty=5, push=P, shake=RUMBLE(L(188), 45)),
   crowds=[crowd([-14, -9, 14, -7], 26, 0, 1.0, 16, mood="panic"), crowd([-14, -13, 14, -11], 24, 0, 1.0, 17, mood="panic")], vfx=[roofsnow(-16, 9.5, -14), roofsnow(16, 9.5, -20)],
   sound="hit", sfx=[E("scream", 188), E("crowd_panic", 188, dur="shot"), E("riser_burst", gain=-4)])
 ENEMY_DECK = lambda: [A("enemy", 0, -87, 0, "blank", faces=[(192, "hollowShock")]), A("enemy", 2.2, -89, -10, "blank", faces=[(193, "scream")])]
 S("heard", at(190), "shore", ENEMY_DECK(), cam([1, 5.2, -88], [4, 8, -74], push=0.12), vfx=[ship(1, -94, 0, y=-1.1, row=0.4)], sfx=[E("crowd_gasp", 191), E("pop_soft", 193)])
-S("oars", at(194), "shore", [], cam([0, 3, -96], [12, 5, -88], push=P), vfx=[ship(0, -96, 20, row=0)], sfx=[E("splash", 195), E("wood_snap", 196)])
+S("oars", at(194), "shore", [], cam([0, 3, -96], [12, 5, -88], push=P), vfx=[ship(0, -96, 20, row=0)], sfx=[E("oars", gain=-6, dur="shot"), E("splash", 195), E("wood_snap", 196)])
 S("spun", at(197), "shore", [], cam([0, 5, -120], [-8, 14, -64], push=0.1),
   vfx=[ship(0, -110, sail=ENEMY_SAIL, path=[{"f": 0, "pos": [0, -108]}, {"f": 25, "pos": [6, -112]}, {"f": 60, "pos": [4, -126]}]),
        ship(-26, -135, sail=ENEMY_SAIL, path=[{"f": 0, "pos": [-26, -133]}, {"f": 25, "pos": [-20, -138]}, {"f": 60, "pos": [-24, -152]}])], sound="whoosh", sfx=[E("whoosh_quick"), E("splash", 199)])
 S("home", at(201), "shore", [A("ulf", -5.5, -62, 175, "laugh", clips=[HELD("cheerLoop")], prop="axe"), A("warrior", 5.5, -63, 185, "bigHappy", clips=[HELD("cheerLoop")])],
   cam([2, 4, -112], [0, 8, -52], push=0.1, fov=28),
   vfx=[ship(4, -130, 0, sail=ENEMY_SAIL, row=1.6, path=[{"f": 0, "pos": [4, -100]}, {"f": 120, "pos": [4, -190]}]), ship(-24, -150, 0, sail=ENEMY_SAIL, row=1.6, path=[{"f": 0, "pos": [-24, -118]}, {"f": 120, "pos": [-24, -210]}])],
-  crowds=[crowd([-12, -66, 12, -60], 24, 180, 0.8, 18, mood="cheer")], sfx=[E("crowd_cheer", dur="shot", gain=-3), E("splash", 203, gain=-6)])
+  crowds=[crowd([-12, -66, 12, -60], 24, 180, 0.8, 18, mood="cheer")], sfx=[E("crowd_cheer", dur="shot", gain=-3), E("oars", dur="shot", gain=-10), E("splash", 203, gain=-6)])
 
 # ================================================================ 7. berserk (209-244)
 S("lifted", at(209), "dusk", [A("me", 0, 1, 10, "hollowShock", faces=[(213, "bigHappy")], clips=[HELD("raisedUp")]), A("warrior", -1.9, 1, 15, "laugh", clips=[HELD("armsUp")]), A("warrior2", 1.9, 1, -15, "bigHappy", clips=[HELD("armsUp")]), A("chief", 0, -3, 0, "laugh", clips=[("armsUp", 211)])],

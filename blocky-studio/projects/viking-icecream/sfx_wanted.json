@@ -1,0 +1,60 @@
+[
+ {
+  "name": "wind",
+  "query": "winter wind howling",
+  "kind": "loop",
+  "min": 10,
+  "max": 300
+ },
+ {
+  "name": "horn",
+  "query": "alphorn",
+  "kind": "oneshot",
+  "min": 1,
+  "max": 20,
+  "keep": 3.0
+ },
+ {
+  "name": "goat",
+  "query": "goat bleat",
+  "kind": "oneshot",
+  "min": 0.3,
+  "max": 10,
+  "keep": 1.5
+ },
+ {
+  "name": "scream",
+  "query": "man scream yell",
+  "kind": "oneshot",
+  "min": 0.4,
+  "max": 10,
+  "keep": 2.0,
+  "avoid": [
+   "woman",
+   "girl",
+   "child"
+  ]
+ },
+ {
+  "name": "ice_crack",
+  "query": "ice crack",
+  "kind": "oneshot",
+  "min": 0.2,
+  "max": 10,
+  "keep": 1.2
+ },
+ {
+  "name": "oars",
+  "query": "rowing boat oars water",
+  "kind": "loop",
+  "min": 6,
+  "max": 200
+ },
+ {
+  "name": "snow_steps",
+  "query": "footsteps snow",
+  "kind": "loop",
+  "min": 4,
+  "max": 200
+ }
+]

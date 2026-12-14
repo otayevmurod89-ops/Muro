@@ -556,5 +556,71 @@
   "kind": "loop",
   "seconds": 16.65,
   "check": "loudness spread 1.1 dB"
+ },
+ "wind": {
+  "title": "Howling Wind",
+  "creator": "Kodack",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Kodack/sounds/256862",
+  "source": "freesound",
+  "query": "winter wind howling",
+  "kind": "loop",
+  "seconds": 16.98,
+  "check": "loudness spread 1.6 dB"
+ },
+ "goat": {
+  "title": "Single Goat Bleating 2x",
+  "creator": "Kinoton",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Kinoton/sounds/581240",
+  "source": "freesound",
+  "query": "goat bleat",
+  "kind": "oneshot",
+  "seconds": 1.5,
+  "check": "event stands 100 dB above the quiet parts, at 0.38 s"
+ },
+ "ice_crack": {
+  "title": "Ice Crack 1",
+  "creator": "j_p_higgins",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/j_p_higgins/sounds/262635",
+  "source": "freesound",
+  "query": "ice crack",
+  "kind": "oneshot",
+  "seconds": 0.97,
+  "check": "event stands 54 dB above the quiet parts, at 0.14 s"
+ },
+ "oars": {
+  "title": "Kayaking in rough weather",
+  "creator": "AugustSandberg",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/AugustSandberg/sounds/509322",
+  "source": "freesound",
+  "query": "rowing boat oars water",
+  "kind": "loop",
+  "seconds": 30.0,
+  "check": "loudness spread 3.3 dB"
+ },
+ "snow_steps": {
+  "title": "footsteps snow walking to walking away.wav",
+  "creator": "lwdickens",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/lwdickens/sounds/261227",
+  "source": "freesound",
+  "query": "footsteps snow",
+  "kind": "loop",
+  "seconds": 30.0,
+  "check": "loudness spread 2.9 dB"
+ },
+ "scream": {
+  "title": "Euphoric man/boy yell",
+  "creator": "joseppujol",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/joseppujol/sounds/221548",
+  "source": "freesound",
+  "query": "man scream yell",
+  "kind": "oneshot",
+  "seconds": 2.0,
+  "check": "event stands 49 dB above the quiet parts, at 0.21 s"
  }
 }
