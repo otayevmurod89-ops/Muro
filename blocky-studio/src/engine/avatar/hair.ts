@@ -77,7 +77,7 @@ const ribbon = (pts: THREE.Vector3[], widths: number[], thick: number, side: THR
   g.setIndex(idx); g.computeVertexNormals();
   return g;
 };
-const gold = () => new THREE.MeshStandardMaterial({ color: "#e3b24a", roughness: 0.32, metalness: 0.35, emissive: "#3a2400", emissiveIntensity: 0.25 });
+const gold = () => new THREE.MeshStandardMaterial({ color: "#d4a440", roughness: 0.42, metalness: 0.4, emissive: "#2a1a00", emissiveIntensity: 0.12 });
 export { strandTex, ctex, rnd, linenTex, ribbon, gold };
 
 const cap = (r: number, h: number, seg = 9) => {

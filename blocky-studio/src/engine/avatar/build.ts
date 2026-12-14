@@ -194,6 +194,13 @@ export class Avatar {
         const flut = w2 * (0.05 * (1 + Math.sin(a * 7 + t * 0.33 + kph)) + 0.03 * (1 + Math.sin(a * 3 - t * 0.21 + kph * 2)) + this.speed * 0.25 * (1 + Math.sin(a * 9 + t * 0.9))); // only ever outward: the legs never show through
         const rr = Math.hypot(p.x, p.z) || 1;
         out.set(p.x / rr * flut, 0.04 * w2 * Math.abs(swing), d * 0.85 * swing * w + p.z / rr * flut - w2 * Math.min(0.3, this.speed * 1.2));
+        // collision with the legs: the cloth stays outside the swinging leg it hangs over (front and back)
+        if (Math.abs(p.x) < 1.05) {
+          const th = -(p.x >= 0 ? this.hip.L : this.hip.R).rotation.x, depth = Math.max(0, 2 - p.y);
+          const c = Math.cos(th), s = Math.sin(th), z = p.z + out.z, gap = 0.1 + 0.05 * w;
+          if (p.z > 0) { const front = 0.5 * c + depth * s + gap; if (z < front) out.z += front - z; }
+          else { const back = -0.5 * c + depth * s - gap; if (z > back) out.z -= z - back; }
+        }
       });
       const panel = new THREE.Shape(); panel.moveTo(-0.3, 0); panel.lineTo(0.3, 0); panel.lineTo(0.48, -1.12); panel.quadraticCurveTo(0, -1.2, -0.48, -1.12); panel.closePath();
       const pg = new THREE.ExtrudeGeometry(panel, { depth: 0.03, bevelEnabled: false });
