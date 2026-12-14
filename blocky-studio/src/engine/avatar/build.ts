@@ -188,12 +188,15 @@ export class Avatar {
       const kph = hash(def.skin + outfit.legs.kilt) * 6;
       this.addCloth(kilt, (p, out, t) => { // the hem follows the legs (each side with its leg), flutters in the breeze and trails when moving
         const d = Math.max(0, 2.13 - p.y), w = Math.min(1, d / 1.15);   // 0 at the belt, 1 at the hem
-        const lx = Math.max(0, Math.min(1, 0.5 + p.x * 0.9));
-        const swing = lx * Math.sin(-this.hip.L.rotation.x) + (1 - lx) * Math.sin(-this.hip.R.rotation.x);
+        const lx = Math.max(0, Math.min(1, 0.5 + p.x * 1.6));
+        // the cloth over each leg turns with that leg about the hip (so the leg can never pass through it)
+        const phi = lx * this.hip.L.rotation.x + (1 - lx) * this.hip.R.rotation.x;
+        const yr = p.y - 2, cs = Math.cos(phi), sn = Math.sin(phi);
+        const ry = yr * cs - p.z * sn - yr, rz = yr * sn + p.z * cs - p.z;
         const a = Math.atan2(p.x, p.z), w2 = w * w;
         const flut = w2 * (0.05 * (1 + Math.sin(a * 7 + t * 0.33 + kph)) + 0.03 * (1 + Math.sin(a * 3 - t * 0.21 + kph * 2)) + this.speed * 0.25 * (1 + Math.sin(a * 9 + t * 0.9))); // only ever outward: the legs never show through
         const rr = Math.hypot(p.x, p.z) || 1;
-        out.set(p.x / rr * flut, 0.04 * w2 * Math.abs(swing), d * 0.85 * swing * w + p.z / rr * flut - w2 * Math.min(0.3, this.speed * 1.2));
+        out.set(p.x / rr * flut, ry, rz + p.z / rr * flut - w2 * Math.min(0.3, this.speed * 1.2) * (p.z < 0 ? 1 : 0.3));
         // collision with the legs: the cloth stays outside the swinging leg it hangs over (front and back)
         if (Math.abs(p.x) < 1.05) {
           const th = -(p.x >= 0 ? this.hip.L : this.hip.R).rotation.x, depth = Math.max(0, 2 - p.y);
