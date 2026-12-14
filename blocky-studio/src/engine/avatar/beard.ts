@@ -5,7 +5,7 @@
 import * as THREE from "three";
 import { ctex, rnd } from "./hair";
 
-export type BeardStyle = "full" | "braided" | "long";
+export type BeardStyle = "full" | "braided" | "long" | "pharaoh";
 
 const shade = (hex: string, k: number) => { const c = new THREE.Color(hex); c.multiplyScalar(k); return "#" + c.getHexString(); };
 const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -69,6 +69,25 @@ const shell = (len: number, width: number, point: number) => {
 
 export const buildBeard = (style: BeardStyle, color: string) => {
   const grp = new THREE.Group();
+  if (style === "pharaoh") { // the ceremonial false beard: a narrow plaited column under the chin, tied on with gold straps
+    const prof: THREE.Vector2[] = [];
+    for (let i = 0; i <= 48; i++) { const v = i / 48; prof.push(new THREE.Vector2(0.2 - 0.04 * v + 0.02 * Math.abs(Math.sin(v * Math.PI * 8)), -v * 0.62)); }
+    prof.unshift(new THREE.Vector2(0, 0)); prof.push(new THREE.Vector2(0, -0.62));
+    const col = new THREE.LatheGeometry(prof, 24);
+    const bt = ctex("pbeard" + color, 64, 256, (g) => { // plaited bands: the beard colour and gold
+      for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? "#e3b24a" : color; g.fillRect(0, i * 32, 64, 32); g.fillStyle = "rgba(0,0,0,0.3)"; g.fillRect(0, i * 32, 64, 2); }
+      const r = rnd(43); for (let i = 0; i < 200; i++) { g.fillStyle = r() < 0.5 ? "rgba(0,0,0,0.08)" : "rgba(255,255,255,0.08)"; g.fillRect(r() * 64, r() * 256, 1, 3); }
+    });
+    const bm = new THREE.MeshStandardMaterial({ map: bt, roughness: 0.45, metalness: 0.15 });
+    const m = new THREE.Mesh(col, bm); m.position.set(0, 0.04, 0.58); m.rotation.x = -0.16; m.scale.set(1.0, 1, 0.8); m.castShadow = true; grp.add(m);
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 12), bm); tip.position.set(0, -0.56, 0.68); tip.scale.set(1.0, 0.55, 0.85); grp.add(tip);
+    const au = new THREE.MeshStandardMaterial({ color: "#e3b24a", roughness: 0.32, metalness: 0.35 });
+    for (const sx of [-1, 1]) {
+      const strap = new THREE.Mesh(taperTube([new THREE.Vector3(sx * 0.1, 0.02, 0.6), new THREE.Vector3(sx * 0.42, 0.06, 0.45), new THREE.Vector3(sx * 0.6, 0.3, 0.12)], [0.024, 0.024, 0.02], 8), au);
+      grp.add(strap);
+    }
+    return grp;
+  }
   const t = beardTex(color); t.wrapS = t.wrapT = THREE.RepeatWrapping;
   const mat = new THREE.MeshStandardMaterial({ map: t, roughness: 0.78, side: THREE.DoubleSide });
   const lockMat = new THREE.MeshStandardMaterial({ map: t, roughness: 0.7, color: "#ffffff" });

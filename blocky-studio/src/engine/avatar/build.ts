@@ -6,7 +6,7 @@ import * as THREE from "three";
 import type { CharacterDef } from "../../schema/cast";
 import type { Pose } from "../anim/clips";
 import { faceKey, type FaceOpts } from "./faces";
-import { buildHair } from "./hair";
+import { buildHair, ctex, gold, linenTex } from "./hair";
 import { beardTex, buildBeard, taperTube } from "./beard";
 import { armSide, headTexture, legSide, torsoFront, torsoSide } from "./outfits";
 
@@ -27,6 +27,31 @@ const TORSO = new THREE.BoxGeometry(2, 2, 1);
 const ROUGH = 0.85; // avatars are matte: no visible specular in the reference
 const mat = (o: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial({ roughness: ROUGH, metalness: 0, ...o });
 const d2r = Math.PI / 180;
+const OUTER = 0.94, INNER = 0.47;
+/** the broad collar seen from the front: rings of gold, inlay and beads (canvas centre = the neck, radius 1 = OUTER) */
+const collarTex = (au: string, gem: string) => ctex("collar" + au + gem, 512, 512, (g) => {
+  const C = 256, R = 256, ring = (r0: number, r1: number, c: string) => { g.fillStyle = c; g.beginPath(); g.arc(C, C, r1 * R, 0, Math.PI * 2); g.arc(C, C, r0 * R, 0, Math.PI * 2, true); g.fill(); };
+  const inner = INNER / OUTER;
+  ring(inner, 1, au);
+  ring(inner + 0.04, inner + 0.13, gem);
+  ring(inner + 0.15, inner + 0.23, "#b8462e");
+  ring(inner + 0.25, inner + 0.34, "#2a9a9a");
+  ring(inner + 0.36, inner + 0.39, au);
+  for (const [r, n, c] of [[inner + 0.085, 60, au], [inner + 0.295, 80, "#f2e2a0"]] as const) for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2; g.fillStyle = c; g.beginPath(); g.arc(C + Math.cos(a) * r * R, C + Math.sin(a) * r * R, 3.2, 0, Math.PI * 2); g.fill(); }
+  for (let i = 0; i < 90; i++) { // teardrop pendants round the outer edge
+    const a = (i / 90) * Math.PI * 2, r0 = (inner + 0.41) * R, r1 = 0.985 * R;
+    g.fillStyle = i % 3 === 0 ? gem : au; g.beginPath(); g.ellipse(C + Math.cos(a) * (r0 + r1) / 2, C + Math.sin(a) * (r0 + r1) / 2, (r1 - r0) / 2, 4.2, a, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = "rgba(60,30,0,0.45)"; g.lineWidth = 1; g.stroke();
+  }
+  g.strokeStyle = "rgba(60,30,0,0.5)"; g.lineWidth = 1.5;
+  for (const r of [inner, inner + 0.04, inner + 0.13, inner + 0.15, inner + 0.23, inner + 0.25, inner + 0.34, 1]) { g.beginPath(); g.arc(C, C, r * R, 0, Math.PI * 2); g.stroke(); }
+});
+/** pleated linen: vertical folds, lit and shaded, with a hem line */
+const pleatTex = (base: string) => ctex("pleat" + base, 512, 128, (g) => {
+  g.fillStyle = base; g.fillRect(0, 0, 512, 128);
+  for (let x = 0; x < 512; x += 16) { const gr = g.createLinearGradient(x, 0, x + 16, 0); gr.addColorStop(0, "rgba(255,255,255,0.14)"); gr.addColorStop(0.55, "rgba(0,0,0,0.0)"); gr.addColorStop(1, "rgba(60,40,20,0.2)"); g.fillStyle = gr; g.fillRect(x, 0, 16, 128); }
+  g.fillStyle = "rgba(60,40,20,0.25)"; g.fillRect(0, 120, 512, 3);
+});
 
 export class Avatar {
   readonly root = new THREE.Group(); // place and yaw this
@@ -84,6 +109,39 @@ export class Avatar {
       for (let i = 0; i <= 20; i++) { const a = Math.PI * (0.32 + 1.36 * (i / 20)), c = Math.cos(a), s = Math.sin(a); ring.push(new THREE.Vector3(Math.sign(s) * Math.abs(s) ** 0.4 * 0.86, 0.03 * Math.sin(a * 6), Math.sign(c) * Math.abs(c) ** 0.4 * 0.42)); }
       const roll = shadow(new THREE.Mesh(taperTube(ring, [0.12, 0.3, 0.33, 0.33, 0.3, 0.12], 16, false, 80), fm)); roll.scale.set(1, 0.8, 1); roll.position.y = 4.02; this.lean.add(roll);
       const top = shadow(new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.1, 32), fm)); top.scale.set(0.95, 1, 0.5); top.position.y = 4.08; this.lean.add(top); // fur over the shoulder tops
+    }
+    if (outfit.torso.kind === "collar") { // the broad collar: a raised front plate hanging from the neck and a ring over the shoulders
+      const tex = collarTex(outfit.torso.collar, outfit.torso.gem);
+      const cm = mat({ map: tex, roughness: 0.38, metalness: 0.45 });
+      const sh = new THREE.Shape(); sh.absarc(0, 0, OUTER, Math.PI, Math.PI * 2, false); sh.absarc(0, 0, INNER, Math.PI * 2, Math.PI, true);
+      const plate = new THREE.ExtrudeGeometry(sh, { depth: 0.05, bevelEnabled: true, bevelSize: 0.015, bevelThickness: 0.015, bevelSegments: 2, curveSegments: 48 });
+      const pp = plate.getAttribute("position"), puv = plate.getAttribute("uv");
+      for (let i = 0; i < puv.count; i++) puv.setXY(i, 0.5 + pp.getX(i) / (2 * OUTER), 0.5 + pp.getY(i) / (2 * OUTER));
+      const front = shadow(new THREE.Mesh(plate, cm)); front.position.set(0, 4.0, 0.5); this.lean.add(front);
+      const top = shadow(new THREE.Mesh(new THREE.RingGeometry(INNER, OUTER, 48, 1, Math.PI, Math.PI), cm));
+      top.rotation.x = -Math.PI / 2; top.scale.set(1, 0.53, 1); top.position.set(0, 4.012, 0); this.lean.add(top);
+      const back = shadow(new THREE.Mesh(new THREE.RingGeometry(INNER, OUTER, 48, 1, 0, Math.PI), cm));
+      back.rotation.x = -Math.PI / 2; back.scale.set(1, 0.53, 1); back.position.set(0, 4.012, 0); this.lean.add(back);
+    }
+    if (outfit.legs.kilt) { // a pleated linen kilt flaring from the hips, a front panel and a belt
+      const pt = pleatTex(outfit.legs.kilt); pt.wrapS = THREE.RepeatWrapping; pt.repeat.set(2, 1);
+      const km = mat({ map: pt, roughness: 0.9, side: THREE.DoubleSide });
+      const kilt = shadow(new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.24, 1.15, 48, 1, true), km));
+      kilt.scale.set(0.9, 1, 0.6); kilt.position.y = 1.55; this.lean.add(kilt);
+      const panel = new THREE.Shape(); panel.moveTo(-0.3, 0); panel.lineTo(0.3, 0); panel.lineTo(0.48, -1.12); panel.quadraticCurveTo(0, -1.2, -0.48, -1.12); panel.closePath();
+      const pg = new THREE.ExtrudeGeometry(panel, { depth: 0.03, bevelEnabled: false });
+      const lt = linenTex(outfit.legs.kilt); const pm = mat({ map: lt, roughness: 0.9 });
+      const pn = shadow(new THREE.Mesh(pg, pm)); pn.position.set(0, 2.1, 0.66); pn.rotation.x = -0.07; this.lean.add(pn);
+      const beltC = outfit.legs.belt ?? "#8a6a48";
+      const belt = shadow(new THREE.Mesh(new THREE.CylinderGeometry(1.09, 1.09, 0.22, 48, 1, true), mat({ color: beltC, roughness: 0.45, metalness: beltC === "#d9a93a" ? 0.6 : 0, side: THREE.DoubleSide })));
+      belt.scale.set(0.93, 1, 0.6); belt.position.y = 2.06; this.lean.add(belt);
+      const knot = shadow(new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.3, 0.06), mat({ color: beltC, roughness: 0.45 }))); knot.position.set(0, 2.04, 0.68); this.lean.add(knot);
+    }
+    if (outfit.armbands) { // metal bands on the upper arms and the wrists
+      const am = gold(); if (outfit.armbands !== "#d9a93a") am.color.set(outfit.armbands);
+      for (const s of ["L", "R"] as const) for (const [y, h] of [[-0.6, 0.2], [-1.72, 0.16]] as const) {
+        const b = shadow(new THREE.Mesh(new THREE.BoxGeometry(1.06, h, 1.06), am)); b.position.set((s === "L" ? 1 : -1) * 0.5, y, 0); this.shoulder[s].add(b);
+      }
     }
     this.lean.add(this.head);
     this.setExpression(expression);

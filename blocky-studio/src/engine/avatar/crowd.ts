@@ -7,7 +7,10 @@ import { hash01, rng } from "../core/rng";
 import { headGeometry } from "./build";
 import { headTexture } from "./outfits";
 
-export const PALETTES: Record<string, { shirts: string[]; legs: string[]; flag: string | null; skins?: string[]; hairs?: string[]; horns?: boolean; beards?: string[] }> = {
+export const PALETTES: Record<string, { shirts: string[]; legs: string[]; flag: string | null; skins?: string[]; hairs?: string[]; horns?: boolean; beards?: string[]; bareChest?: boolean; kilts?: string[]; cloths?: boolean }> = {
+  // Egyptian builders: bare chests (torso and arms take the skin), linen kilts, white and sand headcloths
+  egypt: { shirts: [], legs: ["#a8693f"], flag: null, bareChest: true, kilts: ["#f1ebdc", "#ece2c8", "#e2d4b4", "#f6f1e4"],
+           skins: ["#b9794f", "#a8693f", "#9a5c38", "#8a4f2e", "#c4885c", "#7a4a2c"], hairs: ["#f1ebdc", "#e8dcc0", "#d8c39a", "#17120f", "#f6f1e4"], cloths: true },
   // Vikings: fur tunics in rust, olive, blue, grey and brown; iron helmets (the hair cap) with horns; beards
   viking: { shirts: ["#8a3b2a", "#5d6a3a", "#3f5f86", "#6a5a4a", "#7a4a8a", "#5a4632", "#8a6a48", "#4a5560"], legs: ["#5a5040", "#4a4038", "#6b5a44", "#3e3a36"], flag: null,
             skins: ["#e9b48e", "#e3b08c", "#f0c8a8", "#d7a07c", "#c98f66"], hairs: ["#6a6e74", "#7d8086", "#5d6066", "#8a8d91"], horns: true,
@@ -33,7 +36,7 @@ export const MOODS: Record<string, string[]> = {
 };
 
 export type CrowdSpec = {
-  palette: "fire" | "water" | "tribe" | "roman" | "viking";
+  palette: "fire" | "water" | "tribe" | "roman" | "viking" | "egypt";
   count: number;
   /** ground rectangle [x0, z0, x1, z1] */
   area: [number, number, number, number];
@@ -73,6 +76,8 @@ export const buildCrowd = (spec: CrowdSpec) => {
   const hornL = horned ? mk(new THREE.ConeGeometry(0.13, 0.75, 6).rotateZ(-0.55).translate(0.78, 0.35, 0)) : null;
   const hornR = horned ? mk(new THREE.ConeGeometry(0.13, 0.75, 6).rotateZ(0.55).translate(-0.78, 0.35, 0)) : null;
   const beard = pal.beards ? mk(new THREE.BoxGeometry(1.05, 0.95, 0.3).translate(0, -0.42, 0)) : null;
+  const kilt = pal.kilts ? mk(new THREE.CylinderGeometry(1.08, 1.22, 1.1, 20, 1, true).scale(1, 1, 0.6)) : null;
+  const bag = pal.cloths ? mk(new THREE.SphereGeometry(0.4, 12, 8).scale(1.2, 0.85, 1).translate(0, -0.05, -0.6)) : null;
   const [x0, z0, x1, z1] = spec.area, W = Math.max(0.01, x1 - x0), D = Math.max(0.01, z1 - z0);
   const faces = MOODS[spec.mood ?? ((spec.cheer ?? 0) > 0.4 ? "cheer" : "calm")] ?? MOODS.calm;
   const baseYaw = ((spec.facing ?? 0) * Math.PI) / 180, walkYaw = ((spec.walkDir ?? spec.facing ?? 0) * Math.PI) / 180;
@@ -87,12 +92,14 @@ export const buildCrowd = (spec: CrowdSpec) => {
   });
   const c = new THREE.Color();
   who.forEach((w, i) => {
-    const shirt = pal.shirts[Math.floor(r() * pal.shirts.length)], legc = pal.legs[Math.floor(r() * pal.legs.length)];
+    const shirt = pal.bareChest ? skins[w.skin] : pal.shirts[Math.floor(r() * pal.shirts.length)], legc = pal.bareChest ? skins[w.skin] : pal.legs[Math.floor(r() * pal.legs.length)];
     torso.setColorAt(i, c.set(shirt)); armL.setColorAt(i, c.set(shirt)); armR.setColorAt(i, c.set(shirt));
     legL.setColorAt(i, c.set(legc)); legR.setColorAt(i, c.set(legc));
-    hair.setColorAt(i, c.set(hairs[Math.floor(r() * hairs.length)]));
+    const hc = hairs[Math.floor(r() * hairs.length)];
+    hair.setColorAt(i, c.set(hc)); if (bag) bag.setColorAt(i, c.set(hc));
     if (hornL && hornR) { hornL.setColorAt(i, c.set("#e8dcc0")); hornR.setColorAt(i, c.set("#e8dcc0")); }
     if (beard && pal.beards) beard.setColorAt(i, c.set(pal.beards[Math.floor(r() * pal.beards.length)]));
+    if (kilt && pal.kilts) kilt.setColorAt(i, c.set(pal.kilts[Math.floor(r() * pal.kilts.length)]));
   });
   // heads: one instanced mesh per (skin, face), so every member has a drawn face and the group can blink
   const groups = new Map<string, { im: THREE.InstancedMesh; mat: THREE.MeshStandardMaterial; skin: string; face: string; k: number }>();
@@ -151,11 +158,13 @@ export const buildCrowd = (spec: CrowdSpec) => {
       put(torso, w.i, 0, 3, 0); put(hair, w.i, 0, 4.72, 0);
       if (hornL && hornR) { put(hornL, w.i, 0, 4.72, 0); put(hornR, w.i, 0, 4.72, 0); }
       if (beard) put(beard, w.i, 0, 4.0, 0.6);
+      if (kilt) put(kilt, w.i, 0, 1.55, 0);
+      if (bag) put(bag, w.i, 0, 4.72, 0);
       put(armL, w.i, 1, 4, 0, -up); put(armR, w.i, -1, 4, 0, -upR);
       const grp = groups.get(w.skin + ":" + w.face)!;
       put(grp.im, w.slot, 0, 3.96, 0);
     }
-    for (const im of [legL, legR, torso, armL, armR, hair, hornL, hornR, beard]) if (im) im.instanceMatrix.needsUpdate = true;
+    for (const im of [legL, legR, torso, armL, armR, hair, hornL, hornR, beard, kilt, bag]) if (im) im.instanceMatrix.needsUpdate = true;
     const k = Math.ceil(f);
     for (const grp of groups.values()) {
       grp.im.instanceMatrix.needsUpdate = true;

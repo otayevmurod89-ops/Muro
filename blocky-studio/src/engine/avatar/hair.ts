@@ -1,7 +1,8 @@
 // Hair and hats: separate faceted low-poly meshes sitting on the head (head: radius 0.6, height 1.2, origin at the chin).
 import * as THREE from "three";
+import { taperTube } from "./beard";
 
-export type HairStyle = "sidePart" | "bob" | "long" | "ponytail" | "tufts" | "bun" | "curly" | "spikyTop" | "bald" | "beanie" | "rainHat" | "helmet" | "laurel" | "viking" | "vikingChief" | "paperHat" | "braids";
+export type HairStyle = "sidePart" | "bob" | "long" | "ponytail" | "tufts" | "bun" | "curly" | "spikyTop" | "bald" | "beanie" | "rainHat" | "helmet" | "laurel" | "viking" | "vikingChief" | "paperHat" | "braids" | "hardHat" | "nemes" | "egyptWig" | "headCloth";
 
 // cached canvas textures for metal, horn, paper and hair strands
 const tcache = new Map<string, THREE.Texture>();
@@ -35,7 +36,49 @@ const strandTex = (base: string) => ctex("strand" + base, 128, 128, (g) => {
   g.fillStyle = base; g.fillRect(0, 0, 128, 128); const r = rnd(3);
   for (let i = 0; i < 160; i++) { g.strokeStyle = r() < 0.5 ? "rgba(0,0,0,0.13)" : "rgba(255,255,255,0.1)"; g.lineWidth = 1 + r(); const x = r() * 128; g.beginPath(); g.moveTo(x, 0); g.lineTo(x + r() * 6 - 3, 128); g.stroke(); }
 });
-export { strandTex, ctex, rnd };
+/** moulded plastic: a smooth base with faint scuffs and a darker band of grime near the rim */
+const plasticTex = (base: string) => ctex("plastic" + base, 256, 256, (g) => {
+  g.fillStyle = base; g.fillRect(0, 0, 256, 256); const r = rnd(29);
+  for (let i = 0; i < 500; i++) { g.fillStyle = r() < 0.5 ? "rgba(0,0,0,0.05)" : "rgba(255,255,255,0.06)"; g.fillRect(r() * 256, r() * 256, 1 + r() * 2, 1); }
+  for (let i = 0; i < 18; i++) { g.strokeStyle = "rgba(70,50,20,0.16)"; g.lineWidth = 1; const x = r() * 256, y = r() * 256; g.beginPath(); g.moveTo(x, y); g.lineTo(x + r() * 26 - 13, y + r() * 6 - 3); g.stroke(); }
+  const gr = g.createLinearGradient(0, 180, 0, 256); gr.addColorStop(0, "rgba(60,40,10,0)"); gr.addColorStop(1, "rgba(60,40,10,0.22)"); g.fillStyle = gr; g.fillRect(0, 180, 256, 76);
+});
+/** linen: warm off-white weave with slubs */
+const linenTex = (base: string) => ctex("linen" + base, 256, 256, (g) => {
+  g.fillStyle = base; g.fillRect(0, 0, 256, 256); const r = rnd(31);
+  g.fillStyle = "rgba(0,0,0,0.05)"; for (let y = 0; y < 256; y += 3) g.fillRect(0, y, 256, 1);
+  g.fillStyle = "rgba(0,0,0,0.035)"; for (let x = 0; x < 256; x += 3) g.fillRect(x, 0, 1, 256);
+  for (let i = 0; i < 140; i++) { g.fillStyle = r() < 0.5 ? "rgba(90,70,40,0.1)" : "rgba(255,255,255,0.12)"; g.fillRect(r() * 256, r() * 256, 4 + r() * 10, 1); }
+});
+/** the pharaoh's striped cloth: bands of gold and the stripe colour, with fine pleats and thin dark seams */
+const nemesTex = (stripe: string) => ctex("nemes" + stripe, 256, 256, (g) => {
+  for (let i = 0; i < 16; i++) { g.fillStyle = i % 2 ? stripe : "#d9ad44"; g.fillRect(0, i * 16, 256, 16); }
+  g.fillStyle = "rgba(0,0,0,0.28)"; for (let i = 0; i < 16; i++) g.fillRect(0, i * 16, 256, 1.5);
+  g.fillStyle = "rgba(255,255,255,0.08)"; for (let x = 0; x < 256; x += 4) g.fillRect(x, 0, 1, 256);
+  const r = rnd(37); for (let i = 0; i < 500; i++) { g.fillStyle = r() < 0.5 ? "rgba(0,0,0,0.06)" : "rgba(255,255,255,0.07)"; g.fillRect(r() * 256, r() * 256, 1 + r() * 2, 1); }
+});
+/** a flat strip with thickness swept along points: `side` is the width direction (used for cloth lappets and wings) */
+const ribbon = (pts: THREE.Vector3[], widths: number[], thick: number, side: THREE.Vector3, N = 24) => {
+  const curve = new THREE.CatmullRomCurve3(pts), pos: number[] = [], uv: number[] = [], idx: number[] = [];
+  const s = side.clone().normalize();
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, p = curve.getPointAt(t), tan = curve.getTangentAt(t), n = tan.clone().cross(s).normalize().multiplyScalar(thick / 2);
+    const f = t * (widths.length - 1), k = Math.min(widths.length - 2, Math.floor(f)), w = (widths[k] + (widths[k + 1] - widths[k]) * (f - k)) / 2;
+    for (const [a, b, u] of [[-1, 1, 0], [1, 1, 1], [1, -1, 1], [-1, -1, 0]] as const) {
+      pos.push(p.x + s.x * w * a + n.x * b, p.y + s.y * w * a + n.y * b, p.z + s.z * w * a + n.z * b); uv.push(u, 1 - t);
+    }
+  }
+  for (let i = 0; i < N; i++) for (let q = 0; q < 4; q++) {
+    const a = i * 4 + q, b = i * 4 + ((q + 1) % 4), c = a + 4, d = b + 4;
+    idx.push(a, c, b, b, c, d);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx); g.computeVertexNormals();
+  return g;
+};
+const gold = () => new THREE.MeshStandardMaterial({ color: "#e3b24a", roughness: 0.32, metalness: 0.35, emissive: "#3a2400", emissiveIntensity: 0.25 });
+export { strandTex, ctex, rnd, linenTex, ribbon, gold };
 
 const cap = (r: number, h: number, seg = 9) => {
   // faceted dome covering the top of the head
@@ -197,6 +240,69 @@ export const buildHair = (style: HairStyle, color: string) => {
         add(grp, new THREE.CylinderGeometry(0.1, 0.1, 0.1, 8), tie, [sx * 0.65, -1.05, 0.64]);
         add(grp, spike, smooth, [sx * 0.65, -1.25, 0.64], [Math.PI, 0, 0], [0.8, 0.6, 0.8]);
       }
+      break;
+    }
+    case "hardHat": { // short hair (color) under a yellow site safety helmet: moulded dome, three ridges, peak and rim
+      const smooth = new THREE.MeshStandardMaterial({ map: strandTex(color), roughness: 0.75 });
+      add(grp, new THREE.SphereGeometry(0.68, 20, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), smooth, [0, 0.8, -0.04], [-0.2, 0, 0], [1, 0.8, 1.03]);
+      const pt = plasticTex("#f4bf1d"); pt.wrapS = pt.wrapT = THREE.RepeatWrapping;
+      const shell = new THREE.MeshStandardMaterial({ map: pt, roughness: 0.34 });
+      const dark = new THREE.MeshStandardMaterial({ color: "#c9940f", roughness: 0.45 });
+      add(grp, new THREE.SphereGeometry(0.75, 40, 20, 0, Math.PI * 2, 0, Math.PI * 0.5), shell, [0, 0.86, -0.02], [0, 0, 0], [1, 0.9, 1.08]);
+      // the brim: a lathe ring that curls down at the edge, longer at the front (the peak)
+      const prof = [[0.72, 0.04], [0.84, 0.02], [0.9, -0.01], [0.93, -0.05], [0.92, -0.08]].map(([r, y]) => new THREE.Vector2(r, y));
+      const brim = new THREE.LatheGeometry(prof, 48); const bp = brim.getAttribute("position");
+      for (let i = 0; i < bp.count; i++) { const z = bp.getZ(i); if (z > 0) bp.setZ(i, z * (1 + 0.32 * (z / 0.93) ** 2)); }
+      brim.computeVertexNormals();
+      add(grp, brim, shell, [0, 0.86, -0.02], [0, 0, 0], [1, 1, 1.05]);
+      for (const x of [-0.26, 0, 0.26]) { // ridges running front to back over the crown
+        const pts: THREE.Vector3[] = []; for (let i = 0; i <= 8; i++) { const a = -1.25 + 2.5 * (i / 8); const rr = 0.755; pts.push(new THREE.Vector3(x, 0.86 + Math.cos(a) * rr * 0.9 * Math.sqrt(Math.max(0, 1 - (x / rr) ** 2)), -0.02 + Math.sin(a) * rr * 1.08 * Math.sqrt(Math.max(0, 1 - (x / rr) ** 2)))); }
+        add(grp, taperTube(pts, x === 0 ? [0.025, 0.055, 0.055, 0.025] : [0.02, 0.04, 0.04, 0.02], 10), shell, [0, 0, 0]);
+      }
+      add(grp, new THREE.CylinderGeometry(0.735, 0.74, 0.05, 40, 1, true), dark, [0, 0.885, -0.02], [0, 0, 0], [1, 1, 1.08]); // headband line
+      break;
+    }
+    case "nemes": { // the pharaoh's striped headcloth (color = the stripe colour, with gold): cover, gold brow band, lappets, wings, tail, cobra
+      const nt = nemesTex(color); nt.wrapS = nt.wrapT = THREE.RepeatWrapping;
+      const cloth = new THREE.MeshStandardMaterial({ map: nt, roughness: 0.55, side: THREE.DoubleSide });
+      const au = gold();
+      const cover = new THREE.SphereGeometry(0.72, 40, 20, 0, Math.PI * 2, 0, Math.PI * 0.56);
+      add(grp, cover, cloth, [0, 0.84, -0.03], [0, 0, 0], [1.05, 0.82, 1.08]);
+      add(grp, new THREE.CylinderGeometry(0.755, 0.76, 0.13, 48, 1, true), au, [0, 0.86, -0.03], [0, 0, 0], [1.05, 1, 1.08]); // gold brow band
+      for (const sx of [-1, 1]) {
+        // the wing: cloth flaring out behind the ear, down to the shoulder
+        const wing = ribbon([new THREE.Vector3(sx * 0.74, 0.86, -0.12), new THREE.Vector3(sx * 0.86, 0.42, -0.16), new THREE.Vector3(sx * 0.98, -0.02, -0.2)], [0.62, 0.82, 1.0], 0.06, new THREE.Vector3(0, 0, 1));
+        add(grp, wing, cloth, [0, 0, 0]);
+        // the lappet: a striped band falling in front of the shoulder onto the chest, rounded at the end
+        const lap = ribbon([new THREE.Vector3(sx * 0.82, 0.42, 0.22), new THREE.Vector3(sx * 0.84, 0.0, 0.42), new THREE.Vector3(sx * 0.78, -0.5, 0.58), new THREE.Vector3(sx * 0.74, -0.86, 0.6)], [0.36, 0.42, 0.42, 0.38], 0.07, new THREE.Vector3(1, 0, 0));
+        add(grp, lap, cloth, [0, 0, 0]);
+        add(grp, new THREE.CylinderGeometry(0.2, 0.2, 0.075, 24, 1, false, 0, Math.PI), au, [sx * 0.74, -0.86, 0.6], [Math.PI / 2, 0, Math.PI], [1, 1, 0.45]); // gold end cap
+      }
+      // the tail: cloth gathered behind into a bound queue
+      add(grp, taperTube([new THREE.Vector3(0, 0.62, -0.62), new THREE.Vector3(0, 0.25, -0.74), new THREE.Vector3(0, -0.3, -0.76), new THREE.Vector3(0, -0.85, -0.72)], [0.3, 0.2, 0.15, 0.12], 14), cloth, [0, 0, 0]);
+      for (const y of [-0.25, -0.5, -0.75]) add(grp, new THREE.TorusGeometry(0.15, 0.03, 8, 20), au, [0, y, -0.75], [Math.PI / 2, 0, 0]);
+      // the cobra rising from the brow band: an S-curved body and a spread hood
+      add(grp, taperTube([new THREE.Vector3(0, 0.86, 0.8), new THREE.Vector3(0, 0.96, 0.86), new THREE.Vector3(0, 1.08, 0.84), new THREE.Vector3(0, 1.2, 0.86)], [0.05, 0.06, 0.06, 0.05], 10), au, [0, 0, 0]);
+      add(grp, new THREE.SphereGeometry(0.1, 14, 10), au, [0, 1.16, 0.85], [0, 0, 0], [1.25, 1.35, 0.45]);
+      add(grp, new THREE.SphereGeometry(0.06, 12, 8), au, [0, 1.27, 0.9], [0, 0, 0], [1, 0.8, 1.3]);
+      break;
+    }
+    case "egyptWig": { // a black blunt-cut wig: crown, a bob down to the jaw with a gap for the face, and a straight fringe
+      const st = strandTex(color); st.wrapS = st.wrapT = THREE.RepeatWrapping; st.repeat.set(4, 1);
+      const wig = new THREE.MeshStandardMaterial({ map: st, roughness: 0.62, side: THREE.DoubleSide });
+      add(grp, new THREE.SphereGeometry(0.72, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), wig, [0, 0.86, -0.02], [0, 0, 0], [1.04, 0.74, 1.06]);
+      add(grp, new THREE.CylinderGeometry(0.75, 0.84, 0.86, 40, 1, true, 0.72, Math.PI * 2 - 1.44), wig, [0, 0.5, -0.02], [0, 0, 0], [1.04, 1, 1.06]);
+      add(grp, new THREE.CylinderGeometry(0.76, 0.76, 0.22, 24, 1, true, -0.76, 1.52), wig, [0, 1.0, -0.02], [0, 0, 0], [1.04, 1, 1.06]);
+      add(grp, new THREE.CylinderGeometry(0.755, 0.755, 0.05, 48, 1, true), gold(), [0, 1.13, -0.02], [0, 0, 0], [1.05, 1, 1.07]); // thin gold band
+      break;
+    }
+    case "headCloth": { // a worker's linen headcloth (color): a smooth cover tied at the brow, gathered into a bag at the back
+      const lt = linenTex(color); lt.wrapS = lt.wrapT = THREE.RepeatWrapping;
+      const cl = new THREE.MeshStandardMaterial({ map: lt, roughness: 0.9, side: THREE.DoubleSide });
+      add(grp, new THREE.SphereGeometry(0.71, 32, 14, 0, Math.PI * 2, 0, Math.PI * 0.55), cl, [0, 0.84, -0.04], [-0.06, 0, 0], [1.04, 0.84, 1.08]);
+      add(grp, new THREE.SphereGeometry(0.42, 20, 14), cl, [0, 0.72, -0.62], [0.3, 0, 0], [1.25, 0.85, 1]);
+      add(grp, new THREE.CylinderGeometry(0.745, 0.75, 0.09, 40, 1, true), new THREE.MeshStandardMaterial({ map: lt, color: "#c8bca4", roughness: 0.9 }), [0, 0.88, -0.04], [0, 0, 0], [1.04, 1, 1.08]);
+      for (const sx of [-1, 1]) add(grp, ribbon([new THREE.Vector3(sx * 0.73, 0.86, -0.16), new THREE.Vector3(sx * 0.76, 0.5, -0.22), new THREE.Vector3(sx * 0.74, 0.25, -0.3)], [0.44, 0.5, 0.46], 0.04, new THREE.Vector3(0, 0, 1)), cl, [0, 0, 0]);
       break;
     }
     case "beanie": // H11

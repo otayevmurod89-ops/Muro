@@ -9,14 +9,18 @@ export type TorsoPrint =
   | { kind: "plaid"; color: string; color2: string }
   | { kind: "coat"; color: string; trim: string } // buttoned, belted coat with a collar and pockets: trim = buttons, belt, seams
   | { kind: "fur"; color: string; fur: string; trim: string } // Viking tunic: fur collar, leather strap and belt, embroidered hem
-  | { kind: "apron"; color: string; apron: string; trim: string }; // shirt under a bib apron with piping and an ice-cream badge
+  | { kind: "apron"; color: string; apron: string; trim: string } // shirt under a bib apron with piping and an ice-cream badge
+  | { kind: "hivis"; color: string; vest: string; stripe: string } // T-shirt under a high-visibility vest with reflective bands
+  | { kind: "collar"; color: string; collar: string; gem: string } // bare chest (the 3D broad collar is built in build.ts)
+  | { kind: "bare"; color: string; strap?: string }; // bare chest (color = skin), optionally a rope slung across it
 
 export type Outfit = {
   torso: TorsoPrint;
   sleeves?: { color: string; length?: number; cuff?: string }; // length 0..1 of the arm covered (default 1); cuff = varsity-style striped cuff colour
-  legs: { color: string; length?: number; shoes?: string; wraps?: string }; // length < 1 = shorts (rest is skin); wraps = cross-tied leg bindings
+  legs: { color: string; length?: number; shoes?: string; wraps?: string; kilt?: string; belt?: string }; // length < 1 = shorts (rest is skin); wraps = cross-tied leg bindings; kilt = linen kilt (sandals)
   mantle?: string;
   cape?: string;
+  armbands?: string;
 };
 
 const cache = new Map<string, THREE.Texture>();
@@ -78,7 +82,22 @@ const body = (g: CanvasRenderingContext2D, S: number, p: TorsoPrint) => {
     for (let i = 0; i < 4; i++) { g.fillRect(((i * 2 + 1) / 8) * S, 0, S / 8, S); g.fillRect(0, ((i * 2 + 1) / 8) * S, S, S / 8); }
     g.globalAlpha = 1;
   }
+  if (p.kind === "collar" || p.kind === "bare") { // bare skin: soft chest and belly shading instead of cloth grain
+    g.fillStyle = "rgba(70,30,15,0.12)";
+    for (const sx of [-1, 1]) { g.beginPath(); g.ellipse((0.5 + sx * 0.2) * S, 0.42 * S, 0.17 * S, 0.06 * S, 0, 0, Math.PI); g.fill(); }
+    g.fillStyle = "rgba(70,30,15,0.08)"; g.fillRect(0.495 * S, 0.45 * S, 0.01 * S, 0.35 * S);
+    g.beginPath(); g.arc(0.5 * S, 0.84 * S, 0.012 * S, 0, Math.PI * 2); g.fill();
+    const sh = g.createLinearGradient(0, 0, S, 0); sh.addColorStop(0, "rgba(70,30,15,0.14)"); sh.addColorStop(0.2, "rgba(70,30,15,0)"); sh.addColorStop(0.8, "rgba(70,30,15,0)"); sh.addColorStop(1, "rgba(70,30,15,0.14)");
+    g.fillStyle = sh; g.fillRect(0, 0, S, S);
+    return;
+  }
   grain(g, S, S);
+};
+/** two reflective bands with a faint glint and stitched edges */
+const reflect = (g: CanvasRenderingContext2D, S: number, stripe: string, v: number, u0 = 0, u1 = 1) => {
+  g.fillStyle = stripe; g.fillRect(u0 * S, v * S, (u1 - u0) * S, 0.075 * S);
+  g.fillStyle = "rgba(255,255,255,0.35)"; for (let x = u0 * S; x < u1 * S; x += 0.05 * S) g.fillRect(x, (v + 0.012) * S, 0.02 * S, 0.012 * S);
+  g.fillStyle = "rgba(0,0,0,0.25)"; g.fillRect(u0 * S, v * S, (u1 - u0) * S, 0.006 * S); g.fillRect(u0 * S, (v + 0.069) * S, (u1 - u0) * S, 0.006 * S);
 };
 
 /** torso front (2x2 studs). Varsity layout measured on the reference hero (report B 1.6). */
@@ -119,6 +138,30 @@ export const torsoFront = (p: TorsoPrint) =>
       g.fillStyle = "#9a9ea4"; g.fillRect(0.495 * S2, 0.6 * S2, 0.012 * S2, 0.09 * S2);
       furEdge(g, S2, p.fur, 0, 0.2, 0.06); // fur collar across the top
     }
+    if (p.kind === "bare" && p.strap) { // a coil of rope slung from the left shoulder to the right hip
+      g.save(); g.translate(0.18 * S, 0); g.rotate(0.78);
+      g.fillStyle = p.strap; g.fillRect(0, -0.035 * S, 1.3 * S, 0.07 * S);
+      g.strokeStyle = "rgba(0,0,0,0.3)"; g.lineWidth = 0.008 * S; for (let x = 0; x < 1.3 * S; x += 0.035 * S) { g.beginPath(); g.moveTo(x, -0.035 * S); g.lineTo(x + 0.03 * S, 0.035 * S); g.stroke(); }
+      g.fillStyle = "rgba(255,255,255,0.15)"; g.fillRect(0, -0.03 * S, 1.3 * S, 0.012 * S);
+      g.restore();
+    }
+    if (p.kind === "hivis") {
+      g.fillStyle = p.vest; g.fillRect(0, 0, S, S); // the vest covers the shirt, except a V at the neck
+      g.save(); g.beginPath(); g.rect(0, 0, S, S); g.clip(); grain(g, S, S, 11); g.restore();
+      g.fillStyle = "rgba(0,0,0,0.07)"; for (let y = 0; y < S; y += 6) for (let x = (y / 6) % 2 ? 3 : 0; x < S; x += 6) g.fillRect(x, y, 2, 2); // mesh weave
+      g.fillStyle = p.color; g.beginPath(); g.moveTo(0.33 * S, 0); g.lineTo(0.5 * S, 0.26 * S); g.lineTo(0.67 * S, 0); g.fill();
+      g.strokeStyle = "rgba(0,0,0,0.3)"; g.lineWidth = 0.012 * S; g.beginPath(); g.moveTo(0.33 * S, 0); g.lineTo(0.5 * S, 0.26 * S); g.lineTo(0.67 * S, 0); g.stroke();
+      for (const u of [0.2, 0.73]) { g.fillStyle = p.stripe; g.fillRect(u * S, 0, 0.075 * S, 0.52 * S); g.fillStyle = "rgba(255,255,255,0.35)"; for (let y = 0; y < 0.52 * S; y += 0.05 * S) g.fillRect((u + 0.012) * S, y, 0.012 * S, 0.02 * S); g.fillStyle = "rgba(0,0,0,0.25)"; g.fillRect(u * S, 0, 0.006 * S, 0.52 * S); g.fillRect((u + 0.069) * S, 0, 0.006 * S, 0.52 * S); } // braces over the shoulders
+      reflect(g, S, p.stripe, 0.52); reflect(g, S, p.stripe, 0.74);
+      g.fillStyle = "#3a3a3e"; g.fillRect(0.497 * S, 0.26 * S, 0.006 * S, 0.74 * S); // zip
+      g.fillStyle = "#8a8a90"; for (let y = 0.27; y < 1; y += 0.02) g.fillRect(0.49 * S, y * S, 0.02 * S, 0.006 * S);
+      g.fillStyle = "#c9c9cc"; g.fillRect(0.485 * S, 0.29 * S, 0.03 * S, 0.05 * S);
+      g.fillStyle = "#f4f4f2"; g.fillRect(0.58 * S, 0.3 * S, 0.13 * S, 0.17 * S); // ID badge
+      g.fillStyle = "#2a5aa8"; g.fillRect(0.58 * S, 0.3 * S, 0.13 * S, 0.035 * S);
+      g.fillStyle = "#c9a88a"; g.fillRect(0.6 * S, 0.35 * S, 0.04 * S, 0.05 * S);
+      g.fillStyle = "#6a6a70"; g.fillRect(0.655 * S, 0.36 * S, 0.045 * S, 0.01 * S); g.fillRect(0.655 * S, 0.38 * S, 0.035 * S, 0.01 * S);
+      g.strokeStyle = "rgba(0,0,0,0.25)"; g.lineWidth = 0.006 * S; g.strokeRect(0.08 * S, 0.83 * S, 0.3 * S, 0.14 * S); g.strokeRect(0.62 * S, 0.83 * S, 0.3 * S, 0.14 * S); // pockets
+    }
     if (p.kind === "apron") {
       g.fillStyle = "rgba(0,0,0,0.18)"; g.beginPath(); g.moveTo(0.34 * S, 0); g.lineTo(0.5 * S, 0.16 * S); g.lineTo(0.66 * S, 0); g.fill(); // collar shadow
       g.fillStyle = p.apron;
@@ -144,6 +187,7 @@ export const torsoSide = (p: TorsoPrint) =>
     if (p.kind === "coat") { g.fillStyle = "rgba(0,0,0,0.28)"; g.fillRect(0, 0.6 * 256, 256, 0.085 * 256); }
     if (p.kind === "fur") { hemBand(g, 256, p.trim, 0.86); g.fillStyle = "#4a2e1a"; g.fillRect(0, 0.6 * 256, 256, 0.09 * 256); furEdge(g, 256, p.fur, 0, 0.16, 0.06); }
     if (p.kind === "apron") { g.fillStyle = p.trim; g.fillRect(0, 0.585 * 256, 256, 0.02 * 256); }
+    if (p.kind === "hivis") { g.fillStyle = p.vest; g.fillRect(0, 0, 256, 256); grain(g, 256, 256, 11); reflect(g, 256, p.stripe, 0.52); reflect(g, 256, p.stripe, 0.74); }
   });
 
 /** one arm side face (1x2 studs, v = 0 at the shoulder) */
@@ -155,6 +199,12 @@ export const armSide = (o: Outfit, skin: string) => {
     g.fillStyle = s.color; g.fillRect(0, 0, 128, 256 * len);
     g.save(); g.beginPath(); g.rect(0, 0, 128, 256 * len); g.clip(); grain(g, 128, 256, 3); g.restore();
     g.fillStyle = "rgba(0,0,0,0.18)"; if (len < 1) g.fillRect(0, 256 * len - 3, 128, 3); // sleeve hem
+    if (s.color === skin || len < 1) { // bare skin: soft shading toward the edges and under the shoulder, so the arm reads as a limb
+      const e = g.createLinearGradient(0, 0, 128, 0); e.addColorStop(0, "rgba(70,30,15,0.16)"); e.addColorStop(0.25, "rgba(70,30,15,0)"); e.addColorStop(0.75, "rgba(70,30,15,0)"); e.addColorStop(1, "rgba(70,30,15,0.16)");
+      g.fillStyle = e; g.fillRect(0, 256 * (s.color === skin ? 0 : len), 128, 256);
+      if (s.color === skin) { const t = g.createLinearGradient(0, 0, 0, 40); t.addColorStop(0, "rgba(70,30,15,0.22)"); t.addColorStop(1, "rgba(70,30,15,0)"); g.fillStyle = t; g.fillRect(0, 0, 128, 40); }
+      g.fillStyle = "rgba(70,30,15,0.12)"; g.fillRect(0, 256 * 0.5, 128, 3); // elbow crease
+    }
     if (s.cuff) {
       g.fillStyle = s.cuff; g.fillRect(0, 256 * 0.87, 128, 256 * 0.13);
       g.fillStyle = s.color; g.fillRect(0, 256 * 0.905, 128, 4); g.fillRect(0, 256 * 0.95, 128, 4);
@@ -173,6 +223,14 @@ export const legSide = (o: Outfit, skin: string) =>
       g.fillStyle = "rgba(0,0,0,0.12)"; g.fillRect(0, 256 * 0.5, 128, 256 * 0.4);
       g.strokeStyle = o.legs.wraps; g.lineWidth = 9;
       for (let i = 0; i < 4; i++) { const y = 256 * (0.52 + i * 0.095); g.beginPath(); g.moveTo(0, y); g.lineTo(128, y + 22); g.moveTo(128, y); g.lineTo(0, y + 22); g.stroke(); }
+    }
+    if (o.legs.kilt) { // bare legs in sandals: a thin sole, straps over the foot and round the ankle
+      const sc = o.legs.shoes ?? "#8a5a32";
+      g.fillStyle = "rgba(70,30,15,0.12)"; g.fillRect(0, 256 * 0.42, 128, 4); // knee crease
+      g.fillStyle = sc; g.fillRect(0, 256 * 0.965, 128, 256 * 0.035);
+      g.fillRect(0, 256 * 0.86, 128, 7);
+      g.strokeStyle = sc; g.lineWidth = 6; g.beginPath(); g.moveTo(10, 256 * 0.965); g.lineTo(64, 256 * 0.88); g.lineTo(118, 256 * 0.965); g.stroke();
+      return;
     }
     g.fillStyle = o.legs.shoes ?? "#0c0a0e"; g.fillRect(0, 256 * 0.9, 128, 256 * 0.1);
   });

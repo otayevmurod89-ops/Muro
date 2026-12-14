@@ -2,8 +2,8 @@
 import { z } from "zod";
 
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "expected a #rrggbb colour");
-export const HAIR_STYLES = ["sidePart", "bob", "long", "ponytail", "tufts", "bun", "curly", "spikyTop", "bald", "beanie", "rainHat", "helmet", "laurel", "viking", "vikingChief", "paperHat", "braids"] as const;
-export const BEARD_STYLES = ["full", "braided", "long"] as const;
+export const HAIR_STYLES = ["sidePart", "bob", "long", "ponytail", "tufts", "bun", "curly", "spikyTop", "bald", "beanie", "rainHat", "helmet", "laurel", "viking", "vikingChief", "paperHat", "braids", "hardHat", "nemes", "egyptWig", "headCloth"] as const;
+export const BEARD_STYLES = ["full", "braided", "long", "pharaoh"] as const;
 
 const torso = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("plain"), color: hex }).strict(),
@@ -13,6 +13,12 @@ const torso = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("coat"), color: hex, trim: hex }).strict(),
   z.object({ kind: z.literal("fur"), color: hex, fur: hex, trim: hex }).strict(),
   z.object({ kind: z.literal("apron"), color: hex, apron: hex, trim: hex }).strict(),
+  /** a high-visibility work vest over a T-shirt (color): vest = fluorescent colour, stripe = reflective bands */
+  z.object({ kind: z.literal("hivis"), color: hex, vest: hex, stripe: hex }).strict(),
+  /** bare chest (color = skin) under a 3D Egyptian broad collar: collar = the gold, gem = the inlay colour */
+  z.object({ kind: z.literal("collar"), color: hex, collar: hex, gem: hex }).strict(),
+  /** bare chest (color = skin), optionally with a rope slung across it */
+  z.object({ kind: z.literal("bare"), color: hex, strap: hex.optional() }).strict(),
 ]);
 
 export const characterDef = z.object({
@@ -25,11 +31,15 @@ export const characterDef = z.object({
   outfit: z.object({
     torso,
     sleeves: z.object({ color: hex, length: z.number().min(0).max(1).optional(), cuff: hex.optional() }).strict().optional(),
-    legs: z.object({ color: hex, length: z.number().min(0).max(1).optional(), shoes: hex.optional(), wraps: hex.optional() }).strict(),
+    legs: z.object({ color: hex, length: z.number().min(0).max(1).optional(), shoes: hex.optional(), wraps: hex.optional(),
+      /** a pleated linen kilt round the hips (color = the legs' skin; shoes become sandals) and its belt */
+      kilt: hex.optional(), belt: hex.optional() }).strict(),
     /** a fluffy fur mantle over the shoulders */
     mantle: hex.optional(),
     /** a cape hanging behind the back */
     cape: hex.optional(),
+    /** metal bands on the upper arms and wrists */
+    armbands: hex.optional(),
   }).strict(),
 }).strict();
 
