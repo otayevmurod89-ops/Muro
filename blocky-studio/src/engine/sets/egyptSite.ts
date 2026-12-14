@@ -324,7 +324,7 @@ export const buildEgyptSite = (scene: THREE.Scene, p: EgyptSiteParams, seed: num
   if (p.built < 0.999 && !E) for (let i = 0; i < Math.floor(topW / 2.8); i++) if (r() < 0.55) blk.push(new THREE.Matrix4().compose(new THREE.Vector3(-topW / 2 + 1.4 + i * 2.8, topY + STEP / 2, PZ + topW / 2 - 1.2), new THREE.Quaternion(), new THREE.Vector3(1, 1, 1)));
   // loose blocks round the yard: in piles near the ramp foot and the quay, never near the origin
   for (let i = 0; i < (E ? 0 : p.blocks); i++) {
-    const pile = i % 3, cx = pile === 0 ? -24 : pile === 1 ? RX - 16 : -8, cz = pile === 0 ? PZ + PB / 2 + 10 : pile === 1 ? -8 : PZ + PB / 2 + 7;
+    const pile = i % 3, cx = pile === 0 ? -24 : pile === 1 ? RX - 16 : -16, cz = pile === 0 ? PZ + PB / 2 + 10 : pile === 1 ? -8 : PZ + PB / 2 + 7;
     const x = cx + (r() - 0.5) * 10, z = cz + (r() - 0.5) * 8; if (Math.hypot(x, z) < 9) continue;
     const stack = r() < 0.3 ? 1 : 0;
     blk.push(new THREE.Matrix4().compose(new THREE.Vector3(x, STEP / 2 + stack * STEP, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, (r() - 0.5) * 0.6, 0)), new THREE.Vector3(1, 1, 1)));

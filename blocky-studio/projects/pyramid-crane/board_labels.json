@@ -137,7 +137,7 @@
   "line": "Then it lifted him",
   "look": "DESERT_DAY",
   "set": "egyptSite",
-  "camera": "medium, pull-back x2.6, pan/whip"
+  "camera": "medium, pull-back x2.7, pan/whip"
  },
  {
   "n": 15,
@@ -247,7 +247,7 @@
   "line": "I'm scared of heights,",
   "look": "DESERT_DAY",
   "set": "egyptSite",
-  "camera": "very wide, push-in 5 %, shake"
+  "camera": "very wide, shake"
  },
  {
   "n": 26,
@@ -277,7 +277,7 @@
   "line": "My first block",
   "look": "DESERT_DAY",
   "set": "egyptSite",
-  "camera": "wide, push-in 24 %"
+  "camera": "wide, push-in 18 %"
  },
  {
   "n": 29,
@@ -317,7 +317,7 @@
   "line": "landed on a camel.",
   "look": "DESERT_DAY",
   "set": "egyptSite",
-  "camera": "medium, push-in 23 %, shake"
+  "camera": "wide, push-in 22 %, shake"
  },
  {
   "n": 33,
@@ -327,7 +327,7 @@
   "line": "The camel was fine.",
   "look": "DESERT_DAY",
   "set": "egyptSite",
-  "camera": "medium, push-in 3 %"
+  "camera": "wide, push-in 4 %"
  },
  {
   "n": 34,
@@ -367,7 +367,7 @@
   "line": "only the golden top was missing.",
   "look": "DESERT_SUNSET",
   "set": "egyptSite",
-  "camera": "very wide, push-in 16 %, rising"
+  "camera": "very wide, push-in 15 %, rising"
  },
  {
   "n": 38,
@@ -377,7 +377,7 @@
   "line": "Then the engine coughed,",
   "look": "DESERT_SUNSET",
   "set": "egyptSite",
-  "camera": "medium, push-in 18 %"
+  "camera": "wide, push-in 18 %"
  },
  {
   "n": 39,
@@ -417,7 +417,7 @@
   "line": "as it fell,",
   "look": "DESERT_SUNSET",
   "set": "egyptSite",
-  "camera": "very wide, push-in 14 %, shake"
+  "camera": "very wide, push-in 16 %, rising, shake"
  },
  {
   "n": 43,
@@ -427,7 +427,7 @@
   "line": "swinging the hook over the pyramid.",
   "look": "DESERT_SUNSET",
   "set": "egyptSite",
-  "camera": "very wide, push-in 21 %, rising"
+  "camera": "very wide, push-in 22 %, rising"
  },
  {
   "n": 44,
@@ -437,7 +437,7 @@
   "line": "The boss, still hanging from my hook,",
   "look": "DESERT_SUNSET",
   "set": "egyptSite",
-  "camera": "medium, push-in 10 %"
+  "camera": "medium, push-in 11 %"
  },
  {
   "n": 45,
@@ -447,7 +447,7 @@
   "line": "dropped the golden top perfectly into place.",
   "look": "DESERT_SUNSET",
   "set": "egyptSite",
-  "camera": "wide, push-in 17 %"
+  "camera": "medium, push-in 17 %"
  },
  {
   "n": 46,
@@ -467,7 +467,7 @@
   "line": "The Pharaoh thought my crane was bowing to him,",
   "look": "DESERT_SUNSET",
   "set": "egyptSite",
-  "camera": "very wide, push-in 13 %"
+  "camera": "very wide, push-in 11 %"
  },
  {
   "n": 48,
@@ -497,7 +497,7 @@
   "line": "Then they buried the crane",
   "look": "DESERT_SUNSET",
   "set": "egyptSite",
-  "camera": "very wide, push-in 16 %, rising"
+  "camera": "wide, push-in 17 %, rising"
  },
  {
   "n": 51,
