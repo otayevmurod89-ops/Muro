@@ -633,5 +633,60 @@
   "kind": "oneshot",
   "seconds": 3.0,
   "check": "event stands 54 dB above the quiet parts, at 1.76 s"
+ },
+ "metal_crash": {
+  "title": "ANI Big Pipe Hit",
+  "creator": "ani_music",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/ani_music/sounds/244983",
+  "source": "freesound",
+  "query": "metal crash impact",
+  "kind": "oneshot",
+  "seconds": 1.0,
+  "check": "event stands 61 dB above the quiet parts, at 0.00 s"
+ },
+ "metal_creak": {
+  "title": "Spring Loaded Metal Door Creak Open Close 02",
+  "creator": "leonelmail",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/leonelmail/sounds/429130",
+  "source": "freesound",
+  "query": "metal creak groan",
+  "kind": "oneshot",
+  "seconds": 2.5,
+  "check": "event stands 56 dB above the quiet parts, at 0.57 s"
+ },
+ "chain_rattle": {
+  "title": "Chain Rattling - 1",
+  "creator": "Roxis_Boy",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Roxis_Boy/sounds/401622",
+  "source": "freesound",
+  "query": "chain rattle",
+  "kind": "oneshot",
+  "seconds": 1.8,
+  "check": "event stands 100 dB above the quiet parts, at 6.24 s"
+ },
+ "fanfare": {
+  "title": "TaDa!.aif",
+  "creator": "jimhancock",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/jimhancock/sounds/256128",
+  "source": "freesound",
+  "query": "brass fanfare trumpets",
+  "kind": "oneshot",
+  "seconds": 3.0,
+  "check": "event stands 59 dB above the quiet parts, at 0.41 s"
+ },
+ "engine_idle": {
+  "title": "Diesel Truck Idling Front.wav",
+  "creator": "ibirdfilm",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/ibirdfilm/sounds/128160",
+  "source": "freesound",
+  "query": "diesel engine idle",
+  "kind": "loop",
+  "seconds": 22.92,
+  "check": "loudness spread 0.3 dB"
  }
 }

@@ -1352,6 +1352,11 @@
      "at": 0
     },
     {
+     "type": "metal_creak",
+     "word": 14,
+     "gain": -6
+    },
+    {
      "type": "transition",
      "word": 16
     }
@@ -1491,13 +1496,17 @@
    "sound": "hit",
    "sfx": [
     {
+     "type": "metal_crash",
+     "word": 21
+    },
+    {
      "type": "hit_low",
      "word": 21
     },
     {
      "type": "rocks_drop",
-     "word": 21,
-     "gain": -4
+     "word": 22,
+     "gain": -6
     }
    ]
   },
@@ -2120,9 +2129,15 @@
      "word": 40
     },
     {
-     "type": "stone_creak",
+     "type": "metal_creak",
      "word": 41,
      "gain": -4
+    },
+    {
+     "type": "engine_idle",
+     "at": 0,
+     "dur": "shot",
+     "gain": -14
     }
    ]
   },
@@ -2256,6 +2271,11 @@
     {
      "type": "whoosh_quick",
      "word": 44
+    },
+    {
+     "type": "chain_rattle",
+     "word": 45,
+     "gain": -4
     }
    ]
   },
@@ -2372,6 +2392,11 @@
     }
    ],
    "sfx": [
+    {
+     "type": "chain_rattle",
+     "word": 47,
+     "gain": -6
+    },
     {
      "type": "slap",
      "word": 47
@@ -2493,6 +2518,11 @@
     }
    ],
    "sfx": [
+    {
+     "type": "chain_rattle",
+     "word": 52,
+     "gain": -6
+    },
     {
      "type": "whoosh_air",
      "word": 53
@@ -4168,8 +4198,15 @@
    ],
    "sfx": [
     {
-     "type": "stone_creak",
-     "at": 0
+     "type": "engine_idle",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    },
+    {
+     "type": "chain_rattle",
+     "word": 106,
+     "gain": -6
     },
     {
      "type": "whoosh_air",
@@ -5239,6 +5276,12 @@
    ],
    "sfx": [
     {
+     "type": "engine_idle",
+     "at": 0,
+     "dur": "shot",
+     "gain": -8
+    },
+    {
      "type": "hit_low",
      "word": 148,
      "gain": -6
@@ -5246,6 +5289,11 @@
     {
      "type": "pop_c",
      "word": 149
+    },
+    {
+     "type": "hit_low",
+     "word": 149,
+     "gain": -8
     }
    ]
   },
@@ -5476,7 +5524,7 @@
    ],
    "sfx": [
     {
-     "type": "stone_creak",
+     "type": "metal_creak",
      "word": 156
     },
     {
@@ -5736,6 +5784,11 @@
    ],
    "sound": "whoosh",
    "sfx": [
+    {
+     "type": "metal_creak",
+     "word": 162,
+     "gain": -4
+    },
     {
      "type": "whoosh_air",
      "word": 163
@@ -6310,6 +6363,11 @@
    ],
    "sfx": [
     {
+     "type": "metal_creak",
+     "word": 187,
+     "gain": -8
+    },
+    {
      "type": "bell_pop",
      "word": 192
     }
@@ -6458,9 +6516,9 @@
    ],
    "sfx": [
     {
-     "type": "horn",
-     "word": 196,
-     "gain": -6
+     "type": "fanfare",
+     "word": 197,
+     "gain": -4
     },
     {
      "type": "crowd_cheer",

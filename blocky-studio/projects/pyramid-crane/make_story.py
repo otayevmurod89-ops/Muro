@@ -127,10 +127,10 @@ S("firstday", at(5), "lot", [], move([2, 12, -6], [26, 4, 26], [20, 6, 20], fov=
 S("driver", at(9), "lot", [A("me", 5, 8, 20, "bigHappy", faces=[(12, "nervous")])], low(5, 8, side=-3, dist=11, push=0.12), vfx=[CR(pos=[2, 0, -4], yaw=200), CONES], sfx=[E("pop_b", 11)])
 S("fell", at(13), "lot", [], cam([2, 20, -4], [12, 8, 34], push=0.05, shake=RUMBLE(0, 60), roll=14, fov=55),
   vfx=[CR(pos=[2, 0, -4], yaw=200, slew=[{"f": 0, "v": 0}, {"f": 60, "v": 400}], height=[{"f": 0, "v": 0}, {"f": 60, "v": 30}]), dust(2, 1, -4, 30, "#ffffff", 16, 10), CONES],
-  sound="whoosh", sfx=[E("riser_burst"), E("transition", 16)])
+  sound="whoosh", sfx=[E("riser_burst"), E("metal_creak", 14, gain=-6), E("transition", 16)])
 S("crashed", at(20), "egypt", [], cam([CX, 8, CZ], [CX + 22, 6, CZ + 26], push=0.1, shake=IMPACT(L(21) + 6)),
   vfx=[CR(height=[{"f": 0, "v": 40}, {"f": L(21) + 6, "v": 0}], slew=[{"f": 0, "v": 60}, {"f": L(21) + 6, "v": 0}]), dust(CX, 1, CZ, 30, "#d8b888", 18, 9)],
-  crowds=WORKERS(2, "stunned", area=(-30, -20, -9, -6), n=24), sound="hit", sfx=[E("hit_low", 21), E("rocks_drop", 21, gain=-4)])
+  crowds=WORKERS(2, "stunned", area=(-30, -20, -9, -6), n=24), sound="hit", sfx=[E("metal_crash", 21), E("hit_low", 21), E("rocks_drop", 22, gain=-6)])
 S("egypt", at(24), "egypt", [], move([0, 16, -50], [-30, 10, 40], [-22, 14, 26], fov=46), vfx=[CR()], crowds=WORKERS(3, "calm", area=(-26, -28, 26, -14), n=60), sfx=[E("whoosh_air")])
 S("thousand", at(26), "egypt", [], track([-6, 4, -18], [6, 4.5, -4], [-8, 0, 0]),
   crowds=[crowd([-20, -24, 8, -12], 50, 270, 0, 4, mood="calm", walk=1.0, walkDir=270)], sfx=[E("crowd_murmur", dur="shot", gain=-8), E("stone_scrape", 28, gain=-8)])
@@ -141,19 +141,19 @@ S("naturally", at(34), "egypt", [IN_CAB("deadpan", faces=[(36, "hollowShock")])]
 S("panicked", at(36), "egypt", [IN_CAB("scream", clips=[("grabHead", 36)])], CAB_CAM(dist=4.6, side=1.6, shake=TREMBLE(0, 20)), vfx=[CR()], sfx=[E("scream", 37, gain=-6)])
 YARD = -150   # the slew that swings the boom head over the open yard, right of the crane
 S("lever", at(38), "egypt", [IN_CAB("scream", faces=[(40, "hollowShock")], clips=[("reachForward", 39)])], CAB_CAM(dist=7, side=-3.4, up=-0.6),
-  vfx=[CR(slew=[{"f": 0, "v": 0}, {"f": L(41), "v": -60}])], sfx=[E("click", 40), E("stone_creak", 41, gain=-4)])
+  vfx=[CR(slew=[{"f": 0, "v": 0}, {"f": L(41), "v": -60}])], sfx=[E("click", 40), E("metal_creak", 41, gain=-4), E("engine_idle", dur="shot", gain=-14)])
 GRAB, SWEEP = 54.0, 50.5   # cable lengths: the hook at the boss's waist, and the hook sweeping in just above heads
 BOSS_AT = hookpt(cable=GRAB, slew=YARD); BX, BZ = BOSS_AT[0], BOSS_AT[2]
 S("hook", at(42), "egypt", [A("boss", BX + 1, BZ + 1, 30, "smug", faces=[(45, "hollowShock")])],
   cam([BX, 5, BZ], [BX + 14, 4, BZ + 12], push=0.25),
   vfx=[CR(slew=[{"f": 0, "v": -100}, {"f": L(45), "v": YARD}], cable=[{"f": 0, "v": SWEEP}], swing=[{"f": 0, "v": 5}])], crowds=WORKERS(6, "calm", area=(BX - 14, BZ - 10, BX - 4, BZ + 2), n=16),
-  sound="whoosh", sfx=[E("whoosh_quick", 44)])
+  sound="whoosh", sfx=[E("whoosh_quick", 44), E("chain_rattle", 45, gain=-4)])
 S("skirt", at(46), "egypt", [A("boss", 0, 0, 30, "hollowShock", faces=[(49, "scream")], hang=0)],
   cam([BX, 3.4, BZ], [BX + 4.5, 3.6, BZ + 8], push=0.05, shake=IMPACT(L(47))),
-  vfx=[CR(slew=[{"f": 0, "v": YARD}], cable=[{"f": 0, "v": GRAB}])], sfx=[E("slap", 47), E("pop_c", 50)])
+  vfx=[CR(slew=[{"f": 0, "v": YARD}], cable=[{"f": 0, "v": GRAB}])], sfx=[E("chain_rattle", 47, gain=-6), E("slap", 47), E("pop_c", 50)])
 UP = hookpt(cable=26, slew=YARD)
 S("lifted", at(51), "egypt", [A("boss", 0, 0, 30, "scream", hang=0)], move([BX, 6, BZ], [BX + 3, 1.2, BZ + 9], [BX + 3, 2, BZ + 9], fov=58, target2=[UP[0], UP[1] - 3, UP[2]], ease="easeInOutQuad"),
-  vfx=[CR(slew=[{"f": 0, "v": YARD}], cable=[{"f": 0, "v": GRAB}, {"f": L(55), "v": 26}], swing=[{"f": 0, "v": 0}, {"f": L(55), "v": 3}])], sfx=[E("whoosh_air", 53), E("scream", 53, gain=-6)])
+  vfx=[CR(slew=[{"f": 0, "v": YARD}], cable=[{"f": 0, "v": GRAB}, {"f": L(55), "v": 26}], swing=[{"f": 0, "v": 0}, {"f": L(55), "v": 3}])], sfx=[E("chain_rattle", 52, gain=-6), E("whoosh_air", 53), E("scream", 53, gain=-6)])
 S("sky", at(55), "egypt", [A("boss", 0, 0, 30, "scream", hang=0)], move([UP[0], UP[1] - 8, UP[2]], [UP[0] - 26, 4, UP[2] + 40], [UP[0] - 20, 5, UP[2] + 34], fov=50),
   vfx=[CR(slew=[{"f": 0, "v": YARD}], cable=[{"f": 0, "v": 26}], swing=[{"f": 0, "v": 4}])], crowds=WORKERS(7, "stunned", area=(BX - 8, BZ - 4, BX + 12, BZ + 10), n=30), sfx=[E("crowd_gasp", 56)])
 # ================================================================ 3. the Pharaoh (60-84)
@@ -195,7 +195,7 @@ S("fuel", at(99), "egypt", [], cam([DASH[0] + DF[0] * 1.7, DASH[1] + 1.3, DASH[2
 
 # ================================================================ 5. blocks (105-137)
 S("first", at(105), "egypt", [], move([CX + 14, 30, CZ + 14], [CX + 46, 8, CZ + 40], [CX + 40, 10, CZ + 34], fov=50),
-  vfx=[CR(load="block", slew=[{"f": 0, "v": -60}, {"f": L(108), "v": -110}], cable=[{"f": 0, "v": 30}], swing=[{"f": 0, "v": 6}])], sfx=[E("stone_creak"), E("whoosh_air", 107)])
+  vfx=[CR(load="block", slew=[{"f": 0, "v": -60}, {"f": L(108), "v": -110}], cable=[{"f": 0, "v": 30}], swing=[{"f": 0, "v": 6}])], sfx=[E("engine_idle", dur="shot", gain=-12), E("chain_rattle", 106, gain=-6), E("whoosh_air", 107)])
 S("splashed", at(108), "egypt", [A("pharaoh", 34, 0, 90, "smug", faces=[(110, "hollowShock")])], cam([39, 3, -2], [28, 5, 14], push=0.1, shake=IMPACT(L(108) + 4)),
   vfx=[{"type": "splash", "pos": [42, -0.75, -2], "f0": L(108) + 2, "size": 1.2}], sound="hit", sfx=[E("splash", 108)])
 S("soaked", at(113), "egypt", [A("pharaoh", 34, 0, 90, "blank", faces=[(115, "grittedAngry")])], close(34, 0, side=6, dist=3.5, k=PH, push=0.06),
@@ -217,17 +217,17 @@ S("bysunset", at(138), "sunset", [], move([0, 22, -62], [-14, 6, 40], [-10, 8, 3
 S("missing", at(140), "sunset", [A("pharaoh", CX - 14, CZ + 10, 120, "smug", faces=[(144, "angryFrown")], clips=[("pointUp", 142)])],
   cam([0, 36, -62], [CX - 8, 6, CZ + 18], push=0.12, fov=40), vfx=[CR()], sfx=[E("pop_b", 143), E("bell_pop", 145)])
 S("coughed", at(146), "sunset", [], cam(cpt([-2.6, 5.5, -4.6]), [CX + 24, 12, CZ + 22], push=0.12),
-  vfx=[CR(cough=[L(148) + 2, L(149) + 4])], sfx=[E("hit_low", 148, gain=-6), E("pop_c", 149)])
+  vfx=[CR(cough=[L(148) + 2, L(149) + 4])], sfx=[E("engine_idle", dur="shot", gain=-8), E("hit_low", 148, gain=-6), E("pop_c", 149), E("hit_low", 149, gain=-8)])
 S("ranout", at(150), "sunset", [IN_CAB("hollowShock", faces=[(153, "scream")])], CAB_CAM(dist=5.2, side=1.6, shake=TREMBLE(L(153), 15)), vfx=[CR(fuel=True)], sfx=[E("bell_pop", 152), E("loading_soft", 153, gain=-6)])
 FALL, REST = 15, 17   # the tip angle with the boss right over the apex, and where the boom comes to rest on the pyramid's face
 HOOK = hookpt(cable=8, fall=FALL); APEX = [0, 36.8, -62]
 S("tip", at(155), "sunset", [], cam([CX, 10, CZ - 6], [CX + 30, 6, CZ + 22], push=0.08, shake=RUMBLE(0, 40), roll=-6),
-  vfx=[CR(cable=[{"f": 0, "v": 8}], tip=[{"f": 0, "v": 0}, {"f": L(157), "v": 3}, {"f": L(157) + 6, "v": 1}, {"f": L(159) + 8, "v": 6}])], sfx=[E("stone_creak", 156), E("rumble", 158, gain=-4)])
+  vfx=[CR(cable=[{"f": 0, "v": 8}], tip=[{"f": 0, "v": 0}, {"f": L(157), "v": 3}, {"f": L(157) + 6, "v": 1}, {"f": L(159) + 8, "v": 6}])], sfx=[E("metal_creak", 156), E("rumble", 158, gain=-4)])
 S("screamed", at(160), "sunset", [IN_CAB("scream", clips=[("grabHead", 160)])], CAB_CAM(dist=4.5, side=-1.2, shake=TREMBLE(0, 40), roll=-15),
   vfx=[CR(tip=[{"f": 0, "v": 6}])], sfx=[E("scream", 161)])
 HANGER = lambda face="scream", **k: A("boss", 0, 0, 0, face, hang=0, prop="capstone", clips=[HELD("hug")], **k)
 S("fell2", at(162), "sunset", [HANGER()], move([0, 30, -50], [CX + 46, 10, CZ + 30], [CX + 38, 14, CZ + 22], fov=48, shake=RUMBLE(0, 40)),
-  vfx=[CR(cable=[{"f": 0, "v": 8}], tip=[{"f": 0, "v": 6}, {"f": L(165), "v": 12}], swing=[{"f": 0, "v": 8}])], sound="whoosh", sfx=[E("whoosh_air", 163), E("crowd_gasp", 164, gain=-6)])
+  vfx=[CR(cable=[{"f": 0, "v": 8}], tip=[{"f": 0, "v": 6}, {"f": L(165), "v": 12}], swing=[{"f": 0, "v": 8}])], sound="whoosh", sfx=[E("metal_creak", 162, gain=-4), E("whoosh_air", 163), E("crowd_gasp", 164, gain=-6)])
 S("swinging", at(165), "sunset", [HANGER()], move([0, 40, -62], [-34, 30, -20], [-26, 36, -28], fov=50),
   vfx=[CR(cable=[{"f": 0, "v": 8}], tip=[{"f": 0, "v": 12}, {"f": L(170), "v": FALL}], swing=[{"f": 0, "v": 12}])], sfx=[E("whoosh_quick", 166), E("whoosh_quick", 169)])
 S("stillhanging", at(171), "sunset", [HANGER("hollowShock", faces=[(175, "worried")])],
@@ -240,10 +240,10 @@ S("click", at(185), "capped", [], cam([APEX[0], APEX[1] + 1.2, APEX[2]], [APEX[0
 # ================================================================ 7. Royal Bird Driver (186-217)
 FALLEN = dict(tip=[{"f": 0, "v": REST}], cable=[{"f": 0, "v": 8}])
 S("bowing", at(186), "capped", [A("pharaoh", -10, 4, 200, "smug", faces=[(191, "happyArcs")])], move([0, 24, -40], [-24, 5, 22], [-18, 7, 16], fov=50),
-  vfx=[CR(**FALLEN)], crowds=WORKERS(13, "stunned", area=(-30, -20, -12, -6), n=24), sfx=[E("bell_pop", 192)])
+  vfx=[CR(**FALLEN)], crowds=WORKERS(13, "stunned", area=(-30, -20, -12, -6), n=24), sfx=[E("metal_creak", 187, gain=-8), E("bell_pop", 192)])
 S("royal", at(195), "capped", [A("pharaoh", -3, 2, 60, "bigHappy", faces=[(198, "laugh")], clips=[("armsUp", 197)]), A("me", 2, 2, -60, "hollowShock", faces=[(199, "bigHappy")], talk=False)],
   med(-0.5, 2, side=2, dist=13, h=5, ty=4.5, push=P), vfx=[CR(**FALLEN)], crowds=WORKERS(14, "cheer", 0.9, area=(-18, -8, 18, -2), n=40),
-  sfx=[E("horn", 196, gain=-6), E("crowd_cheer", 198, dur="shot", gain=-4)])
+  sfx=[E("fanfare", 197, gain=-4), E("crowd_cheer", 198, dur="shot", gain=-4)])
 S("forlife", at(201), "capped", [A("me", 0, 2, 10, "laugh", clips=[("armsUp", 201)])], low(0, 2, side=-2, push=0.1), crowds=WORKERS(15, "cheer", 1.0, area=(-12, -14, 12, -6), n=30), sfx=[E("pop_b", 202)])
 S("buried", at(203), "capped", [], move([CX, 4, CZ - 4], [CX + 30, 12, CZ + 30], [CX + 24, 18, CZ + 22], fov=46),
   vfx=[CR(**FALLEN, height=[{"f": 0, "v": 0}, {"f": 80, "v": -5}]), dust(CX, 1, CZ, 24, "#d8b888", 14, 8)],

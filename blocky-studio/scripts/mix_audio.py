@@ -23,6 +23,10 @@ def load(path):
     return np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
 
 end = json.load(open(a.words, encoding="utf-8"))["speech_end"]
+# the mix runs to the end of the speech, or past it when a sound is placed after the last word (an on-screen ending card)
+if a.sounds:
+    _late = [x.get("t", 0) for x in json.load(open(a.sounds, encoding="utf-8"))]
+    end = max(end, max(_late, default=0) + 1.6)
 n = int(end * SR)
 voice = load(a.narration)[:n]; voice = np.pad(voice, (0, n - len(voice)))
 if a.music:

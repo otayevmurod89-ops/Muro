@@ -1,0 +1,49 @@
+[
+ {
+  "name": "engine_idle",
+  "query": "diesel engine idle",
+  "kind": "loop",
+  "min": 6,
+  "max": 300
+ },
+ {
+  "name": "engine_sputter",
+  "query": "car engine sputter",
+  "kind": "oneshot",
+  "min": 0.8,
+  "max": 20,
+  "keep": 2.5
+ },
+ {
+  "name": "metal_crash",
+  "query": "metal crash impact",
+  "kind": "oneshot",
+  "min": 0.5,
+  "max": 15,
+  "keep": 2.5
+ },
+ {
+  "name": "metal_creak",
+  "query": "metal creak groan",
+  "kind": "oneshot",
+  "min": 0.8,
+  "max": 20,
+  "keep": 2.5
+ },
+ {
+  "name": "chain_rattle",
+  "query": "chain rattle",
+  "kind": "oneshot",
+  "min": 0.5,
+  "max": 15,
+  "keep": 1.8
+ },
+ {
+  "name": "fanfare",
+  "query": "brass fanfare trumpets",
+  "kind": "oneshot",
+  "min": 1,
+  "max": 20,
+  "keep": 3.0
+ }
+]
