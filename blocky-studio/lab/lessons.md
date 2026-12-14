@@ -101,3 +101,14 @@ Earlier:
 - Fast flying objects (the dough in "flew") vanish in motion blur with a close tracking camera: frame the object
   against sky from 10+ units away and keep the camera slower than the object.
 - Narrator arms in the foreground ("bricks"): keep actors at least 7 units from the camera unless it is a close-up on them.
+
+## viking-icecream (71.6: measured 72.7, visual 69)
+- Render speed: one remotion process uses one core (software GL); a 500-frame chunk took 48 min. Split the remaining
+  frames into 3 ranges and render them as 3 parallel processes (`--concurrency=1` each, about 3.4 GB RAM each),
+  then concat: 2177 frames in 70 min instead of about 4 h.
+- Over-the-shoulder shots: the near actor must be 10+ units from the camera, or their head fills half the frame.
+- Low hero angles on tall characters (scale 1.3+): aim at 5.7 x scale and stand 10.5 x scale away, or the horns leave the frame.
+- Steam puffs used as falling snow read as white balls: a proper snow-slide effect is needed for "snow fell off the roofs".
+- Dusk at sea (WINTER_DUSK, key from behind the ships) is too dark: lift the fill on water shots.
+- Camera stayed weakest (63) despite push 0.32 and whips; pacing 66 (1.94 s shots at 167 wpm). Split more sentences
+  into two shots.
