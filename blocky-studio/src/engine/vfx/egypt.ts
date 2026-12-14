@@ -247,22 +247,36 @@ vfx.add("palanquin", (p) => {
 
 // ------------------------------------------------------------------ splash
 vfx.add("splash", (p, seed) => {
+  // white foam, not glass: a crown wall that flares out, a jet broken into foam blobs, a ring and many drops
   const root = new THREE.Group(), pos = (p.pos ?? [0, 0, 0]) as number[], S = p.size ?? 1, f0 = p.f0 ?? 0;
   root.position.set(pos[0], pos[1] ?? 0, pos[2]);
-  const water = new THREE.MeshStandardMaterial({ color: "#dcefff", roughness: 0.1, metalness: 0, transparent: true, opacity: 0.6, emissive: "#7ab0d0", emissiveIntensity: 0.2, depthWrite: false });
-  const crown = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.0, 1, 36, 4, true), water); // a thin wall flaring outward root.add(crown);
-  const column = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), water.clone()); root.add(column);
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(1, 0.15, 8, 40), water.clone()); ring.rotation.x = Math.PI / 2; root.add(ring);
-  const R = rnd(seed + 3), drops = Array.from({ length: 60 }, () => {
-    const m = new THREE.Mesh(new THREE.SphereGeometry(0.06 + R() * 0.14, 8, 6), water); root.add(m);
-    const a = R() * Math.PI * 2, sp = 0.25 + R() * 0.45; return { m, vx: Math.cos(a) * sp, vz: Math.sin(a) * sp, vy: 0.7 + R() * 0.9 };
+  const foam = new THREE.MeshStandardMaterial({ color: "#f4faff", roughness: 0.75, metalness: 0, transparent: true, opacity: 0.92, emissive: "#9cc8e0", emissiveIntensity: 0.25 });
+  const sheet = new THREE.MeshStandardMaterial({ color: "#e6f4ff", roughness: 0.45, metalness: 0, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false });
+  const crown = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 0.9, 1, 40, 1, true), sheet); root.add(crown);
+  const R = rnd(seed + 3);
+  const blobs = Array.from({ length: 22 }, (_, k) => {
+    const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), foam); root.add(m);
+    return { m, h: k / 22, ox: (R() - 0.5) * 0.9, oz: (R() - 0.5) * 0.9, r: 0.35 + R() * 0.35 };
+  });
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1, 0.18, 8, 48), foam.clone()); ring.rotation.x = Math.PI / 2; root.add(ring);
+  const drops = Array.from({ length: 110 }, () => {
+    const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.05 + R() * 0.13, 0), foam); root.add(m);
+    const a = R() * Math.PI * 2, sp = 0.15 + R() * 0.5; return { m, vx: Math.cos(a) * sp, vz: Math.sin(a) * sp, vy: 0.5 + R() * 1.1 };
   });
   const update = (f: number) => {
     const t = f - f0; root.visible = t >= 0 && t < 60; if (!root.visible) return;
     const u = t / 60;
-    crown.scale.set(S * (1.2 + t * 0.12), S * Math.max(0.01, Math.sin(Math.min(1, t / 24) * Math.PI) * 5), S * (1.2 + t * 0.12)); crown.position.y = crown.scale.y / 2;
-    column.scale.set(S * 1.7 * (1 - u), S * Math.max(0.01, 6 * Math.sin(Math.min(1, t / 30) * Math.PI)), S * 1.7 * (1 - u)); column.position.y = column.scale.y * 0.5;
-    ring.scale.setScalar(S * (1.5 + t * 0.25)); (ring.material as THREE.MeshStandardMaterial).opacity = 0.8 * (1 - u);
+    const ch = S * Math.max(0.01, Math.sin(Math.min(1, t / 22) * Math.PI) * 3.2);
+    crown.scale.set(S * (1 + t * 0.09), ch, S * (1 + t * 0.09)); crown.position.y = ch / 2;
+    (crown.material as THREE.MeshStandardMaterial).opacity = 0.55 * (1 - u);
+    const jet = S * 6.5 * Math.sin(Math.min(1, t / 30) * Math.PI);           // top of the jet rises and falls
+    for (const b of blobs) {
+      const y = b.h * jet, spread = 1 + b.h * 0.8 + t * 0.02;
+      b.m.position.set(b.ox * S * spread, y, b.oz * S * spread);
+      b.m.scale.setScalar(S * b.r * (1 - b.h * 0.45) * (1 - u * 0.6));
+      b.m.visible = jet > 0.2 && y <= jet;
+    }
+    ring.scale.setScalar(S * (1.3 + t * 0.22)); (ring.material as THREE.MeshStandardMaterial).opacity = 0.85 * (1 - u);
     for (const d of drops) { const tt = t * S; d.m.position.set(d.vx * tt, Math.max(-1, d.vy * tt - 0.025 * tt * tt), d.vz * tt); d.m.visible = d.m.position.y > -0.5; }
   };
   update(0);

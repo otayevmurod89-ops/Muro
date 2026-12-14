@@ -96,11 +96,11 @@ def hookpt(cable=14, **kw): t = tip(**kw); return [t[0], t[1] - cable, t[2]]
 CAB = lambda slew=0, yaw=CYAW, at=(CX, CZ): cpt([2.15, 1.0, 3.0], slew, yaw, at)          # cab floor centre
 def IN_CAB(face="nervous", faces=(), clips=(), slew=0, yaw=CYAW, at=(CX, CZ), **kw):        # the driver standing at the controls
     c = CAB(slew, yaw, at); return A("me", c[0], c[2], yaw + slew, face, faces, clips, rise=[{"f": 0, "v": c[1] + 0.4}], contactShadow=0, **kw)
-def CAB_CAM(slew=0, yaw=CYAW, at=(CX, CZ), dist=5.5, side=1.2, up=0.6, push=0.04, **kw):  # looking in through the windscreen at the driver's face
+def CAB_CAM(slew=0, yaw=CYAW, at=(CX, CZ), dist=5.5, side=1.2, up=-0.4, push=0.04, aim=-0.8, **kw):  # looking in through the windscreen, from a little below so the roof bar clears the head
     c = CAB(slew, yaw, at); fx, fz = rot(0, 1, yaw + slew); sx, sz = rot(1, 0, yaw + slew)
     face = [c[0], c[1] + 0.4 + 4.6, c[2]]
     kw.setdefault("fov", 36)
-    return cam(face, [face[0] + fx * dist + sx * side, face[1] + up, face[2] + fz * dist + sz * side], push=push, **kw)
+    return cam([face[0], face[1] + aim, face[2]], [face[0] + fx * dist + sx * side, face[1] + up, face[2] + fz * dist + sz * side], push=push, **kw)
 def CR(**k): return {"type": "crane", "pos": [CX, 0, CZ], "yaw": CYAW, "beacon": True, "boom": [{"f": 0, "v": BOOM}], "boomLength": BL, **k}
 
 def S(id, cue, scene, actors, camera, vfx=(), crowds=(), sound=None, sfx=(), **over):
@@ -185,7 +185,8 @@ S("crocodiles", at(80), "egypt", [], cam([44, 1.0, -2], [40, 2.2, 6], push=0.2, 
 # ================================================================ 4. three problems (85-104)
 S("three", at(85), "egypt", [IN_CAB("deadpan", faces=[(86, "worried")], clips=[("handUpQuick", 85)])], CAB_CAM(dist=5, side=1.4), vfx=[CR()], sfx=[E("pop_c", 85), E("pop_c", 86)])
 TIP = tip()
-S("heights", at(87), "egypt", [], move([CX + 4, 0, CZ + 18], [TIP[0] + 3.5, TIP[1] - 1, TIP[2] + 1], [TIP[0] + 4.5, TIP[1] - 2, TIP[2] + 3], fov=62, shake=TREMBLE(0, 40)),
+S("scared", at(87), "egypt", [IN_CAB("hollowShock", faces=[(88, "scream")], look=[0, 0.5], clips=[("grabHead", 88)])], CAB_CAM(dist=4.4, side=-1.8, shake=TREMBLE(0, 16)), vfx=[CR()], sfx=[E("pop_c", 88)])
+S("heights", at(90), "egypt", [], move(CAB(), [TIP[0] + 1.5, TIP[1] + 1.5, TIP[2] + 2], [TIP[0] + 1.2, TIP[1] - 3, TIP[2] + 1], fov=50, shake=TREMBLE(0, 16)),
   vfx=[CR()], crowds=WORKERS(11, "calm", area=(-30, -12, 24, 8), n=46), sound="whoosh", sfx=[E("riser_fear", gain=-4), E("wind", dur="shot", gain=-14)])
 S("videogame", at(91), "egypt", [IN_CAB("smug", faces=[(97, "happyArcs")], clips=[("reachForward", 92)])], CAB_CAM(dist=6.5, side=-2), vfx=[CR(slew=[{"f": 0, "v": 0}, {"f": 30, "v": 6}, {"f": 50, "v": -6}])],
   sfx=[E("pop_b", 93), E("loading_anim", 97, gain=-6)])
