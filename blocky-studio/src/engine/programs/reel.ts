@@ -119,6 +119,9 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
         add(bell, m("#e6b84a", 0.25), 0, 2.95, 0);
         add(new THREE.TorusGeometry(0.1, 0.035, 6, 14), m("#e6b84a", 0.3), 0, 0.02, 0, Math.PI / 2);
         g.rotation.x = Math.PI / 2 - 0.22; g.position.set(0, 4.32, 0.62);
+      } else if (a.prop === "capstone") { // the golden capstone hugged against the chest (hug clip)
+        const cs = add(new THREE.ConeGeometry(1.25, 1.6, 4), new THREE.MeshStandardMaterial({ color: "#f0c050", metalness: 0.85, roughness: 0.22, emissive: "#6a4a10", emissiveIntensity: 0.35 }), -0.5, -0.4, 1.1);
+        cs.rotation.y = Math.PI / 4;
       } else if (a.prop === "stoneSpear") { // a long wooden spear with a grey stone head, standing beside the hand
         add(new THREE.CylinderGeometry(0.13, 0.13, 8.5, 8), m("#7a5636"), 0, 2.3, 0.66);
         add(new THREE.ConeGeometry(0.3, 1.1, 5), m("#8a8a90", 0.6), 0, 7.1, 0.66);

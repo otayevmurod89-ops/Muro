@@ -30,6 +30,8 @@ export type EgyptSiteParams = {
   houses: boolean;
   /** loose blocks lying round the yard */
   blocks: number;
+  /** a bare modern building lot: no pyramid, houses, obelisks or loose blocks (the river and dunes stay) */
+  empty?: boolean;
 };
 export const EGYPT_DEFAULTS: EgyptSiteParams = { built: 0.7, capstone: false, pyramidZ: -62, pyramidBase: 66, riverX: 38, time: "day", ramp: true, houses: true, blocks: 26 };
 
@@ -315,12 +317,13 @@ export const buildEgyptSite = (scene: THREE.Scene, p: EgyptSiteParams, seed: num
   for (let i = 0; i < 26; i++) scene.add(palm(RX + 128 + r() * 30, -300 + i * 24 + r() * 10, 9 + r() * 5, seed + 400 + i)); // far bank
 
   // the pyramid under construction: stepped core, the top course half laid, a ramp of mud brick up its left
-  const core = shade(new THREE.Mesh(pyramidCore(PB, levels), limestone())); core.position.z = PZ; scene.add(core);
+  const E = !!p.empty;
+  const core = shade(new THREE.Mesh(pyramidCore(PB, levels), limestone())); core.position.z = PZ; core.visible = !E; scene.add(core);
   const blockG = boxUV(new RoundedBoxGeometry(2.6, STEP, 1.6, 2, 0.12), STEP * 4);
   const topW = PB - 2 * INSET * levels, blk: THREE.Matrix4[] = [];
-  if (p.built < 0.999) for (let i = 0; i < Math.floor(topW / 2.8); i++) if (r() < 0.55) blk.push(new THREE.Matrix4().compose(new THREE.Vector3(-topW / 2 + 1.4 + i * 2.8, topY + STEP / 2, PZ + topW / 2 - 1.2), new THREE.Quaternion(), new THREE.Vector3(1, 1, 1)));
+  if (p.built < 0.999 && !E) for (let i = 0; i < Math.floor(topW / 2.8); i++) if (r() < 0.55) blk.push(new THREE.Matrix4().compose(new THREE.Vector3(-topW / 2 + 1.4 + i * 2.8, topY + STEP / 2, PZ + topW / 2 - 1.2), new THREE.Quaternion(), new THREE.Vector3(1, 1, 1)));
   // loose blocks round the yard: in piles near the ramp foot and the quay, never near the origin
-  for (let i = 0; i < p.blocks; i++) {
+  for (let i = 0; i < (E ? 0 : p.blocks); i++) {
     const pile = i % 3, cx = pile === 0 ? -24 : pile === 1 ? RX - 16 : -8, cz = pile === 0 ? PZ + PB / 2 + 10 : pile === 1 ? -8 : PZ + PB / 2 + 7;
     const x = cx + (r() - 0.5) * 10, z = cz + (r() - 0.5) * 8; if (Math.hypot(x, z) < 9) continue;
     const stack = r() < 0.3 ? 1 : 0;
@@ -328,10 +331,10 @@ export const buildEgyptSite = (scene: THREE.Scene, p: EgyptSiteParams, seed: num
   }
   const blocks = new THREE.InstancedMesh(blockG, limestone(), blk.length); blk.forEach((m, i) => blocks.setMatrixAt(i, m));
   blocks.castShadow = true; blocks.receiveShadow = true; scene.add(blocks);
-  if (p.capstone) {
+  if (p.capstone && !E) {
     const cs = shade(new THREE.Mesh(new THREE.ConeGeometry(topW / Math.SQRT2, topW * 0.62, 4), goldMat())); cs.rotation.y = Math.PI / 4; cs.position.set(0, topY + topW * 0.31, PZ); scene.add(cs);
   }
-  if (p.ramp && levels > 2) {
+  if (p.ramp && levels > 2 && !E) {
     const len = topY * 1.6, rw = 7, rx = PB / 2 - 12, z0 = PZ + PB / 2 - INSET * levels;
     const prof = new THREE.Shape(); prof.moveTo(0, 0); prof.lineTo(len + (z0 - PZ - topW / 2) * 0, 0); prof.lineTo(0, topY); prof.closePath();
     const rg = new THREE.ExtrudeGeometry(prof, { depth: rw, bevelEnabled: true, bevelSize: 0.25, bevelThickness: 0.25, bevelSegments: 2 });
@@ -345,13 +348,13 @@ export const buildEgyptSite = (scene: THREE.Scene, p: EgyptSiteParams, seed: num
   }
 
   // workers' houses on the left, palms between them
-  if (p.houses) for (let i = 0; i < 9; i++) {
+  if (p.houses && !E) for (let i = 0; i < 9; i++) {
     const hx = -40 - (i % 3) * 13 - r() * 4, hz = 26 - Math.floor(i / 3) * 16 + r() * 4, hh = house(7 + r() * 4, 6 + r() * 3, 4.2 + r() * 1.6, seed + 700 + i);
     hh.position.set(hx, 0, hz); hh.rotation.y = Math.PI / 2 + (r() - 0.5) * 0.2; scene.add(hh);
     if (i % 2 === 0) scene.add(palm(hx + 7, hz + 6, 8 + r() * 4, seed + 900 + i));
   }
   // a pair of obelisks marking the processional way to the pyramid
-  for (const sx of [-1, 1]) { const o = obelisk(16); o.position.set(sx * 15, 0, PZ + PB / 2 + 18); scene.add(o); }
+  if (!E) for (const sx of [-1, 1]) { const o = obelisk(16); o.position.set(sx * 15, 0, PZ + PB / 2 + 18); scene.add(o); }
 
   // finished pyramids far off in the haze
   for (const [x, z, b] of [[-220, -430, 150], [-60, -560, 110], [120, -620, 70]] as const) { const fp = finishedPyramid(b); fp.position.set(x, 0, z); scene.add(fp); }

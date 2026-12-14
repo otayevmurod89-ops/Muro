@@ -285,7 +285,7 @@ vfx.add("crane", (p, seed) => {
       const a = path[i - 1], b = path[i], u = b.f === a.f ? 1 : clamp01((f - a.f) / (b.f - a.f));
       x = a.pos[0] + (b.pos[0] - a.pos[0]) * u; z = a.pos[1] + (b.pos[1] - a.pos[1]) * u; head = Math.atan2(b.pos[0] - a.pos[0], b.pos[1] - a.pos[1]); if (u < 1) break;
     }
-    root.position.set(x, pos[1] ?? 0, z);
+    root.position.set(x, (pos[1] ?? 0) + keyed(p.height, f, 0), z); // height keys: dropping in from the sky
     root.rotation.y = p.yaw !== undefined ? p.yaw * d2r : head ?? 0;
     const tip = keyed(p.tip, f, 0);
     tipper.rotation.x = tip * d2r;                       // falls forward over the track front
