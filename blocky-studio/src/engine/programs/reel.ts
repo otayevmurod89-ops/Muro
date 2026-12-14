@@ -16,6 +16,7 @@ import { buildCrowd } from "../avatar/crowd";
 import { vfx } from "../vfx";
 import "../vfx/animals"; // registers the mammoth and goose effects
 import "../vfx/rome"; // registers pizza, tower, oven, stall and pizzaStack
+import "../vfx/viking"; // registers longship, goat and icecart
 import { hash01 } from "../core/rng";
 import type { Mouth } from "../avatar/faces";
 
@@ -82,6 +83,26 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
         add(new THREE.BoxGeometry(0.22, 0.5, 0.22), m("#5a3a22"), 0, -0.5, 0.2);
         add(new THREE.BoxGeometry(0.7, 0.14, 0.24), m("#b08a3a", 0.5), 0, -0.78, 0.2);
         add(new THREE.BoxGeometry(0.3, 0.08, 2.4), m("#d0d4da", 0.3), 0, -0.82, 1.5);
+      } else if (a.prop === "cone") {   // a waffle cone with two scoops and a cherry, held up
+        add(new THREE.ConeGeometry(0.32, 1.0, 12), m("#d9a35a"), 0, -0.55, 0.45, Math.PI);
+        add(new THREE.SphereGeometry(0.36, 14, 10), m(a.propColor ?? "#f2a0b8", 0.5), 0, -0.0, 0.45);
+        add(new THREE.SphereGeometry(0.3, 14, 10), m("#9be0c8", 0.5), 0, 0.42, 0.45);
+        add(new THREE.SphereGeometry(0.09, 8, 6), m("#c22a3a", 0.4), 0, 0.75, 0.45);
+      } else if (a.prop === "tub") {    // a white tub of ice cream hugged in front of the chest
+        add(new THREE.CylinderGeometry(0.75, 0.6, 1.0, 18), m("#f7f3ec", 0.5), 0.95, 0.2, 0.65);
+        add(new THREE.CylinderGeometry(0.76, 0.76, 0.1, 18), m("#e8708a", 0.5), 0.95, 0.72, 0.65);
+        add(new THREE.SphereGeometry(0.62, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), m(a.propColor ?? "#f6eccc", 0.55), 0.95, 0.72, 0.65);
+      } else if (a.prop === "spoon") {  // a big wooden spoon with a scoop of ice cream
+        add(new THREE.CylinderGeometry(0.08, 0.1, 2.2, 8), m("#a8784a"), 0, -0.6, 0.9, 1.2);
+        add(new THREE.SphereGeometry(0.4, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), m("#a8784a"), 0, -0.95, 1.95, Math.PI);
+        add(new THREE.SphereGeometry(0.34, 12, 10), m(a.propColor ?? "#f6eccc", 0.55), 0, -0.85, 1.95);
+      } else if (a.prop === "axe") {    // a Viking axe: long haft, bearded iron head
+        add(new THREE.CylinderGeometry(0.1, 0.12, 3.4, 8), m("#6a4a2e"), 0, 0.6, 0.35);
+        add(new THREE.BoxGeometry(0.12, 0.9, 1.0), m("#9aa0a8", 0.35), 0, 2.0, 0.9);
+        add(new THREE.BoxGeometry(0.1, 0.4, 0.4), m("#9aa0a8", 0.35), 0, 1.6, 1.3);
+      } else if (a.prop === "horn") {   // a curved war horn raised to the mouth
+        add(new THREE.ConeGeometry(0.35, 1.8, 12, 1, true), m("#e8dcc0", 0.5), 0, 0.2, 0.6, -0.4);
+        add(new THREE.TorusGeometry(0.36, 0.06, 6, 16), m("#c9a23a", 0.4), 0, 1.05, 0.95, 1.2);
       } else if (a.prop === "stoneSpear") { // a long wooden spear with a grey stone head, standing beside the hand
         add(new THREE.CylinderGeometry(0.13, 0.13, 8.5, 8), m("#7a5636"), 0, 2.3, 0.66);
         add(new THREE.ConeGeometry(0.3, 1.1, 5), m("#8a8a90", 0.6), 0, 7.1, 0.66);

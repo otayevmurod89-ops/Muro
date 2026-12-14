@@ -30,7 +30,7 @@ export const actorSpec = z.object({
   blink: z.boolean().optional(),
   contactShadow: z.number().min(0).max(1).optional(),
   /** item carried in the right hand */
-  prop: z.enum(["spear", "club", "shoe", "shoebox", "stoneSpear", "pizzabox", "pizza", "sword"]).optional(),
+  prop: z.enum(["spear", "club", "shoe", "shoebox", "stoneSpear", "pizzabox", "pizza", "sword", "cone", "tub", "spoon", "axe", "horn"]).optional(),
   propColor: z.string().optional(),
 }).strict();
 
