@@ -276,12 +276,14 @@ export const buildHair = (style: HairStyle, color: string) => {
         add(grp, wing, cloth, [0, 0, 0]);
         // the lappet: a striped band falling in front of the shoulder onto the chest, rounded at the end
         const lap = ribbon([new THREE.Vector3(sx * 0.82, 0.42, 0.22), new THREE.Vector3(sx * 0.84, 0.0, 0.42), new THREE.Vector3(sx * 0.78, -0.5, 0.58), new THREE.Vector3(sx * 0.74, -0.86, 0.6)], [0.36, 0.42, 0.42, 0.38], 0.07, new THREE.Vector3(1, 0, 0));
-        add(grp, lap, cloth, [0, 0, 0]);
-        add(grp, new THREE.CylinderGeometry(0.2, 0.2, 0.075, 24, 1, false, 0, Math.PI), au, [sx * 0.74, -0.86, 0.6], [Math.PI / 2, 0, Math.PI], [1, 1, 0.45]); // gold end cap
+        const lc = { top: 0.42, len: 1.35, dir: [sx * 0.35, 0, 1], amp: 0.11, trail: 0, ph: sx * 1.3 };
+        add(grp, lap, cloth, [0, 0, 0]).userData.cloth = lc;
+        add(grp, new THREE.CylinderGeometry(0.2, 0.2, 0.075, 24, 1, false, 0, Math.PI), au, [sx * 0.74, -0.86, 0.6], [Math.PI / 2, 0, Math.PI], [1, 1, 0.45]).userData.cloth = lc; // gold end cap
       }
       // the tail: cloth gathered behind into a bound queue
-      add(grp, taperTube([new THREE.Vector3(0, 0.62, -0.62), new THREE.Vector3(0, 0.25, -0.74), new THREE.Vector3(0, -0.3, -0.76), new THREE.Vector3(0, -0.85, -0.72)], [0.3, 0.2, 0.15, 0.12], 14), cloth, [0, 0, 0]);
-      for (const y of [-0.25, -0.5, -0.75]) add(grp, new THREE.TorusGeometry(0.15, 0.03, 8, 20), au, [0, y, -0.75], [Math.PI / 2, 0, 0]);
+      const tc = { top: 0.55, len: 1.4, dir: [0, 0, -1], amp: 0.13, trail: 1, ph: 0.4 };
+      add(grp, taperTube([new THREE.Vector3(0, 0.62, -0.62), new THREE.Vector3(0, 0.25, -0.74), new THREE.Vector3(0, -0.3, -0.76), new THREE.Vector3(0, -0.85, -0.72)], [0.3, 0.2, 0.15, 0.12], 14), cloth, [0, 0, 0]).userData.cloth = tc;
+      for (const y of [-0.25, -0.5, -0.75]) add(grp, new THREE.TorusGeometry(0.15, 0.03, 8, 20), au, [0, y, -0.75], [Math.PI / 2, 0, 0]).userData.cloth = tc;
       // the cobra rising from the brow band: an S-curved body and a spread hood
       add(grp, taperTube([new THREE.Vector3(0, 0.86, 0.8), new THREE.Vector3(0, 0.96, 0.86), new THREE.Vector3(0, 1.08, 0.84), new THREE.Vector3(0, 1.2, 0.86)], [0.05, 0.06, 0.06, 0.05], 10), au, [0, 0, 0]);
       add(grp, new THREE.SphereGeometry(0.1, 14, 10), au, [0, 1.16, 0.85], [0, 0, 0], [1.25, 1.35, 0.45]);
@@ -303,9 +305,9 @@ export const buildHair = (style: HairStyle, color: string) => {
       add(grp, new THREE.SphereGeometry(0.71, 48, 20, 0, Math.PI * 2, 0, Math.PI * 0.55), cl, [0, 0.84, -0.04], [-0.06, 0, 0], [1.04, 0.84, 1.08]);
       add(grp, new THREE.SphereGeometry(0.42, 24, 16), cl, [0, 0.72, -0.62], [0.3, 0, 0], [1.25, 0.85, 1]);
       // the cloth falls behind onto the neck and shoulders
-      add(grp, ribbon([new THREE.Vector3(0, 0.7, -0.7), new THREE.Vector3(0, 0.3, -0.72), new THREE.Vector3(0, -0.05, -0.66)], [1.1, 1.3, 1.45], 0.05, new THREE.Vector3(1, 0, 0)), cl, [0, 0, 0]);
+      add(grp, ribbon([new THREE.Vector3(0, 0.7, -0.7), new THREE.Vector3(0, 0.3, -0.72), new THREE.Vector3(0, -0.05, -0.66)], [1.1, 1.3, 1.45], 0.05, new THREE.Vector3(1, 0, 0)), cl, [0, 0, 0]).userData.cloth = { top: 0.72, len: 0.8, dir: [0, 0, -1], amp: 0.09, trail: 1, ph: 2.1 };
       add(grp, new THREE.CylinderGeometry(0.745, 0.75, 0.09, 40, 1, true), new THREE.MeshStandardMaterial({ map: lt, color: "#c8bca4", roughness: 0.9 }), [0, 0.88, -0.04], [0, 0, 0], [1.04, 1, 1.08]);
-      for (const sx of [-1, 1]) add(grp, ribbon([new THREE.Vector3(sx * 0.73, 0.86, -0.16), new THREE.Vector3(sx * 0.76, 0.5, -0.22), new THREE.Vector3(sx * 0.74, 0.25, -0.3)], [0.44, 0.5, 0.46], 0.04, new THREE.Vector3(0, 0, 1)), cl, [0, 0, 0]);
+      for (const sx of [-1, 1]) add(grp, ribbon([new THREE.Vector3(sx * 0.73, 0.86, -0.16), new THREE.Vector3(sx * 0.76, 0.5, -0.22), new THREE.Vector3(sx * 0.74, 0.25, -0.3)], [0.44, 0.5, 0.46], 0.04, new THREE.Vector3(0, 0, 1)), cl, [0, 0, 0]).userData.cloth = { top: 0.8, len: 0.6, dir: [sx, 0, -0.3], amp: 0.06, trail: 0.5, ph: sx * 0.9 + 1 };
       break;
     }
     case "beanie": // H11

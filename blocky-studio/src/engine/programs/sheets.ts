@@ -63,5 +63,5 @@ programs.add("sheet.clips", (e, props) => {
     e.scene.add(a.root);
     avatars.push({ a, clip: ids[i] });
   });
-  return (frame) => avatars.forEach(({ a, clip }) => a.setPose(evalClip(clip, frame)));
+  return (frame) => avatars.forEach(({ a, clip }) => { a.setPose(evalClip(clip, frame)); a.tick(frame); });
 });

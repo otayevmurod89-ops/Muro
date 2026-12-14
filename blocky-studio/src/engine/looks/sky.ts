@@ -14,10 +14,12 @@ export interface SkyParams {
   cloudCover: number;
   cloudScale: number;
   cloudSeed: number;
+  /** a visible sun in the key light's direction: angular radius (degrees), HDR brightness, and a wide glow round it */
+  sun?: { color: string; size: number; intensity: number; glow: string; glowSize: number; glowStrength: number };
 }
 
 /** Procedural sky dome: vertical gradient + horizon haze + fBm clouds projected on a flat cloud layer. */
-export function buildSky(p: SkyParams, radius = 9000): THREE.Mesh {
+export function buildSky(p: SkyParams, radius = 9000, sunDir = new THREE.Vector3(0, 1, 0)): THREE.Mesh {
   const mat = new THREE.ShaderMaterial({
     side: THREE.BackSide,
     depthWrite: false,
@@ -33,6 +35,11 @@ export function buildSky(p: SkyParams, radius = 9000): THREE.Mesh {
       uCover: { value: p.cloudCover },
       uScale: { value: p.cloudScale },
       uSeed: { value: p.cloudSeed },
+      uSunDir: { value: sunDir.clone().normalize() },
+      uSun: { value: new THREE.Color(p.sun?.color ?? "#ffffff").multiplyScalar(p.sun?.intensity ?? 0) },
+      uSunCos: { value: Math.cos(((p.sun?.size ?? 1) * Math.PI) / 180) },
+      uGlow: { value: new THREE.Color(p.sun?.glow ?? "#ffffff").multiplyScalar(p.sun?.glowStrength ?? 0) },
+      uGlowK: { value: p.sun?.glowSize ?? 8 },
     },
     vertexShader: /* glsl */ `
       varying vec3 vDir;
@@ -45,7 +52,8 @@ export function buildSky(p: SkyParams, radius = 9000): THREE.Mesh {
     fragmentShader: /* glsl */ `
       varying vec3 vDir;
       uniform vec3 uTop, uHorizon, uHaze, uCloudLight, uCloudDark;
-      uniform float uGradientHeight, uHazeHeight, uCover, uScale, uSeed;
+      uniform float uGradientHeight, uHazeHeight, uCover, uScale, uSeed, uSunCos, uGlowK;
+      uniform vec3 uSunDir, uSun, uGlow;
       float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float noise(vec2 p) {
         vec2 i = floor(p), f = fract(p);
@@ -70,6 +78,13 @@ export function buildSky(p: SkyParams, radius = 9000): THREE.Mesh {
           col = mix(col, mix(uCloudDark, uCloudLight, shade), c);
         }
         col = mix(uHaze, col, smoothstep(0.0, uHazeHeight, h));
+        float a = dot(d, uSunDir);
+        // the glow: a tight bright corona and a wide soft one, warmer close to the horizon
+        col += uGlow * (0.55 * pow(max(a, 0.0), uGlowK) + 0.45 * pow(max(a, 0.0), uGlowK * 12.0));
+        // the disc: soft edge and limb darkening, hidden below the horizon
+        float r = clamp((1.0 - a) / (1.0 - uSunCos), 0.0, 2.0);
+        float disc = (1.0 - smoothstep(0.85, 1.0, r)) * smoothstep(-0.004, 0.006, d.y);
+        col = mix(col, uSun * (1.0 - 0.35 * r * r), disc);
         gl_FragColor = vec4(col, 1.0);
       }`,
   });

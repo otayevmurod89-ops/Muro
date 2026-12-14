@@ -10,7 +10,7 @@ export type LookPreset = {
   lights: {
     hemi: { sky: string; ground: string; intensity: number };
     /** direction the key light comes FROM */
-    key: { color: string; intensity: number; from: [number, number, number]; shadow?: boolean };
+    key: { color: string; intensity: number; from: [number, number, number]; shadow?: boolean; softness?: number };
   };
   post: PostParams;
 };
@@ -45,7 +45,7 @@ looks.add("WINTER_DUSK", {"sky": {"top": "#5a6a9a", "horizon": "#f0a88a", "gradi
 
 /** add sky, fog and lights to a scene. The shadow box is fitted once around `focus` (never per frame). */
 export const applyLook = (scene: THREE.Scene, look: LookPreset, focus = new THREE.Vector3(0, 2, 0), shadowExtent = 14) => {
-  scene.add(buildSky(look.sky));
+  scene.add(buildSky(look.sky, 9000, new THREE.Vector3(...look.lights.key.from)));
   scene.fog = new THREE.FogExp2(look.fog.color, look.fog.density);
   const l = look.lights;
   scene.add(new THREE.HemisphereLight(l.hemi.sky, l.hemi.ground, l.hemi.intensity));
@@ -58,7 +58,7 @@ export const applyLook = (scene: THREE.Scene, look: LookPreset, focus = new THRE
     Object.assign(key.shadow.camera, { left: -shadowExtent, right: shadowExtent, top: shadowExtent, bottom: -shadowExtent, near: 1, far: shadowExtent * 6 });
     key.shadow.bias = -0.0005;
     key.shadow.normalBias = shadowExtent * 0.002;
-    key.shadow.radius = 4;
+    key.shadow.radius = l.key.softness ?? 4;
   }
   scene.add(key, key.target);
   return key;
@@ -81,3 +81,10 @@ export const contactShadow = (size = 3.2, opacity = 0.75) => {
   m.renderOrder = 1;
   return m;
 };
+
+/** DESERT_DAY: hot clear Egyptian sun. High warm key with crisp, slightly soft shadows; deep blue sky paling to a dusty
+ *  horizon; warm sand bounce from below; a visible sun with a bright corona. */
+looks.add("DESERT_DAY", {"sky": {"top": "#3f78c8", "horizon": "#cfe0ee", "gradientHeight": 0.42, "haze": "#f1e6d2", "hazeHeight": 0.05, "cloudLight": "#ffffff", "cloudDark": "#d8dfea", "cloudCover": 0.12, "cloudScale": 0.8, "cloudSeed": 11, "sun": {"color": "#fffaf0", "size": 1.6, "intensity": 6, "glow": "#fff2d8", "glowSize": 6, "glowStrength": 0.55}}, "fog": {"color": "#e8dcc8", "density": 0.0016}, "lights": {"hemi": {"sky": "#bcd4f2", "ground": "#d8b07a", "intensity": 1.05}, "key": {"color": "#fff0d6", "intensity": 3.4, "from": [-0.62, 0.72, 0.42], "shadow": true, "softness": 2.5}}, "post": {"toneMapping": "none", "exposure": 1, "bloom": {"strength": 0.35, "radius": 0.7, "threshold": 0.92}, "ao": {"radius": 1.4, "intensity": 1.1}, "grade": {"saturation": 1.06, "contrast": 1.04, "lift": [0.01, 0.005, 0], "gain": [1.02, 1.0, 0.96], "gamma": 1, "vignette": 0}}});
+/** DESERT_SUNSET: the sun a hand above the horizon behind the pyramid (-Z): long shadows, orange rim light, a glowing
+ *  amber sky fading to violet overhead, cool lavender fill in the shadows. */
+looks.add("DESERT_SUNSET", {"sky": {"top": "#4a4f8a", "horizon": "#ffab5e", "gradientHeight": 0.38, "haze": "#ffcf8a", "hazeHeight": 0.06, "cloudLight": "#ffb47a", "cloudDark": "#8a5a7a", "cloudCover": 0.28, "cloudScale": 1.1, "cloudSeed": 4, "sun": {"color": "#fff0c0", "size": 2.2, "intensity": 5, "glow": "#ff9a40", "glowSize": 5, "glowStrength": 1.1}}, "fog": {"color": "#e8a070", "density": 0.0022}, "lights": {"hemi": {"sky": "#a49ad8", "ground": "#d0905a", "intensity": 1.75}, "key": {"color": "#ffa860", "intensity": 3.2, "from": [0.25, 0.16, -0.95], "shadow": true, "softness": 3}}, "post": {"toneMapping": "none", "exposure": 1, "bloom": {"strength": 0.5, "radius": 0.8, "threshold": 0.88}, "ao": {"radius": 1.4, "intensity": 1}, "grade": {"saturation": 1.1, "contrast": 1.04, "lift": [0.02, 0.0, 0.03], "gain": [1.05, 0.98, 0.94], "gamma": 1, "vignette": 0}}});
