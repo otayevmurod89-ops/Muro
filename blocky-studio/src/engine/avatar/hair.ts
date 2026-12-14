@@ -244,14 +244,15 @@ export const buildHair = (style: HairStyle, color: string) => {
     }
     case "hardHat": { // short hair (color) under a yellow site safety helmet: moulded dome, three ridges, peak and rim
       const smooth = new THREE.MeshStandardMaterial({ map: strandTex(color), roughness: 0.75 });
-      add(grp, new THREE.SphereGeometry(0.68, 20, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), smooth, [0, 0.8, -0.04], [-0.2, 0, 0], [1, 0.8, 1.03]);
+      // only the hair below the helmet shows: a short back and sides above the ears
+      add(grp, new THREE.CylinderGeometry(0.64, 0.62, 0.3, 40, 1, true, Math.PI * 0.55, Math.PI * 0.9), smooth, [0, 0.72, -0.02]);
       const pt = plasticTex("#f4bf1d"); pt.wrapS = pt.wrapT = THREE.RepeatWrapping;
       const shell = new THREE.MeshStandardMaterial({ map: pt, roughness: 0.34 });
       const dark = new THREE.MeshStandardMaterial({ color: "#c9940f", roughness: 0.45 });
-      add(grp, new THREE.SphereGeometry(0.75, 40, 20, 0, Math.PI * 2, 0, Math.PI * 0.5), shell, [0, 0.86, -0.02], [0, 0, 0], [1, 0.9, 1.08]);
+      add(grp, new THREE.SphereGeometry(0.75, 64, 24, 0, Math.PI * 2, 0, Math.PI * 0.5), shell, [0, 0.86, -0.02], [0, 0, 0], [1, 0.9, 1.08]);
       // the brim: a lathe ring that curls down at the edge, longer at the front (the peak)
-      const prof = [[0.72, 0.04], [0.84, 0.02], [0.9, -0.01], [0.93, -0.05], [0.92, -0.08]].map(([r, y]) => new THREE.Vector2(r, y));
-      const brim = new THREE.LatheGeometry(prof, 48); const bp = brim.getAttribute("position");
+      const prof = [[0.72, 0.03], [0.84, 0.015], [0.9, -0.005], [0.925, -0.03], [0.915, -0.045]].map(([r, y]) => new THREE.Vector2(r, y));
+      const brim = new THREE.LatheGeometry(prof, 96); const bp = brim.getAttribute("position");
       for (let i = 0; i < bp.count; i++) { const z = bp.getZ(i); if (z > 0) bp.setZ(i, z * (1 + 0.32 * (z / 0.93) ** 2)); }
       brim.computeVertexNormals();
       add(grp, brim, shell, [0, 0.86, -0.02], [0, 0, 0], [1, 1, 1.05]);
@@ -299,8 +300,10 @@ export const buildHair = (style: HairStyle, color: string) => {
     case "headCloth": { // a worker's linen headcloth (color): a smooth cover tied at the brow, gathered into a bag at the back
       const lt = linenTex(color); lt.wrapS = lt.wrapT = THREE.RepeatWrapping;
       const cl = new THREE.MeshStandardMaterial({ map: lt, roughness: 0.9, side: THREE.DoubleSide });
-      add(grp, new THREE.SphereGeometry(0.71, 32, 14, 0, Math.PI * 2, 0, Math.PI * 0.55), cl, [0, 0.84, -0.04], [-0.06, 0, 0], [1.04, 0.84, 1.08]);
-      add(grp, new THREE.SphereGeometry(0.42, 20, 14), cl, [0, 0.72, -0.62], [0.3, 0, 0], [1.25, 0.85, 1]);
+      add(grp, new THREE.SphereGeometry(0.71, 48, 20, 0, Math.PI * 2, 0, Math.PI * 0.55), cl, [0, 0.84, -0.04], [-0.06, 0, 0], [1.04, 0.84, 1.08]);
+      add(grp, new THREE.SphereGeometry(0.42, 24, 16), cl, [0, 0.72, -0.62], [0.3, 0, 0], [1.25, 0.85, 1]);
+      // the cloth falls behind onto the neck and shoulders
+      add(grp, ribbon([new THREE.Vector3(0, 0.7, -0.7), new THREE.Vector3(0, 0.3, -0.72), new THREE.Vector3(0, -0.05, -0.66)], [1.1, 1.3, 1.45], 0.05, new THREE.Vector3(1, 0, 0)), cl, [0, 0, 0]);
       add(grp, new THREE.CylinderGeometry(0.745, 0.75, 0.09, 40, 1, true), new THREE.MeshStandardMaterial({ map: lt, color: "#c8bca4", roughness: 0.9 }), [0, 0.88, -0.04], [0, 0, 0], [1.04, 1, 1.08]);
       for (const sx of [-1, 1]) add(grp, ribbon([new THREE.Vector3(sx * 0.73, 0.86, -0.16), new THREE.Vector3(sx * 0.76, 0.5, -0.22), new THREE.Vector3(sx * 0.74, 0.25, -0.3)], [0.44, 0.5, 0.46], 0.04, new THREE.Vector3(0, 0, 1)), cl, [0, 0, 0]);
       break;

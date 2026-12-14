@@ -3,6 +3,7 @@
 // the crowd's rectangle. Every member has a face (grouped by skin and expression) and blinks.
 // Everything is a function of (frame, seed).
 import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { hash01, rng } from "../core/rng";
 import { headGeometry } from "./build";
 import { headTexture } from "./outfits";
@@ -68,9 +69,9 @@ export const buildCrowd = (spec: CrowdSpec) => {
     g.add(im);
     return im;
   };
-  const leg = () => new THREE.BoxGeometry(0.975, 2, 1).translate(0, -1, 0); // pivot at the hip
-  const legL = mk(leg()), legR = mk(leg()), torso = mk(new THREE.BoxGeometry(2, 2, 1));
-  const armL = mk(new THREE.BoxGeometry(1, 2, 1).translate(0.5, -1, 0)), armR = mk(new THREE.BoxGeometry(1, 2, 1).translate(-0.5, -1, 0));
+  const leg = () => new RoundedBoxGeometry(0.975, 2, 1, 2, 0.12).translate(0, -1, 0); // pivot at the hip
+  const legL = mk(leg()), legR = mk(leg()), torso = mk(new RoundedBoxGeometry(2, 2, 1, 2, 0.15));
+  const armL = mk(new RoundedBoxGeometry(1, 2, 1, 2, 0.13).translate(0.5, -1, 0)), armR = mk(new RoundedBoxGeometry(1, 2, 1, 2, 0.13).translate(-0.5, -1, 0));
   const hair = mk(new THREE.SphereGeometry(0.68, 10, 5, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.75, 1));
   const horned = !!pal.horns;
   const hornL = horned ? mk(new THREE.ConeGeometry(0.13, 0.75, 6).rotateZ(-0.55).translate(0.78, 0.35, 0)) : null;

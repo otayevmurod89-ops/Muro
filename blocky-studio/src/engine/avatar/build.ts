@@ -3,6 +3,7 @@
 //   legs 1x2x1 (y 0..2), torso 2x2x1 (y 2..4), arms 1x2x1 hanging from the torso top corners,
 //   head = rounded cylinder r 0.6, 1.2 tall, sitting on the torso with no neck. Box edges are hard (no bevel).
 import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import type { CharacterDef } from "../../schema/cast";
 import type { Pose } from "../anim/clips";
 import { faceKey, type FaceOpts } from "./faces";
@@ -21,9 +22,10 @@ export const headGeometry = () => {
   HEAD.computeVertexNormals();
   return HEAD;
 };
-const LIMB = new THREE.BoxGeometry(1, 2, 1);
-const LEG = new THREE.BoxGeometry(0.975, 2, 1); // the two legs touch; a hairline gap reads as the seam
-const TORSO = new THREE.BoxGeometry(2, 2, 1);
+// soft toy edges: rounded boxes (the print still covers each face; the rounding shades the edges)
+const LIMB = new RoundedBoxGeometry(1, 2, 1, 4, 0.13);
+const LEG = new RoundedBoxGeometry(0.975, 2, 1, 4, 0.12); // the two legs touch; the rounded edges read as the seam
+const TORSO = new RoundedBoxGeometry(2, 2, 1, 4, 0.15);
 const ROUGH = 0.85; // avatars are matte: no visible specular in the reference
 const mat = (o: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial({ roughness: ROUGH, metalness: 0, ...o });
 const d2r = Math.PI / 180;
@@ -126,21 +128,28 @@ export class Avatar {
     if (outfit.legs.kilt) { // a pleated linen kilt flaring from the hips, a front panel and a belt
       const pt = pleatTex(outfit.legs.kilt); pt.wrapS = THREE.RepeatWrapping; pt.repeat.set(2, 1);
       const km = mat({ map: pt, roughness: 0.9, side: THREE.DoubleSide });
-      const kilt = shadow(new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.24, 1.15, 48, 1, true), km));
+      const kg = new THREE.CylinderGeometry(1.1, 1.26, 1.15, 144, 6, true), kp = kg.getAttribute("position");
+      for (let i = 0; i < kp.count; i++) { // knife pleats deepening toward the hem, and a gently waving hem
+        const x = kp.getX(i), z = kp.getZ(i), y = kp.getY(i), a = Math.atan2(x, z), v = 0.5 - y / 1.15;
+        const k = 1 + (0.012 + 0.03 * v) * Math.abs(Math.sin(a * 18));
+        kp.setXYZ(i, x * k, y - (v > 0.99 ? 0.03 * Math.sin(a * 5) : 0), z * k);
+      }
+      kg.computeVertexNormals();
+      const kilt = shadow(new THREE.Mesh(kg, km));
       kilt.scale.set(0.9, 1, 0.6); kilt.position.y = 1.55; this.lean.add(kilt);
       const panel = new THREE.Shape(); panel.moveTo(-0.3, 0); panel.lineTo(0.3, 0); panel.lineTo(0.48, -1.12); panel.quadraticCurveTo(0, -1.2, -0.48, -1.12); panel.closePath();
       const pg = new THREE.ExtrudeGeometry(panel, { depth: 0.03, bevelEnabled: false });
       const lt = linenTex(outfit.legs.kilt); const pm = mat({ map: lt, roughness: 0.9 });
       const pn = shadow(new THREE.Mesh(pg, pm)); pn.position.set(0, 2.1, 0.66); pn.rotation.x = -0.07; this.lean.add(pn);
       const beltC = outfit.legs.belt ?? "#8a6a48";
-      const belt = shadow(new THREE.Mesh(new THREE.CylinderGeometry(1.09, 1.09, 0.22, 48, 1, true), mat({ color: beltC, roughness: 0.45, metalness: beltC === "#d9a93a" ? 0.6 : 0, side: THREE.DoubleSide })));
+      const belt = shadow(new THREE.Mesh(new THREE.CylinderGeometry(1.09, 1.09, 0.22, 64, 1, true), mat({ color: beltC, roughness: 0.45, metalness: beltC === "#d9a93a" ? 0.6 : 0, side: THREE.DoubleSide })));
       belt.scale.set(0.93, 1, 0.6); belt.position.y = 2.06; this.lean.add(belt);
       const knot = shadow(new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.3, 0.06), mat({ color: beltC, roughness: 0.45 }))); knot.position.set(0, 2.04, 0.68); this.lean.add(knot);
     }
     if (outfit.armbands) { // metal bands on the upper arms and the wrists
       const am = gold(); if (outfit.armbands !== "#d9a93a") am.color.set(outfit.armbands);
       for (const s of ["L", "R"] as const) for (const [y, h] of [[-0.6, 0.2], [-1.72, 0.16]] as const) {
-        const b = shadow(new THREE.Mesh(new THREE.BoxGeometry(1.06, h, 1.06), am)); b.position.set((s === "L" ? 1 : -1) * 0.5, y, 0); this.shoulder[s].add(b);
+        const b = shadow(new THREE.Mesh(new RoundedBoxGeometry(1.08, h, 1.08, 3, 0.06), am)); b.position.set((s === "L" ? 1 : -1) * 0.5, y, 0); this.shoulder[s].add(b);
       }
     }
     this.lean.add(this.head);
