@@ -17,12 +17,21 @@ import { vfx } from "../vfx";
 import "../vfx/animals"; // registers the mammoth and goose effects
 import "../vfx/rome"; // registers pizza, tower, oven, stall and pizzaStack
 import "../vfx/viking"; // registers longship, goat and icecart
+import "../vfx/crane"; // registers the crawler crane
 import { hash01 } from "../core/rng";
 import type { Mouth } from "../avatar/faces";
 
 const STRIDE: Record<string, number> = { walk: 4.6, runLeaning: 6.5 }; // studs covered by one loop of the clip
 const TALK: Mouth[] = ["bigD", "smallD", "o", "smallD"];                 // mouth shapes cycled while a word is spoken, 3 frames each
 
+/** eased height from {f, v} keys (0 without keys) */
+const riseAt = (ks: { f: number; v: number }[] | undefined, f: number) => {
+  if (!ks?.length) return 0;
+  const s = [...ks].sort((a, b) => a.f - b.f);
+  if (f <= s[0].f) return s[0].v;
+  for (let i = 1; i < s.length; i++) if (f < s[i].f) { const u = (f - s[i - 1].f) / (s[i].f - s[i - 1].f), e = u * u * (3 - 2 * u); return s[i - 1].v + (s[i].v - s[i - 1].v) * e; }
+  return s[s.length - 1].v;
+};
 const SAMPLES = 8; // the reference smears into about 8 discrete ghost copies
 const BLUR_DEG = 0.45, BLUR_MOVE = 0.35; // per-frame camera turn (deg) / travel (studs) above which a frame is blurred
 
@@ -144,7 +153,8 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
   const update = (local: number) => {
     actors.forEach(({ av, a, at, blob, path }, ai) => {
       const [x, z, dist, heading] = at(local);
-      av.root.position.set(x, 0, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
+      av.root.position.set(x, riseAt(a.rise, local), z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
+      blob.visible = av.root.position.y < 1.5 && a.hang === undefined;
       const pose: Pose = {};
       for (const c of [...(a.clips ?? [])].sort((p, q) => p.at - q.at)) if (local >= c.at) {
         // a walker's steps follow the ground: the loop advances with the distance covered, not with time
@@ -171,6 +181,15 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       v.update(local, camera);
     }
     for (const v of setFx) v.update(local, camera);
+    actors.forEach(({ av, a }, ai) => { // dangling from a crane hook: by the waist, swaying a little
+      if (a.hang === undefined || !fx[a.hang]) return;
+      const h = fx[a.hang].object.userData.hook as THREE.Vector3 | undefined;
+      if (!h) return;
+      const s = av.def.scale ?? 1;
+      const fwd = new THREE.Vector3(Math.sin(av.root.rotation.y), 0, Math.cos(av.root.rotation.y)); // the hook holds the back of the belt
+      av.root.position.set(h.x, h.y - 2.0 * s, h.z).addScaledVector(fwd, 1.05 * s);
+      av.root.rotation.z = Math.sin(local * 0.21 + ai) * 0.08; av.root.rotation.x = Math.sin(local * 0.17 + ai * 2) * 0.06;
+    });
   };
   return { stage: { scene, camera, post: look.post }, spec, start, update, seed };
 };

@@ -32,6 +32,10 @@ export const actorSpec = z.object({
   /** item carried in the right hand */
   prop: z.enum(["spear", "club", "shoe", "shoebox", "stoneSpear", "pizzabox", "pizza", "sword", "cone", "tub", "spoon", "axe", "horn"]).optional(),
   propColor: z.string().optional(),
+  /** height above the ground at local frames (eased between keys): jumps, lifts, falls */
+  rise: z.array(z.object({ f: z.number(), v: z.number() }).strict()).optional(),
+  /** hang from the hook of the effect with this index in the shot's vfx list (a crane): the character dangles by the waist */
+  hang: z.number().int().optional(),
 }).strict();
 
 export const shotSpec = z.object({
