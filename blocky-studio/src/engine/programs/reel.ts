@@ -18,6 +18,7 @@ import "../vfx/animals"; // registers the mammoth and goose effects
 import "../vfx/rome"; // registers pizza, tower, oven, stall and pizzaStack
 import "../vfx/viking"; // registers longship, goat and icecart
 import "../vfx/crane"; // registers the crawler crane
+import "../vfx/egypt"; // registers camel, crocodile, palanquin and splash
 import { hash01 } from "../core/rng";
 import type { Mouth } from "../avatar/faces";
 
@@ -112,12 +113,18 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       } else if (a.prop === "horn") {   // a curved war horn raised to the mouth
         add(new THREE.ConeGeometry(0.35, 1.8, 12, 1, true), m("#e8dcc0", 0.5), 0, 0.2, 0.6, -0.4);
         add(new THREE.TorusGeometry(0.36, 0.06, 6, 16), m("#c9a23a", 0.4), 0, 1.05, 0.95, 1.2);
+      } else if (a.prop === "trumpet") { // a long straight silver herald's trumpet at the lips, raised forward and up; the arms (reachForward) hold it
+        add(new THREE.CylinderGeometry(0.07, 0.08, 3.0, 10), m("#d8dce2", 0.25), 0, 1.5, 0);
+        const bell = new THREE.LatheGeometry([[0.08, 0], [0.11, 0.35], [0.2, 0.7], [0.42, 0.95], [0.52, 1.0]].map(([r, y]) => new THREE.Vector2(r, y)), 24);
+        add(bell, m("#e6b84a", 0.25), 0, 2.95, 0);
+        add(new THREE.TorusGeometry(0.1, 0.035, 6, 14), m("#e6b84a", 0.3), 0, 0.02, 0, Math.PI / 2);
+        g.rotation.x = Math.PI / 2 - 0.22; g.position.set(0, 4.32, 0.62);
       } else if (a.prop === "stoneSpear") { // a long wooden spear with a grey stone head, standing beside the hand
         add(new THREE.CylinderGeometry(0.13, 0.13, 8.5, 8), m("#7a5636"), 0, 2.3, 0.66);
         add(new THREE.ConeGeometry(0.3, 1.1, 5), m("#8a8a90", 0.6), 0, 7.1, 0.66);
       }
       g.traverse((o) => { o.castShadow = true; });
-      hand.add(g);
+      if (a.prop === "trumpet") av.root.add(g); else hand.add(g);
     }
     const blob = contactShadow(3.4 * size, a.contactShadow ?? 0.7);
     blob.position.set(a.pos[0], 0.02, a.pos[1]);
