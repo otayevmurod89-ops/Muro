@@ -13,6 +13,7 @@ import { buildKitchen, KITCHEN_DEFAULTS, type KitchenParams } from "./kitchen";
 import { buildNightField, NIGHT_FIELD_DEFAULTS, type NightFieldParams } from "./nightField";
 import { buildCave, CAVE_DEFAULTS, type CaveParams } from "./cave";
 import { buildColosseum, COLOSSEUM_DEFAULTS, type ColosseumParams } from "./colosseum";
+import { buildVikingVillage, VIKING_DEFAULTS, type VikingVillageParams } from "./vikingVillage";
 
 /** a set may return effects it placed itself (e.g. flames on its fire bowls); the shot updates them every frame */
 export type SetBuilder = (scene: THREE.Scene, params: Record<string, unknown>, seed: number) => void | Vfx[];
@@ -49,6 +50,7 @@ sets.add("romeStreet", street({
   houses: { ...WATER_STREET.houses, wall: "#e6d2aa", wallDark: "#c7aa7c", roofColor: "#b5532e", roofDark: "#8a3a22", window: "#4a3a2c", windowLit: "#d8b488", lit: 0, trim: "#f2e8d4", plaster: true },
   bowls: null,
 }));
+sets.add("vikingVillage", (scene, p, seed) => buildVikingVillage(scene, { ...VIKING_DEFAULTS, ...(p as Partial<VikingVillageParams>) }, seed));
 sets.add("colosseum", (scene, p, seed) => buildColosseum(scene, { ...COLOSSEUM_DEFAULTS, ...(p as Partial<ColosseumParams>) }, seed));
 sets.add("kitchen", (scene, p) => {
   const q = p as Partial<KitchenParams>;
