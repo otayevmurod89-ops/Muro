@@ -7,6 +7,7 @@ import type { CharacterDef } from "../../schema/cast";
 import type { Pose } from "../anim/clips";
 import { faceKey, type FaceOpts } from "./faces";
 import { buildHair } from "./hair";
+import { buildBeard } from "./beard";
 import { armSide, headTexture, legSide, torsoFront, torsoSide } from "./outfits";
 
 const HEAD_PROFILE: [number, number][] = [[0, 0], [0.36, 0], [0.52, 0.06], [0.59, 0.18], [0.6, 0.3], [0.6, 0.92], [0.57, 1.06], [0.48, 1.16], [0.32, 1.2], [0, 1.2]];
@@ -70,6 +71,22 @@ export class Avatar {
     this.headMat = mat({ roughness: 0.7 });
     this.head.add(shadow(new THREE.Mesh(headGeometry(), this.headMat)));
     this.head.add(buildHair(def.hair.style, def.hair.color));
+    if (def.beard) this.head.add(buildBeard(def.beard.style, def.beard.color));
+    if (outfit.cape) { // a cape hanging from the shoulders behind the back, slightly flared
+      const cape = shadow(new THREE.Mesh(new THREE.BoxGeometry(2.1, 3.3, 0.08), mat({ color: outfit.cape, roughness: 0.95 })));
+      cape.position.set(0, 2.35, -0.6); cape.rotation.x = 0.06;
+      this.lean.add(cape);
+    }
+    if (outfit.mantle) { // fluffy fur over the shoulders: a slab and a ring of tufts round the edge
+      const fm = mat({ color: outfit.mantle, roughness: 1, flatShading: true });
+      const slab = shadow(new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.22, 1.15), fm)); slab.position.set(0, 3.9, 0); this.lean.add(slab);
+      const tuft = new THREE.IcosahedronGeometry(0.2, 0);
+      for (let i = 0; i < 26; i++) {
+        const a = (i / 26) * Math.PI * 2, x = Math.max(-1.05, Math.min(1.05, Math.sin(a) * 1.5)), z = Math.max(-0.58, Math.min(0.58, Math.cos(a) * 1.5));
+        const m = shadow(new THREE.Mesh(tuft, fm)); m.position.set(x, 3.86 + (i % 3) * 0.03, z); m.rotation.set(i, i * 1.7, 0); m.scale.set(1.05, 0.6, 1.05);
+        this.lean.add(m);
+      }
+    }
     this.lean.add(this.head);
     this.setExpression(expression);
   }

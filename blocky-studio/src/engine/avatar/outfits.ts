@@ -7,12 +7,16 @@ export type TorsoPrint =
   | { kind: "varsity"; color: string; strip: string; trim?: string } // open jacket over a tee: strip = tee colour
   | { kind: "stripes"; color: string; color2: string; bands?: number }
   | { kind: "plaid"; color: string; color2: string }
-  | { kind: "coat"; color: string; trim: string }; // buttoned, belted coat with a collar and pockets: trim = buttons, belt, seams
+  | { kind: "coat"; color: string; trim: string } // buttoned, belted coat with a collar and pockets: trim = buttons, belt, seams
+  | { kind: "fur"; color: string; fur: string; trim: string } // Viking tunic: fur collar, leather strap and belt, embroidered hem
+  | { kind: "apron"; color: string; apron: string; trim: string }; // shirt under a bib apron with piping and an ice-cream badge
 
 export type Outfit = {
   torso: TorsoPrint;
   sleeves?: { color: string; length?: number; cuff?: string }; // length 0..1 of the arm covered (default 1); cuff = varsity-style striped cuff colour
-  legs: { color: string; length?: number; shoes?: string }; // length < 1 = shorts (rest is skin)
+  legs: { color: string; length?: number; shoes?: string; wraps?: string }; // length < 1 = shorts (rest is skin); wraps = cross-tied leg bindings
+  mantle?: string;
+  cape?: string;
 };
 
 const cache = new Map<string, THREE.Texture>();
@@ -28,6 +32,33 @@ const tex = (key: string, w: number, h: number, draw: (g: CanvasRenderingContext
     cache.set(key, t);
   }
   return t;
+};
+
+const rnd = (s: number) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
+/** woven-cloth grain over a printed area: fine speckle and faint weave lines, so flat colours read as fabric */
+const grain = (g: CanvasRenderingContext2D, W: number, H: number, seed = 7) => {
+  const r = rnd(seed);
+  for (let i = 0; i < (W * H) / 90; i++) { g.fillStyle = r() < 0.5 ? "rgba(0,0,0,0.06)" : "rgba(255,255,255,0.05)"; g.fillRect(r() * W, r() * H, 1 + r() * 2, 1 + r() * 2); }
+  g.fillStyle = "rgba(0,0,0,0.035)"; for (let y = 0; y < H; y += 4) g.fillRect(0, y, W, 1);
+  g.fillStyle = "rgba(255,255,255,0.025)"; for (let x = 0; x < W; x += 5) g.fillRect(x, 0, 1, H);
+};
+/** a fluffy fur edge: overlapping tufts with light tips and dark roots, between v0 and v1 */
+const furEdge = (g: CanvasRenderingContext2D, S: number, fur: string, v0: number, v1: number, tuft: number) => {
+  const r = rnd(19);
+  g.fillStyle = fur; g.fillRect(0, v0 * S, S, (v1 - v0) * S);
+  for (let i = 0; i < 70; i++) {
+    const x = r() * S, y = (v0 + r() * (v1 - v0)) * S, rr = tuft * S * (0.5 + r() * 0.6);
+    g.fillStyle = fur; g.beginPath(); g.ellipse(x, y + rr * 0.6, rr * 0.55, rr, (r() - 0.5) * 0.8, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = r() < 0.5 ? "rgba(0,0,0,0.22)" : "rgba(255,255,255,0.28)"; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * rr, y + rr * 1.4); g.stroke();
+  }
+};
+/** an embroidered hem band: trim colour with a zigzag and dots */
+const hemBand = (g: CanvasRenderingContext2D, S: number, trim: string, v: number) => {
+  g.fillStyle = trim; g.fillRect(0, v * S, S, 0.1 * S);
+  g.strokeStyle = "rgba(255,240,200,0.75)"; g.lineWidth = 0.009 * S; g.beginPath();
+  for (let i = 0; i <= 20; i++) g.lineTo((i / 20) * S, (v + (i % 2 ? 0.025 : 0.075)) * S); g.stroke();
+  g.fillStyle = "rgba(0,0,0,0.3)"; g.fillRect(0, v * S, S, 0.008 * S); g.fillRect(0, (v + 0.092) * S, S, 0.008 * S);
 };
 
 const hem = (g: CanvasRenderingContext2D, S: number, trim: string, u0 = 0, u1 = 1) => {
@@ -47,6 +78,7 @@ const body = (g: CanvasRenderingContext2D, S: number, p: TorsoPrint) => {
     for (let i = 0; i < 4; i++) { g.fillRect(((i * 2 + 1) / 8) * S, 0, S / 8, S); g.fillRect(0, ((i * 2 + 1) / 8) * S, S, S / 8); }
     g.globalAlpha = 1;
   }
+  grain(g, S, S);
 };
 
 /** torso front (2x2 studs). Varsity layout measured on the reference hero (report B 1.6). */
@@ -76,6 +108,33 @@ export const torsoFront = (p: TorsoPrint) =>
       g.strokeStyle = dark; for (const u of [0.1, 0.68]) g.strokeRect(u * S, 0.76 * S, 0.22 * S, 0.16 * S);                                           // pockets
       g.fillStyle = light; for (const u of [0.1, 0.68]) g.fillRect(u * S, 0.76 * S, 0.22 * S, 0.045 * S);
     }
+    if (p.kind === "fur") {
+      const S2 = S;
+      g.fillStyle = "#4a2e1a"; g.save(); g.translate(0.2 * S2, 0); g.rotate(0.62); g.fillRect(0, -0.04 * S2, 1.3 * S2, 0.07 * S2); g.restore(); // shoulder strap
+      g.fillStyle = "rgba(255,255,255,0.18)"; g.save(); g.translate(0.2 * S2, 0); g.rotate(0.62); for (let i = 0; i < 26; i++) g.fillRect(i * 0.05 * S2, -0.006 * S2, 0.025 * S2, 0.008 * S2); g.restore();
+      hemBand(g, S2, p.trim, 0.86);
+      g.fillStyle = "#4a2e1a"; g.fillRect(0, 0.6 * S2, S2, 0.09 * S2); // belt
+      g.fillStyle = "rgba(255,255,255,0.15)"; g.fillRect(0, 0.605 * S2, S2, 0.01 * S2);
+      g.strokeStyle = "#b8bcc2"; g.lineWidth = 0.018 * S2; g.strokeRect(0.43 * S2, 0.585 * S2, 0.14 * S2, 0.12 * S2); // iron buckle
+      g.fillStyle = "#9a9ea4"; g.fillRect(0.495 * S2, 0.6 * S2, 0.012 * S2, 0.09 * S2);
+      furEdge(g, S2, p.fur, 0, 0.2, 0.06); // fur collar across the top
+    }
+    if (p.kind === "apron") {
+      g.fillStyle = "rgba(0,0,0,0.18)"; g.beginPath(); g.moveTo(0.34 * S, 0); g.lineTo(0.5 * S, 0.16 * S); g.lineTo(0.66 * S, 0); g.fill(); // collar shadow
+      g.fillStyle = p.apron;
+      g.fillRect(0.22 * S, 0.22 * S, 0.56 * S, 0.78 * S); // bib and skirt
+      g.fillRect(0.27 * S, 0, 0.07 * S, 0.24 * S); g.fillRect(0.66 * S, 0, 0.07 * S, 0.24 * S); // straps
+      g.fillStyle = p.trim;
+      for (const [x, y, w, h] of [[0.22, 0.22, 0.56, 0.018], [0.22, 0.22, 0.014, 0.78], [0.766, 0.22, 0.014, 0.78], [0.22, 0.58, 0.56, 0.03]]) g.fillRect(x * S, y * S, w * S, h * S);
+      g.fillRect(0, 0.585 * S, 0.22 * S, 0.02 * S); g.fillRect(0.78 * S, 0.585 * S, 0.22 * S, 0.02 * S); // apron strings
+      g.strokeStyle = "rgba(0,0,0,0.25)"; g.lineWidth = 0.008 * S; g.strokeRect(0.36 * S, 0.7 * S, 0.28 * S, 0.17 * S); // pocket
+      // ice-cream cone badge on the bib
+      g.fillStyle = "#d9a35a"; g.beginPath(); g.moveTo(0.44 * S, 0.36 * S); g.lineTo(0.56 * S, 0.36 * S); g.lineTo(0.5 * S, 0.53 * S); g.fill();
+      g.strokeStyle = "#a86f2e"; g.lineWidth = 0.006 * S; g.beginPath(); g.moveTo(0.46 * S, 0.4 * S); g.lineTo(0.53 * S, 0.47 * S); g.moveTo(0.54 * S, 0.4 * S); g.lineTo(0.47 * S, 0.47 * S); g.stroke();
+      g.fillStyle = p.trim; g.beginPath(); g.arc(0.5 * S, 0.33 * S, 0.065 * S, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#fff5f8"; g.beginPath(); g.arc(0.48 * S, 0.31 * S, 0.018 * S, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#c22a3a"; g.beginPath(); g.arc(0.5 * S, 0.26 * S, 0.02 * S, 0, Math.PI * 2); g.fill(); // cherry
+    }
   });
 
 export const torsoSide = (p: TorsoPrint) =>
@@ -83,6 +142,8 @@ export const torsoSide = (p: TorsoPrint) =>
     body(g, 256, p);
     if (p.kind === "varsity") hem(g, 256, p.trim ?? "#f2efec");
     if (p.kind === "coat") { g.fillStyle = "rgba(0,0,0,0.28)"; g.fillRect(0, 0.6 * 256, 256, 0.085 * 256); }
+    if (p.kind === "fur") { hemBand(g, 256, p.trim, 0.86); g.fillStyle = "#4a2e1a"; g.fillRect(0, 0.6 * 256, 256, 0.09 * 256); furEdge(g, 256, p.fur, 0, 0.16, 0.06); }
+    if (p.kind === "apron") { g.fillStyle = p.trim; g.fillRect(0, 0.585 * 256, 256, 0.02 * 256); }
   });
 
 /** one arm side face (1x2 studs, v = 0 at the shoulder) */
@@ -92,6 +153,8 @@ export const armSide = (o: Outfit, skin: string) => {
     const len = s.length ?? 1;
     g.fillStyle = skin; g.fillRect(0, 0, 128, 256);
     g.fillStyle = s.color; g.fillRect(0, 0, 128, 256 * len);
+    g.save(); g.beginPath(); g.rect(0, 0, 128, 256 * len); g.clip(); grain(g, 128, 256, 3); g.restore();
+    g.fillStyle = "rgba(0,0,0,0.18)"; if (len < 1) g.fillRect(0, 256 * len - 3, 128, 3); // sleeve hem
     if (s.cuff) {
       g.fillStyle = s.cuff; g.fillRect(0, 256 * 0.87, 128, 256 * 0.13);
       g.fillStyle = s.color; g.fillRect(0, 256 * 0.905, 128, 4); g.fillRect(0, 256 * 0.95, 128, 4);
@@ -105,6 +168,12 @@ export const legSide = (o: Outfit, skin: string) =>
     const len = o.legs.length ?? 1;
     g.fillStyle = skin; g.fillRect(0, 0, 128, 256);
     g.fillStyle = o.legs.color; g.fillRect(0, 0, 128, 256 * len);
+    g.save(); g.beginPath(); g.rect(0, 0, 128, 256 * len); g.clip(); grain(g, 128, 256, 5); g.restore();
+    if (o.legs.wraps) { // cross-tied bindings from the knee to the ankle
+      g.fillStyle = "rgba(0,0,0,0.12)"; g.fillRect(0, 256 * 0.5, 128, 256 * 0.4);
+      g.strokeStyle = o.legs.wraps; g.lineWidth = 9;
+      for (let i = 0; i < 4; i++) { const y = 256 * (0.52 + i * 0.095); g.beginPath(); g.moveTo(0, y); g.lineTo(128, y + 22); g.moveTo(128, y); g.lineTo(0, y + 22); g.stroke(); }
+    }
     g.fillStyle = o.legs.shoes ?? "#0c0a0e"; g.fillRect(0, 256 * 0.9, 128, 256 * 0.1);
   });
 
