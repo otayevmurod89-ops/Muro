@@ -1,49 +1,6074 @@
 {
- "audio": "audio/example.wav",
+ "audio": "audio/pyramid-crane.wav",
  "names": [
-  "Nana"
+  "Pharaoh",
+  "Egypt",
+  "Egyptians",
+  "Ancient",
+  "Royal",
+  "Bird",
+  "Driver"
  ],
- "sfx": [],
+ "sfx": [
+  "click"
+ ],
+ "endHoldFrames": 48,
+ "soundWords": [
+  {
+   "afterWord": 244,
+   "text": "PYRAMIDS."
+  }
+ ],
  "shots": [
   {
-   "id": "1_lamps",
+   "id": "01_button",
    "cue": 0,
-   "set": "fireStreet",
-   "look": "DUSK_MAGENTA",
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
    "shadow": {
     "focus": [
-     -2,
+     4,
      0,
      -8
     ],
-    "extent": 40
+    "extent": 46
    },
    "setParams": {
-    "houses": {
-     "lit": 0.6
-    }
+    "empty": true
    },
    "actors": [
     {
-     "character": "pip",
+     "character": "me",
      "pos": [
-      -3.5,
-      -2
+      -1.046399564666709,
+      -6.083734554207538
      ],
-     "yaw": 25,
-     "clips": [
-      {
-       "clip": "handUpQuick",
-       "word": 3
-      }
-     ],
+     "yaw": 200,
      "faces": [
       {
        "f": 0,
-       "v": "neutralTalk"
+       "v": "nervous"
       },
       {
        "word": 3,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "word": 2
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 4.4
+      }
+     ],
+     "contactShadow": 0,
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.7573855221069923,
+       9.6,
+       -12.422859018068673
+      ],
+      "target": [
+       -1.046399564666709,
+       9.0,
+       -6.083734554207538
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.6289460838093808,
+       9.576,
+       -12.169294039514227
+      ],
+      "target": [
+       -1.046399564666709,
+       9.0,
+       -6.083734554207538
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      2,
+      0,
+      -4
+     ],
+     "yaw": 200,
+     "beacon": true,
+     "fuel": false
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "cyl",
+       "pos": [
+        -6,
+        0.6,
+        4
+       ],
+       "size": [
+        0.05,
+        1.2,
+        0.45
+       ],
+       "color": "#ff6a1a"
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        -3,
+        0.6,
+        6
+       ],
+       "size": [
+        0.05,
+        1.2,
+        0.45
+       ],
+       "color": "#ff6a1a"
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        14,
+        0.6,
+        3
+       ],
+       "size": [
+        0.05,
+        1.2,
+        0.45
+       ],
+       "color": "#ff6a1a"
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        17,
+        0.6,
+        6
+       ],
+       "size": [
+        0.05,
+        1.2,
+        0.45
+       ],
+       "color": "#ff6a1a"
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        -8,
+        0.6,
+        -6
+       ],
+       "size": [
+        0.05,
+        1.2,
+        0.45
+       ],
+       "color": "#ff6a1a"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -20,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -16,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -12,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -8,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -4,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        4,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        8,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        12,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        16,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        20,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "at": 0
+    },
+    {
+     "type": "click",
+     "word": 3
+    }
+   ]
+  },
+  {
+   "id": "02_firstday",
+   "cue": 5,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "empty": true
+   },
+   "actors": [],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       26,
+       4,
+       26
+      ],
+      "target": [
+       2,
+       12,
+       -6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       20,
+       6,
+       20
+      ],
+      "target": [
+       2,
+       12,
+       -6
+      ],
+      "ease": "easeOutQuad"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      2,
+      0,
+      -4
+     ],
+     "yaw": 200,
+     "beacon": true,
+     "slew": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 40,
+       "v": 25
+      }
+     ]
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "cyl",
+       "pos": [
+        -6,
+        0.6,
+        4
+       ],
+       "size": [
+        0.05,
+        1.2,
+        0.45
+       ],
+       "color": "#ff6a1a"
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        -3,
+        0.6,
+        6
+       ],
+       "size": [
+        0.05,
+        1.2,
+        0.45
+       ],
+       "color": "#ff6a1a"
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        14,
+        0.6,
+        3
+       ],
+       "size": [
+        0.05,
+        1.2,
+        0.45
+       ],
+       "color": "#ff6a1a"
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        17,
+        0.6,
+        6
+       ],
+       "size": [
+        0.05,
+        1.2,
+        0.45
+       ],
+       "color": "#ff6a1a"
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        -8,
+        0.6,
+        -6
+       ],
+       "size": [
+        0.05,
+        1.2,
+        0.45
+       ],
+       "color": "#ff6a1a"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -20,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -16,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -12,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -8,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -4,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        4,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        8,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        12,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        16,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        20,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "03_driver",
+   "cue": 9,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "empty": true
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      5,
+      8
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 12,
+       "v": "nervous"
+      }
+     ],
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.0,
+       2.4,
+       19.0
+      ],
+      "target": [
+       5,
+       5.7,
+       8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.568,
+       2.9148,
+       17.284
+      ],
+      "target": [
+       5,
+       5.7,
+       8
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      2,
+      0,
+      -4
+     ],
+     "yaw": 200,
+     "beacon": true
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "cyl",
+       "pos": [
+        -6,
+        0.6,
+        4
+       ],
+       "size": [
+        0.05,
+        1.2,
+        0.45
+       ],
+       "color": "#ff6a1a"
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        -3,
+        0.6,
+        6
+       ],
+       "size": [
+        0.05,
+        1.2,
+        0.45
+       ],
+       "color": "#ff6a1a"
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        14,
+        0.6,
+        3
+       ],
+       "size": [
+        0.05,
+        1.2,
+        0.45
+       ],
+       "color": "#ff6a1a"
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        17,
+        0.6,
+        6
+       ],
+       "size": [
+        0.05,
+        1.2,
+        0.45
+       ],
+       "color": "#ff6a1a"
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        -8,
+        0.6,
+        -6
+       ],
+       "size": [
+        0.05,
+        1.2,
+        0.45
+       ],
+       "color": "#ff6a1a"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -20,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -16,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -12,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -8,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -4,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        4,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        8,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        12,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        16,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        20,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 11
+    }
+   ]
+  },
+  {
+   "id": "04_fell",
+   "cue": 13,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "empty": true
+   },
+   "actors": [],
+   "camera": {
+    "fov": 55,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       12,
+       8,
+       34
+      ],
+      "target": [
+       2,
+       20,
+       -4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       10.45,
+       8.78,
+       31.53
+      ],
+      "target": [
+       2,
+       20,
+       -4
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 60,
+      "ampDeg": [
+       0.05,
+       0.6
+      ],
+      "mode": "alt",
+      "bursts": 2
+     }
+    ],
+    "roll": 14
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      2,
+      0,
+      -4
+     ],
+     "yaw": 200,
+     "beacon": true,
+     "slew": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 60,
+       "v": 400
+      }
+     ],
+     "height": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 60,
+       "v": 30
+      }
+     ]
+    },
+    {
+     "type": "steam",
+     "pos": [
+      2,
+      1,
+      -4
+     ],
+     "count": 30,
+     "spread": 16,
+     "rise": 4,
+     "size": 10,
+     "period": 40,
+     "color": "#ffffff",
+     "opacity": 0.6
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "cyl",
+       "pos": [
+        -6,
+        0.6,
+        4
+       ],
+       "size": [
+        0.05,
+        1.2,
+        0.45
+       ],
+       "color": "#ff6a1a"
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        -3,
+        0.6,
+        6
+       ],
+       "size": [
+        0.05,
+        1.2,
+        0.45
+       ],
+       "color": "#ff6a1a"
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        14,
+        0.6,
+        3
+       ],
+       "size": [
+        0.05,
+        1.2,
+        0.45
+       ],
+       "color": "#ff6a1a"
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        17,
+        0.6,
+        6
+       ],
+       "size": [
+        0.05,
+        1.2,
+        0.45
+       ],
+       "color": "#ff6a1a"
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        -8,
+        0.6,
+        -6
+       ],
+       "size": [
+        0.05,
+        1.2,
+        0.45
+       ],
+       "color": "#ff6a1a"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -20,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -16,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -12,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -8,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -4,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        4,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        8,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        12,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        16,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        20,
+        1.1,
+        -16
+       ],
+       "size": [
+        3.8,
+        2.2,
+        0.12
+       ],
+       "color": "#e8e2d4"
+      }
+     ]
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "riser_burst",
+     "at": 0
+    },
+    {
+     "type": "transition",
+     "word": 16
+    }
+   ]
+  },
+  {
+   "id": "05_crashed",
+   "cue": 20,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       32,
+       6,
+       20
+      ],
+      "target": [
+       10,
+       8,
+       -6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       30.04,
+       6.26,
+       16.62
+      ],
+      "target": [
+       10,
+       8,
+       -6
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 11,
+      "f1": 21,
+      "ampDeg": [
+       0.6,
+       0.6
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true,
+     "height": [
+      {
+       "f": 0,
+       "v": 40
+      },
+      {
+       "f": 11,
+       "v": 0
+      }
+     ],
+     "slew": [
+      {
+       "f": 0,
+       "v": 60
+      },
+      {
+       "f": 11,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "type": "steam",
+     "pos": [
+      10,
+      1,
+      -6
+     ],
+     "count": 30,
+     "spread": 18,
+     "rise": 4,
+     "size": 9,
+     "period": 40,
+     "color": "#d8b888",
+     "opacity": 0.6
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "egypt",
+     "count": 24,
+     "area": [
+      -22,
+      -20,
+      0,
+      -10
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 2,
+     "mood": "stunned"
+    }
+   ],
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "hit_low",
+     "word": 21
+    },
+    {
+     "type": "rocks_drop",
+     "word": 21,
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "id": "06_egypt",
+   "cue": 24,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -30,
+       10,
+       40
+      ],
+      "target": [
+       0,
+       16,
+       -50
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -22,
+       14,
+       26
+      ],
+      "target": [
+       0,
+       16,
+       -50
+      ],
+      "ease": "easeOutQuad"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "egypt",
+     "count": 60,
+     "area": [
+      -26,
+      -28,
+      26,
+      -14
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 3,
+     "mood": "calm"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "07_thousand",
+   "cue": 26,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       6,
+       4.5,
+       -4
+      ],
+      "target": [
+       -6,
+       4,
+       -18
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2,
+       4.5,
+       -4
+      ],
+      "target": [
+       -14,
+       4,
+       -18
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "crowds": [
+    {
+     "palette": "egypt",
+     "count": 50,
+     "area": [
+      -20,
+      -24,
+      8,
+      -12
+     ],
+     "facing": 270,
+     "cheer": 0,
+     "seed": 4,
+     "mood": "calm",
+     "walk": 1.0,
+     "walkDir": 270
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -8
+    },
+    {
+     "type": "stone_scrape",
+     "word": 28,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "08_building",
+   "cue": 31,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       60,
+       60,
+       50
+      ],
+      "target": [
+       0,
+       12,
+       -60
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       48,
+       52,
+       36
+      ],
+      "target": [
+       0,
+       12,
+       -60
+      ],
+      "ease": "easeOutQuad"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "egypt",
+     "count": 70,
+     "area": [
+      -30,
+      -30,
+      30,
+      -14
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 5,
+     "mood": "calm"
+    }
+   ],
+   "sound": "whoosh"
+  },
+  {
+   "id": "09_naturally",
+   "cue": 34,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      7.8500000000000005,
+      -9.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "word": 36,
+       "v": "hollowShock"
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 4.4
+      }
+     ],
+     "contactShadow": 0,
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       6.650000000000001,
+       9.6,
+       -14.5
+      ],
+      "target": [
+       7.8500000000000005,
+       9.0,
+       -9.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       5.798000000000001,
+       9.576,
+       -14.28
+      ],
+      "target": [
+       7.8500000000000005,
+       9.0,
+       -9.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "10_panicked",
+   "cue": 36,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      7.8500000000000005,
+      -9.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "grabHead",
+       "word": 36
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 4.4
+      }
+     ],
+     "contactShadow": 0
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       6.250000000000002,
+       9.6,
+       -13.6
+      ],
+      "target": [
+       7.8500000000000005,
+       9.0,
+       -9.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       7.214000000000002,
+       9.576,
+       -13.416
+      ],
+      "target": [
+       7.8500000000000005,
+       9.0,
+       -9.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 20,
+      "ampDeg": [
+       0.3,
+       0.4
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "scream",
+     "word": 37,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "11_lever",
+   "cue": 38,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      7.8500000000000005,
+      -9.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      },
+      {
+       "word": 40,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "word": 39
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 4.4
+      }
+     ],
+     "contactShadow": 0
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       11.250000000000002,
+       8.4,
+       -16.0
+      ],
+      "target": [
+       7.8500000000000005,
+       9.0,
+       -9.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       12.014000000000003,
+       8.424,
+       -15.72
+      ],
+      "target": [
+       7.8500000000000005,
+       9.0,
+       -9.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true,
+     "slew": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 21,
+       "v": -30
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "click",
+     "word": 40
+    },
+    {
+     "type": "stone_creak",
+     "word": 41,
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "id": "12_hook",
+   "cue": 42,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [
+    {
+     "character": "boss",
+     "pos": [
+      37.781526586978615,
+      -21.79938745894785
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 45,
+       "v": "hollowShock"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       50.781526586978615,
+       4,
+       -10.799387458947852
+      ],
+      "target": [
+       36.781526586978615,
+       5,
+       -22.79938745894785
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       45.33152658697862,
+       4.325,
+       -14.699387458947852
+      ],
+      "target": [
+       36.781526586978615,
+       5,
+       -22.79938745894785
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true,
+     "slew": [
+      {
+       "f": 0,
+       "v": -30
+      },
+      {
+       "f": 13,
+       "v": -55
+      }
+     ],
+     "cable": [
+      {
+       "f": 0,
+       "v": 36
+      }
+     ],
+     "swing": [
+      {
+       "f": 0,
+       "v": 5
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "egypt",
+     "count": 20,
+     "area": [
+      -14,
+      -24,
+      2,
+      -14
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 6,
+     "mood": "calm"
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "whoosh_quick",
+     "word": 44
+    }
+   ]
+  },
+  {
+   "id": "13_skirt",
+   "cue": 46,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [
+    {
+     "character": "boss",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 49,
+       "v": "scream"
+      }
+     ],
+     "hang": 0
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       41.281526586978615,
+       3.6,
+       -14.799387458947852
+      ],
+      "target": [
+       36.781526586978615,
+       3.4,
+       -22.79938745894785
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       41.95652658697861,
+       3.59,
+       -15.199387458947852
+      ],
+      "target": [
+       36.781526586978615,
+       3.4,
+       -22.79938745894785
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 4,
+      "f1": 14,
+      "ampDeg": [
+       0.6,
+       0.6
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true,
+     "slew": [
+      {
+       "f": 0,
+       "v": -55
+      }
+     ],
+     "cable": [
+      {
+       "f": 0,
+       "v": 39.4
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "slap",
+     "word": 47
+    },
+    {
+     "type": "pop_c",
+     "word": 50
+    }
+   ]
+  },
+  {
+   "id": "14_lifted",
+   "cue": 51,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [
+    {
+     "character": "boss",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      }
+     ],
+     "hang": 0
+    }
+   ],
+   "camera": {
+    "fov": 58,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       39.781526586978615,
+       1.2,
+       -13.799387458947852
+      ],
+      "target": [
+       36.781526586978615,
+       6,
+       -22.79938745894785
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       39.781526586978615,
+       2,
+       -13.799387458947852
+      ],
+      "target": [
+       36.781526586978615,
+       28.433042410454263,
+       -22.79938745894785
+      ],
+      "ease": "easeInOutQuad"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true,
+     "slew": [
+      {
+       "f": 0,
+       "v": -55
+      }
+     ],
+     "cable": [
+      {
+       "f": 0,
+       "v": 39.4
+      },
+      {
+       "f": 20,
+       "v": 12
+      }
+     ],
+     "swing": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 20,
+       "v": 3
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "word": 53
+    },
+    {
+     "type": "scream",
+     "word": 53,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "15_sky",
+   "cue": 55,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [
+    {
+     "character": "boss",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      },
+      {
+       "word": 58,
+       "v": "hollowShock"
+      }
+     ],
+     "hang": 0
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       70.78152658697861,
+       4,
+       13.200612541052148
+      ],
+      "target": [
+       36.781526586978615,
+       25.433042410454263,
+       -22.79938745894785
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       64.78152658697861,
+       5,
+       7.200612541052148
+      ],
+      "target": [
+       36.781526586978615,
+       25.433042410454263,
+       -22.79938745894785
+      ],
+      "ease": "easeOutQuad"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true,
+     "slew": [
+      {
+       "f": 0,
+       "v": -55
+      }
+     ],
+     "cable": [
+      {
+       "f": 0,
+       "v": 12
+      }
+     ],
+     "swing": [
+      {
+       "f": 0,
+       "v": 4
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "egypt",
+     "count": 36,
+     "area": [
+      -12,
+      -22,
+      6,
+      -6
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 7,
+     "mood": "stunned"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_gasp",
+     "word": 56
+    }
+   ]
+  },
+  {
+   "id": "16_suddenly",
+   "cue": 60,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [
+    {
+     "character": "worker2",
+     "pos": [
+      2,
+      4
+     ],
+     "yaw": 160,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      }
+     ],
+     "look": [
+      0.03,
+      0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.5,
+       4.8,
+       -3.5
+      ],
+      "target": [
+       2,
+       4.7,
+       4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.5100000000000002,
+       4.794,
+       -3.05
+      ],
+      "target": [
+       2,
+       4.7,
+       4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "crowds": [
+    {
+     "palette": "egypt",
+     "count": 20,
+     "area": [
+      -10,
+      -14,
+      14,
+      -4
+     ],
+     "facing": 180,
+     "cheer": 0.0,
+     "seed": 8,
+     "mood": "stunned"
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "whoosh_short",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "17_trumpets",
+   "cue": 61,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [
+    {
+     "character": "worker",
+     "pos": [
+      -2.2,
+      18
+     ],
+     "yaw": 200,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": -10
+      }
+     ],
+     "prop": "trumpet",
+     "blink": false
+    },
+    {
+     "character": "worker",
+     "pos": [
+      2.2,
+      18
+     ],
+     "yaw": 160,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": -10
+      }
+     ],
+     "prop": "trumpet",
+     "blink": false
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.0,
+       2.4,
+       8.0
+      ],
+      "target": [
+       0,
+       5.7,
+       18
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.51,
+       2.8289999999999997,
+       9.3
+      ],
+      "target": [
+       0,
+       5.7,
+       18
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "horn",
+     "word": 61
+    }
+   ]
+  },
+  {
+   "id": "18_arrived",
+   "cue": 63,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [
+    {
+     "character": "pharaoh",
+     "pos": [
+      0,
+      36
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sitLanded",
+       "at": -10
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 4.9
+      }
+     ],
+     "path": [
+      {
+       "word": 63,
+       "pos": [
+        0,
+        36
+       ]
+      },
+      {
+       "word": 70,
+       "pos": [
+        0,
+        22
+       ]
+      }
+     ]
+    },
+    {
+     "character": "worker",
+     "pos": [
+      -2.6,
+      40.6
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "word": 0
+      }
+     ],
+     "path": [
+      {
+       "word": 63,
+       "pos": [
+        -2.6,
+        40.6
+       ]
+      },
+      {
+       "word": 70,
+       "pos": [
+        -2.6,
+        26.6
+       ]
+      }
+     ]
+    },
+    {
+     "character": "worker2",
+     "pos": [
+      2.6,
+      40.6
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "word": 0
+      }
+     ],
+     "path": [
+      {
+       "word": 63,
+       "pos": [
+        2.6,
+        40.6
+       ]
+      },
+      {
+       "word": 70,
+       "pos": [
+        2.6,
+        26.6
+       ]
+      }
+     ]
+    },
+    {
+     "character": "worker",
+     "pos": [
+      -2.6,
+      31.4
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "word": 0
+      }
+     ],
+     "path": [
+      {
+       "word": 63,
+       "pos": [
+        -2.6,
+        31.4
+       ]
+      },
+      {
+       "word": 70,
+       "pos": [
+        -2.6,
+        17.4
+       ]
+      }
+     ]
+    },
+    {
+     "character": "worker2",
+     "pos": [
+      2.6,
+      31.4
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "word": 0
+      }
+     ],
+     "path": [
+      {
+       "word": 63,
+       "pos": [
+        2.6,
+        31.4
+       ]
+      },
+      {
+       "word": 70,
+       "pos": [
+        2.6,
+        17.4
+       ]
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       14,
+       6,
+       6
+      ],
+      "target": [
+       0,
+       5,
+       26
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       10,
+       6,
+       4
+      ],
+      "target": [
+       0,
+       5,
+       26
+      ],
+      "ease": "easeOutQuad"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "palanquin",
+     "pos": [
+      0,
+      0,
+      36
+     ],
+     "yaw": 180,
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        0,
+        36
+       ]
+      },
+      {
+       "f": 53,
+       "pos": [
+        0,
+        22
+       ]
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "egypt",
+     "count": 20,
+     "area": [
+      -14,
+      6,
+      -6,
+      30
+     ],
+     "facing": 90,
+     "cheer": 0.4,
+     "seed": 9,
+     "mood": "cheer"
+    },
+    {
+     "palette": "egypt",
+     "count": 20,
+     "area": [
+      6,
+      6,
+      14,
+      30
+     ],
+     "facing": 270,
+     "cheer": 0.4,
+     "seed": 10,
+     "mood": "cheer"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "horn",
+     "at": 0
+    },
+    {
+     "type": "crowd_cheer",
+     "at": 0,
+     "dur": "shot",
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "19_golden",
+   "cue": 67,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [
+    {
+     "character": "pharaoh",
+     "pos": [
+      0,
+      24
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 69,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sitLanded",
+       "at": -10
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 4.9
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.5,
+       9.5,
+       15
+      ],
+      "target": [
+       0,
+       9.8,
+       24
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.127,
+       9.5234,
+       15.702
+      ],
+      "target": [
+       0,
+       9.8,
+       24
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "palanquin",
+     "pos": [
+      0,
+      0,
+      24
+     ],
+     "yaw": 180
+    }
+   ],
+   "sfx": [
+    {
+     "type": "bell_pop",
+     "word": 69
+    }
+   ]
+  },
+  {
+   "id": "20_ironbird",
+   "cue": 71,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [
+    {
+     "character": "pharaoh",
+     "pos": [
+      2,
+      6
+     ],
+     "yaw": 200,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      },
+      {
+       "word": 73,
+       "v": "smug"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pointUp",
+       "word": 71
+      }
+     ],
+     "talk": [
+      71,
+      72
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.5999999999999996,
+       2.4,
+       -7.199999999999999
+      ],
+      "target": [
+       2,
+       6.84,
+       6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.23199999999999965,
+       2.9772,
+       -5.483999999999999
+      ],
+      "target": [
+       2,
+       6.84,
+       6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 71
+    }
+   ]
+  },
+  {
+   "id": "21_hesaid",
+   "cue": 73,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      7.8500000000000005,
+      -9.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 4.4
+      }
+     ],
+     "contactShadow": 0
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       8.850000000000001,
+       9.6,
+       -15.0
+      ],
+      "target": [
+       7.8500000000000005,
+       9.0,
+       -9.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       9.710000000000003,
+       9.576,
+       -14.76
+      ],
+      "target": [
+       7.8500000000000005,
+       9.0,
+       -9.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 74
+    }
+   ]
+  },
+  {
+   "id": "22_sunset",
+   "cue": 75,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [
+    {
+     "character": "pharaoh",
+     "pos": [
+      2,
+      6
+     ],
+     "yaw": 200,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      },
+      {
+       "word": 79,
+       "v": "grittedAngry"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pointUp",
+       "word": 77
+      }
+     ],
+     "talk": [
+      75,
+      79
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.08000000000000007,
+       5.76,
+       -3.5999999999999996
+      ],
+      "target": [
+       2,
+       5.64,
+       6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.12976,
+       5.75064,
+       -2.8511999999999995
+      ],
+      "target": [
+       2,
+       5.64,
+       6
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 26,
+      "f1": 38,
+      "ampDeg": [
+       0.3,
+       0.4
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "stomp_heavy",
+     "word": 78
+    }
+   ]
+  },
+  {
+   "id": "23_crocodiles",
+   "cue": 80,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       40,
+       2.2,
+       6
+      ],
+      "target": [
+       44,
+       1.0,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       39.34,
+       2.128,
+       5.52
+      ],
+      "target": [
+       44,
+       1.0,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 14,
+      "f1": 24,
+      "ampDeg": [
+       0.6,
+       0.6
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crocodile",
+     "pos": [
+      44,
+      -0.75,
+      -2
+     ],
+     "yaw": -110,
+     "states": [
+      {
+       "f": 0,
+       "v": "lurk"
+      },
+      {
+       "f": 14,
+       "v": "snap"
+      }
+     ]
+    },
+    {
+     "type": "crocodile",
+     "pos": [
+      52,
+      -0.75,
+      -9
+     ],
+     "yaw": -80,
+     "states": [
+      {
+       "f": 0,
+       "v": "lurk"
+      },
+      {
+       "f": 26,
+       "v": "snap"
+      }
+     ]
+    }
+   ],
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "hiss",
+     "word": 81
+    },
+    {
+     "type": "slap",
+     "word": 82
+    }
+   ]
+  },
+  {
+   "id": "24_three",
+   "cue": 85,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      7.8500000000000005,
+      -9.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "word": 86,
+       "v": "worried"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "handUpQuick",
+       "word": 85
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 4.4
+      }
+     ],
+     "contactShadow": 0,
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       6.450000000000001,
+       9.6,
+       -14.0
+      ],
+      "target": [
+       7.8500000000000005,
+       9.0,
+       -9.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       7.4060000000000015,
+       9.576,
+       -13.8
+      ],
+      "target": [
+       7.8500000000000005,
+       9.0,
+       -9.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 85
+    },
+    {
+     "type": "pop_c",
+     "word": 86
+    }
+   ]
+  },
+  {
+   "id": "25_heights",
+   "cue": 87,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [],
+   "camera": {
+    "fov": 60,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       11.600000000000003,
+       41.43304241045426,
+       -35.573875044487274
+      ],
+      "target": [
+       2,
+       0,
+       -20
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       12.600000000000003,
+       39.43304241045426,
+       -33.573875044487274
+      ],
+      "target": [
+       2,
+       0,
+       -20
+      ],
+      "ease": "easeOutQuad"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 40,
+      "ampDeg": [
+       0.3,
+       0.4
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "egypt",
+     "count": 40,
+     "area": [
+      -14,
+      -24,
+      14,
+      -10
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 11,
+     "mood": "calm"
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "riser_fear",
+     "at": 0,
+     "gain": -4
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "26_videogame",
+   "cue": 91,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      7.8500000000000005,
+      -9.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 97,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "word": 92
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 4.4
+      }
+     ],
+     "contactShadow": 0,
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       9.850000000000001,
+       9.6,
+       -15.5
+      ],
+      "target": [
+       7.8500000000000005,
+       9.0,
+       -9.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       8.870000000000001,
+       9.576,
+       -15.24
+      ],
+      "target": [
+       7.8500000000000005,
+       9.0,
+       -9.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true,
+     "slew": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 30,
+       "v": 6
+      },
+      {
+       "f": 50,
+       "v": -6
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 93
+    },
+    {
+     "type": "loading_anim",
+     "word": 97,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "27_fuel",
+   "cue": 99,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [],
+   "camera": {
+    "fov": 30,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       8.250000000000002,
+       6.6,
+       -13.2
+      ],
+      "target": [
+       7.8500000000000005,
+       5.3,
+       -10.7
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       9.138000000000002,
+       6.561,
+       -13.125
+      ],
+      "target": [
+       7.8500000000000005,
+       5.3,
+       -10.7
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true,
+     "fuel": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "bell_pop",
+     "word": 101
+    },
+    {
+     "type": "bell_pop",
+     "word": 103
+    },
+    {
+     "type": "bell_pop",
+     "word": 105
+    }
+   ]
+  },
+  {
+   "id": "28_first",
+   "cue": 105,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       54,
+       6,
+       30
+      ],
+      "target": [
+       30,
+       14,
+       4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       48,
+       8,
+       24
+      ],
+      "target": [
+       30,
+       14,
+       4
+      ],
+      "ease": "easeOutQuad"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true,
+     "load": "block",
+     "slew": [
+      {
+       "f": 0,
+       "v": -40
+      },
+      {
+       "f": 23,
+       "v": -100
+      }
+     ],
+     "cable": [
+      {
+       "f": 0,
+       "v": 22
+      }
+     ],
+     "swing": [
+      {
+       "f": 0,
+       "v": 6
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "stone_creak",
+     "at": 0
+    },
+    {
+     "type": "whoosh_air",
+     "word": 107
+    }
+   ]
+  },
+  {
+   "id": "29_splashed",
+   "cue": 108,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [
+    {
+     "character": "pharaoh",
+     "pos": [
+      34,
+      0
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 110,
+       "v": "hollowShock"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       28,
+       5,
+       14
+      ],
+      "target": [
+       39,
+       3,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       28.53,
+       4.74,
+       11.92
+      ],
+      "target": [
+       39,
+       3,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 4,
+      "f1": 14,
+      "ampDeg": [
+       0.6,
+       0.6
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "splash",
+     "pos": [
+      42,
+      -0.75,
+      -2
+     ],
+     "f0": 2,
+     "size": 1.2
+    }
+   ],
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "splash",
+     "word": 108
+    }
+   ]
+  },
+  {
+   "id": "30_soaked",
+   "cue": 113,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [
+    {
+     "character": "pharaoh",
+     "pos": [
+      34,
+      0
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 115,
+       "v": "grittedAngry"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       41.2,
+       5.76,
+       4.2
+      ],
+      "target": [
+       34,
+       5.64,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       39.868,
+       5.7528,
+       3.9480000000000004
+      ],
+      "target": [
+       34,
+       5.64,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 60,
+     "box": [
+      2.6,
+      8.5,
+      1.6
+     ],
+     "centre": [
+      34,
+      4.25,
+      0
+     ],
+     "length": 0.25,
+     "width": 0.05,
+     "color": "#cfe8ff",
+     "opacity": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "drip",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    },
+    {
+     "type": "pop_soft",
+     "word": 115
+    }
+   ]
+  },
+  {
+   "id": "31_second",
+   "cue": 116,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      9.005721295287303,
+      -9.554421170507913
+     ],
+     "yaw": 160,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      },
+      {
+       "word": 118,
+       "v": "hollowShock"
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 4.4
+      }
+     ],
+     "contactShadow": 0,
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       9.554333961983865,
+       9.6,
+       -15.739809124544433
+      ],
+      "target": [
+       9.005721295287303,
+       9.0,
+       -9.554421170507913
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       10.432389455316002,
+       9.576,
+       -15.492393606382972
+      ],
+      "target": [
+       9.005721295287303,
+       9.0,
+       -9.554421170507913
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true,
+     "load": "block",
+     "slew": [
+      {
+       "f": 0,
+       "v": -20
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 117
+    }
+   ]
+  },
+  {
+   "id": "32_camel",
+   "cue": 119,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4,
+       5,
+       16
+      ],
+      "target": [
+       -12,
+       4,
+       4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -6.460000000000001,
+       4.805,
+       13.66
+      ],
+      "target": [
+       -12,
+       4,
+       4
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 3,
+      "f1": 13,
+      "ampDeg": [
+       0.6,
+       0.6
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "camel",
+     "pos": [
+      -12,
+      0,
+      4
+     ],
+     "yaw": 30,
+     "states": [
+      {
+       "f": 0,
+       "v": "stand"
+      },
+      {
+       "f": 3,
+       "v": "startled"
+      }
+     ]
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -12,
+        10.2,
+        3.8
+       ],
+       "size": [
+        3.2,
+        1.8,
+        2.2
+       ],
+       "color": "#e6d2a8",
+       "rotY": 15
+      }
+     ]
+    },
+    {
+     "type": "steam",
+     "pos": [
+      -12,
+      9,
+      4
+     ],
+     "count": 14,
+     "spread": 6,
+     "rise": 4,
+     "size": 4,
+     "period": 40,
+     "color": "#e8d8b8",
+     "opacity": 0.6
+    }
+   ],
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "hit_low",
+     "word": 119
+    },
+    {
+     "type": "goat",
+     "word": 120,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "33_fine",
+   "cue": 123,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -9.0,
+       3.6,
+       13.0
+      ],
+      "target": [
+       -12,
+       3.0,
+       4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -8.295,
+       3.561,
+       12.415
+      ],
+      "target": [
+       -12,
+       3.0,
+       4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "camel",
+     "pos": [
+      -12,
+      0,
+      4
+     ],
+     "yaw": 30,
+     "state": "chew"
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -9.5,
+        0.9,
+        6
+       ],
+       "size": [
+        3.2,
+        1.8,
+        2.2
+       ],
+       "color": "#e6d2a8",
+       "rotY": 40
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "chew",
+     "word": 124,
+     "gain": -4
+    },
+    {
+     "type": "pop_soft",
+     "word": 126
+    }
+   ]
+  },
+  {
+   "id": "34_closedeyes",
+   "cue": 127,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.55
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      7.8500000000000005,
+      -9.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "eyesClosedTalk"
+      },
+      {
+       "word": 131,
+       "v": "eyesClosedTalk"
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 4.4
+      }
+     ],
+     "contactShadow": 0,
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       9.05,
+       9.6,
+       -13.8
+      ],
+      "target": [
+       7.8500000000000005,
+       9.0,
+       -9.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       8.102,
+       9.576,
+       -13.608
+      ],
+      "target": [
+       7.8500000000000005,
+       9.0,
+       -9.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "35_stacked",
+   "cue": 133,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.8
+   },
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#c8d4ee",
+      "ground": "#d8a870",
+      "intensity": 1.05
+     },
+     "key": {
+      "color": "#ffe2b0",
+      "intensity": 3.3,
+      "from": [
+       0.62,
+       0.5,
+       -0.3
+      ],
+      "shadow": true,
+      "softness": 2.5
+     }
+    }
+   },
+   "actors": [],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       40,
+       26,
+       10
+      ],
+      "target": [
+       0,
+       20,
+       -60
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -30,
+       30,
+       6
+      ],
+      "target": [
+       0,
+       20,
+       -60
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true,
+     "load": "block",
+     "slew": [
+      {
+       "f": 0,
+       "v": -30
+      },
+      {
+       "f": 20,
+       "v": 30
+      },
+      {
+       "f": 40,
+       "v": -30
+      },
+      {
+       "f": 60,
+       "v": 30
+      }
+     ],
+     "cable": [
+      {
+       "f": 0,
+       "v": 18
+      }
+     ],
+     "swing": [
+      {
+       "f": 0,
+       "v": 4
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "egypt",
+     "count": 50,
+     "area": [
+      -26,
+      -28,
+      26,
+      -14
+     ],
+     "facing": 0,
+     "cheer": 0.4,
+     "seed": 12,
+     "mood": "cheer"
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "clock_tick",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    },
+    {
+     "type": "stone_scrape",
+     "word": 135,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "36_bysunset",
+   "cue": 138,
+   "set": "egyptSite",
+   "look": "DESERT_SUNSET",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.97,
+    "time": "sunset"
+   },
+   "actors": [],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -14,
+       6,
+       40
+      ],
+      "target": [
+       0,
+       22,
+       -62
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -10,
+       8,
+       30
+      ],
+      "target": [
+       0,
+       22,
+       -62
+      ],
+      "ease": "easeOutQuad"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "37_missing",
+   "cue": 140,
+   "set": "egyptSite",
+   "look": "DESERT_SUNSET",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.97,
+    "time": "sunset"
+   },
+   "actors": [
+    {
+     "character": "pharaoh",
+     "pos": [
+      -4,
+      4
+     ],
+     "yaw": 120,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 144,
+       "v": "angryFrown"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pointUp",
+       "word": 142
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2,
+       6,
+       12
+      ],
+      "target": [
+       0,
+       36,
+       -62
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.588,
+       10.68,
+       0.4559999999999995
+      ],
+      "target": [
+       0,
+       36,
+       -62
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true
+    },
+    {
+     "type": "props",
+     "items": []
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 143
+    },
+    {
+     "type": "bell_pop",
+     "word": 145
+    }
+   ]
+  },
+  {
+   "id": "38_coughed",
+   "cue": 146,
+   "set": "egyptSite",
+   "look": "DESERT_SUNSET",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.97,
+    "time": "sunset"
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       24,
+       9,
+       6
+      ],
+      "target": [
+       12.6,
+       9.5,
+       -1.4000000000000004
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       21.618000000000002,
+       9.065,
+       5.038
+      ],
+      "target": [
+       12.6,
+       9.5,
+       -1.4000000000000004
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true,
+     "cough": [
+      15,
+      26
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hit_low",
+     "word": 148,
+     "gain": -6
+    },
+    {
+     "type": "pop_c",
+     "word": 149
+    }
+   ]
+  },
+  {
+   "id": "39_ranout",
+   "cue": 150,
+   "set": "egyptSite",
+   "look": "DESERT_SUNSET",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.97,
+    "time": "sunset"
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      7.8500000000000005,
+      -9.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 153,
+       "v": "scream"
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 4.4
+      }
+     ],
+     "contactShadow": 0
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       6.250000000000002,
+       9.6,
+       -14.2
+      ],
+      "target": [
+       7.8500000000000005,
+       9.0,
+       -9.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       5.4140000000000015,
+       9.576,
+       -13.991999999999999
+      ],
+      "target": [
+       7.8500000000000005,
+       9.0,
+       -9.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 17,
+      "f1": 32,
+      "ampDeg": [
+       0.3,
+       0.4
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true,
+     "fuel": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "bell_pop",
+     "word": 152
+    },
+    {
+     "type": "loading_soft",
+     "word": 153,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "40_tip",
+   "cue": 155,
+   "set": "egyptSite",
+   "look": "DESERT_SUNSET",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.97,
+    "time": "sunset"
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       40,
+       6,
+       16
+      ],
+      "target": [
+       10,
+       10,
+       -12
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       35.980000000000004,
+       6.416,
+       13.088
+      ],
+      "target": [
+       10,
+       10,
+       -12
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 40,
+      "ampDeg": [
+       0.05,
+       0.6
+      ],
+      "mode": "alt",
+      "bursts": 2
+     }
+    ],
+    "roll": -6
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true,
+     "tip": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 13,
+       "v": 3
+      },
+      {
+       "f": 19,
+       "v": 1
+      },
+      {
+       "f": 37,
+       "v": 12
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "stone_creak",
+     "word": 156
+    },
+    {
+     "type": "rumble",
+     "word": 158,
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "id": "41_screamed",
+   "cue": 160,
+   "set": "egyptSite",
+   "look": "DESERT_SUNSET",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.97,
+    "time": "sunset"
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      7.8500000000000005,
+      -9.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "grabHead",
+       "word": 160
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 4.4
+      }
+     ],
+     "contactShadow": 0
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       9.05,
+       9.6,
+       -13.5
+      ],
+      "target": [
+       7.8500000000000005,
+       9.0,
+       -9.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       9.902000000000001,
+       9.576,
+       -13.32
+      ],
+      "target": [
+       7.8500000000000005,
+       9.0,
+       -9.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 40,
+      "ampDeg": [
+       0.3,
+       0.4
+      ],
+      "mode": "random"
+     }
+    ],
+    "roll": -15
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true,
+     "tip": [
+      {
+       "f": 0,
+       "v": 12
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "scream",
+     "word": 161
+    }
+   ]
+  },
+  {
+   "id": "42_fell2",
+   "cue": 162,
+   "set": "egyptSite",
+   "look": "DESERT_SUNSET",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.97,
+    "time": "sunset"
+   },
+   "actors": [
+    {
+     "character": "boss",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "hug",
+       "at": -10
+      }
+     ],
+     "hang": 0,
+     "prop": "capstone"
+    }
+   ],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       50,
+       8,
+       28
+      ],
+      "target": [
+       0,
+       16,
+       -36
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       42,
+       10,
+       20
+      ],
+      "target": [
+       0,
+       16,
+       -36
+      ],
+      "ease": "easeOutQuad"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 40,
+      "ampDeg": [
+       0.05,
+       0.6
+      ],
+      "mode": "alt",
+      "bursts": 2
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true,
+     "cable": [
+      {
+       "f": 0,
+       "v": 14
+      }
+     ],
+     "tip": [
+      {
+       "f": 0,
+       "v": 12
+      },
+      {
+       "f": 27,
+       "v": 38
+      }
+     ],
+     "swing": [
+      {
+       "f": 0,
+       "v": 8
+      }
+     ]
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "word": 163
+    },
+    {
+     "type": "crowd_gasp",
+     "word": 164,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "43_swinging",
+   "cue": 165,
+   "set": "egyptSite",
+   "look": "DESERT_SUNSET",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.97,
+    "time": "sunset"
+   },
+   "actors": [
+    {
+     "character": "boss",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      },
+      {
+       "word": 168,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "hug",
+       "at": -10
+      }
+     ],
+     "hang": 0,
+     "prop": "capstone"
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -28,
+       14,
+       6
+      ],
+      "target": [
+       0,
+       34,
+       -62
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -18,
+       20,
+       -6
+      ],
+      "target": [
+       0,
+       34,
+       -62
+      ],
+      "ease": "easeOutQuad"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true,
+     "cable": [
+      {
+       "f": 0,
+       "v": 14
+      }
+     ],
+     "tip": [
+      {
+       "f": 0,
+       "v": 38
+      },
+      {
+       "f": 36,
+       "v": 52
+      }
+     ],
+     "swing": [
+      {
+       "f": 0,
+       "v": 10
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_quick",
+     "word": 166
+    },
+    {
+     "type": "whoosh_quick",
+     "word": 169
+    }
+   ]
+  },
+  {
+   "id": "44_stillhanging",
+   "cue": 171,
+   "set": "egyptSite",
+   "look": "DESERT_SUNSET",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.97,
+    "time": "sunset"
+   },
+   "actors": [
+    {
+     "character": "boss",
+     "pos": [
+      0,
+      -62
+     ],
+     "yaw": 160,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 175,
+       "v": "worried"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "hug",
+       "at": -10
+      }
+     ],
+     "prop": "capstone",
+     "rise": [
+      {
+       "f": 0,
+       "v": 43.6
+      }
+     ],
+     "look": [
+      0,
+      0.03
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       5,
+       48.6,
+       -53
+      ],
+      "target": [
+       0,
+       47.6,
+       -62
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.775,
+       48.535000000000004,
+       -53.585
+      ],
+      "target": [
+       0,
+       47.6,
+       -62
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true,
+     "tip": [
+      {
+       "f": 0,
+       "v": 52
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 173
+    }
+   ]
+  },
+  {
+   "id": "45_dropped",
+   "cue": 178,
+   "set": "egyptSite",
+   "look": "DESERT_SUNSET",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.97,
+    "time": "sunset"
+   },
+   "actors": [
+    {
+     "character": "boss",
+     "pos": [
+      0,
+      -59.5
+     ],
+     "yaw": 160,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 181,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "raisedUp",
+       "word": 178
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 43.6
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       10,
+       43.6,
+       -46
+      ],
+      "target": [
+       0,
+       39.6,
+       -62
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       8.950000000000001,
+       42.82,
+       -49.12
+      ],
+      "target": [
+       0,
+       39.6,
+       -62
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "cyl",
+       "pos": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        0.01,
+        0.01,
+        0.01
+       ],
+       "color": "#000000"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_short",
+     "word": 179
+    }
+   ]
+  },
+  {
+   "id": "46_click",
+   "cue": 185,
+   "set": "egyptSite",
+   "look": "DESERT_SUNSET",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.97,
+    "time": "sunset",
+    "capstone": true
+   },
+   "actors": [],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3,
+       40.0,
+       -55
+      ],
+      "target": [
+       0,
+       38.800000000000004,
+       -62
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.1,
+       40.0,
+       -55.0
+      ],
+      "target": [
+       0,
+       38.800000000000004,
+       -62
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 2,
+      "f1": 12,
+      "ampDeg": [
+       0.6,
+       0.6
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "click",
+     "at": 0
+    },
+    {
+     "type": "bell_pop",
+     "at": 4
+    }
+   ]
+  },
+  {
+   "id": "47_bowing",
+   "cue": 186,
+   "set": "egyptSite",
+   "look": "DESERT_SUNSET",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.97,
+    "time": "sunset",
+    "capstone": true
+   },
+   "actors": [
+    {
+     "character": "pharaoh",
+     "pos": [
+      -4,
+      10
+     ],
+     "yaw": 150,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 191,
+       "v": "happyArcs"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -12,
+       4,
+       26
+      ],
+      "target": [
+       6,
+       10,
+       -26
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -8,
+       6,
+       20
+      ],
+      "target": [
+       6,
+       10,
+       -26
+      ],
+      "ease": "easeOutQuad"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true,
+     "tip": [
+      {
+       "f": 0,
+       "v": 58
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "egypt",
+     "count": 24,
+     "area": [
+      -24,
+      -24,
+      -6,
+      -10
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 13,
+     "mood": "stunned"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "bell_pop",
+     "word": 192
+    }
+   ]
+  },
+  {
+   "id": "48_royal",
+   "cue": 195,
+   "set": "egyptSite",
+   "look": "DESERT_SUNSET",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.97,
+    "time": "sunset",
+    "capstone": true
+   },
+   "actors": [
+    {
+     "character": "pharaoh",
+     "pos": [
+      -3,
+      2
+     ],
+     "yaw": 60,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 198,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 197
+      }
+     ]
+    },
+    {
+     "character": "me",
+     "pos": [
+      2,
+      2
+     ],
+     "yaw": -60,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 199,
        "v": "bigHappy"
       }
      ]
@@ -56,64 +6081,118 @@
       "u": 0,
       "pos": [
        1.5,
-       4.2,
-       11
+       5.0,
+       15.0
       ],
       "target": [
-       -3.2,
-       3.8,
-       -2
+       -0.5,
+       4.5,
+       2
       ]
      },
      {
       "u": 1,
       "pos": [
-       1.2,
-       4.2,
-       9.6
+       -0.2320000000000001,
+       4.792,
+       9.591999999999999
       ],
       "target": [
-       -3.2,
-       3.8,
-       -2
+       -0.5,
+       4.5,
+       2
       ],
       "ease": "linear"
      }
     ]
-   }
+   },
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true,
+     "tip": [
+      {
+       "f": 0,
+       "v": 58
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "egypt",
+     "count": 40,
+     "area": [
+      -16,
+      -20,
+      16,
+      -8
+     ],
+     "facing": 0,
+     "cheer": 0.9,
+     "seed": 14,
+     "mood": "cheer"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "horn",
+     "word": 196,
+     "gain": -6
+    },
+    {
+     "type": "crowd_cheer",
+     "word": 198,
+     "dur": "shot",
+     "gain": -4
+    }
+   ]
   },
   {
-   "id": "2_every_one",
-   "cue": 6,
-   "set": "fireStreet",
-   "look": "DUSK_MAGENTA",
+   "id": "49_forlife",
+   "cue": 201,
+   "set": "egyptSite",
+   "look": "DESERT_SUNSET",
    "shadow": {
     "focus": [
-     -4,
+     4,
      0,
-     -30
+     -8
     ],
-    "extent": 70
+    "extent": 46
    },
    "setParams": {
-    "houses": {
-     "lit": 0.6
-    }
+    "built": 0.97,
+    "time": "sunset",
+    "capstone": true
    },
    "actors": [
     {
-     "character": "pip",
+     "character": "me",
      "pos": [
-      -3.5,
-      -2
+      0,
+      2
      ],
-     "yaw": 160,
+     "yaw": 10,
      "faces": [
       {
        "f": 0,
-       "v": "happyArcs"
+       "v": "laugh"
       }
-     ]
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 201
+      }
+     ],
+     "talk": true
     }
    ],
    "camera": {
@@ -122,210 +6201,273 @@
      {
       "u": 0,
       "pos": [
+       -2.0,
+       2.4,
+       12.5
+      ],
+      "target": [
        0,
-       4,
-       8
-      ],
-      "target": [
-       -5,
-       3.5,
-       -20
+       5.7,
+       2
       ]
-     },
-     {
-      "u": 0.5,
-      "pos": [
-       6,
-       12,
-       26
-      ],
-      "target": [
-       -6,
-       3,
-       -40
-      ],
-      "ease": "easeOutQuad"
      },
      {
       "u": 1,
       "pos": [
-       6.3,
-       12.3,
-       27
+       -2.64,
+       2.8289999999999997,
+       11.135
       ],
       "target": [
-       -6,
-       3,
-       -40
+       0,
+       5.7,
+       2
       ],
       "ease": "linear"
      }
     ]
    },
-   "sound": "hit"
-  },
-  {
-   "id": "3_nana",
-   "cue": 9,
-   "set": "kitchen",
-   "look": "INTERIOR_NEUTRAL",
-   "shadow": {
-    "focus": [
-     -4,
-     3,
-     -3
-    ],
-    "extent": 26
-   },
-   "lookOverrides": {
-    "lights": {
-     "hemi": {
-      "sky": "#e6ddd2",
-      "ground": "#8a7a6a",
-      "intensity": 1.9
-     },
-     "key": {
-      "color": "#fff0dc",
-      "intensity": 1.8,
-      "from": [
-       0.5,
-       0.8,
-       0.7
-      ],
-      "shadow": true
-     }
-    }
-   },
-   "actors": [
+   "crowds": [
     {
-     "character": "nana",
-     "pos": [
-      -4,
-      -3
+     "palette": "egypt",
+     "count": 30,
+     "area": [
+      -12,
+      -14,
+      12,
+      -6
      ],
-     "yaw": 40,
-     "clips": [
-      {
-       "clip": "pointUp",
-       "word": 11
-      }
-     ],
-     "faces": [
-      {
-       "f": 0,
-       "v": "neutralTalk"
-      },
-      {
-       "word": 14,
-       "v": "angryTalk"
-      }
-     ]
-    },
-    {
-     "character": "pip",
-     "pos": [
-      -3.5,
-      -5.8
-     ],
-     "yaw": -70,
-     "faces": [
-      {
-       "f": 0,
-       "v": "blank"
-      }
-     ]
+     "facing": 0,
+     "cheer": 1.0,
+     "seed": 15,
+     "mood": "cheer"
     }
    ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 202
+    }
+   ]
+  },
+  {
+   "id": "50_buried",
+   "cue": 203,
+   "set": "egyptSite",
+   "look": "DESERT_SUNSET",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.97,
+    "time": "sunset",
+    "capstone": true
+   },
+   "actors": [],
    "camera": {
-    "fov": 40,
+    "fov": 46,
     "keys": [
      {
       "u": 0,
       "pos": [
-       9.6,
-       4.5,
-       2.6
+       40,
+       12,
+       24
       ],
       "target": [
-       -3,
-       4.0,
-       -3.4
+       10,
+       4,
+       -20
       ]
      },
      {
       "u": 1,
       "pos": [
-       8.4,
-       4.5,
-       2.1
+       34,
+       18,
+       16
       ],
       "target": [
-       -3,
-       4.0,
-       -3.4
+       10,
+       4,
+       -20
       ],
-      "ease": "linear"
+      "ease": "easeOutQuad"
      }
     ]
    },
-   "setParams": {
-    "chairs": []
-   }
+   "vfx": [
+    {
+     "type": "crane",
+     "pos": [
+      10,
+      0,
+      -6
+     ],
+     "yaw": 180,
+     "beacon": true,
+     "tip": [
+      {
+       "f": 0,
+       "v": 58
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        10,
+        -6
+       ]
+      },
+      {
+       "f": 80,
+       "pos": [
+        4,
+        -20
+       ]
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "egypt",
+     "count": 40,
+     "area": [
+      0,
+      -2,
+      20,
+      6
+     ],
+     "facing": 180,
+     "cheer": 0.2,
+     "seed": 16,
+     "mood": "calm",
+     "walk": 0.6,
+     "walkDir": 180
+    }
+   ],
+   "sfx": [
+    {
+     "type": "stone_scrape",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -10
+    }
+   ]
   },
   {
-   "id": "4_joking",
-   "cue": 16,
-   "set": "kitchen",
-   "look": "INTERIOR_NEUTRAL",
+   "id": "51_pyramidinside",
+   "cue": 208,
+   "set": "egyptSite",
+   "look": "DESERT_SUNSET",
    "shadow": {
     "focus": [
-     -3.5,
-     3,
-     -5.8
+     4,
+     0,
+     -8
     ],
-    "extent": 26
+    "extent": 46
    },
-   "lookOverrides": {
-    "lights": {
-     "hemi": {
-      "sky": "#e6ddd2",
-      "ground": "#8a7a6a",
-      "intensity": 1.9
-     },
-     "key": {
-      "color": "#fff0dc",
-      "intensity": 1.8,
-      "from": [
-       0.5,
-       0.8,
-       0.7
+   "setParams": {
+    "built": 0.97,
+    "time": "sunset",
+    "capstone": true
+   },
+   "actors": [],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       50,
+       30,
+       30
       ],
-      "shadow": true
+      "target": [
+       0,
+       18,
+       -62
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       40,
+       40,
+       10
+      ],
+      "target": [
+       0,
+       18,
+       -62
+      ],
+      "ease": "easeOutQuad"
      }
+    ]
+   },
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "rumble",
+     "word": 209,
+     "gain": -8
     }
+   ]
+  },
+  {
+   "id": "52_steal",
+   "cue": 211,
+   "set": "egyptSite",
+   "look": "DESERT_SUNSET",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.97,
+    "time": "sunset",
+    "capstone": true
    },
    "actors": [
     {
-     "character": "pip",
+     "character": "pharaoh",
      "pos": [
-      -3.5,
-      -5.8
+      0,
+      6
      ],
-     "yaw": 60,
+     "yaw": 0,
      "faces": [
       {
        "f": 0,
        "v": "smug"
       },
       {
-       "word": 20,
-       "v": "laugh"
+       "word": 215,
+       "v": "happyArcs"
       }
      ],
      "clips": [
       {
-       "clip": "shrugOut",
-       "word": 20
+       "clip": "pointUp",
+       "word": 214
       }
      ]
     }
@@ -334,87 +6476,83 @@
     "fov": 47,
     "keys": [
      {
-      "f": -1,
+      "u": 0,
       "pos": [
-       3.0,
-       4.2,
-       -1.6
+       2.16,
+       5.76,
+       15.6
       ],
       "target": [
-       -3.5,
-       4,
-       -12
+       0,
+       5.64,
+       6
       ]
-     },
-     {
-      "f": 4,
-      "pos": [
-       3.0,
-       4.2,
-       -1.7
-      ],
-      "target": [
-       -3.5,
-       4.1,
-       -5.8
-      ],
-      "ease": "easeOutCubic"
      },
      {
       "u": 1,
       "pos": [
-       2.3,
-       4.2,
-       -2.1
+       1.1196000000000002,
+       5.7522,
+       14.975999999999999
       ],
       "target": [
-       -3.5,
-       4.1,
-       -5.8
+       0,
+       5.64,
+       6
       ],
       "ease": "linear"
      }
     ]
    },
-   "setParams": {
-    "chairs": []
-   }
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 214
+    }
+   ]
   },
   {
-   "id": "5_went_out",
-   "cue": 21,
-   "set": "fireStreet",
-   "look": "NIGHT_EMBER",
+   "id": "53_scientists",
+   "cue": 218,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
    "shadow": {
     "focus": [
-     -2,
+     4,
      0,
      -8
     ],
-    "extent": 40
+    "extent": 46
    },
    "setParams": {
-    "flames": false,
-    "houses": {
-     "lit": 0.05
-    }
+    "built": 0.97,
+    "capstone": true,
+    "ramp": false,
+    "houses": false,
+    "blocks": 0
    },
    "actors": [
     {
-     "character": "pip",
+     "character": "scientist",
      "pos": [
-      -3.5,
-      -2
+      0,
+      -24
      ],
-     "yaw": 25,
+     "yaw": 180,
      "faces": [
       {
        "f": 0,
        "v": "worried"
       },
       {
-       "word": 24,
+       "word": 221,
        "v": "nervous"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "grabHead",
+       "word": 222
       }
      ]
     }
@@ -425,95 +6563,251 @@
      {
       "u": 0,
       "pos": [
-       2.5,
-       5,
-       13
+       -3.0,
+       4.4,
+       -36.0
       ],
       "target": [
-       -3.4,
-       3.6,
-       -2
+       0,
+       3.9,
+       -24
       ]
      },
      {
       "u": 1,
       "pos": [
-       2.2,
-       5,
-       12
+       -2.6519999999999997,
+       4.192,
+       -31.008
       ],
       "target": [
-       -3.4,
-       3.6,
-       -2
+       0,
+       3.9,
+       -24
       ],
       "ease": "linear"
      }
     ]
    },
-   "sound": "hit"
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "paper",
+     "word": 221,
+     "gain": -6
+    }
+   ]
   },
   {
-   "id": "6_thank_you",
-   "cue": 26,
-   "set": "fireStreet",
-   "look": "NIGHT_EMBER",
+   "id": "54_explain",
+   "cue": 224,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
    "shadow": {
     "focus": [
-     -2,
+     4,
      0,
      -8
     ],
-    "extent": 40
+    "extent": 46
    },
    "setParams": {
-    "flames": false,
-    "houses": {
-     "lit": 0.05
-    }
+    "built": 0.97,
+    "capstone": true,
+    "ramp": false,
+    "houses": false,
+    "blocks": 0
    },
    "actors": [
     {
-     "character": "pip",
+     "character": "scientist",
      "pos": [
-      -3.5,
-      -2
+      0,
+      -24
      ],
-     "yaw": 20,
+     "yaw": 200,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 228,
+       "v": "worried"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "shrugOut",
+       "word": 225
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.6,
+       4.8,
+       -32.0
+      ],
+      "target": [
+       0,
+       4.7,
+       -24
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.62,
+       4.795,
+       -31.6
+      ],
+      "target": [
+       0,
+       4.7,
+       -24
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 226
+    }
+   ]
+  },
+  {
+   "id": "55_stones",
+   "cue": 228,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.97,
+    "capstone": true,
+    "ramp": false,
+    "houses": false,
+    "blocks": 0
+   },
+   "actors": [],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       6,
+       2,
+       -16
+      ],
+      "target": [
+       0,
+       6,
+       -29
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4,
+       30,
+       -18
+      ],
+      "target": [
+       0,
+       34,
+       -62
+      ],
+      "ease": "easeOutQuad"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "word": 229
+    }
+   ]
+  },
+  {
+   "id": "56_never",
+   "cue": 231,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.97,
+    "capstone": true,
+    "ramp": false,
+    "houses": false,
+    "blocks": 0
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      3,
+      -14
+     ],
+     "yaw": 200,
      "faces": [
       {
        "f": 0,
        "v": "nervous"
       },
       {
-       "word": 31,
-       "v": "hollowShock"
+       "word": 235,
+       "v": "worried"
       }
      ],
-     "clips": [
-      {
-       "clip": "shrugOut",
-       "word": 31
-      }
-     ]
-    }
-   ],
-   "vfx": [
+     "talk": true
+    },
     {
-     "type": "embers",
-     "count": 200,
-     "box": [
-      40,
-      20,
-      40
+     "character": "scientist",
+     "pos": [
+      -2,
+      -22
      ],
-     "centre": [
-      -3,
-      9,
-      -14
+     "yaw": 160,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 235,
+       "v": "worried"
+      }
      ],
-     "size": 0.16,
-     "gain": 1.2
+     "look": [
+      0.02,
+      0
+     ]
     }
    ],
    "camera": {
@@ -522,43 +6816,252 @@
      {
       "u": 0,
       "pos": [
-       -2.4,
-       4.3,
-       5.2
+       -2.0,
+       4.4,
+       -28.0
       ],
       "target": [
-       -3.5,
-       4.3,
-       -2
+       1,
+       3.9,
+       -16
       ]
      },
      {
       "u": 1,
       "pos": [
-       -2.6,
-       4.3,
-       3.6
+       0.14800000000000024,
+       4.192,
+       -23.008
       ],
       "target": [
-       -3.5,
-       4.3,
-       -2
+       1,
+       3.9,
+       -16
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "57_accidentally",
+   "cue": 238,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.97,
+    "capstone": true,
+    "ramp": false,
+    "houses": false,
+    "blocks": 0
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      3,
+      -14
+     ],
+     "yaw": 160,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 239,
+       "v": "nervous"
+      }
+     ],
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.8,
+       4.8,
+       -21.5
+      ],
+      "target": [
+       3,
+       4.7,
+       -14
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.9600000000000001,
+       4.795,
+       -21.125
+      ],
+      "target": [
+       3,
+       4.7,
+       -14
       ],
       "ease": "linear"
      }
     ],
     "shake": [
      {
-      "f0": 55,
-      "f1": 80,
+      "f0": 21,
+      "f1": 31,
       "ampDeg": [
-       0.25,
-       0.35
+       0.3,
+       0.4
       ],
       "mode": "random"
      }
     ]
-   }
+   },
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 239
+    }
+   ]
+  },
+  {
+   "id": "58_pyramids",
+   "cue": 242,
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.97,
+    "capstone": true,
+    "ramp": false,
+    "houses": false,
+    "blocks": 0
+   },
+   "actors": [],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       12,
+       4,
+       30
+      ],
+      "target": [
+       0,
+       30,
+       -62
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       6,
+       12,
+       6
+      ],
+      "target": [
+       0,
+       30,
+       -62
+      ],
+      "ease": "easeInQuad"
+     }
+    ]
+   },
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "riser",
+     "word": 242,
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "id": "59_end",
+   "set": "egyptSite",
+   "look": "DESERT_DAY",
+   "shadow": {
+    "focus": [
+     4,
+     0,
+     -8
+    ],
+    "extent": 46
+   },
+   "setParams": {
+    "built": 0.97,
+    "capstone": true,
+    "ramp": false,
+    "houses": false,
+    "blocks": 0
+   },
+   "actors": [],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -20,
+       30,
+       48
+      ],
+      "target": [
+       0,
+       26,
+       -62
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -16,
+       32,
+       40
+      ],
+      "target": [
+       0,
+       26,
+       -62
+      ],
+      "ease": "easeOutQuad"
+     }
+    ]
+   },
+   "sound": "hit",
+   "cueSound": 0,
+   "sfx": [
+    {
+     "type": "hit_low",
+     "at": 0
+    }
+   ]
   }
  ]
 }
