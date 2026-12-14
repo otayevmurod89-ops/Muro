@@ -3535,6 +3535,10 @@
    "sound": "hit",
    "sfx": [
     {
+     "type": "horn",
+     "word": 149
+    },
+    {
      "type": "riser_fear",
      "word": 147,
      "gain": -8

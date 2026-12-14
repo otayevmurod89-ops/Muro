@@ -8,7 +8,7 @@
  },
  {
   "name": "horn",
-  "query": "alphorn",
+  "query": "shofar",
   "kind": "oneshot",
   "min": 1,
   "max": 20,

@@ -622,5 +622,16 @@
   "kind": "oneshot",
   "seconds": 2.0,
   "check": "event stands 49 dB above the quiet parts, at 0.21 s"
+ },
+ "horn": {
+  "title": "shofar blast medium length two tone.m4a",
+  "creator": "Sonicsheep",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Sonicsheep/sounds/479310",
+  "source": "freesound",
+  "query": "shofar",
+  "kind": "oneshot",
+  "seconds": 3.0,
+  "check": "event stands 54 dB above the quiet parts, at 1.76 s"
  }
 }
