@@ -1,0 +1,472 @@
+[
+ {
+  "n": 1,
+  "id": "01_pushing",
+  "t": 0,
+  "dur": 1.47,
+  "line": "I accidentally travelled",
+  "look": "DAY_SUN",
+  "set": "waterStreet",
+  "camera": "medium"
+ },
+ {
+  "n": 2,
+  "id": "02_back",
+  "t": 1.47,
+  "dur": 1.73,
+  "line": "1,200 years back",
+  "look": "WINTER_DAY",
+  "set": "vikingVillage",
+  "camera": "very wide, push-in 45 %"
+ },
+ {
+  "n": 3,
+  "id": "03_while",
+  "t": 3.2,
+  "dur": 2.1,
+  "line": "while pushing my ice cream cart.",
+  "look": "DAY_SUN",
+  "set": "waterStreet",
+  "camera": "close-up"
+ },
+ {
+  "n": 4,
+  "id": "04_landed",
+  "t": 5.3,
+  "dur": 2.53,
+  "line": "I landed in a frozen Viking village,",
+  "look": "WINTER_DAY",
+  "set": "vikingVillage",
+  "camera": "medium, push-in 43 %, shake"
+ },
+ {
+  "n": 5,
+  "id": "05_ringing",
+  "t": 7.83,
+  "dur": 1.77,
+  "line": "still ringing the little bell.",
+  "look": "WINTER_DAY",
+  "set": "vikingVillage",
+  "camera": "close-up"
+ },
+ {
+  "n": 6,
+  "id": "06_giant",
+  "t": 9.6,
+  "dur": 1.73,
+  "line": "A giant Viking named Ulf",
+  "look": "WINTER_DAY",
+  "set": "vikingVillage",
+  "camera": "medium, whip-in, push-in 40 %"
+ },
+ {
+  "n": 7,
+  "id": "07_axe",
+  "t": 11.33,
+  "dur": 1.93,
+  "line": "raised his axe at the bell.",
+  "look": "WINTER_DAY",
+  "set": "vikingVillage",
+  "camera": "medium, push-in 23 %"
+ },
+ {
+  "n": 8,
+  "id": "08_naturally",
+  "t": 13.27,
+  "dur": 1.17,
+  "line": "So, naturally,",
+  "look": "WINTER_DAY",
+  "set": "vikingVillage",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 9,
+  "id": "09_smiled",
+  "t": 14.43,
+  "dur": 1.27,
+  "line": "I smiled and said,",
+  "look": "WINTER_DAY",
+  "set": "vikingVillage",
+  "camera": "medium, push-in 4 %"
+ },
+ {
+  "n": 10,
+  "id": "10_scoops",
+  "t": 15.7,
+  "dur": 1.83,
+  "line": "\"Two scoops for the price of one!\"",
+  "look": "WINTER_DAY",
+  "set": "vikingVillage",
+  "camera": "medium, push-in 42 %"
+ },
+ {
+  "n": 11,
+  "id": "11_bite",
+  "t": 17.53,
+  "dur": 1.73,
+  "line": "Ulf took one bite.",
+  "look": "WINTER_DAY",
+  "set": "vikingVillage",
+  "camera": "medium, push-in 24 %"
+ },
+ {
+  "n": 12,
+  "id": "12_grabbed",
+  "t": 19.27,
+  "dur": 1.53,
+  "line": "Then he grabbed his head and",
+  "look": "WINTER_DAY",
+  "set": "vikingVillage",
+  "camera": "medium, push-in 43 %"
+ },
+ {
+  "n": 13,
+  "id": "13_screamed",
+  "t": 20.8,
+  "dur": 1.67,
+  "line": "screamed so loud that",
+  "look": "WINTER_DAY",
+  "set": "vikingVillage",
+  "camera": "close-up, push-in 4 %, shake"
+ },
+ {
+  "n": 14,
+  "id": "14_roofs",
+  "t": 22.47,
+  "dur": 1.67,
+  "line": "snow fell off every roof.",
+  "look": "WINTER_DAY",
+  "set": "vikingVillage",
+  "camera": "wide, push-in 43 %, shake"
+ },
+ {
+  "n": 15,
+  "id": "15_running",
+  "t": 24.13,
+  "dur": 3.1,
+  "line": "The whole village came running with axes.",
+  "look": "WINTER_DAY",
+  "set": "vikingVillage",
+  "camera": "wide, pan/whip"
+ },
+ {
+  "n": 16,
+  "id": "16_pointed",
+  "t": 27.23,
+  "dur": 2.1,
+  "line": "Ulf pointed at his head and shouted,",
+  "look": "WINTER_DAY",
+  "set": "vikingVillage",
+  "camera": "medium, push-in 43 %"
+ },
+ {
+  "n": 17,
+  "id": "17_inside",
+  "t": 29.33,
+  "dur": 1.77,
+  "line": "\"The cold is inside me!",
+  "look": "WINTER_DAY",
+  "set": "vikingVillage",
+  "camera": "medium, push-in 24 %, shake"
+ },
+ {
+  "n": 18,
+  "id": "18_fear",
+  "t": 31.1,
+  "dur": 1.73,
+  "line": "I fear nothing!\"",
+  "look": "WINTER_DAY",
+  "set": "vikingVillage",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 19,
+  "id": "19_brave",
+  "t": 32.83,
+  "dur": 2.77,
+  "line": "Suddenly, every Viking wanted to be brave.",
+  "look": "WINTER_DAY",
+  "set": "vikingVillage",
+  "camera": "medium, push-in 41 %"
+ },
+ {
+  "n": 20,
+  "id": "20_tub",
+  "t": 35.6,
+  "dur": 1.8,
+  "line": "I only had one tub left,",
+  "look": "WINTER_DAY",
+  "set": "vikingVillage",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 21,
+  "id": "21_promised",
+  "t": 37.4,
+  "dur": 2.77,
+  "line": "so I somehow promised a hundred more.",
+  "look": "WINTER_DAY",
+  "set": "vikingVillage",
+  "camera": "close-up, push-in 39 %"
+ },
+ {
+  "n": 22,
+  "id": "22_problem",
+  "t": 40.17,
+  "dur": 1.03,
+  "line": "One problem.",
+  "look": "WINTER_DAY",
+  "set": "vikingVillage",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 23,
+  "id": "23_freezer",
+  "t": 41.2,
+  "dur": 2.07,
+  "line": "There was no freezer, no sugar,",
+  "look": "WINTER_DAY",
+  "set": "vikingVillage",
+  "camera": "close-up, push-in 39 %"
+ },
+ {
+  "n": 24,
+  "id": "24_milk",
+  "t": 43.27,
+  "dur": 0.93,
+  "line": "and no milk,",
+  "look": "WINTER_DAY",
+  "set": "vikingVillage",
+  "camera": "close-up, push-in 8 %, shake"
+ },
+ {
+  "n": 25,
+  "id": "25_goat",
+  "t": 44.2,
+  "dur": 2.87,
+  "line": "except from one very angry goat.",
+  "look": "WINTER_DAY",
+  "set": "vikingVillage",
+  "camera": "medium, whip-in, push-in 9 %"
+ },
+ {
+  "n": 26,
+  "id": "26_honey",
+  "t": 47.07,
+  "dur": 1.73,
+  "line": "I mixed snow with honey.",
+  "look": "WINTER_DAY",
+  "set": "vikingVillage",
+  "camera": "medium, push-in 18 %"
+ },
+ {
+  "n": 27,
+  "id": "27_sheep",
+  "t": 48.8,
+  "dur": 0.83,
+  "line": "Wet sheep flavour.",
+  "look": "WINTER_DAY",
+  "set": "vikingVillage",
+  "camera": "medium, push-in 24 %"
+ },
+ {
+  "n": 28,
+  "id": "28_stirred",
+  "t": 49.63,
+  "dur": 1.97,
+  "line": "I stirred it in a helmet, and",
+  "look": "WINTER_DAY",
+  "set": "vikingVillage",
+  "camera": "medium, push-in 19 %"
+ },
+ {
+  "n": 29,
+  "id": "29_froze",
+  "t": 51.6,
+  "dur": 2.13,
+  "line": "the helmet froze to Ulf's head.",
+  "look": "WINTER_DAY",
+  "set": "vikingVillage",
+  "camera": "medium, push-in 24 %, shake"
+ },
+ {
+  "n": 30,
+  "id": "30_horn",
+  "t": 53.73,
+  "dur": 1.87,
+  "line": "Then a war horn blew.",
+  "look": "WINTER_DUSK",
+  "set": "vikingVillage",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 31,
+  "id": "31_ships",
+  "t": 55.6,
+  "dur": 1.1,
+  "line": "Enemy ships!",
+  "look": "WINTER_DUSK",
+  "set": "vikingVillage",
+  "camera": "wide, push-in 19 %"
+ },
+ {
+  "n": 32,
+  "id": "32_kicked",
+  "t": 56.7,
+  "dur": 1.5,
+  "line": "The chief kicked my cart and",
+  "look": "WINTER_DUSK",
+  "set": "vikingVillage",
+  "camera": "medium, push-in 43 %"
+ },
+ {
+  "n": 33,
+  "id": "33_pointed2",
+  "t": 58.2,
+  "dur": 0.7,
+  "line": "pointed at me.",
+  "look": "WINTER_DUSK",
+  "set": "vikingVillage",
+  "camera": "medium, push-in 23 %"
+ },
+ {
+  "n": 34,
+  "id": "34_iceman",
+  "t": 58.9,
+  "dur": 2.17,
+  "line": "\"Ice man,\" he said,",
+  "look": "WINTER_DUSK",
+  "set": "vikingVillage",
+  "camera": "medium, push-in 27 %"
+ },
+ {
+  "n": 35,
+  "id": "35_warriors",
+  "t": 61.07,
+  "dur": 2,
+  "line": "\"make my warriors brave.\"",
+  "look": "WINTER_DUSK",
+  "set": "vikingVillage",
+  "camera": "medium, push-in 40 %"
+ },
+ {
+  "n": 36,
+  "id": "36_gave",
+  "t": 63.07,
+  "dur": 2.8,
+  "line": "So I gave fifty Vikings one giant spoonful",
+  "look": "WINTER_DUSK",
+  "set": "vikingVillage",
+  "camera": "medium, pan/whip"
+ },
+ {
+  "n": 37,
+  "id": "37_same",
+  "t": 65.87,
+  "dur": 1.6,
+  "line": "at the same time.",
+  "look": "WINTER_DUSK",
+  "set": "vikingVillage",
+  "camera": "wide, push-in 23 %"
+ },
+ {
+  "n": 38,
+  "id": "38_screamed2",
+  "t": 67.47,
+  "dur": 2.93,
+  "line": "Fifty Vikings grabbed their heads and screamed.",
+  "look": "WINTER_DUSK",
+  "set": "vikingVillage",
+  "camera": "medium, push-in 42 %, shake"
+ },
+ {
+  "n": 39,
+  "id": "39_heard",
+  "t": 70.4,
+  "dur": 1.07,
+  "line": "The enemy heard it,",
+  "look": "WINTER_DUSK",
+  "set": "vikingVillage",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 40,
+  "id": "40_oars",
+  "t": 71.47,
+  "dur": 1,
+  "line": "dropped their oars,",
+  "look": "WINTER_DUSK",
+  "set": "vikingVillage",
+  "camera": "close-up, push-in 47 %"
+ },
+ {
+  "n": 41,
+  "id": "41_spun",
+  "t": 72.47,
+  "dur": 1.3,
+  "line": "spun their ships around,",
+  "look": "WINTER_DUSK",
+  "set": "vikingVillage",
+  "camera": "very wide, push-in 13 %"
+ },
+ {
+  "n": 42,
+  "id": "42_home",
+  "t": 73.77,
+  "dur": 2.1,
+  "line": "and immediately rowed all the way back home.",
+  "look": "WINTER_DUSK",
+  "set": "vikingVillage",
+  "camera": "very wide, push-in 13 %"
+ },
+ {
+  "n": 43,
+  "id": "43_lifted",
+  "t": 75.87,
+  "dur": 2.4,
+  "line": "The chief lifted me onto his shield and",
+  "look": "WINTER_DUSK",
+  "set": "vikingVillage",
+  "camera": "medium, push-in 41 %"
+ },
+ {
+  "n": 44,
+  "id": "44_berserk",
+  "t": 78.27,
+  "dur": 2.37,
+  "line": "called the scream \"going berserk.\"",
+  "look": "WINTER_DUSK",
+  "set": "vikingVillage",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 45,
+  "id": "45_battle",
+  "t": 80.63,
+  "dur": 2.83,
+  "line": "Now every Viking eats a spoonful before battle.",
+  "look": "WINTER_DUSK",
+  "set": "vikingVillage",
+  "camera": "medium, push-in 40 %, shake"
+ },
+ {
+  "n": 46,
+  "id": "46_which",
+  "t": 83.47,
+  "dur": 2.87,
+  "line": "Which is how, a thousand years before freezers,",
+  "look": "WINTER_DUSK",
+  "set": "vikingVillage",
+  "camera": "close-up, push-in 7 %"
+ },
+ {
+  "n": 47,
+  "id": "47_sold",
+  "t": 86.33,
+  "dur": 2.9,
+  "line": "I somehow sold ice cream to the...",
+  "look": "WINTER_DUSK",
+  "set": "vikingVillage",
+  "camera": "medium, pull-back x2.7, rising"
+ }
+]

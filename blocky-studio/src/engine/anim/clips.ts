@@ -12,6 +12,10 @@ export const clips = new Registry<Clip>("clip");
 const both = (name: string, keys: Key[]) => ({ ["L." + name]: keys, ["R." + name]: keys });
 
 clips.add("rest", { tracks: {} });
+// held high on a shield above the crowd, arms up in triumph
+clips.add("raisedUp", { tracks: { rootY: [{ f: 0, v: 3.4 }], ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 3, v: 160, ease: "backOut" }]), ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 3, v: 25, ease: "snap" }]) } });
+// both hands clapped to the head (brain freeze), the head shaking
+clips.add("grabHead", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 2, v: 168, ease: "snap" }]), ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 2, v: -12, ease: "snap" }]), headRoll: [{ f: 0, v: 0 }, { f: 3, v: 8 }, { f: 6, v: -8 }, { f: 9, v: 8 }, { f: 12, v: -8 }, { f: 15, v: 0 }], torsoPitch: [{ f: 0, v: 0 }, { f: 3, v: -8, ease: "snap" }] } });
 clips.add("shrugOut", { tracks: both("shoulderRoll", [{ f: 0, v: 0 }, { f: 2, v: 40, ease: "backOut" }, { f: 3, v: 42 }, { f: 15, v: 35, ease: "settle" }]) });
 clips.add("wave", {
   tracks: {

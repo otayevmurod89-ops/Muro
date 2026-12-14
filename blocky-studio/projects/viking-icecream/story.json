@@ -1,50 +1,456 @@
 {
- "audio": "audio/example.wav",
+ "audio": "audio/viking-icecream.wav",
  "names": [
-  "Nana"
+  "Ulf",
+  "Viking",
+  "Vikings"
  ],
  "sfx": [],
+ "endHoldFrames": 32,
  "shots": [
   {
-   "id": "1_lamps",
+   "id": "01_pushing",
    "cue": 0,
-   "set": "fireStreet",
-   "look": "DUSK_MAGENTA",
+   "set": "waterStreet",
+   "setParams": {
+    "flames": false
+   },
+   "look": "DAY_SUN",
+   "lookOverrides": {
+    "sky": {
+     "top": "#4f86d8",
+     "horizon": "#b4d2f4",
+     "gradientHeight": 0.5,
+     "haze": "#e2edf9",
+     "hazeHeight": 0.06,
+     "cloudLight": "#ffffff",
+     "cloudDark": "#aebcd8",
+     "cloudCover": 0.3,
+     "cloudScale": 1.3,
+     "cloudSeed": 5
+    },
+    "fog": {
+     "color": "#dfe4ee",
+     "density": 0.003
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#e8e2f0",
+      "ground": "#9a8a76",
+      "intensity": 0.9
+     },
+     "key": {
+      "color": "#ffe6c4",
+      "intensity": 2.8,
+      "from": [
+       0.5,
+       0.62,
+       0.62
+      ],
+      "shadow": true
+     }
+    }
+   },
    "shadow": {
     "focus": [
-     -2,
      0,
-     -8
+     0,
+     -6
     ],
-    "extent": 40
-   },
-   "setParams": {
-    "houses": {
-     "lit": 0.6
-    }
+    "extent": 50
    },
    "actors": [
     {
-     "character": "pip",
+     "character": "me",
      "pos": [
-      -3.5,
-      -2
+      -3,
+      2
      ],
-     "yaw": 25,
-     "clips": [
-      {
-       "clip": "handUpQuick",
-       "word": 3
-      }
-     ],
+     "yaw": 90,
      "faces": [
       {
        "f": 0,
-       "v": "neutralTalk"
+       "v": "happyArcs"
       },
       {
-       "word": 3,
-       "v": "bigHappy"
+       "word": 1,
+       "v": "nervous"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "at": -10
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -3.5,
+        2
+       ]
+      },
+      {
+       "f": 44,
+       "pos": [
+        -1,
+        2
+       ]
+      }
+     ],
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.8,
+       5.8,
+       16
+      ],
+      "target": [
+       -0.6,
+       4.6,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.3,
+       5.8,
+       16
+      ],
+      "target": [
+       1.9,
+       4.6,
+       2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "icecart",
+     "pos": [
+      -0.6,
+      0,
+      2
+     ],
+     "yaw": 0,
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -1.1,
+        2
+       ]
+      },
+      {
+       "f": 44,
+       "pos": [
+        1.4,
+        2
+       ]
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "at": 0
+    },
+    {
+     "type": "cart",
+     "at": 0,
+     "gain": -10,
+     "dur": "shot"
+    }
+   ]
+  },
+  {
+   "id": "02_back",
+   "cue": 3,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       30,
+       70,
+       70
+      ],
+      "target": [
+       0,
+       4,
+       -30
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       12,
+       22,
+       34
+      ],
+      "target": [
+       0,
+       4,
+       -30
+      ],
+      "ease": "easeOutQuad"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "rain",
+     "count": 1400,
+     "box": [
+      40,
+      26,
+      30
+     ],
+     "centre": [
+      0,
+      20,
+      -20
+     ],
+     "length": 0.16,
+     "width": 0.07,
+     "color": "#ffffff",
+     "opacity": 0.85
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "viking",
+     "count": 24,
+     "area": [
+      -9,
+      -26,
+      9,
+      -10
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 1,
+     "mood": "calm",
+     "walk": 0.5,
+     "bothWays": true
+    },
+    {
+     "palette": "viking",
+     "count": 12,
+     "area": [
+      -12,
+      -38,
+      12,
+      -28
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 6,
+     "mood": "calm"
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "clock_tick",
+     "at": 0,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "03_while",
+   "cue": 6,
+   "set": "waterStreet",
+   "setParams": {
+    "flames": false
+   },
+   "look": "DAY_SUN",
+   "lookOverrides": {
+    "sky": {
+     "top": "#4f86d8",
+     "horizon": "#b4d2f4",
+     "gradientHeight": 0.5,
+     "haze": "#e2edf9",
+     "hazeHeight": 0.06,
+     "cloudLight": "#ffffff",
+     "cloudDark": "#aebcd8",
+     "cloudCover": 0.3,
+     "cloudScale": 1.3,
+     "cloudSeed": 5
+    },
+    "fog": {
+     "color": "#dfe4ee",
+     "density": 0.003
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#e8e2f0",
+      "ground": "#9a8a76",
+      "intensity": 0.9
+     },
+     "key": {
+      "color": "#ffe6c4",
+      "intensity": 2.8,
+      "from": [
+       0.5,
+       0.62,
+       0.62
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -6
+    ],
+    "extent": 50
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0,
+      2
+     ],
+     "yaw": 25,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 9,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "at": -10
+      }
+     ],
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.8,
+       5.3,
+       10.0
+      ],
+      "target": [
+       0,
+       5.1,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.592,
+       5.288,
+       9.52
+      ],
+      "target": [
+       0,
+       5.1,
+       2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "icecart",
+     "pos": [
+      2.6,
+      0,
+      2
+     ],
+     "yaw": 0,
+     "umbrella": false
+    }
+   ],
+   "sfx": [
+    {
+     "type": "bell_pop",
+     "word": 10
+    }
+   ]
+  },
+  {
+   "id": "04_landed",
+   "cue": 12,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.5,
+      1.5
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 16,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sitLanded",
+       "at": -10
       }
      ]
     }
@@ -55,63 +461,1018 @@
      {
       "u": 0,
       "pos": [
-       1.5,
-       4.2,
-       11
+       5,
+       6,
+       17
       ],
       "target": [
-       -3.2,
-       3.8,
+       0,
+       3.5,
+       -1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.02,
+       4.96,
+       9.512
+      ],
+      "target": [
+       0,
+       3.5,
+       -1
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 10,
+      "ampDeg": [
+       0.6,
+       0.6
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "icecart",
+     "pos": [
+      2.5,
+      0,
+      -1.5
+     ],
+     "yaw": -20,
+     "tilt": 8
+    },
+    {
+     "type": "rain",
+     "count": 600,
+     "box": [
+      40,
+      26,
+      30
+     ],
+     "centre": [
+      0,
+      12,
+      -4
+     ],
+     "length": 0.16,
+     "width": 0.07,
+     "color": "#ffffff",
+     "opacity": 0.85
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "viking",
+     "count": 18,
+     "area": [
+      -10,
+      -18,
+      10,
+      -8
+     ],
+     "facing": 0,
+     "cheer": 0,
+     "seed": 2,
+     "mood": "stunned"
+    }
+   ],
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "hit_low",
+     "word": 13
+    },
+    {
+     "type": "crowd_gasp",
+     "word": 17
+    }
+   ]
+  },
+  {
+   "id": "05_ringing",
+   "cue": 19,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.5,
+      1
+     ],
+     "yaw": 15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      },
+      {
+       "word": 22,
+       "v": "worried"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "handUpQuick",
+       "word": 20
+      }
+     ],
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.30000000000000004,
+       4.8,
+       9.0
+      ],
+      "target": [
+       -1.5,
+       4.7,
+       1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.092,
+       4.794,
+       8.52
+      ],
+      "target": [
+       -1.5,
+       4.7,
+       1
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "icecart",
+     "pos": [
+      2.5,
+      0,
+      -1.5
+     ],
+     "yaw": -20
+    }
+   ],
+   "sfx": [
+    {
+     "type": "bell_pop",
+     "word": 20
+    },
+    {
+     "type": "bell_pop",
+     "word": 23
+    }
+   ]
+  },
+  {
+   "id": "06_giant",
+   "cue": 24,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "ulf",
+     "pos": [
+      3,
+      -5
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryFrown"
+      },
+      {
+       "word": 28,
+       "v": "grittedAngry"
+      }
+     ],
+     "prop": "axe"
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       5.6,
+       2.4,
+       8.65
+      ],
+      "target": [
+       -5,
+       7.41,
+       -5
+      ]
+     },
+     {
+      "f": 4,
+      "pos": [
+       5.6,
+       2.4,
+       8.65
+      ],
+      "target": [
+       3,
+       7.41,
+       -5
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       4.023999999999999,
+       3.7026,
+       5.101
+      ],
+      "target": [
+       3,
+       7.41,
+       -5
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "crowds": [
+    {
+     "palette": "viking",
+     "count": 30,
+     "area": [
+      -9,
+      -30,
+      9,
+      -16
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 3,
+     "mood": "worried"
+    },
+    {
+     "palette": "viking",
+     "count": 15,
+     "area": [
+      -12,
+      -42,
+      12,
+      -32
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 8,
+     "mood": "worried"
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "whoosh_quick",
+     "at": 0
+    },
+    {
+     "type": "stomp_heavy",
+     "word": 26
+    },
+    {
+     "type": "pop_c",
+     "word": 28
+    }
+   ]
+  },
+  {
+   "id": "07_axe",
+   "cue": 29,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "ulf",
+     "pos": [
+      3,
+      -3
+     ],
+     "yaw": -25,
+     "faces": [
+      {
+       "f": 0,
+       "v": "grittedAngry"
+      },
+      {
+       "word": 32,
+       "v": "angryTalk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 29
+      }
+     ],
+     "prop": "axe"
+    },
+    {
+     "character": "me",
+     "pos": [
+      -2.5,
+      2
+     ],
+     "yaw": 150,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      },
+      {
+       "word": 32,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -7.5,
+       6.4,
+       13
+      ],
+      "target": [
+       1,
+       5.8,
        -2
       ]
      },
      {
       "u": 1,
       "pos": [
-       1.2,
-       4.2,
-       9.6
+       -6.19,
+       6.244,
+       9.1
       ],
       "target": [
-       -3.2,
-       3.8,
+       1,
+       5.8,
        -2
       ],
       "ease": "linear"
      }
     ]
-   }
+   },
+   "vfx": [
+    {
+     "type": "icecart",
+     "pos": [
+      2.5,
+      0,
+      -1.5
+     ],
+     "yaw": -20
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "viking",
+     "count": 30,
+     "area": [
+      -9,
+      -30,
+      9,
+      -16
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 3,
+     "mood": "worried"
+    },
+    {
+     "palette": "viking",
+     "count": 15,
+     "area": [
+      -12,
+      -42,
+      12,
+      -32
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 8,
+     "mood": "worried"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "sword_draw",
+     "word": 30
+    },
+    {
+     "type": "pop_b",
+     "word": 33
+    }
+   ]
   },
   {
-   "id": "2_every_one",
-   "cue": 6,
-   "set": "fireStreet",
-   "look": "DUSK_MAGENTA",
+   "id": "08_naturally",
+   "cue": 35,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DAY",
    "shadow": {
     "focus": [
-     -4,
      0,
-     -30
+     0,
+     -4
     ],
-    "extent": 70
-   },
-   "setParams": {
-    "houses": {
-     "lit": 0.6
-    }
+    "extent": 46
    },
    "actors": [
     {
-     "character": "pip",
+     "character": "me",
      "pos": [
-      -3.5,
-      -2
+      -1.5,
+      1
      ],
-     "yaw": 160,
+     "yaw": 15,
      "faces": [
       {
        "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 36,
        "v": "happyArcs"
+      }
+     ],
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.10000000000000009,
+       4.8,
+       9.0
+      ],
+      "target": [
+       -1.5,
+       4.7,
+       1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.084,
+       4.794,
+       8.52
+      ],
+      "target": [
+       -1.5,
+       4.7,
+       1
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "icecart",
+     "pos": [
+      2.5,
+      0,
+      -1.5
+     ],
+     "yaw": -20
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "09_smiled",
+   "cue": 37,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.5,
+      1
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 39,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "word": 37
+      }
+     ],
+     "prop": "cone",
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.1,
+       4.8,
+       9.5
+      ],
+      "target": [
+       -1.5,
+       4.7,
+       1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.904,
+       4.794,
+       8.99
+      ],
+      "target": [
+       -1.5,
+       4.7,
+       1
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "icecart",
+     "pos": [
+      2.5,
+      0,
+      -1.5
+     ],
+     "yaw": -20
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 38
+    },
+    {
+     "type": "bell_pop",
+     "word": 40
+    }
+   ]
+  },
+  {
+   "id": "10_scoops",
+   "cue": 41,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -2,
+      1.5
+     ],
+     "yaw": 60,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 45,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "at": -10
+      }
+     ],
+     "prop": "cone",
+     "talk": true
+    },
+    {
+     "character": "ulf",
+     "pos": [
+      3,
+      0
+     ],
+     "yaw": -70,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 45,
+       "v": "worried"
+      }
+     ],
+     "prop": "axe",
+     "look": [
+      -0.03,
+      0.02
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.5,
+       5.5,
+       15.5
+      ],
+      "target": [
+       0.5,
+       4.6,
+       0.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.8160000000000001,
+       5.1255999999999995,
+       9.26
+      ],
+      "target": [
+       0.5,
+       4.6,
+       0.5
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "icecart",
+     "pos": [
+      2.5,
+      0,
+      -1.5
+     ],
+     "yaw": -20
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "viking",
+     "count": 30,
+     "area": [
+      -9,
+      -28,
+      9,
+      -14
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 4,
+     "mood": "stunned"
+    },
+    {
+     "palette": "viking",
+     "count": 15,
+     "area": [
+      -12,
+      -40,
+      12,
+      -30
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 9,
+     "mood": "stunned"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "money",
+     "word": 43,
+     "gain": -6
+    },
+    {
+     "type": "pop_c",
+     "word": 47
+    }
+   ]
+  },
+  {
+   "id": "11_bite",
+   "cue": 48,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "ulf",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 51,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "at": -10
+      }
+     ],
+     "prop": "cone"
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.8199999999999998,
+       6.24,
+       10.4
+      ],
+      "target": [
+       0,
+       6.11,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.2468,
+       6.2062,
+       7.696
+      ],
+      "target": [
+       0,
+       6.11,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "crunch",
+     "word": 50
+    },
+    {
+     "type": "pop_soft",
+     "word": 51
+    }
+   ]
+  },
+  {
+   "id": "12_grabbed",
+   "cue": 52,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "ulf",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 56,
+       "v": "scream"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "grabHead",
+       "word": 54
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.25,
+       5.720000000000001,
+       14.950000000000001
+      ],
+      "target": [
+       0,
+       5.07,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.9979999999999999,
+       5.4496,
+       8.7308
+      ],
+      "target": [
+       0,
+       5.07,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "steam",
+     "pos": [
+      0,
+      6.6,
+      0.5
+     ],
+     "count": 10,
+     "spread": 1.2,
+     "rise": 1.2,
+     "size": 1.0,
+     "period": 50,
+     "color": "#cfe8ff",
+     "opacity": 0.55
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_short",
+     "word": 54
+    },
+    {
+     "type": "pop_b",
+     "word": 56
+    }
+   ]
+  },
+  {
+   "id": "13_screamed",
+   "cue": 58,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "ulf",
+     "pos": [
+      0,
+      0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      },
+      {
+       "word": 60,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "grabHead",
+       "at": -10
       }
      ]
     }
@@ -123,209 +1484,1233 @@
       "u": 0,
       "pos": [
        0,
-       4,
-       8
+       6.0,
+       7.5
       ],
       "target": [
-       -5,
-       3.5,
-       -20
+       0,
+       6.0,
+       0
       ]
-     },
-     {
-      "u": 0.5,
-      "pos": [
-       6,
-       12,
-       26
-      ],
-      "target": [
-       -6,
-       3,
-       -40
-      ],
-      "ease": "easeOutQuad"
      },
      {
       "u": 1,
       "pos": [
-       6.3,
-       12.3,
-       27
+       0.9,
+       6.0,
+       7.125
       ],
       "target": [
-       -6,
-       3,
-       -40
+       0,
+       6.0,
+       0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 60,
+      "ampDeg": [
+       0.3,
+       0.4
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "steam",
+     "pos": [
+      0,
+      6.6,
+      0.5
+     ],
+     "count": 10,
+     "spread": 1.2,
+     "rise": 1.2,
+     "size": 1.0,
+     "period": 50,
+     "color": "#cfe8ff",
+     "opacity": 0.55
+    }
+   ],
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "riser_burst",
+     "at": 0,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "14_roofs",
+   "cue": 62,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4,
+       6,
+       6
+      ],
+      "target": [
+       -14,
+       8,
+       -22
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.388000000000001,
+       6.832,
+       -5.6480000000000015
+      ],
+      "target": [
+       -14,
+       8,
+       -22
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 40,
+      "ampDeg": [
+       0.05,
+       0.6
+      ],
+      "mode": "alt",
+      "bursts": 2
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "steam",
+     "pos": [
+      -16,
+      9.5,
+      -10
+     ],
+     "count": 26,
+     "spread": 9,
+     "rise": -7,
+     "size": 3.6,
+     "period": 36,
+     "color": "#ffffff",
+     "opacity": 0.95
+    },
+    {
+     "type": "steam",
+     "pos": [
+      -16,
+      9.5,
+      -30
+     ],
+     "count": 26,
+     "spread": 9,
+     "rise": -7,
+     "size": 3.6,
+     "period": 36,
+     "color": "#ffffff",
+     "opacity": 0.95
+    },
+    {
+     "type": "steam",
+     "pos": [
+      16,
+      9.5,
+      -16
+     ],
+     "count": 26,
+     "spread": 9,
+     "rise": -7,
+     "size": 3.6,
+     "period": 36,
+     "color": "#ffffff",
+     "opacity": 0.95
+    },
+    {
+     "type": "steam",
+     "pos": [
+      16,
+      9.5,
+      -36
+     ],
+     "count": 26,
+     "spread": 9,
+     "rise": -7,
+     "size": 3.6,
+     "period": 36,
+     "color": "#ffffff",
+     "opacity": 0.95
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rumble",
+     "word": 62
+    },
+    {
+     "type": "whoosh_air",
+     "word": 64
+    }
+   ]
+  },
+  {
+   "id": "15_running",
+   "cue": 67,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2,
+       5,
+       10
+      ],
+      "target": [
+       0,
+       4,
+       -10
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2,
+       5,
+       4
+      ],
+      "target": [
+       0,
+       4,
+       -16
       ],
       "ease": "linear"
      }
     ]
    },
-   "sound": "hit"
+   "crowds": [
+    {
+     "palette": "viking",
+     "count": 34,
+     "area": [
+      -9,
+      -30,
+      9,
+      -6
+     ],
+     "facing": 180,
+     "cheer": 0,
+     "seed": 7,
+     "mood": "worried",
+     "walk": 1.0,
+     "run": true,
+     "walkDir": 0
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "crowd_panic",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    },
+    {
+     "type": "stomp_heavy",
+     "word": 71
+    }
+   ]
   },
   {
-   "id": "3_nana",
-   "cue": 9,
-   "set": "kitchen",
-   "look": "INTERIOR_NEUTRAL",
+   "id": "16_pointed",
+   "cue": 74,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DAY",
    "shadow": {
     "focus": [
-     -4,
-     3,
-     -3
+     0,
+     0,
+     -4
     ],
-    "extent": 26
-   },
-   "lookOverrides": {
-    "lights": {
-     "hemi": {
-      "sky": "#e6ddd2",
-      "ground": "#8a7a6a",
-      "intensity": 1.9
-     },
-     "key": {
-      "color": "#fff0dc",
-      "intensity": 1.8,
-      "from": [
-       0.5,
-       0.8,
-       0.7
-      ],
-      "shadow": true
-     }
-    }
+    "extent": 46
    },
    "actors": [
     {
-     "character": "nana",
+     "character": "ulf",
      "pos": [
-      -4,
-      -3
+      0,
+      -1
      ],
-     "yaw": 40,
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 80,
+       "v": "angryTalk"
+      }
+     ],
      "clips": [
       {
        "clip": "pointUp",
-       "word": 11
-      }
-     ],
-     "faces": [
-      {
-       "f": 0,
-       "v": "neutralTalk"
-      },
-      {
-       "word": 14,
-       "v": "angryTalk"
-      }
-     ]
-    },
-    {
-     "character": "pip",
-     "pos": [
-      -3.5,
-      -5.8
-     ],
-     "yaw": -70,
-     "faces": [
-      {
-       "f": 0,
-       "v": "blank"
+       "word": 75
       }
      ]
     }
    ],
    "camera": {
-    "fov": 40,
+    "fov": 47,
     "keys": [
      {
       "u": 0,
       "pos": [
-       9.6,
-       4.5,
-       2.6
+       3.9000000000000004,
+       5.720000000000001,
+       13.950000000000001
       ],
       "target": [
-       -3,
-       4.0,
-       -3.4
+       0,
+       5.07,
+       -1
       ]
      },
      {
       "u": 1,
       "pos": [
-       8.4,
-       4.5,
-       2.1
+       1.3776000000000002,
+       5.4496,
+       7.7308
       ],
       "target": [
-       -3,
-       4.0,
-       -3.4
+       0,
+       5.07,
+       -1
       ],
       "ease": "linear"
      }
     ]
    },
-   "setParams": {
-    "chairs": []
-   }
+   "crowds": [
+    {
+     "palette": "viking",
+     "count": 30,
+     "area": [
+      -9,
+      -24,
+      9,
+      -10
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 8,
+     "mood": "stunned"
+    },
+    {
+     "palette": "viking",
+     "count": 15,
+     "area": [
+      -12,
+      -36,
+      12,
+      -26
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 13,
+     "mood": "stunned"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 75
+    },
+    {
+     "type": "crowd_gasp",
+     "word": 78
+    }
+   ]
   },
   {
-   "id": "4_joking",
-   "cue": 16,
-   "set": "kitchen",
-   "look": "INTERIOR_NEUTRAL",
+   "id": "17_inside",
+   "cue": 81,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DAY",
    "shadow": {
     "focus": [
-     -3.5,
-     3,
-     -5.8
+     0,
+     0,
+     -4
     ],
-    "extent": 26
-   },
-   "lookOverrides": {
-    "lights": {
-     "hemi": {
-      "sky": "#e6ddd2",
-      "ground": "#8a7a6a",
-      "intensity": 1.9
-     },
-     "key": {
-      "color": "#fff0dc",
-      "intensity": 1.8,
-      "from": [
-       0.5,
-       0.8,
-       0.7
-      ],
-      "shadow": true
-     }
-    }
+    "extent": 46
    },
    "actors": [
     {
-     "character": "pip",
+     "character": "ulf",
      "pos": [
-      -3.5,
-      -5.8
+      0,
+      -1
      ],
-     "yaw": 60,
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      },
+      {
+       "word": 84,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pointUp",
+       "at": -10
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.8199999999999998,
+       6.24,
+       9.4
+      ],
+      "target": [
+       0,
+       6.11,
+       -1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.2468,
+       6.2062,
+       6.696
+      ],
+      "target": [
+       0,
+       6.11,
+       -1
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 34,
+      "f1": 49,
+      "ampDeg": [
+       0.3,
+       0.4
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 83
+    }
+   ]
+  },
+  {
+   "id": "18_fear",
+   "cue": 86,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "ulf",
+     "pos": [
+      0,
+      -1
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 88,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 87
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.6,
+       2.4,
+       12.65
+      ],
+      "target": [
+       0,
+       7.41,
+       -1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.362,
+       3.0513,
+       10.8755
+      ],
+      "target": [
+       0,
+       7.41,
+       -1
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "crowds": [
+    {
+     "palette": "viking",
+     "count": 30,
+     "area": [
+      -9,
+      -24,
+      9,
+      -10
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 8,
+     "mood": "stunned"
+    },
+    {
+     "palette": "viking",
+     "count": 15,
+     "area": [
+      -12,
+      -36,
+      12,
+      -26
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 13,
+     "mood": "stunned"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "riser",
+     "word": 86
+    },
+    {
+     "type": "stomp_heavy",
+     "word": 87
+    }
+   ]
+  },
+  {
+   "id": "19_brave",
+   "cue": 89,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "ulf",
+     "pos": [
+      2,
+      -3
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "word": 93,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cheerLoop",
+       "at": -10
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -6,
+       9,
+       16
+      ],
+      "target": [
+       0,
+       6,
+       -10
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.404,
+       7.752,
+       5.183999999999999
+      ],
+      "target": [
+       0,
+       6,
+       -10
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "crowds": [
+    {
+     "palette": "viking",
+     "count": 40,
+     "area": [
+      -9,
+      -24,
+      9,
+      -6
+     ],
+     "facing": 0,
+     "cheer": 0.8,
+     "seed": 9,
+     "mood": "cheer"
+    },
+    {
+     "palette": "viking",
+     "count": 20,
+     "area": [
+      -12,
+      -36,
+      12,
+      -26
+     ],
+     "facing": 0,
+     "cheer": 0.8,
+     "seed": 14,
+     "mood": "cheer"
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "crowd_cheer",
+     "at": 0,
+     "dur": "shot",
+     "gain": -3
+    },
+    {
+     "type": "whoosh_air",
+     "word": 89
+    }
+   ]
+  },
+  {
+   "id": "20_tub",
+   "cue": 96,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.5,
+      1
+     ],
+     "yaw": 15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 100,
+       "v": "nervous"
+      }
+     ],
+     "prop": "tub",
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.10000000000000009,
+       4.8,
+       9.0
+      ],
+      "target": [
+       -1.5,
+       4.7,
+       1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.084,
+       4.794,
+       8.52
+      ],
+      "target": [
+       -1.5,
+       4.7,
+       1
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "icecart",
+     "pos": [
+      2.5,
+      0,
+      -1.5
+     ],
+     "yaw": -20,
+     "open": false
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 100
+    }
+   ]
+  },
+  {
+   "id": "21_promised",
+   "cue": 102,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.5,
+      1
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 105,
+       "v": "nervous"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "handUpQuick",
+       "word": 104
+      }
+     ],
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.5,
+       4.4,
+       12.5
+      ],
+      "target": [
+       -1.5,
+       3.9,
+       1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.152,
+       4.192,
+       7.715999999999999
+      ],
+      "target": [
+       -1.5,
+       3.9,
+       1
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "icecart",
+     "pos": [
+      2.5,
+      0,
+      -1.5
+     ],
+     "yaw": -20,
+     "open": false
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "viking",
+     "count": 30,
+     "area": [
+      -9,
+      -18,
+      9,
+      -6
+     ],
+     "facing": 0,
+     "cheer": 0.7,
+     "seed": 10,
+     "mood": "cheer"
+    },
+    {
+     "palette": "viking",
+     "count": 15,
+     "area": [
+      -12,
+      -30,
+      12,
+      -20
+     ],
+     "facing": 0,
+     "cheer": 0.7,
+     "seed": 15,
+     "mood": "cheer"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_cheer",
+     "word": 104,
+     "dur": "shot",
+     "gain": -6
+    },
+    {
+     "type": "pop_b",
+     "word": 107
+    }
+   ]
+  },
+  {
+   "id": "22_problem",
+   "cue": 109,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.5,
+      1
+     ],
+     "yaw": 15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "word": 110,
+       "v": "hollowShock"
+      }
+     ],
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.9,
+       4.8,
+       9.0
+      ],
+      "target": [
+       -1.5,
+       4.7,
+       1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.916,
+       4.794,
+       8.52
+      ],
+      "target": [
+       -1.5,
+       4.7,
+       1
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "icecart",
+     "pos": [
+      2.5,
+      0,
+      -1.5
+     ],
+     "yaw": -20,
+     "open": false
+    }
+   ],
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "hit_low",
+     "word": 110
+    }
+   ]
+  },
+  {
+   "id": "23_freezer",
+   "cue": 111,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.5,
+      1
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 115,
+       "v": "nervous"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "shrugOut",
+       "word": 113
+      }
+     ],
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.0,
+       4.4,
+       11.5
+      ],
+      "target": [
+       -1,
+       3.9,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.6519999999999997,
+       4.192,
+       6.715999999999999
+      ],
+      "target": [
+       -1,
+       3.9,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "icecart",
+     "pos": [
+      2.5,
+      0,
+      -1.5
+     ],
+     "yaw": -20,
+     "open": false
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 113
+    },
+    {
+     "type": "pop_c",
+     "word": 115
+    }
+   ]
+  },
+  {
+   "id": "24_milk",
+   "cue": 117,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.5,
+      1
+     ],
+     "yaw": 15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      }
+     ],
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.10000000000000009,
+       4.8,
+       9.0
+      ],
+      "target": [
+       -1.5,
+       4.7,
+       1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.8959999999999999,
+       4.794,
+       8.52
+      ],
+      "target": [
+       -1.5,
+       4.7,
+       1
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 20,
+      "ampDeg": [
+       0.3,
+       0.4
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "icecart",
+     "pos": [
+      2.5,
+      0,
+      -1.5
+     ],
+     "yaw": -20,
+     "open": false
+    }
+   ],
+   "sfx": [
+    {
+     "type": "click",
+     "word": 119
+    }
+   ]
+  },
+  {
+   "id": "25_goat",
+   "cue": 120,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "maid",
+     "pos": [
+      -2.5,
+      -6
+     ],
+     "yaw": 30,
      "faces": [
       {
        "f": 0,
        "v": "smug"
       },
       {
-       "word": 20,
-       "v": "laugh"
-      }
-     ],
-     "clips": [
-      {
-       "clip": "shrugOut",
-       "word": 20
+       "word": 123,
+       "v": "happyArcs"
       }
      ]
     }
@@ -336,85 +2721,2176 @@
      {
       "f": -1,
       "pos": [
-       3.0,
+       4,
        4.2,
-       -1.6
+       5
       ],
       "target": [
-       -3.5,
-       4,
-       -12
+       5.2,
+       3.0,
+       -6
       ]
      },
      {
       "f": 4,
       "pos": [
-       3.0,
+       4,
        4.2,
-       -1.7
+       5
       ],
       "target": [
-       -3.5,
-       4.1,
-       -5.8
+       -0.8,
+       3.0,
+       -6
       ],
       "ease": "easeOutCubic"
      },
      {
       "u": 1,
       "pos": [
-       2.3,
-       4.2,
-       -2.1
+       3.964,
+       3.966,
+       2.855
       ],
       "target": [
-       -3.5,
-       4.1,
-       -5.8
+       -0.8,
+       3.0,
+       -6
       ],
       "ease": "linear"
      }
     ]
    },
-   "setParams": {
-    "chairs": []
-   }
+   "vfx": [
+    {
+     "type": "goat",
+     "pos": [
+      0.5,
+      0,
+      -6
+     ],
+     "yaw": -40,
+     "state": "angry",
+     "states": [
+      {
+       "f": 0,
+       "v": "stand"
+      },
+      {
+       "f": 43,
+       "v": "angry"
+      }
+     ]
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "whoosh_quick",
+     "at": 0
+    },
+    {
+     "type": "stomp_heavy",
+     "word": 125
+    }
+   ]
   },
   {
-   "id": "5_went_out",
-   "cue": 21,
-   "set": "fireStreet",
-   "look": "NIGHT_EMBER",
+   "id": "26_honey",
+   "cue": 126,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DAY",
    "shadow": {
     "focus": [
-     -2,
      0,
-     -8
+     0,
+     -4
     ],
-    "extent": 40
-   },
-   "setParams": {
-    "flames": false,
-    "houses": {
-     "lit": 0.05
-    }
+    "extent": 46
    },
    "actors": [
     {
-     "character": "pip",
+     "character": "me",
      "pos": [
-      -3.5,
-      -2
+      -1.5,
+      1
      ],
-     "yaw": 25,
+     "yaw": 40,
      "faces": [
       {
        "f": 0,
-       "v": "worried"
+       "v": "smug"
       },
       {
-       "word": 24,
+       "word": 129,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "word": 127
+      }
+     ],
+     "prop": "spoon",
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3,
+       5.2,
+       9.5
+      ],
+      "target": [
+       -0.4,
+       3.9,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.5695999999999999,
+       4.9972,
+       8.018
+      ],
+      "target": [
+       -0.4,
+       3.9,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "icecart",
+     "pos": [
+      2.5,
+      0,
+      -1.5
+     ],
+     "yaw": -20
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "cyl",
+       "pos": [
+        1.6,
+        3.3,
+        -0.4
+       ],
+       "size": [
+        0.35,
+        0.6,
+        0.3
+       ],
+       "color": "#d99a2a"
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        1.6,
+        3.65,
+        -0.4
+       ],
+       "size": [
+        0.2,
+        0.15,
+        0.2
+       ],
+       "color": "#7a5434"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 127
+    },
+    {
+     "type": "chew",
+     "word": 129
+    }
+   ]
+  },
+  {
+   "id": "27_sheep",
+   "cue": 131,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "ulf",
+     "pos": [
+      0,
+      -1
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "disgust"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "at": -10
+      }
+     ],
+     "prop": "spoon"
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.8199999999999998,
+       6.24,
+       9.4
+      ],
+      "target": [
+       0,
+       6.11,
+       -1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.2468,
+       6.2062,
+       6.696
+      ],
+      "target": [
+       0,
+       6.11,
+       -1
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "spit",
+     "word": 132
+    },
+    {
+     "type": "pop_c",
+     "word": 133
+    }
+   ]
+  },
+  {
+   "id": "28_stirred",
+   "cue": 134,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -2.5,
+      0.5
+     ],
+     "yaw": 70,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 138,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "at": -10
+      }
+     ],
+     "prop": "spoon",
+     "talk": true
+    },
+    {
+     "character": "ulf",
+     "pos": [
+      1.2,
+      0
+     ],
+     "yaw": -80,
+     "faces": [
+      {
+       "f": 0,
        "v": "nervous"
+      },
+      {
+       "word": 138,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.09999999999999998,
+       5.6,
+       15.0
+      ],
+      "target": [
+       -0.6,
+       4.8,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.0975,
+       5.444,
+       12.075
+      ],
+      "target": [
+       -0.6,
+       4.8,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "stone_scrape",
+     "word": 136
+    },
+    {
+     "type": "pop_soft",
+     "word": 139
+    }
+   ]
+  },
+  {
+   "id": "29_froze",
+   "cue": 141,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "ulf",
+     "pos": [
+      0,
+      -1
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 143,
+       "v": "hollowShock"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.8199999999999998,
+       6.24,
+       9.4
+      ],
+      "target": [
+       0,
+       6.11,
+       -1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.2468,
+       6.2062,
+       6.696
+      ],
+      "target": [
+       0,
+       6.11,
+       -1
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 13,
+      "f1": 33,
+      "ampDeg": [
+       0.3,
+       0.4
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        6.9,
+        -0.8
+       ],
+       "size": [
+        0.7,
+        0.6,
+        0.7
+       ],
+       "color": "#cfe8ff",
+       "rotY": 20
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.5,
+        7.0,
+        -0.9
+       ],
+       "size": [
+        0.7,
+        0.6,
+        0.7
+       ],
+       "color": "#cfe8ff",
+       "rotY": -15
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0,
+        7.3500000000000005,
+        -1.2
+       ],
+       "size": [
+        0.7,
+        0.6,
+        0.7
+       ],
+       "color": "#cfe8ff",
+       "rotY": 40
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.2,
+        7.2,
+        -0.5
+       ],
+       "size": [
+        0.7,
+        0.6,
+        0.7
+       ],
+       "color": "#cfe8ff",
+       "rotY": 5
+      }
+     ]
+    },
+    {
+     "type": "steam",
+     "pos": [
+      0,
+      7.0,
+      -1
+     ],
+     "count": 10,
+     "spread": 1.2,
+     "rise": 1.2,
+     "size": 1.0,
+     "period": 50,
+     "color": "#cfe8ff",
+     "opacity": 0.55
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crunch",
+     "word": 143
+    },
+    {
+     "type": "hiss",
+     "word": 143,
+     "gain": -6
+    },
+    {
+     "type": "crowd_laugh",
+     "word": 145,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "30_horn",
+   "cue": 147,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DUSK",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -66
+    ],
+    "extent": 60
+   },
+   "actors": [
+    {
+     "character": "chief",
+     "pos": [
+      -2,
+      -60
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      },
+      {
+       "word": 150,
+       "v": "angryFrown"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "handUpQuick",
+       "word": 148
+      }
+     ],
+     "prop": "horn"
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.5,
+       7.4,
+       -73
+      ],
+      "target": [
+       -2,
+       7.4,
+       -60
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.1449999999999999,
+       7.4,
+       -71.31
+      ],
+      "target": [
+       -2,
+       7.4,
+       -60
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "riser_fear",
+     "word": 147,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "31_ships",
+   "cue": 152,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DUSK",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -66
+    ],
+    "extent": 60
+   },
+   "actors": [],
+   "camera": {
+    "fov": 26,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -10,
+       5.5,
+       -64
+      ],
+      "target": [
+       -1,
+       5,
+       -108
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -9.145,
+       5.4025,
+       -72.58
+      ],
+      "target": [
+       -1,
+       5,
+       -108
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "longship",
+     "pos": [
+      0,
+      0,
+      -120
+     ],
+     "yaw": 165,
+     "sail": [
+      "#2b2f3a",
+      "#c8c2b0"
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        0,
+        -140
+       ]
+      },
+      {
+       "f": 120,
+       "pos": [
+        -2,
+        -102
+       ]
+      }
+     ]
+    },
+    {
+     "type": "longship",
+     "pos": [
+      -30,
+      0,
+      -150
+     ],
+     "yaw": 170,
+     "sail": [
+      "#2b2f3a",
+      "#c8c2b0"
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -30,
+        -170
+       ]
+      },
+      {
+       "f": 120,
+       "pos": [
+        -28,
+        -145
+       ]
+      }
+     ]
+    },
+    {
+     "type": "longship",
+     "pos": [
+      32,
+      0,
+      -160
+     ],
+     "yaw": 160,
+     "sail": [
+      "#2b2f3a",
+      "#c8c2b0"
+     ]
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "at": 0
+    },
+    {
+     "type": "crowd_gasp",
+     "word": 153
+    }
+   ]
+  },
+  {
+   "id": "32_kicked",
+   "cue": 154,
+   "set": "vikingVillage",
+   "setParams": {
+    "lit": 0.6
+   },
+   "look": "WINTER_DUSK",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "chief",
+     "pos": [
+      2,
+      -4
+     ],
+     "yaw": -30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryFrown"
+      },
+      {
+       "word": 156,
+       "v": "angryTalk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "kick",
+       "word": 156
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.3499999999999996,
+       6.38,
+       13.675
+      ],
+      "target": [
+       2,
+       5.654999999999999,
+       -3
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.3596000000000005,
+       6.078399999999999,
+       6.7382
+      ],
+      "target": [
+       2,
+       5.654999999999999,
+       -3
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "icecart",
+     "pos": [
+      4.5,
+      0,
+      -1.5
+     ],
+     "yaw": -20
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "viking",
+     "count": 30,
+     "area": [
+      -9,
+      -28,
+      9,
+      -14
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 12,
+     "mood": "worried"
+    },
+    {
+     "palette": "viking",
+     "count": 15,
+     "area": [
+      -12,
+      -40,
+      12,
+      -30
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 17,
+     "mood": "worried"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "stomp_heavy",
+     "word": 156
+    },
+    {
+     "type": "cart",
+     "word": 157,
+     "gain": -6
+    },
+    {
+     "type": "pop_b",
+     "word": 158
+    }
+   ]
+  },
+  {
+   "id": "33_pointed2",
+   "cue": 160,
+   "set": "vikingVillage",
+   "setParams": {
+    "lit": 0.6
+   },
+   "look": "WINTER_DUSK",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "chief",
+     "pos": [
+      2,
+      -4
+     ],
+     "yaw": -30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "word": 160
+      }
+     ]
+    },
+    {
+     "character": "me",
+     "pos": [
+      -3,
+      2
+     ],
+     "yaw": 150,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -8,
+       7.2,
+       13
+      ],
+      "target": [
+       1,
+       6.8,
+       -3
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -6.5600000000000005,
+       7.096,
+       8.84
+      ],
+      "target": [
+       1,
+       6.8,
+       -3
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "icecart",
+     "pos": [
+      4.5,
+      0,
+      -1.5
+     ],
+     "yaw": -20,
+     "tilt": 14
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 161
+    }
+   ]
+  },
+  {
+   "id": "34_iceman",
+   "cue": 163,
+   "set": "vikingVillage",
+   "setParams": {
+    "lit": 0.6
+   },
+   "look": "WINTER_DUSK",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "chief",
+     "pos": [
+      0,
+      -2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      },
+      {
+       "word": 165,
+       "v": "angryFrown"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.03,
+       6.96,
+       9.6
+      ],
+      "target": [
+       0,
+       6.815,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.6021999999999997,
+       6.9223,
+       6.584
+      ],
+      "target": [
+       0,
+       6.815,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 164
+    }
+   ]
+  },
+  {
+   "id": "35_warriors",
+   "cue": 167,
+   "set": "vikingVillage",
+   "setParams": {
+    "lit": 0.6
+   },
+   "look": "WINTER_DUSK",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "chief",
+     "pos": [
+      0,
+      -2
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      },
+      {
+       "word": 169,
+       "v": "angryFrown"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "word": 167
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.35,
+       6.38,
+       14.675
+      ],
+      "target": [
+       0,
+       5.654999999999999,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.4403999999999995,
+       6.078399999999999,
+       7.7382
+      ],
+      "target": [
+       0,
+       5.654999999999999,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "crowds": [
+    {
+     "palette": "viking",
+     "count": 36,
+     "area": [
+      -9,
+      -22,
+      9,
+      -10
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 13,
+     "mood": "worried"
+    },
+    {
+     "palette": "viking",
+     "count": 18,
+     "area": [
+      -12,
+      -34,
+      12,
+      -24
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 18,
+     "mood": "worried"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "stomp_heavy",
+     "word": 170
+    }
+   ]
+  },
+  {
+   "id": "36_gave",
+   "cue": 171,
+   "set": "vikingVillage",
+   "setParams": {
+    "lit": 0.6
+   },
+   "look": "WINTER_DUSK",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -8,
+      -3
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 175,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "at": -10
+      }
+     ],
+     "prop": "spoon",
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -8,
+        -3
+       ]
+      },
+      {
+       "f": 84,
+       "pos": [
+        6,
+        -3
+       ]
+      }
+     ],
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -6,
+       5.6,
+       7
+      ],
+      "target": [
+       -8,
+       4.4,
+       -5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       8,
+       5.6,
+       7
+      ],
+      "target": [
+       6,
+       4.4,
+       -5
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "crowds": [
+    {
+     "palette": "viking",
+     "count": 26,
+     "area": [
+      -14,
+      -9,
+      14,
+      -7
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 14,
+     "mood": "worried"
+    },
+    {
+     "palette": "viking",
+     "count": 24,
+     "area": [
+      -14,
+      -13,
+      14,
+      -11
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 15,
+     "mood": "worried"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 173
+    },
+    {
+     "type": "pop_soft",
+     "word": 176
+    },
+    {
+     "type": "pop_c",
+     "word": 178
+    }
+   ]
+  },
+  {
+   "id": "37_same",
+   "cue": 179,
+   "set": "vikingVillage",
+   "setParams": {
+    "lit": 0.6
+   },
+   "look": "WINTER_DUSK",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       30,
+       14
+      ],
+      "target": [
+       0,
+       3,
+       -10
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0,
+       24,
+       8
+      ],
+      "target": [
+       0,
+       3,
+       -10
+      ],
+      "ease": "easeOutQuad"
+     }
+    ]
+   },
+   "crowds": [
+    {
+     "palette": "viking",
+     "count": 26,
+     "area": [
+      -14,
+      -9,
+      14,
+      -7
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 15,
+     "mood": "worried"
+    },
+    {
+     "palette": "viking",
+     "count": 24,
+     "area": [
+      -14,
+      -13,
+      14,
+      -11
+     ],
+     "facing": 0,
+     "cheer": 0.0,
+     "seed": 16,
+     "mood": "worried"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "clock_tick",
+     "word": 179,
+     "gain": -4
+    },
+    {
+     "type": "pop_b",
+     "word": 182
+    }
+   ]
+  },
+  {
+   "id": "38_screamed2",
+   "cue": 183,
+   "set": "vikingVillage",
+   "setParams": {
+    "lit": 0.6
+   },
+   "look": "WINTER_DUSK",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4,
+       6,
+       12
+      ],
+      "target": [
+       0,
+       5,
+       -10
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.436,
+       5.584,
+       2.847999999999999
+      ],
+      "target": [
+       0,
+       5,
+       -10
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 50,
+      "f1": 95,
+      "ampDeg": [
+       0.05,
+       0.6
+      ],
+      "mode": "alt",
+      "bursts": 2
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "steam",
+     "pos": [
+      -16,
+      9.5,
+      -14
+     ],
+     "count": 26,
+     "spread": 9,
+     "rise": -7,
+     "size": 3.6,
+     "period": 36,
+     "color": "#ffffff",
+     "opacity": 0.95
+    },
+    {
+     "type": "steam",
+     "pos": [
+      16,
+      9.5,
+      -20
+     ],
+     "count": 26,
+     "spread": 9,
+     "rise": -7,
+     "size": 3.6,
+     "period": 36,
+     "color": "#ffffff",
+     "opacity": 0.95
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "viking",
+     "count": 26,
+     "area": [
+      -14,
+      -9,
+      14,
+      -7
+     ],
+     "facing": 0,
+     "cheer": 1.0,
+     "seed": 16,
+     "mood": "panic"
+    },
+    {
+     "palette": "viking",
+     "count": 24,
+     "area": [
+      -14,
+      -13,
+      14,
+      -11
+     ],
+     "facing": 0,
+     "cheer": 1.0,
+     "seed": 17,
+     "mood": "panic"
+    }
+   ],
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "crowd_panic",
+     "word": 188,
+     "dur": "shot"
+    },
+    {
+     "type": "riser_burst",
+     "at": 0,
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "id": "39_heard",
+   "cue": 190,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DUSK",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -66
+    ],
+    "extent": 60
+   },
+   "actors": [
+    {
+     "character": "enemy",
+     "pos": [
+      0,
+      -87
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 192,
+       "v": "hollowShock"
+      }
+     ]
+    },
+    {
+     "character": "enemy",
+     "pos": [
+      2.2,
+      -89
+     ],
+     "yaw": -10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 193,
+       "v": "scream"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4,
+       8,
+       -74
+      ],
+      "target": [
+       1,
+       5.2,
+       -88
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4.432,
+       7.5632,
+       -76.184
+      ],
+      "target": [
+       1,
+       5.2,
+       -88
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "longship",
+     "pos": [
+      1,
+      -1.1,
+      -94
+     ],
+     "yaw": 0,
+     "row": 0.4
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_gasp",
+     "word": 191
+    },
+    {
+     "type": "pop_soft",
+     "word": 193
+    }
+   ]
+  },
+  {
+   "id": "40_oars",
+   "cue": 194,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DUSK",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -66
+    ],
+    "extent": 60
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       12,
+       5,
+       -88
+      ],
+      "target": [
+       0,
+       3,
+       -96
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       6.107999999999999,
+       4.168,
+       -91.328
+      ],
+      "target": [
+       0,
+       3,
+       -96
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "longship",
+     "pos": [
+      0,
+      0,
+      -96
+     ],
+     "yaw": 20,
+     "row": 0
+    }
+   ],
+   "sfx": [
+    {
+     "type": "splash",
+     "word": 195
+    },
+    {
+     "type": "wood_snap",
+     "word": 196
+    }
+   ]
+  },
+  {
+   "id": "41_spun",
+   "cue": 197,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DUSK",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -66
+    ],
+    "extent": 60
+   },
+   "actors": [],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -8,
+       14,
+       -64
+      ],
+      "target": [
+       0,
+       5,
+       -120
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -7.86,
+       12.83,
+       -71.28
+      ],
+      "target": [
+       0,
+       5,
+       -120
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "longship",
+     "pos": [
+      0,
+      0,
+      -110
+     ],
+     "yaw": 180,
+     "sail": [
+      "#2b2f3a",
+      "#c8c2b0"
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        0,
+        -108
+       ]
+      },
+      {
+       "f": 25,
+       "pos": [
+        6,
+        -112
+       ]
+      },
+      {
+       "f": 60,
+       "pos": [
+        4,
+        -126
+       ]
+      }
+     ]
+    },
+    {
+     "type": "longship",
+     "pos": [
+      -26,
+      0,
+      -135
+     ],
+     "yaw": 180,
+     "sail": [
+      "#2b2f3a",
+      "#c8c2b0"
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -26,
+        -133
+       ]
+      },
+      {
+       "f": 25,
+       "pos": [
+        -20,
+        -138
+       ]
+      },
+      {
+       "f": 60,
+       "pos": [
+        -24,
+        -152
+       ]
+      }
+     ]
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "whoosh_quick",
+     "at": 0
+    },
+    {
+     "type": "splash",
+     "word": 199
+    }
+   ]
+  },
+  {
+   "id": "42_home",
+   "cue": 201,
+   "set": "vikingVillage",
+   "setParams": {},
+   "look": "WINTER_DUSK",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -66
+    ],
+    "extent": 60
+   },
+   "actors": [
+    {
+     "character": "ulf",
+     "pos": [
+      -5.5,
+      -62
+     ],
+     "yaw": 175,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "word": 205,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cheerLoop",
+       "at": -10
+      }
+     ],
+     "prop": "axe"
+    },
+    {
+     "character": "warrior",
+     "pos": [
+      5.5,
+      -63
+     ],
+     "yaw": 185,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 205,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cheerLoop",
+       "at": -10
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 28,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       8,
+       -52
+      ],
+      "target": [
+       2,
+       4,
+       -112
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.1600000000000001,
+       7.48,
+       -59.8
+      ],
+      "target": [
+       2,
+       4,
+       -112
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "longship",
+     "pos": [
+      4,
+      0,
+      -130
+     ],
+     "yaw": 0,
+     "sail": [
+      "#2b2f3a",
+      "#c8c2b0"
+     ],
+     "row": 1.6,
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        4,
+        -100
+       ]
+      },
+      {
+       "f": 120,
+       "pos": [
+        4,
+        -190
+       ]
+      }
+     ]
+    },
+    {
+     "type": "longship",
+     "pos": [
+      -24,
+      0,
+      -150
+     ],
+     "yaw": 0,
+     "sail": [
+      "#2b2f3a",
+      "#c8c2b0"
+     ],
+     "row": 1.6,
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -24,
+        -118
+       ]
+      },
+      {
+       "f": 120,
+       "pos": [
+        -24,
+        -210
+       ]
+      }
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "viking",
+     "count": 24,
+     "area": [
+      -12,
+      -66,
+      12,
+      -60
+     ],
+     "facing": 180,
+     "cheer": 0.8,
+     "seed": 18,
+     "mood": "cheer"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_cheer",
+     "at": 0,
+     "dur": "shot",
+     "gain": -3
+    },
+    {
+     "type": "splash",
+     "word": 203,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "43_lifted",
+   "cue": 209,
+   "set": "vikingVillage",
+   "setParams": {
+    "lit": 0.6
+   },
+   "look": "WINTER_DUSK",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0,
+      1
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 213,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "raisedUp",
+       "at": -10
+      }
+     ]
+    },
+    {
+     "character": "warrior",
+     "pos": [
+      -1.9,
+      1
+     ],
+     "yaw": 15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "word": 213,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "at": -10
+      }
+     ]
+    },
+    {
+     "character": "warrior2",
+     "pos": [
+      1.9,
+      1
+     ],
+     "yaw": -15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 213,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "at": -10
+      }
+     ]
+    },
+    {
+     "character": "chief",
+     "pos": [
+      0,
+      -3
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "word": 213,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 211
       }
      ]
     }
@@ -426,94 +4902,150 @@
       "u": 0,
       "pos": [
        2.5,
-       5,
-       13
+       3.2,
+       14
       ],
       "target": [
-       -3.4,
-       3.6,
-       -2
+       0,
+       6.2,
+       0
       ]
      },
      {
       "u": 1,
       "pos": [
-       2.2,
-       5,
-       12
+       2.36,
+       5.948,
+       8.175999999999998
       ],
       "target": [
-       -3.4,
-       3.6,
-       -2
+       0,
+       6.2,
+       0
       ],
       "ease": "linear"
      }
     ]
    },
-   "sound": "hit"
-  },
-  {
-   "id": "6_thank_you",
-   "cue": 26,
-   "set": "fireStreet",
-   "look": "NIGHT_EMBER",
-   "shadow": {
-    "focus": [
-     -2,
-     0,
-     -8
-    ],
-    "extent": 40
-   },
-   "setParams": {
-    "flames": false,
-    "houses": {
-     "lit": 0.05
-    }
-   },
-   "actors": [
+   "vfx": [
     {
-     "character": "pip",
-     "pos": [
-      -3.5,
-      -2
-     ],
-     "yaw": 20,
-     "faces": [
+     "type": "props",
+     "items": [
       {
-       "f": 0,
-       "v": "nervous"
+       "shape": "cyl",
+       "pos": [
+        0,
+        3.3,
+        1
+       ],
+       "size": [
+        1.8,
+        0.22,
+        1.8
+       ],
+       "color": "#b3262e"
       },
       {
-       "word": 31,
-       "v": "hollowShock"
-      }
-     ],
-     "clips": [
-      {
-       "clip": "shrugOut",
-       "word": 31
+       "shape": "cyl",
+       "pos": [
+        0,
+        3.4,
+        1
+       ],
+       "size": [
+        0.35,
+        0.12,
+        0.35
+       ],
+       "color": "#8a8d91"
       }
      ]
     }
    ],
-   "vfx": [
+   "crowds": [
     {
-     "type": "embers",
-     "count": 200,
-     "box": [
-      40,
-      20,
-      40
-     ],
-     "centre": [
-      -3,
+     "palette": "viking",
+     "count": 36,
+     "area": [
+      -9,
+      -16,
       9,
-      -14
+      -4
      ],
-     "size": 0.16,
-     "gain": 1.2
+     "facing": 0,
+     "cheer": 0.9,
+     "seed": 19,
+     "mood": "cheer"
+    },
+    {
+     "palette": "viking",
+     "count": 18,
+     "area": [
+      -12,
+      -28,
+      12,
+      -18
+     ],
+     "facing": 0,
+     "cheer": 0.9,
+     "seed": 24,
+     "mood": "cheer"
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "word": 211
+    },
+    {
+     "type": "crowd_cheer",
+     "word": 211,
+     "dur": "shot",
+     "gain": -3
+    }
+   ]
+  },
+  {
+   "id": "44_berserk",
+   "cue": 217,
+   "set": "vikingVillage",
+   "setParams": {
+    "lit": 0.6
+   },
+   "look": "WINTER_DUSK",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "chief",
+     "pos": [
+      0,
+      -2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      },
+      {
+       "word": 220,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 220
+      }
+     ]
     }
    ],
    "camera": {
@@ -522,43 +5054,456 @@
      {
       "u": 0,
       "pos": [
-       -2.4,
-       4.3,
-       5.2
+       2.9,
+       2.4,
+       13.225
       ],
       "target": [
-       -3.5,
-       4.3,
+       0,
+       8.265,
        -2
       ]
      },
      {
       "u": 1,
       "pos": [
-       -2.6,
-       4.3,
-       3.6
+       1.6229999999999998,
+       3.1624499999999998,
+       11.24575
       ],
       "target": [
-       -3.5,
-       4.3,
+       0,
+       8.265,
        -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "crowds": [
+    {
+     "palette": "viking",
+     "count": 30,
+     "area": [
+      -9,
+      -22,
+      9,
+      -10
+     ],
+     "facing": 0,
+     "cheer": 0.8,
+     "seed": 20,
+     "mood": "cheer"
+    },
+    {
+     "palette": "viking",
+     "count": 15,
+     "area": [
+      -12,
+      -34,
+      12,
+      -24
+     ],
+     "facing": 0,
+     "cheer": 0.8,
+     "seed": 25,
+     "mood": "cheer"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 219
+    },
+    {
+     "type": "stomp_heavy",
+     "word": 221
+    },
+    {
+     "type": "crowd_cheer",
+     "word": 221,
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "id": "45_battle",
+   "cue": 222,
+   "set": "vikingVillage",
+   "setParams": {
+    "lit": 0.6
+   },
+   "look": "WINTER_DUSK",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "warrior",
+     "pos": [
+      -2,
+      0
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 226,
+       "v": "scream"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "grabHead",
+       "word": 227
+      }
+     ],
+     "prop": "spoon"
+    },
+    {
+     "character": "warrior2",
+     "pos": [
+      2.5,
+      -1
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      },
+      {
+       "word": 226,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "grabHead",
+       "at": -10
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.0,
+       4.4,
+       12.5
+      ],
+      "target": [
+       0,
+       3.9,
+       -0.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.6519999999999997,
+       4.192,
+       7.092
+      ],
+      "target": [
+       0,
+       3.9,
+       -0.5
       ],
       "ease": "linear"
      }
     ],
     "shake": [
      {
-      "f0": 55,
-      "f1": 80,
+      "f0": 42,
+      "f1": 67,
       "ampDeg": [
-       0.25,
-       0.35
+       0.3,
+       0.4
       ],
       "mode": "random"
      }
     ]
-   }
+   },
+   "crowds": [
+    {
+     "palette": "viking",
+     "count": 30,
+     "area": [
+      -9,
+      -22,
+      9,
+      -10
+     ],
+     "facing": 0,
+     "cheer": 0.6,
+     "seed": 21,
+     "mood": "panic"
+    },
+    {
+     "palette": "viking",
+     "count": 15,
+     "area": [
+      -12,
+      -34,
+      12,
+      -24
+     ],
+     "facing": 0,
+     "cheer": 0.6,
+     "seed": 26,
+     "mood": "panic"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "chew",
+     "word": 225
+    }
+   ]
+  },
+  {
+   "id": "46_which",
+   "cue": 230,
+   "set": "vikingVillage",
+   "setParams": {
+    "lit": 0.6
+   },
+   "look": "WINTER_DUSK",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.5,
+      1
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 235,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "at": -10
+      }
+     ],
+     "prop": "cone",
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.10000000000000009,
+       4.8,
+       9.0
+      ],
+      "target": [
+       -1.5,
+       4.7,
+       1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.084,
+       4.794,
+       8.52
+      ],
+      "target": [
+       -1.5,
+       4.7,
+       1
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "icecart",
+     "pos": [
+      2.5,
+      0,
+      -1.5
+     ],
+     "yaw": -20
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "at": 0
+    },
+    {
+     "type": "clock_tick",
+     "at": 0,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "47_sold",
+   "cue": 238,
+   "set": "vikingVillage",
+   "setParams": {
+    "lit": 0.6
+   },
+   "look": "WINTER_DUSK",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 46
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -1.5,
+      1
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 242,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "presentPlate",
+       "at": -10
+      }
+     ],
+     "prop": "cone",
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3,
+       4.6,
+       9
+      ],
+      "target": [
+       0,
+       4,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -8,
+       14,
+       26
+      ],
+      "target": [
+       0,
+       4,
+       -2
+      ],
+      "ease": "easeOutQuad"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "icecart",
+     "pos": [
+      2.5,
+      0,
+      -1.5
+     ],
+     "yaw": -20
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "viking",
+     "count": 20,
+     "area": [
+      2,
+      -16,
+      6,
+      -4
+     ],
+     "facing": 180,
+     "cheer": 0.3,
+     "seed": 22,
+     "mood": "cheer"
+    },
+    {
+     "palette": "viking",
+     "count": 24,
+     "area": [
+      -12,
+      -24,
+      12,
+      -14
+     ],
+     "facing": 0,
+     "cheer": 0.3,
+     "seed": 23,
+     "mood": "calm"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "bell_pop",
+     "word": 239
+    },
+    {
+     "type": "money",
+     "word": 241,
+     "gain": -6
+    },
+    {
+     "type": "camera_shutter",
+     "word": 244
+    }
+   ]
   }
  ]
 }

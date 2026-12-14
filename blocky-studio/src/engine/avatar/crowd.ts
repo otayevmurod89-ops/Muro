@@ -7,7 +7,11 @@ import { hash01, rng } from "../core/rng";
 import { headGeometry } from "./build";
 import { headTexture } from "./outfits";
 
-export const PALETTES: Record<string, { shirts: string[]; legs: string[]; flag: string | null; skins?: string[]; hairs?: string[] }> = {
+export const PALETTES: Record<string, { shirts: string[]; legs: string[]; flag: string | null; skins?: string[]; hairs?: string[]; horns?: boolean; beards?: string[] }> = {
+  // Vikings: fur tunics in rust, olive, blue, grey and brown; iron helmets (the hair cap) with horns; beards
+  viking: { shirts: ["#8a3b2a", "#5d6a3a", "#3f5f86", "#6a5a4a", "#7a4a8a", "#5a4632", "#8a6a48", "#4a5560"], legs: ["#5a5040", "#4a4038", "#6b5a44", "#3e3a36"], flag: null,
+            skins: ["#e9b48e", "#e3b08c", "#f0c8a8", "#d7a07c", "#c98f66"], hairs: ["#6a6e74", "#7d8086", "#5d6066", "#8a8d91"], horns: true,
+            beards: ["#c8642a", "#e3c46a", "#2a1d14", "#6a3a1a", "#e6e2da", "#4a2c18"] },
   // stone-age tribe: furs and hides; spears have no flag
   tribe: { shirts: ["#8a5a2b", "#a77a45", "#c9a46a", "#6e4a26", "#5e5a55", "#b58a50", "#7a6a58", "#d8c49a"], legs: ["#5a3a1e", "#6b4a2a", "#45403b", "#7a5530"], flag: null,
            skins: ["#c98f66", "#a87150", "#8d5a3b", "#d7a07c", "#6e4430", "#e0b08a"], hairs: ["#17120f", "#2e1d12", "#4a2c18", "#6a3a1a", "#8a8378"] },
@@ -29,7 +33,7 @@ export const MOODS: Record<string, string[]> = {
 };
 
 export type CrowdSpec = {
-  palette: "fire" | "water" | "tribe" | "roman";
+  palette: "fire" | "water" | "tribe" | "roman" | "viking";
   count: number;
   /** ground rectangle [x0, z0, x1, z1] */
   area: [number, number, number, number];
@@ -65,6 +69,10 @@ export const buildCrowd = (spec: CrowdSpec) => {
   const legL = mk(leg()), legR = mk(leg()), torso = mk(new THREE.BoxGeometry(2, 2, 1));
   const armL = mk(new THREE.BoxGeometry(1, 2, 1).translate(0.5, -1, 0)), armR = mk(new THREE.BoxGeometry(1, 2, 1).translate(-0.5, -1, 0));
   const hair = mk(new THREE.SphereGeometry(0.68, 10, 5, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.75, 1));
+  const horned = !!pal.horns;
+  const hornL = horned ? mk(new THREE.ConeGeometry(0.13, 0.75, 6).rotateZ(-0.55).translate(0.78, 0.35, 0)) : null;
+  const hornR = horned ? mk(new THREE.ConeGeometry(0.13, 0.75, 6).rotateZ(0.55).translate(-0.78, 0.35, 0)) : null;
+  const beard = pal.beards ? mk(new THREE.BoxGeometry(1.05, 0.95, 0.3).translate(0, -0.42, 0)) : null;
   const [x0, z0, x1, z1] = spec.area, W = Math.max(0.01, x1 - x0), D = Math.max(0.01, z1 - z0);
   const faces = MOODS[spec.mood ?? ((spec.cheer ?? 0) > 0.4 ? "cheer" : "calm")] ?? MOODS.calm;
   const baseYaw = ((spec.facing ?? 0) * Math.PI) / 180, walkYaw = ((spec.walkDir ?? spec.facing ?? 0) * Math.PI) / 180;
@@ -83,6 +91,8 @@ export const buildCrowd = (spec: CrowdSpec) => {
     torso.setColorAt(i, c.set(shirt)); armL.setColorAt(i, c.set(shirt)); armR.setColorAt(i, c.set(shirt));
     legL.setColorAt(i, c.set(legc)); legR.setColorAt(i, c.set(legc));
     hair.setColorAt(i, c.set(hairs[Math.floor(r() * hairs.length)]));
+    if (hornL && hornR) { hornL.setColorAt(i, c.set("#e8dcc0")); hornR.setColorAt(i, c.set("#e8dcc0")); }
+    if (beard && pal.beards) beard.setColorAt(i, c.set(pal.beards[Math.floor(r() * pal.beards.length)]));
   });
   // heads: one instanced mesh per (skin, face), so every member has a drawn face and the group can blink
   const groups = new Map<string, { im: THREE.InstancedMesh; mat: THREE.MeshStandardMaterial; skin: string; face: string; k: number }>();
@@ -139,11 +149,13 @@ export const buildCrowd = (spec: CrowdSpec) => {
       if (w.walking && spec.run) base.multiply(tilt.makeRotationX(0.42)); // lean into the run
       put(legL, w.i, 0.5, 2, 0, -swing); put(legR, w.i, -0.5, 2, 0, swing);
       put(torso, w.i, 0, 3, 0); put(hair, w.i, 0, 4.72, 0);
+      if (hornL && hornR) { put(hornL, w.i, 0, 4.72, 0); put(hornR, w.i, 0, 4.72, 0); }
+      if (beard) put(beard, w.i, 0, 4.0, 0.6);
       put(armL, w.i, 1, 4, 0, -up); put(armR, w.i, -1, 4, 0, -upR);
       const grp = groups.get(w.skin + ":" + w.face)!;
       put(grp.im, w.slot, 0, 3.96, 0);
     }
-    for (const im of [legL, legR, torso, armL, armR, hair]) im.instanceMatrix.needsUpdate = true;
+    for (const im of [legL, legR, torso, armL, armR, hair, hornL, hornR, beard]) if (im) im.instanceMatrix.needsUpdate = true;
     const k = Math.ceil(f);
     for (const grp of groups.values()) {
       grp.im.instanceMatrix.needsUpdate = true;
