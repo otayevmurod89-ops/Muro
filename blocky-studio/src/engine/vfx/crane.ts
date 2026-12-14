@@ -235,8 +235,7 @@ vfx.add("crane", (p, seed) => {
   for (const s of [-1, 1]) { const st = new THREE.Group(); st.position.set(s * 1.25, 1.4, 0.1); st.add(mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.9, 8), darkSteel(), 0, 0.45, 0)); st.add(mesh(new THREE.SphereGeometry(0.17, 12, 10), rubber(), 0, 0.95, 0)); st.add(mesh(new THREE.SphereGeometry(0.06, 8, 6), new THREE.MeshStandardMaterial({ color: "#e03020", emissive: "#601008" }), 0, 1.1, 0.05)); seat.add(st); sticks.push(st); }
   const beaconM = new THREE.MeshStandardMaterial({ color: "#ff8a1a", emissive: "#ff6a00", emissiveIntensity: 0, transparent: true, opacity: 0.9, roughness: 0.2 });
   cab.add(mesh(new THREE.CylinderGeometry(0.25, 0.3, 0.45, 16), beaconM, -0.9, CH + 0.22, -1.2));
-  cab.add(mesh(new THREE.BoxGeometry(1.6, 0.3, 0.3), darkSteel(), 0.6, CH + 0.12, CD / 2 - 0.3));               // roof work lights
-  for (const s of [0, 1]) cab.add(mesh(new THREE.CircleGeometry(0.11, 12), new THREE.MeshStandardMaterial({ color: "#fff", emissive: "#fff6d0", emissiveIntensity: 0.6 }), 0.2 + s * 0.8, CH + 0.12, CD / 2 - 0.14));
+  // (no roof light bar at the front: seen from the windscreen close-ups it covered the driver's face)
 
   // the boom: its foot pins at the deck front, between the cab and the engine house
   const boomPivot = new THREE.Group(); boomPivot.position.set(-1.6, 2.4, 3.6); upper.add(boomPivot);

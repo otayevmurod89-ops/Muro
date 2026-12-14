@@ -23,9 +23,9 @@
 | 17 | 18.97 | 1.00 | trumpets blew, | egyptSite | DESERT_DAY | worker [bigHappy] (reachForward); worker [bigHappy] (reachForward) | — | medium, push-in 10 % | horn |
 | 18 | 19.97 | 1.07 | and the Pharaoh arrived | egyptSite | DESERT_DAY | pharaoh [smug] (sitLanded); worker [bigHappy] (walk); worker2 [bigHappy] (walk); worker [nervous] (walk); worker2 [nervous] (walk) | 20 egypt crowd, 20 egypt crowd, palanquin | wide | horn, crowd_cheer |
 | 19 | 21.03 | 1.60 | on a golden chair. | egyptSite | DESERT_DAY | pharaoh [smug → happyArcs] (sitLanded) | palanquin | medium, push-in 4 % | — |
-| 20 | 22.63 | 1.13 | "Iron bird," | egyptSite | DESERT_DAY | pharaoh [angryTalk → smug] (pointUp) | crane | medium, push-in 14 % | pop_b |
+| 20 | 22.63 | 1.13 | "Iron bird," | egyptSite | DESERT_DAY | pharaoh [angryTalk → smug] | crane | medium, push-in 14 % | pop_b |
 | 21 | 23.77 | 0.90 | he said, | egyptSite | DESERT_DAY | me [worried] | crane | close-up | — |
-| 22 | 24.67 | 1.83 | "finish my pyramid by sunset, | egyptSite | DESERT_DAY | pharaoh [angryTalk → grittedAngry] (pointUp) | — | medium, push-in 9 %, shake | — |
+| 22 | 24.67 | 1.83 | "finish my pyramid by sunset, | egyptSite | DESERT_DAY | pharaoh [angryTalk → grittedAngry] | — | medium, push-in 9 %, shake | — |
 | 23 | 26.50 | 1.87 | or you feed my crocodiles." | egyptSite | DESERT_DAY | — | crocodile, crocodile | medium, shake | hit |
 | 24 | 28.37 | 1.77 | Three problems. | egyptSite | DESERT_DAY | me [deadpan → worried] (handUpQuick) | crane | close-up, push-in 7 % | pop_c |
 | 25 | 30.13 | 1.03 | I'm scared of heights, | egyptSite | DESERT_DAY | — | 25 egypt crowd, 21 egypt crowd, crane | very wide, shake | whoosh, riser_fear, wind |

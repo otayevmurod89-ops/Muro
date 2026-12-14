@@ -154,7 +154,7 @@ S("skirt", at(46), "egypt", [A("boss", 0, 0, 30, "hollowShock", faces=[(49, "scr
 UP = hookpt(cable=26, slew=YARD)
 S("lifted", at(51), "egypt", [A("boss", 0, 0, 30, "scream", hang=0)], move([BX, 6, BZ], [BX + 3, 1.2, BZ + 9], [BX + 3, 2, BZ + 9], fov=58, target2=[UP[0], UP[1] - 3, UP[2]], ease="easeInOutQuad"),
   vfx=[CR(slew=[{"f": 0, "v": YARD}], cable=[{"f": 0, "v": GRAB}, {"f": L(55), "v": 26}], swing=[{"f": 0, "v": 0}, {"f": L(55), "v": 3}])], sfx=[E("whoosh_air", 53), E("scream", 53, gain=-6)])
-S("sky", at(55), "egypt", [A("boss", 0, 0, 30, "scream", hang=0)], move([UP[0], UP[1] - 8, UP[2]], [UP[0] + 30, 4, UP[2] + 40], [UP[0] + 24, 5, UP[2] + 34], fov=50),
+S("sky", at(55), "egypt", [A("boss", 0, 0, 30, "scream", hang=0)], move([UP[0], UP[1] - 8, UP[2]], [UP[0] - 26, 4, UP[2] + 40], [UP[0] - 20, 5, UP[2] + 34], fov=50),
   vfx=[CR(slew=[{"f": 0, "v": YARD}], cable=[{"f": 0, "v": 26}], swing=[{"f": 0, "v": 4}])], crowds=WORKERS(7, "stunned", area=(BX - 8, BZ - 4, BX + 12, BZ + 10), n=30), sfx=[E("crowd_gasp", 56)])
 # ================================================================ 3. the Pharaoh (60-84)
 HERALD = lambda x, z, yaw, seed: A("worker", x, z, yaw, "bigHappy", prop="trumpet", clips=[HELD("reachForward")], blink=False)
@@ -169,14 +169,14 @@ def BEARERS(path):
                      path=[{"word": k["word"], "pos": [k["pos"][0] + dx, k["pos"][1] + dz]} for k in path]))
     return out
 S("arrived", at(63), "egypt", [A("pharaoh", 0, 36, 180, "smug", clips=[HELD("sitLanded")], rise=[{"f": 0, "v": 4.9}], path=PAL)] + BEARERS(PAL),
-  move([0, 7, 26], [16, 11, 4], [12, 11, 2], fov=46), vfx=[{"type": "palanquin", "pos": [0, 0, 36], "yaw": 180, "path": [{"f": L(k["word"]), "pos": k["pos"]} for k in PAL]}],
+  move([0, 6, 24], [15, 15, 2], [11, 15, 0], fov=46), vfx=[{"type": "palanquin", "pos": [0, 0, 36], "yaw": 180, "path": [{"f": L(k["word"]), "pos": k["pos"]} for k in PAL]}],
   crowds=[crowd([-14, 6, -6, 30], 20, 90, 0.4, 9, mood="cheer"), crowd([6, 6, 14, 30], 20, 270, 0.4, 10, mood="cheer")], sfx=[E("horn"), E("crowd_cheer", dur="shot", gain=-8)])
 S("golden", at(67), "egypt", [A("pharaoh", 0, 24, 180, "smug", faces=[(69, "happyArcs")], clips=[HELD("sitLanded")], rise=[{"f": 0, "v": 4.9}])],
   cam([0, 9.8, 24], [-3.5, 9.5, 15], push=0.06), vfx=[{"type": "palanquin", "pos": [0, 0, 24], "yaw": 180}], sfx=[E("bell_pop", 69)])
-S("ironbird", at(71), "egypt", [A("pharaoh", 2, 6, 200, "angryTalk", faces=[(73, "smug")], clips=[("pointUp", 71)], talk=[71, 72])], low(2, 6, side=3, dist=-11, k=PH, push=0.1),
+S("ironbird", at(71), "egypt", [A("pharaoh", 2, 6, 200, "angryTalk", faces=[(73, "smug")], talk=[71, 72])], low(2, 6, side=3, dist=-11, k=PH, push=0.1),
   vfx=[CR()], sfx=[E("pop_b", 71)])
 S("hesaid", at(73), "egypt", [IN_CAB("worried", talk=False)], CAB_CAM(dist=6, side=-1), vfx=[CR()], sfx=[E("pop_soft", 74)])
-S("sunset", at(75), "egypt", [A("pharaoh", 2, 6, 200, "angryTalk", faces=[(79, "grittedAngry")], clips=[("pointUp", 77)], talk=[75, 79])],
+S("sunset", at(75), "egypt", [A("pharaoh", 2, 6, 200, "angryTalk", faces=[(79, "grittedAngry")], talk=[75, 79])],
   close(2, 6, side=1.8, dist=-8, k=PH, push=0.06, shake=TREMBLE(L(78), 12)), sfx=[E("stomp_heavy", 78)])
 S("crocodiles", at(80), "egypt", [], cam([44, 1.0, -2], [40, 2.2, 6], push=0.2, shake=IMPACT(L(82))),
   vfx=[{"type": "crocodile", "pos": [44, -0.75, -2], "yaw": -110, "states": [{"f": 0, "v": "lurk"}, {"f": L(82), "v": "snap"}]},
@@ -203,7 +203,7 @@ S("soaked", at(113), "egypt", [A("pharaoh", 34, 0, 90, "blank", faces=[(115, "gr
 S("second", at(116), "egypt", [IN_CAB("nervous", faces=[(118, "hollowShock")], slew=-20)], CAB_CAM(slew=-20, dist=6, side=1.6), vfx=[CR(load="block", slew=[{"f": 0, "v": -20}])], sfx=[E("pop_c", 117)])
 S("camel", at(119), "egypt", [], cam([-12, 7, 4], [6, 8, 24], push=0.15, shake=IMPACT(L(119) + 3)),
   vfx=[{"type": "camel", "pos": [-12, 0, 4], "yaw": 30, "states": [{"f": 0, "v": "stand"}, {"f": L(119) + 3, "v": "startled"}]},
-       props(dict(shape="box", pos=[-12, 10.2, 3.8], size=[3.2, 1.8, 2.2], color="#e6d2a8", rotY=15)), dust(-12, 9, 4, 14, "#e8d8b8", 6, 4)],
+       props(dict(shape="box", pos=[-12, 9.2, 3.8], size=[3.2, 1.8, 2.2], color="#e6d2a8", rotY=15)), dust(-12, 9, 4, 14, "#e8d8b8", 6, 4)],
   sound="hit", sfx=[E("hit_low", 119), E("goat", 120, gain=-8)])
 S("fine", at(123), "egypt", [], cam([-11, 4, 4], [2, 5, 15], push=0.06),
   vfx=[{"type": "camel", "pos": [-12, 0, 4], "yaw": 30, "state": "chew"}, props(dict(shape="box", pos=[-7.5, 0.9, 7], size=[3.2, 1.8, 2.2], color="#e6d2a8", rotY=40))], sfx=[E("chew", 124, gain=-4), E("pop_soft", 126)])
@@ -231,9 +231,9 @@ S("fell2", at(162), "sunset", [HANGER()], move([0, 30, -50], [CX + 46, 10, CZ + 
 S("swinging", at(165), "sunset", [HANGER()], move([0, 40, -62], [-34, 30, -20], [-26, 36, -28], fov=50),
   vfx=[CR(cable=[{"f": 0, "v": 8}], tip=[{"f": 0, "v": 12}, {"f": L(170), "v": FALL}], swing=[{"f": 0, "v": 12}])], sfx=[E("whoosh_quick", 166), E("whoosh_quick", 169)])
 S("stillhanging", at(171), "sunset", [HANGER("hollowShock", faces=[(175, "worried")])],
-  cam([HOOK[0], HOOK[1] - 4.5, HOOK[2]], [HOOK[0] + 5, HOOK[1] - 3, HOOK[2] + 10], push=0.06), vfx=[CR(cable=[{"f": 0, "v": 8}], tip=[{"f": 0, "v": FALL}], swing=[{"f": 0, "v": 2}])], sfx=[E("pop_soft", 173)])
+  cam([HOOK[0], HOOK[1] - 0.5, HOOK[2]], [HOOK[0] + 4, HOOK[1] + 0.5, HOOK[2] + 9], push=0.06), vfx=[CR(cable=[{"f": 0, "v": 8}], tip=[{"f": 0, "v": FALL}], swing=[{"f": 0, "v": 2}])], sfx=[E("pop_soft", 173)])
 S("dropped", at(178), "sunset", [A("boss", 0, 0, 0, "worried", faces=[(181, "bigHappy")], hang=0, prop="capstone", clips=[HELD("hug"), ("raisedUp", 179)])],
-  cam([APEX[0], APEX[1] + 2.5, APEX[2]], [APEX[0] + 11, APEX[1] + 4, APEX[2] + 15], push=0.15),
+  cam([HOOK[0], HOOK[1] - 2, HOOK[2]], [HOOK[0] + 10, HOOK[1] - 0.5, HOOK[2] + 15], push=0.15),
   vfx=[CR(cable=[{"f": 0, "v": 8}], tip=[{"f": 0, "v": FALL}])], sfx=[E("whoosh_short", 179)])
 S("click", at(185), "capped", [], cam([APEX[0], APEX[1] + 1.2, APEX[2]], [APEX[0] + 3, APEX[1] + 2.4, APEX[2] + 7], push=0.0, shake=IMPACT(2), fov=40), sound="hit", sfx=[E("click"), E("bell_pop", at=4)])
 
