@@ -19,6 +19,8 @@ import "../vfx/rome"; // registers pizza, tower, oven, stall and pizzaStack
 import "../vfx/viking"; // registers longship, goat and icecart
 import "../vfx/crane"; // registers the crawler crane
 import "../vfx/egypt"; // registers camel, crocodile, palanquin and splash
+import "../vfx/dino"; // registers the smooth dinosaurs
+import { lollipop } from "../vfx/dental"; // registers chair, xray, timeflash, lollibag, beam, mouthInside
 import { hash01 } from "../core/rng";
 import type { Mouth } from "../avatar/faces";
 
@@ -122,6 +124,29 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       } else if (a.prop === "capstone") { // the golden capstone hugged against the chest (hug clip)
         const cs = add(new THREE.ConeGeometry(1.25, 1.6, 4), new THREE.MeshStandardMaterial({ color: "#f0c050", metalness: 0.85, roughness: 0.22, emissive: "#6a4a10", emissiveIntensity: 0.35 }), -0.5, -0.4, 1.1);
         cs.rotation.y = Math.PI / 4;
+      } else if (a.prop === "drill") {  // a white dental drill handpiece with a steel bur, pointing forward
+        const wm = new THREE.MeshPhysicalMaterial({ color: "#f2f4f6", roughness: 0.25, clearcoat: 0.8 }), st = m("#c8ccd2", 0.2); st.metalness = 0.9;
+        add(new THREE.CylinderGeometry(0.16, 0.2, 1.6, 16), wm, 0, -0.75, 0.25, 0.25);
+        add(new THREE.CylinderGeometry(0.18, 0.16, 0.55, 16), wm, 0, -1.6, 0.6, 1.2);
+        add(new THREE.CylinderGeometry(0.03, 0.03, 0.45, 8), st, 0, -1.85, 0.95, 0.0);
+        add(new THREE.CylinderGeometry(0.12, 0.12, 1.4, 10), m("#3a8aa0", 0.5), 0, 0.3, 0.05, 0);
+      } else if (a.prop === "flashlight") { // a black torch held forward, its lens glowing
+        add(new THREE.CylinderGeometry(0.2, 0.2, 1.4, 16), m("#202428", 0.35), 0, -0.6, 0.45, Math.PI / 2);
+        add(new THREE.CylinderGeometry(0.3, 0.22, 0.4, 16), m("#202428", 0.35), 0, -0.6, 1.25, Math.PI / 2);
+        const lens = add(new THREE.CircleGeometry(0.26, 20), new THREE.MeshBasicMaterial({ color: "#fff6d8" }), 0, -0.6, 1.46); lens.castShadow = false;
+      } else if (a.prop === "lollipop") { // a pink swirl lollipop held up
+        const l = lollipop(); l.position.set(0, -0.6, 0.4); l.scale.setScalar(0.9); g.add(l);
+      } else if (a.prop === "coin") {   // a big shiny gold coin held between fingers
+        const c = add(new THREE.CylinderGeometry(0.42, 0.42, 0.08, 32), new THREE.MeshStandardMaterial({ color: "#f3c34a", metalness: 1, roughness: 0.2, emissive: "#5a3c08", emissiveIntensity: 0.3 }), 0, -0.7, 0.45, Math.PI / 2);
+        void c;
+      } else if (a.prop === "bone") {   // a big white bone held up like a trophy
+        const bm = m("#efe6d0", 0.55);
+        add(new THREE.CylinderGeometry(0.2, 0.2, 2.2, 12), bm, 0, 0.3, 0.3);
+        for (const y of [-0.8, 1.4]) for (const x of [-0.2, 0.2]) add(new THREE.SphereGeometry(0.32, 12, 10), bm, x, y, 0.3);
+      } else if (a.prop === "pliers") { // steel dental pliers
+        const st = m("#c8ccd2", 0.2); st.metalness = 0.9;
+        add(new THREE.BoxGeometry(0.12, 1.4, 0.18), st, -0.08, -0.6, 0.3, 0.1);
+        add(new THREE.BoxGeometry(0.12, 1.4, 0.18), st, 0.08, -0.6, 0.3, -0.1);
       } else if (a.prop === "stoneSpear") { // a long wooden spear with a grey stone head, standing beside the hand
         add(new THREE.CylinderGeometry(0.13, 0.13, 8.5, 8), m("#7a5636"), 0, 2.3, 0.66);
         add(new THREE.ConeGeometry(0.3, 1.1, 5), m("#8a8a90", 0.6), 0, 7.1, 0.66);

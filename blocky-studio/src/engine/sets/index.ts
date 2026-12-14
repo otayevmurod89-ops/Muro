@@ -15,6 +15,7 @@ import { buildCave, CAVE_DEFAULTS, type CaveParams } from "./cave";
 import { buildColosseum, COLOSSEUM_DEFAULTS, type ColosseumParams } from "./colosseum";
 import { buildVikingVillage, VIKING_DEFAULTS, type VikingVillageParams } from "./vikingVillage";
 import { buildEgyptSite, EGYPT_DEFAULTS, type EgyptSiteParams } from "./egyptSite";
+import { buildJungle, JUNGLE_DEFAULTS, type JungleParams } from "./jungle";
 
 /** a set may return effects it placed itself (e.g. flames on its fire bowls); the shot updates them every frame */
 export type SetBuilder = (scene: THREE.Scene, params: Record<string, unknown>, seed: number) => void | Vfx[];
@@ -43,7 +44,8 @@ const street = (base: TownStreetParams): SetBuilder => (scene, p, seed) => {
   });
 };
 sets.add("fireStreet", street(FIRE_STREET));
-sets.add("waterStreet", street(WATER_STREET));
+sets.add("waterStreet", street(WATER_STREET));
+
 // ancient Rome: warm plaster houses with terracotta roofs, pale paving, no fire bowls
 sets.add("romeStreet", street({
   ...WATER_STREET, seed: 37,
@@ -52,6 +54,7 @@ sets.add("romeStreet", street({
   bowls: null,
 }));
 sets.add("vikingVillage", (scene, p, seed) => buildVikingVillage(scene, { ...VIKING_DEFAULTS, ...(p as Partial<VikingVillageParams>) }, seed));
+sets.add("jungle", (scene, p, seed) => buildJungle(scene, { ...JUNGLE_DEFAULTS, ...(p as Partial<JungleParams>) }, seed));
 sets.add("egyptSite", (scene, p, seed) => buildEgyptSite(scene, { ...EGYPT_DEFAULTS, ...(p as Partial<EgyptSiteParams>) }, seed));
 sets.add("colosseum", (scene, p, seed) => buildColosseum(scene, { ...COLOSSEUM_DEFAULTS, ...(p as Partial<ColosseumParams>) }, seed));
 sets.add("kitchen", (scene, p) => {

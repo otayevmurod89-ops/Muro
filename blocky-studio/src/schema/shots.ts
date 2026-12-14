@@ -30,7 +30,7 @@ export const actorSpec = z.object({
   blink: z.boolean().optional(),
   contactShadow: z.number().min(0).max(1).optional(),
   /** item carried in the right hand */
-  prop: z.enum(["spear", "club", "shoe", "shoebox", "stoneSpear", "pizzabox", "pizza", "sword", "cone", "tub", "spoon", "axe", "horn", "trumpet", "capstone"]).optional(),
+  prop: z.enum(["spear", "club", "shoe", "shoebox", "stoneSpear", "pizzabox", "pizza", "sword", "cone", "tub", "spoon", "axe", "horn", "trumpet", "capstone", "drill", "flashlight", "lollipop", "coin", "bone", "pliers"]).optional(),
   propColor: z.string().optional(),
   /** height above the ground at local frames (eased between keys): jumps, lifts, falls */
   rise: z.array(z.object({ f: z.number(), v: z.number() }).strict()).optional(),
