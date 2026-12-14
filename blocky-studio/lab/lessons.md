@@ -112,3 +112,12 @@ Earlier:
 - Dusk at sea (WINTER_DUSK, key from behind the ships) is too dark: lift the fill on water shots.
 - Camera stayed weakest (63) despite push 0.32 and whips; pacing 66 (1.94 s shots at 167 wpm). Split more sentences
   into two shots.
+
+## pyramid-crane (73.5: measured 74.5, visual 71)
+- Render: never one big process. Use 3 parallel processes (`--concurrency=2`), 300-frame chunks for light scenes and
+  150-frame chunks for heavy ones (big crowds, water, fall shots), so each chunk finishes within 2 h. Concat with
+  ffmpeg, then mux the mixed audio without `-shortest` (it dropped 5 frames).
+- Cab close-ups: put the camera lower or move it back so the roof edge sits above the head, not across it.
+- A water splash shown as one tall column looks glassy: use several smaller droplets and a short life.
+- Pacing improved to 81 with one shot per clause (1.38 s mean); keep that.
+- Detail and camera are still the weakest (62, 63): add busier backgrounds behind close-ups and stronger push-ins.
