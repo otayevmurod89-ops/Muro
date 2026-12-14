@@ -7,7 +7,7 @@ import type { CharacterDef } from "../../schema/cast";
 import type { Pose } from "../anim/clips";
 import { faceKey, type FaceOpts } from "./faces";
 import { buildHair } from "./hair";
-import { buildBeard } from "./beard";
+import { beardTex, buildBeard, taperTube } from "./beard";
 import { armSide, headTexture, legSide, torsoFront, torsoSide } from "./outfits";
 
 const HEAD_PROFILE: [number, number][] = [[0, 0], [0.36, 0], [0.52, 0.06], [0.59, 0.18], [0.6, 0.3], [0.6, 0.92], [0.57, 1.06], [0.48, 1.16], [0.32, 1.2], [0, 1.2]];
@@ -78,14 +78,12 @@ export class Avatar {
       this.lean.add(cape);
     }
     if (outfit.mantle) { // fluffy fur over the shoulders: a slab and a ring of tufts round the edge
-      const fm = mat({ color: outfit.mantle, roughness: 1, flatShading: true });
-      const slab = shadow(new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.22, 1.15), fm)); slab.position.set(0, 3.9, 0); this.lean.add(slab);
-      const tuft = new THREE.IcosahedronGeometry(0.2, 0);
-      for (let i = 0; i < 26; i++) {
-        const a = (i / 26) * Math.PI * 2, x = Math.max(-1.05, Math.min(1.05, Math.sin(a) * 1.5)), z = Math.max(-0.58, Math.min(0.58, Math.cos(a) * 1.5));
-        const m = shadow(new THREE.Mesh(tuft, fm)); m.position.set(x, 3.86 + (i % 3) * 0.03, z); m.rotation.set(i, i * 1.7, 0); m.scale.set(1.05, 0.6, 1.05);
-        this.lean.add(m);
-      }
+      const ft = beardTex(outfit.mantle); ft.wrapS = ft.wrapT = THREE.RepeatWrapping;
+      const fm = mat({ map: ft, roughness: 0.95, side: THREE.DoubleSide });
+      const ring: THREE.Vector3[] = []; // a soft rolled fur collar round the shoulders (rounded rectangle)
+      for (let i = 0; i <= 20; i++) { const a = Math.PI * (0.32 + 1.36 * (i / 20)), c = Math.cos(a), s = Math.sin(a); ring.push(new THREE.Vector3(Math.sign(s) * Math.abs(s) ** 0.4 * 0.86, 0.03 * Math.sin(a * 6), Math.sign(c) * Math.abs(c) ** 0.4 * 0.42)); }
+      const roll = shadow(new THREE.Mesh(taperTube(ring, [0.12, 0.3, 0.33, 0.33, 0.3, 0.12], 16, false, 80), fm)); roll.scale.set(1, 0.8, 1); roll.position.y = 4.02; this.lean.add(roll);
+      const top = shadow(new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.1, 32), fm)); top.scale.set(0.95, 1, 0.5); top.position.y = 4.08; this.lean.add(top); // fur over the shoulder tops
     }
     this.lean.add(this.head);
     this.setExpression(expression);

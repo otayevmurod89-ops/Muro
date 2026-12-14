@@ -163,8 +163,10 @@ export const buildHair = (style: HairStyle, color: string) => {
         add(grp, new THREE.CylinderGeometry(0.17 * k, 0.17 * k, 0.1, 10), band, [sx * 0.69, 1.0, 0.06], [0, 0, sx * 1.2]); // horn collar
       }
       if (chief) { // white fur rim around the helmet band
-        const fur = new THREE.MeshStandardMaterial({ color: "#ece5d6", roughness: 1, flatShading: true });
-        for (let i = 0; i < 20; i++) { const a = (i / 20) * Math.PI * 2; if (Math.cos(a) > 0.9) continue; add(grp, new THREE.IcosahedronGeometry(0.15, 0), fur, [Math.sin(a) * 0.78, 0.76 + (i % 2) * 0.05, Math.cos(a) * 0.76], [i, i * 2, 0], [1, 0.8, 1]); }
+        const ft = strandTex("#ece5d6"); ft.wrapS = ft.wrapT = THREE.RepeatWrapping;
+        const fur = new THREE.MeshStandardMaterial({ map: ft, roughness: 0.95 });
+        const rim = new THREE.TorusGeometry(0.76, 0.13, 10, 40, Math.PI * 1.6); rim.rotateX(Math.PI / 2); rim.rotateY(Math.PI / 2 + Math.PI * 0.2);
+        add(grp, rim, fur, [0, 0.72, 0], [0, 0, 0], [1, 0.8, 1]);
       }
       break;
     }
