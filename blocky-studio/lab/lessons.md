@@ -121,3 +121,11 @@ Earlier:
 - A water splash shown as one tall column looks glassy: use several smaller droplets and a short life.
 - Pacing improved to 81 with one shot per clause (1.38 s mean); keep that.
 - Detail and camera are still the weakest (62, 63): add busier backgrounds behind close-ups and stronger push-ins.
+
+## dino-dentist (measured 75.8, visual 70)
+- Giant creatures stand outside the clearing: keep every camera inside the clearing radius, or it lands inside a
+  trunk or a dinosaur. Check the storyboard for frames that are one flat colour (camera inside a mesh).
+- Dinosaur yaw: compute it with atan2 toward what they look at; yaw 0 faces +z.
+- Dark interiors lit only by a flashlight: spot power 20-30, lamp sprite small, hemi fill ~1.0, or the teeth burn white.
+- Render chunks under heavy load can time out at 183 s per frame: use --timeout=500000 for heavy scenes.
+- Jungle looks are dark (luma 69 vs 101): lift exposure on JUNGLE_DAY next time.
