@@ -129,3 +129,8 @@ Earlier:
 - Dark interiors lit only by a flashlight: spot power 20-30, lamp sprite small, hemi fill ~1.0, or the teeth burn white.
 - Render chunks under heavy load can time out at 183 s per frame: use --timeout=500000 for heavy scenes.
 - Jungle looks are dark (luma 69 vs 101): lift exposure on JUNGLE_DAY next time.
+
+### From dino-dentist v2
+- Big creatures in the jungle: always pass `keepOut` zones (pos + path) to the set and keep the forest seed fixed across shots.
+- Measure a creature's head span from a top-down render before placing a human near it; keep a 2-3 unit gap in front of the snout.
+- Chunked renders: heavy jungle shots with several dinosaurs take ~1 h per 100 frames; budget for it and keep finished chunks on disk (a container restart only loses chunks in progress).

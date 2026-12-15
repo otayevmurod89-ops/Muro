@@ -27,3 +27,14 @@ than the target (mean luma 69 vs 101).
 Render: 3 parallel processes, 150-frame chunks; the container restarted once (finished chunks survived on disk);
 two chunks timed out at 183 s per frame under load and were redone in 75-frame pieces with --concurrency=1 and
 --timeout=500000.
+
+## v2 (bug-fix re-render)
+Measured 75.1 (v1 75.8), visual 76 (v1 70). Fixes from the user's review of v1:
+- Dinosaurs no longer stand inside trees: `jungle` takes `keepOut` circles (computed in make_story.py from each dino's pos, yaw, scale and path) and uses one fixed seed, so the forest is the same in every shot.
+- The narrator no longer merges into the T-rex head: he stands in front of the snout (z -8.5 / -5 instead of inside the head's span z -23..-12).
+- T-rex fully in frame on "snapped shut" and "pop" (wider cameras from the side/front).
+- Every shot started with a 5-frame pose jerk from idle: `statePose` now starts on the first key's pose.
+- Jungle looks brighter (JUNGLE_DAY exposure 1.2, hemi 1.7, key 3.6).
+- Inside of the mouth rebuilt: wet clearcoat tissue with bump maps, recurved blade teeth with root-to-tip colour, continuous gum ridges, palate ridges.
+- Museum: scientists placed beside the skull and the camera reframed.
+- Real CC0 recordings for the roar, drill and jungle ambience replace the synthesised ones.
