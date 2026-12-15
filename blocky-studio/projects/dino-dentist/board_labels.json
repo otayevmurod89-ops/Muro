@@ -297,7 +297,7 @@
   "line": "She did.",
   "look": "JUNGLE_DAY",
   "set": "jungle",
-  "camera": "medium, push-in 24 %"
+  "camera": "medium, push-in 21 %"
  },
  {
   "n": 31,
@@ -307,7 +307,7 @@
   "line": "I climbed inside with a flashlight.",
   "look": "JUNGLE_DAY",
   "set": "jungle",
-  "camera": "medium, push-in 25 %"
+  "camera": "medium, push-in 23 %"
  },
  {
   "n": 32,
@@ -367,7 +367,7 @@
   "line": "Her mouth snapped shut.",
   "look": "JUNGLE_DAY",
   "set": "jungle",
-  "camera": "medium, push-in 21 %, shake"
+  "camera": "wide, push-in 25 %, shake"
  },
  {
   "n": 38,
@@ -397,7 +397,7 @@
   "line": "Pop.",
   "look": "JUNGLE_DAY",
   "set": "jungle",
-  "camera": "wide, push-in 16 %, shake"
+  "camera": "wide, push-in 15 %, shake"
  },
  {
   "n": 41,
@@ -407,7 +407,7 @@
   "line": "She spat me out",
   "look": "JUNGLE_DAY",
   "set": "jungle",
-  "camera": "medium, push-in 28 %"
+  "camera": "medium, push-in 24 %"
  },
  {
   "n": 42,
@@ -427,7 +427,7 @@
   "line": "She thought I was the bravest tiny dinosaur alive,",
   "look": "JUNGLE_DUSK",
   "set": "jungle",
-  "camera": "medium, push-in 50 %, pan/whip"
+  "camera": "medium, push-in 55 %, pan/whip"
  },
  {
   "n": 44,
@@ -447,7 +447,7 @@
   "line": "So I filled her tooth with my gold coin.",
   "look": "JUNGLE_DUSK",
   "set": "jungle",
-  "camera": "medium"
+  "camera": "medium, push-in 6 %"
  },
  {
   "n": 46,
@@ -467,7 +467,7 @@
   "line": "Which is why scientists found",
   "look": "INTERIOR_NEUTRAL",
   "set": "kitchen",
-  "camera": "close-up, push-in 41 %"
+  "camera": "medium, push-in 32 %"
  },
  {
   "n": 48,

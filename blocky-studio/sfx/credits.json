@@ -688,5 +688,38 @@
   "kind": "loop",
   "seconds": 22.92,
   "check": "loudness spread 0.3 dB"
+ },
+ "rex_roar": {
+  "title": "Monster Roar",
+  "creator": "NicknameLarry",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/NicknameLarry/sounds/487513",
+  "source": "freesound",
+  "query": "monster roar",
+  "kind": "oneshot",
+  "seconds": 2.5,
+  "check": "event stands 107 dB above the quiet parts, at 0.08 s"
+ },
+ "dental_drill": {
+  "title": "reverse electric drill",
+  "creator": "ShoddyRanger977",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/ShoddyRanger977/sounds/721369",
+  "source": "freesound",
+  "query": "electric drill",
+  "kind": "oneshot",
+  "seconds": 2.0,
+  "check": "event stands 91 dB above the quiet parts, at 0.44 s"
+ },
+ "jungle_birds": {
+  "title": "Thailand Phangan Jungle Waterfall 1",
+  "creator": "Archos",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Archos/sounds/468242",
+  "source": "freesound",
+  "query": "rainforest ambience birds",
+  "kind": "loop",
+  "seconds": 16.67,
+  "check": "loudness spread 0.4 dB"
  }
 }

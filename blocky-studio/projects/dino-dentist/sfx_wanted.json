@@ -1,0 +1,25 @@
+[
+ {
+  "name": "rex_roar",
+  "query": "monster roar",
+  "kind": "oneshot",
+  "min": 1,
+  "max": 12,
+  "keep": 2.5
+ },
+ {
+  "name": "dental_drill",
+  "query": "electric drill",
+  "kind": "oneshot",
+  "min": 0.5,
+  "max": 20,
+  "keep": 2.0
+ },
+ {
+  "name": "jungle_birds",
+  "query": "rainforest ambience birds",
+  "kind": "loop",
+  "min": 8,
+  "max": 300
+ }
+]

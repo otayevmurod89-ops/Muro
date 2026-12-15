@@ -161,32 +161,53 @@ vfx.add("beam", (p) => {
 /** the inside of the mouth, about 26 studs long and 13 wide: the camera and the dentist go in */
 vfx.add("mouthInside", (p, seed) => {
   const root = new THREE.Group(), r = rng(seed + 9);
-  const tongueM = phys("#c05a62", 0.38, 0.8), gumM = phys("#9a3a44", 0.45, 0.6), roofM = phys("#a8444e", 0.4, 0.7), toothM = new THREE.MeshPhysicalMaterial({ color: "#f0e4c4", roughness: 0.3, clearcoat: 0.8, clearcoatRoughness: 0.2 });
-  // floor: gum shelf all round, tongue as a long rounded hump down the middle, rising into the throat
-  const floor = new THREE.PlaneGeometry(16, 30, 60, 80); floor.rotateX(-Math.PI / 2);
+  // wet flesh with a fine bumpy surface (papillae on the tongue, ridges and pores on gums and palate)
+  const bumpTex = (n: number, rmin: number, rmax: number, sd: number) => {
+    const S = 512, c = document.createElement("canvas"); c.width = c.height = S; const g = c.getContext("2d")!, rr = rng(sd);
+    g.fillStyle = "#808080"; g.fillRect(0, 0, S, S);
+    for (let i = 0; i < n; i++) { const x = rr() * S, y = rr() * S, rad = rmin + rr() * (rmax - rmin), gr = g.createRadialGradient(x, y, 0, x, y, rad); gr.addColorStop(0, "rgba(255,255,255,0.55)"); gr.addColorStop(1, "rgba(128,128,128,0)"); g.fillStyle = gr; g.fillRect(x - rad, y - rad, rad * 2, rad * 2); }
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 5); return t;
+  };
+  const wet = (color: string, rough: number, bump: THREE.Texture, bs: number) => new THREE.MeshPhysicalMaterial({ color, roughness: rough, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.12, bumpMap: bump, bumpScale: bs, sheen: 0.4, sheenColor: new THREE.Color("#ff9a9a") });
+  const tongueM = wet("#c25a66", 0.5, bumpTex(2600, 2, 6, seed + 1), 2.2), gumM = wet("#9a3442", 0.45, bumpTex(900, 3, 10, seed + 2), 1.4), roofM = wet("#a03c48", 0.45, bumpTex(700, 4, 14, seed + 3), 1.6);
+  const toothM = new THREE.MeshPhysicalMaterial({ color: "#f2e6c4", roughness: 0.28, clearcoat: 0.9, clearcoatRoughness: 0.15, vertexColors: true });
+  // floor: gum shelf all round, tongue as a long rounded hump down the middle with a groove along it, rising into the throat
+  const floor = new THREE.PlaneGeometry(16, 30, 80, 120); floor.rotateX(-Math.PI / 2);
   const fp = floor.getAttribute("position") as THREE.BufferAttribute;
-  for (let i = 0; i < fp.count; i++) { const x = fp.getX(i), z = fp.getZ(i); fp.setY(i, Math.max(0, 1 - (x / 5.2) ** 2) * 1.6 + Math.sin(z * 0.9 + x) * 0.05 + (Math.abs(x) > 6 ? (Math.abs(x) - 6) * 1.2 : 0)); }
+  for (let i = 0; i < fp.count; i++) { const x = fp.getX(i), z = fp.getZ(i); fp.setY(i, Math.max(0, 1 - (x / 5.2) ** 2) * 1.6 - 0.35 * Math.exp(-((x / 0.7) ** 2)) * Math.max(0, 1 - (x / 5.2) ** 2) + Math.sin(z * 0.9 + x) * 0.06 + (Math.abs(x) > 6 ? (Math.abs(x) - 6) * 1.2 : 0) + Math.max(0, -z - 9) * 0.25); }
   floor.computeVertexNormals();
   put(root, floor, tongueM, 0, 0, 0);
-  // the roof of the mouth: a ridged dome
-  const roof = new THREE.PlaneGeometry(16, 30, 60, 90); roof.rotateX(Math.PI / 2);
+  // the roof of the mouth: a dome with crosswise ridges (rugae) and a seam down the middle
+  const roof = new THREE.PlaneGeometry(16, 30, 80, 140); roof.rotateX(Math.PI / 2);
   const rp = roof.getAttribute("position") as THREE.BufferAttribute;
-  for (let i = 0; i < rp.count; i++) { const x = rp.getX(i), z = rp.getZ(i); rp.setY(i, 10 - (x / 8) ** 2 * 6 + Math.sin(z * 2.2) * 0.18 * (1 - Math.abs(x) / 8)); }
+  for (let i = 0; i < rp.count; i++) { const x = rp.getX(i), z = rp.getZ(i), k = 1 - Math.abs(x) / 8; rp.setY(i, 10 - (x / 8) ** 2 * 6 + Math.pow(Math.abs(Math.sin(z * 1.6 + Math.abs(x) * 0.35)), 3) * 0.35 * k + 0.18 * Math.exp(-((x / 0.4) ** 2))); }
   roof.computeVertexNormals();
   put(root, roof, roofM, 0, 0, 0);
-  // two rows of giant teeth along the sides: lower ones point up, upper ones hang down
-  const tooth = (L: number, rr: number, up: boolean) => {
-    const pts: THREE.Vector2[] = []; for (let i = 0; i <= 12; i++) { const t = i / 12; pts.push(new THREE.Vector2(rr * Math.pow(1 - t, 0.8) * (1 + 0.15 * Math.sin(t * 3)), t * L)); }
-    const g = new THREE.LatheGeometry(pts, 24); if (!up) g.rotateX(Math.PI); return g;
+  // teeth: blade-like recurved fangs (flattened sideways, bent back), ivory tips darkening to a yellow-brown root
+  const tooth = (L: number, rr: number, up: boolean, sd: number) => {
+    const pts: THREE.Vector2[] = []; for (let i = 0; i <= 16; i++) { const t = i / 16; pts.push(new THREE.Vector2(rr * Math.pow(1 - t, 0.75) * (1 + 0.12 * Math.sin(t * 3)) + 0.02, t * L)); }
+    const g = new THREE.LatheGeometry(pts, 28), q = g.getAttribute("position") as THREE.BufferAttribute, col: number[] = [], rr2 = rng(sd), tint = 0.9 + rr2() * 0.1;
+    const base = new THREE.Color("#b89a62"), tip = new THREE.Color("#fbf3dc");
+    for (let i = 0; i < q.count; i++) {
+      const y = q.getY(i), t = y / L; q.setXYZ(i, q.getX(i) * 0.62, y, q.getZ(i) - 0.55 * rr * t * t * 1.6);
+      const c = base.clone().lerp(tip, Math.min(1, Math.pow(t, 0.6) * 1.15)).multiplyScalar(tint); col.push(c.r, c.g, c.b);
+    }
+    g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); if (!up) g.rotateX(Math.PI); return g;
   };
-  const bonePos = new THREE.Vector3(-5.6, 2.2, -2.0);
-  for (const s of [1, -1]) for (let i = 0; i < 7; i++) {
-    const z = -11 + i * 3.4 + r() * 0.4, x = s * (6.2 - Math.abs(z) * 0.03);
-    const L = 2.6 + r() * 1.2, lo = put(root, tooth(L, 0.9, true), toothM, x, 1.6, z, 0, 0, -s * 0.12);
-    const hi = put(root, tooth(L * 1.15, 0.95, false), toothM, x + s * 0.2, 8.4 - Math.abs(x) * 0.0, z + 1.6, 0, 0, s * 0.12);
-    void lo; void hi;
-    put(root, new THREE.SphereGeometry(1.3, 16, 10), gumM, x, 1.4, z).scale.set(1, 0.5, 1.4);
+  const gumLine = (pts: THREE.Vector3[], rad: number) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, rad, 20, false);
+  for (const s of [1, -1]) {
+    const lo: THREE.Vector3[] = [], hi: THREE.Vector3[] = [];
+    for (let i = 0; i < 7; i++) {
+      const z = -11 + i * 3.4 + r() * 0.4, x = s * (6.2 - Math.abs(z) * 0.03);
+      const L = 2.6 + r() * 1.2;
+      put(root, tooth(L, 0.95, true, seed + i * 7 + (s > 0 ? 1 : 2)), toothM, x, 1.5, z, 0, s * 0.25, -s * 0.12);
+      put(root, tooth(L * 1.15, 1.0, false, seed + i * 11 + (s > 0 ? 3 : 4)), toothM, x + s * 0.2, 8.5, z + 1.6, 0, s * 0.25, s * 0.12);
+      lo.push(new THREE.Vector3(x, 1.45, z)); hi.push(new THREE.Vector3(x + s * 0.2, 8.6, z + 1.6));
+    }
+    put(root, gumLine(lo, 1.05), gumM, 0, 0, 0).scale.set(1, 0.6, 1);
+    const hg = put(root, gumLine(hi.map((v) => new THREE.Vector3(v.x, v.y / 0.6, v.z)), 1.05), gumM, 0, 0, 0); hg.scale.set(1, 0.6, 1);
   }
+  const bonePos = new THREE.Vector3(-5.6, 2.2, -2.0);
   // the bone wedged between two lower teeth on the left; it pops out at boneOut
   const bone = new THREE.Group(); root.add(bone);
   const boneM = std("#efe6d0", 0.55);

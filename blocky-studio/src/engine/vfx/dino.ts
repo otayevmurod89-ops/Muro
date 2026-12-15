@@ -186,7 +186,7 @@ type Pose = Record<string, number>;
 const statePose = (states: Key[], poses: Record<string, Pose>, fallback: string, f: number, blend = 5): { pose: Pose; state: string; since: number } => {
   const ks = [...states].sort((a, b) => a.f - b.f);
   let cur = fallback, prev = fallback, since = 1e9;
-  for (const k of ks) if (f >= k.f) { prev = cur; cur = k.v; since = f - k.f; }
+  ks.forEach((k, i) => { if (f >= k.f) { prev = i === 0 && k.f <= 0 ? k.v : cur; cur = k.v; since = f - k.f; } });
   const P = poses[cur] ?? poses[fallback], Q = poses[prev] ?? poses[fallback];
   const u = clamp01(since / blend), e = u * u * (3 - 2 * u);
   const out: Pose = {};

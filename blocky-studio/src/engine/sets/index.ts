@@ -54,7 +54,7 @@ sets.add("romeStreet", street({
   bowls: null,
 }));
 sets.add("vikingVillage", (scene, p, seed) => buildVikingVillage(scene, { ...VIKING_DEFAULTS, ...(p as Partial<VikingVillageParams>) }, seed));
-sets.add("jungle", (scene, p, seed) => buildJungle(scene, { ...JUNGLE_DEFAULTS, ...(p as Partial<JungleParams>) }, seed));
+sets.add("jungle", (scene, p) => buildJungle(scene, { ...JUNGLE_DEFAULTS, ...(p as Partial<JungleParams>) }, (p as { seed?: number }).seed ?? 4242)); // one forest for every shot: continuity
 sets.add("egyptSite", (scene, p, seed) => buildEgyptSite(scene, { ...EGYPT_DEFAULTS, ...(p as Partial<EgyptSiteParams>) }, seed));
 sets.add("colosseum", (scene, p, seed) => buildColosseum(scene, { ...COLOSSEUM_DEFAULTS, ...(p as Partial<ColosseumParams>) }, seed));
 sets.add("kitchen", (scene, p) => {

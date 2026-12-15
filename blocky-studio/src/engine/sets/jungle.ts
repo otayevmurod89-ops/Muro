@@ -20,6 +20,8 @@ export type JungleParams = {
   volcano: boolean;
   /** dim, warmer leaf light for the sunset end */
   evening?: boolean;
+  /** circles [x, z, r] kept free of trees, tree ferns, ferns and boulders (where the dinosaurs stand) */
+  keepOut?: [number, number, number][];
 };
 export const JUNGLE_DEFAULTS: JungleParams = { clearing: 26, trees: 16, ferns: 260, volcano: true };
 
@@ -204,17 +206,19 @@ export const buildJungle = (scene: THREE.Scene, p: JungleParams, seed: number) =
   const spots: [number, number][] = [];
   for (let i = 0; i < p.trees; i++) { const a = (i / p.trees) * Math.PI * 2 + r() * 0.25, d = p.clearing + 6 + r() * 14; spots.push([Math.cos(a) * d, Math.sin(a) * d]); }
   for (let i = 0; i < 26; i++) { const a = (i / 26) * Math.PI * 2 + r() * 0.2, d = p.clearing + 30 + r() * 40; spots.push([Math.cos(a) * d, Math.sin(a) * d]); }
-  spots.forEach(([x, z], i) => scene.add(bigTree(x, z, 34 + r() * 30, seed + i * 31, leaves, small, vines)));
+  const ko = p.keepOut ?? [], free = (x: number, z: number, pad: number) => ko.every(([kx, kz, kr]) => Math.hypot(x - kx, z - kz) > kr + pad);
+  spots.forEach(([x, z], i) => { const h = 34 + r() * 30; if (free(x, z, 7)) scene.add(bigTree(x, z, h, seed + i * 31, leaves, small, vines)); });
   for (let i = 0; i < 40; i++) { // far wall: canopy masses only, on hidden trunks
     const a = (i / 40) * Math.PI * 2, d = 150 + r() * 60, h = 30 + r() * 30, x = Math.cos(a) * d, z = Math.sin(a) * d;
     const t = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 2.4, h, 10), barkMat()); t.position.set(x, h / 2, z); scene.add(t);
     leaves.push(...canopyCards(r, x, h, z, 22, 12, 50, 12));
   }
   // tree ferns and cycads at the clearing edge, ferns everywhere outside the middle
-  for (let i = 0; i < 22; i++) { const a = r() * Math.PI * 2, d = p.clearing - 3 + r() * 16; scene.add(treeFern(Math.cos(a) * d, Math.sin(a) * d, 5 + r() * 7, seed + 500 + i, fronds)); }
+  for (let i = 0; i < 22; i++) { const a = r() * Math.PI * 2, d = p.clearing - 3 + r() * 16, h = 5 + r() * 7; if (free(Math.cos(a) * d, Math.sin(a) * d, 3)) scene.add(treeFern(Math.cos(a) * d, Math.sin(a) * d, h, seed + 500 + i, fronds)); }
   for (let i = 0; i < p.ferns; i++) {
     const a = r() * Math.PI * 2, d = p.clearing * 0.55 + Math.pow(r(), 0.7) * 70, x = Math.cos(a) * d, z = Math.sin(a) * d;
-    for (const g of fernClump(r, 1.6 + r() * 2.2 * Math.min(1, d / p.clearing))) { g.translate(x, 0, z); fronds.push(g); }
+    const ok = free(x, z, 1.5);
+    for (const g of fernClump(r, 1.6 + r() * 2.2 * Math.min(1, d / p.clearing))) { g.translate(x, 0, z); if (ok) fronds.push(g); }
   }
   const leafM = leafMat("broad", ev), smallM = leafMat("small", ev), frondM = frondMat(ev);
   const add = (gs: THREE.BufferGeometry[], m: THREE.Material, cast = true) => { for (let i = 0; i < gs.length; i += 900) { const me = new THREE.Mesh(merge(gs.slice(i, i + 900)), m); me.castShadow = cast; me.receiveShadow = true; scene.add(me); } };
@@ -226,7 +230,7 @@ export const buildJungle = (scene: THREE.Scene, p: JungleParams, seed: number) =
     const g = new THREE.IcosahedronGeometry(s, 4), q = g.getAttribute("position") as THREE.BufferAttribute;
     for (let k = 0; k < q.count; k++) { const v = V(q.getX(k), q.getY(k), q.getZ(k)), n = 1 + Math.sin(v.x * 1.7 + i) * 0.12 + Math.cos(v.z * 2.1 + v.y) * 0.1; q.setXYZ(k, v.x * n, v.y * n * 0.62, v.z * n); }
     g.computeVertexNormals();
-    const m = shade(new THREE.Mesh(g, mossRock())); m.position.set(Math.cos(a) * d, s * 0.25, Math.sin(a) * d); m.rotation.y = r() * 6; scene.add(m);
+    const m = shade(new THREE.Mesh(g, mossRock())); m.position.set(Math.cos(a) * d, s * 0.25, Math.sin(a) * d); m.rotation.y = r() * 6; if (free(m.position.x, m.position.z, s)) scene.add(m);
   }
   if (p.volcano) { // a distant smoking cone over the trees on -Z
     const vg = new THREE.ConeGeometry(260, 210, 64, 8, true), vp = vg.getAttribute("position") as THREE.BufferAttribute;
