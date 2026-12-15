@@ -138,7 +138,7 @@ HIDE = (CH[0] + 0.6, CH[1] - 3.2)
 S("hid", at(34), "jungle", [A("me", HIDE[0], HIDE[1], 20, "nervous", faces=[(37, "worried")], look=[0.2, 0])], cam([HIDE[0], 4.2, HIDE[1]], [HIDE[0] + 4, 3.4, HIDE[1] + 13], push=0.15),
   vfx=[CHAIR(), BAGV(), TRIKE(14, -8, -110, "walk", 0.8)], sfx=[E("whoosh_short", 35), E("pop_soft", 37)])
 S("found", at(41), "jungle", [A("me", HIDE[0], HIDE[1], 60, "hollowShock", talk=False)],
-  cam([HIDE[0] + 3, 2.6, HIDE[1]], [HIDE[0] - 3, 3.5, HIDE[1] + 12], push=0.18),
+  cam([HIDE[0] + 3, 2.8, HIDE[1]], [HIDE[0] + 9, 3.6, HIDE[1] + 10], push=0.18),
   vfx=[CHAIR(), BABYV(ST((0, "walk"), (L(45), "happy")), path=[{"f": 0, "pos": [HIDE[0] + 9, HIDE[1] + 1]}, {"f": L(45), "pos": [HIDE[0] + 3.4, HIDE[1] + 0.8]}])], sfx=[E("pop_soft", 43, gain=-4), E("pop_b", 45)])
 ROCKAT = (BABY[0] - 2.6, 2.2, BABY[1] + 0.1)
 S("rock", at(47), "jungle", [], cam([BABY[0] - 2.5, 2.4, BABY[1]], [BABY[0] - 9, 3.4, BABY[1] + 6], push=0.18, fov=42),
