@@ -1,0 +1,19 @@
+[
+ {"name": "waves", "query": "ocean waves boat", "kind": "loop", "min": 15, "max": 400},
+ {"name": "wave_crash", "query": "wave crash", "kind": "oneshot", "min": 1, "max": 20, "keep": 2.5},
+ {"name": "seagulls", "query": "seagulls", "kind": "loop", "min": 5, "max": 300},
+ {"name": "wood_creak", "query": "wooden ship creak", "kind": "oneshot", "min": 1, "max": 30, "keep": 2.0},
+ {"name": "sail_flap", "query": "sail flapping wind", "kind": "oneshot", "min": 1, "max": 60, "keep": 2.0},
+ {"name": "cannon_boom", "query": "cannon fire", "kind": "oneshot", "min": 1, "max": 20, "keep": 2.5, "avoid": ["game", "laser"]},
+ {"name": "fog_horn", "query": "foghorn", "kind": "oneshot", "min": 1, "max": 30, "keep": 3.0},
+ {"name": "shanty", "query": "accordion", "kind": "loop", "min": 10, "max": 300},
+ {"name": "cafe_amb", "query": "cafe ambience", "kind": "loop", "min": 15, "max": 400},
+ {"name": "pour", "query": "pouring coffee liquid", "kind": "oneshot", "min": 1, "max": 20, "keep": 1.5},
+ {"name": "slurp", "query": "slurp drink", "kind": "oneshot", "min": 0.3, "max": 10, "keep": 1.0},
+ {"name": "beans_pour", "query": "pouring beans", "kind": "oneshot", "min": 1, "max": 20, "keep": 2.0},
+ {"name": "beans_rain", "query": "gravel pouring", "kind": "loop", "min": 3, "max": 120},
+ {"name": "scrub_brush", "query": "scrubbing brush", "kind": "loop", "min": 2, "max": 120},
+ {"name": "growl", "query": "man growl angry", "kind": "oneshot", "min": 0.5, "max": 10, "keep": 1.5},
+ {"name": "fizzle", "query": "fuse burning", "kind": "oneshot", "min": 0.5, "max": 20, "keep": 1.5},
+ {"name": "slip_whoosh", "query": "whoosh swish", "kind": "oneshot", "min": 0.2, "max": 5, "keep": 0.8}
+]

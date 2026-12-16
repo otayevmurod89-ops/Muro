@@ -721,5 +721,192 @@
   "kind": "loop",
   "seconds": 16.67,
   "check": "loudness spread 0.4 dB"
+ },
+ "wave_crash": {
+  "title": "Wave Crashing and Wind Blowing",
+  "creator": "Benjamin_Lee_Loyola",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Benjamin_Lee_Loyola/sounds/587147",
+  "source": "freesound",
+  "query": "wave crash",
+  "kind": "oneshot",
+  "seconds": 2.5,
+  "check": "event stands 28 dB above the quiet parts, at 2.63 s"
+ },
+ "seagulls": {
+  "title": "Seagulls",
+  "creator": "NachtmahrTV",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/NachtmahrTV/sounds/553235",
+  "source": "freesound",
+  "query": "seagulls",
+  "kind": "loop",
+  "seconds": 11.42,
+  "check": "loudness spread 2.0 dB"
+ },
+ "wood_creak": {
+  "title": "Slow wooden creaks x5",
+  "creator": "peridactyloptrix",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/peridactyloptrix/sounds/218163",
+  "source": "freesound",
+  "query": "wooden ship creak",
+  "kind": "oneshot",
+  "seconds": 2.0,
+  "check": "event stands 71 dB above the quiet parts, at 17.51 s"
+ },
+ "slurp": {
+  "title": "slurping and swallowing2.wav",
+  "creator": "squashy555",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/squashy555/sounds/239007",
+  "source": "freesound",
+  "query": "slurp drink",
+  "kind": "oneshot",
+  "seconds": 1.0,
+  "check": "event stands 66 dB above the quiet parts, at 0.97 s"
+ },
+ "beans_pour": {
+  "title": "Coffee bean pour into pan 3 (3).MP3",
+  "creator": "ajwphotographic",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/ajwphotographic/sounds/489037",
+  "source": "freesound",
+  "query": "pouring beans",
+  "kind": "oneshot",
+  "seconds": 2.0,
+  "check": "event stands 40 dB above the quiet parts, at 0.43 s"
+ },
+ "beans_rain": {
+  "title": "sandfall2.wav",
+  "creator": "Wagna",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Wagna/sounds/326302",
+  "source": "freesound",
+  "query": "gravel pouring",
+  "kind": "loop",
+  "seconds": 2.54,
+  "check": "loudness spread 1.7 dB"
+ },
+ "scrub_brush": {
+  "title": "toilet scrub.wav",
+  "creator": "semccab",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/semccab/sounds/154369",
+  "source": "freesound",
+  "query": "scrubbing brush",
+  "kind": "loop",
+  "seconds": 2.22,
+  "check": "loudness spread 2.5 dB"
+ },
+ "slip_whoosh": {
+  "title": "Cartoony whooshes",
+  "creator": "BranRainey",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/BranRainey/sounds/142348",
+  "source": "freesound",
+  "query": "whoosh swish",
+  "kind": "oneshot",
+  "seconds": 0.4,
+  "check": "event stands 100 dB above the quiet parts, at 1.96 s"
+ },
+ "fog_horn": {
+  "title": "Foghorn *4 BLASTS*",
+  "creator": "SoundsExciting",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/SoundsExciting/sounds/543897",
+  "source": "freesound",
+  "query": "foghorn",
+  "kind": "oneshot",
+  "seconds": 3.0,
+  "check": "event stands 49 dB above the quiet parts, at 15.74 s"
+ },
+ "cafe_amb": {
+  "title": "Bustling Cafe Ambience",
+  "creator": "Talitha5",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Talitha5/sounds/509950",
+  "source": "freesound",
+  "query": "cafe ambience",
+  "kind": "loop",
+  "seconds": 20.58,
+  "check": "loudness spread 1.6 dB"
+ },
+ "waves": {
+  "title": "Harbor Ambience 2",
+  "creator": "cliftonmcarlson",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/cliftonmcarlson/sounds/254130",
+  "source": "freesound",
+  "query": "ocean waves boat",
+  "kind": "loop",
+  "seconds": 17.99,
+  "check": "loudness spread 1.0 dB"
+ },
+ "pour": {
+  "title": "Pouring Coffee",
+  "creator": "Rico_Casazza",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Rico_Casazza/sounds/538932",
+  "source": "freesound",
+  "query": "pouring coffee liquid",
+  "kind": "oneshot",
+  "seconds": 0.99,
+  "check": "event stands 94 dB above the quiet parts, at 6.08 s"
+ },
+ "sail_flap": {
+  "title": "RAH_Flapping_Fabric_1.flac",
+  "creator": "narfnarfsillywilly",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/narfnarfsillywilly/sounds/57278",
+  "source": "freesound",
+  "query": "sail flapping wind",
+  "kind": "oneshot",
+  "seconds": 2.0,
+  "check": "event stands 51 dB above the quiet parts, at 10.17 s"
+ },
+ "growl": {
+  "title": "Male Angry Growl.wav",
+  "creator": "usamah",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/usamah/sounds/464993",
+  "source": "freesound",
+  "query": "man growl angry",
+  "kind": "oneshot",
+  "seconds": 1.5,
+  "check": "event stands 45 dB above the quiet parts, at 0.65 s"
+ },
+ "fizzle": {
+  "title": "11_Fuze.wav",
+  "creator": "16FThumaF",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/16FThumaF/sounds/499031",
+  "source": "freesound",
+  "query": "fuse burning",
+  "kind": "oneshot",
+  "seconds": 1.5,
+  "check": "event stands 80 dB above the quiet parts, at 3.62 s"
+ },
+ "shanty": {
+  "title": "Accordion",
+  "creator": "lepolainyann",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/lepolainyann/sounds/149091",
+  "source": "freesound",
+  "query": "accordion",
+  "kind": "loop",
+  "seconds": 30.0,
+  "check": "loudness spread 2.1 dB"
+ },
+ "cannon_boom": {
+  "title": "Cannon1.wav",
+  "creator": "Isaac200000",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Isaac200000/sounds/184650",
+  "source": "freesound",
+  "query": "cannon fire",
+  "kind": "oneshot",
+  "seconds": 1.47,
+  "check": "event stands 35 dB above the quiet parts, at 0.00 s"
  }
 }

@@ -123,6 +123,9 @@ def S(id, cue, scene, actors, camera, vfx=(), sound=None, sfx=(), **over):
     for k, v in over.items():
         if isinstance(v, dict) and isinstance(s.get(k), dict): s[k] = {**s[k], **v}
         else: s[k] = v
+    sfx = list(sfx)
+    if scene not in ("cafe",) and not any(x["type"] == "waves" for x in sfx):   # the sea never stops under the ship
+        sfx.append(E("waves", dur="shot", gain=-17))
     out = [x for x in sfx if os.path.exists(os.path.join(HERE, "..", "..", "sfx", x["type"] + ".wav"))]
     if out: s["sfx"] = out
     shots.append(s)
