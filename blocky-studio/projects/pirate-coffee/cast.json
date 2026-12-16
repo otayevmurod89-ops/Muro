@@ -182,5 +182,118 @@
    },
    "boots": "#141414"
   }
+ },
+ "pirate3": {
+  "skin": "#e2b48c",
+  "hair": {
+   "style": "bald",
+   "color": "#5a3a20"
+  },
+  "beard": {
+   "style": "full",
+   "color": "#6a3e1e"
+  },
+  "hat": {
+   "style": "bandana",
+   "color": "#2f6b4a",
+   "trim": "#e8d8a0"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#e8dcc0"
+   },
+   "sleeves": {
+    "color": "#e8dcc0",
+    "length": 0.55
+   },
+   "sash": "#a3242a",
+   "legs": {
+    "color": "#3a3a40",
+    "length": 0.8,
+    "shoes": "#2a1e16"
+   },
+   "boots": "#3a2416"
+  }
+ },
+ "pirate4": {
+  "skin": "#a86e48",
+  "hair": {
+   "style": "bald",
+   "color": "#1e1612"
+  },
+  "hat": {
+   "style": "bandana",
+   "color": "#7a3a8a",
+   "trim": "#f2efe6"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "stripes",
+    "color": "#f2efe6",
+    "color2": "#a3242a",
+    "bands": 7
+   },
+   "sleeves": {
+    "color": "#f2efe6",
+    "length": 0.5
+   },
+   "sash": "#26324e",
+   "legs": {
+    "color": "#5a4630",
+    "length": 0.8,
+    "shoes": "#2a1e16"
+   }
+  }
+ },
+ "sailor2": {
+  "skin": "#c89870",
+  "hair": {
+   "style": "bald",
+   "color": "#8a5a30"
+  },
+  "hat": {
+   "style": "sailorCap",
+   "color": "#f4f6f8",
+   "trim": "#1c2a4a"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#1f3a6e"
+   },
+   "sleeves": {
+    "color": "#1f3a6e"
+   },
+   "legs": {
+    "color": "#eef0f2",
+    "shoes": "#111111"
+   }
+  }
+ },
+ "sailor3": {
+  "skin": "#8a5a3c",
+  "hair": {
+   "style": "bald",
+   "color": "#8a5a30"
+  },
+  "hat": {
+   "style": "sailorCap",
+   "color": "#f4f6f8",
+   "trim": "#1c2a4a"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#1f3a6e"
+   },
+   "sleeves": {
+    "color": "#1f3a6e"
+   },
+   "legs": {
+    "color": "#eef0f2",
+    "shoes": "#111111"
+   }
+  }
  }
 }

@@ -1,239 +1,3067 @@
 {
- "audio": "audio/example.wav",
- "names": [
-  "Nana"
- ],
+ "audio": "audio/pirate-coffee.wav",
+ "width": 1080,
+ "height": 1920,
+ "names": [],
  "sfx": [],
+ "endHoldFrames": 2,
  "shots": [
   {
-   "id": "1_lamps",
+   "id": "01_plank",
    "cue": 0,
-   "set": "fireStreet",
-   "look": "DUSK_MAGENTA",
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 0.0
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
    "shadow": {
     "focus": [
-     -2,
+     -8,
      0,
-     -8
+     4
     ],
-    "extent": 40
-   },
-   "setParams": {
-    "houses": {
-     "lit": 0.6
-    }
+    "extent": 14
    },
    "actors": [
     {
-     "character": "pip",
+     "character": "me",
      "pos": [
-      -3.5,
-      -2
+      -11.0,
+      4.0
      ],
-     "yaw": 25,
-     "clips": [
-      {
-       "clip": "handUpQuick",
-       "word": 3
-      }
-     ],
+     "yaw": -60,
      "faces": [
       {
        "f": 0,
-       "v": "neutralTalk"
+       "v": "hollowShock"
+      },
+      {
+       "word": 4,
+       "v": "scream"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "balance",
+       "at": 0
+      }
+     ],
+     "prop": "coffeeCup",
+     "rise": [
+      {
+       "f": 0,
+       "v": 2.05
+      }
+     ],
+     "contactShadow": 0
+    },
+    {
+     "character": "pirate2",
+     "pos": [
+      -5.0,
+      3.2
+     ],
+     "yaw": -80,
+     "faces": [
+      {
+       "f": 0,
+       "v": "grittedAngry"
       },
       {
        "word": 3,
-       "v": "bigHappy"
+       "v": "angryTalk"
       }
-     ]
-    }
-   ],
-   "camera": {
-    "fov": 47,
-    "keys": [
-     {
-      "u": 0,
-      "pos": [
-       1.5,
-       4.2,
-       11
-      ],
-      "target": [
-       -3.2,
-       3.8,
-       -2
-      ]
-     },
-     {
-      "u": 1,
-      "pos": [
-       1.2,
-       4.2,
-       9.6
-      ],
-      "target": [
-       -3.2,
-       3.8,
-       -2
-      ],
-      "ease": "linear"
-     }
-    ]
-   }
-  },
-  {
-   "id": "2_every_one",
-   "cue": 6,
-   "set": "fireStreet",
-   "look": "DUSK_MAGENTA",
-   "shadow": {
-    "focus": [
-     -4,
-     0,
-     -30
-    ],
-    "extent": 70
-   },
-   "setParams": {
-    "houses": {
-     "lit": 0.6
-    }
-   },
-   "actors": [
-    {
-     "character": "pip",
-     "pos": [
-      -3.5,
-      -2
      ],
-     "yaw": 160,
-     "faces": [
-      {
-       "f": 0,
-       "v": "happyArcs"
-      }
-     ]
-    }
-   ],
-   "camera": {
-    "fov": 47,
-    "keys": [
-     {
-      "u": 0,
-      "pos": [
-       0,
-       4,
-       8
-      ],
-      "target": [
-       -5,
-       3.5,
-       -20
-      ]
-     },
-     {
-      "u": 0.5,
-      "pos": [
-       6,
-       12,
-       26
-      ],
-      "target": [
-       -6,
-       3,
-       -40
-      ],
-      "ease": "easeOutQuad"
-     },
-     {
-      "u": 1,
-      "pos": [
-       6.3,
-       12.3,
-       27
-      ],
-      "target": [
-       -6,
-       3,
-       -40
-      ],
-      "ease": "linear"
-     }
-    ]
-   },
-   "sound": "hit"
-  },
-  {
-   "id": "3_nana",
-   "cue": 9,
-   "set": "kitchen",
-   "look": "INTERIOR_NEUTRAL",
-   "shadow": {
-    "focus": [
-     -4,
-     3,
-     -3
-    ],
-    "extent": 26
-   },
-   "lookOverrides": {
-    "lights": {
-     "hemi": {
-      "sky": "#e6ddd2",
-      "ground": "#8a7a6a",
-      "intensity": 1.9
-     },
-     "key": {
-      "color": "#fff0dc",
-      "intensity": 1.8,
-      "from": [
-       0.5,
-       0.8,
-       0.7
-      ],
-      "shadow": true
-     }
-    }
-   },
-   "actors": [
-    {
-     "character": "nana",
-     "pos": [
-      -4,
-      -3
-     ],
-     "yaw": 40,
      "clips": [
       {
-       "clip": "pointUp",
-       "word": 11
+       "clip": "pointForward",
+       "at": 0
       }
      ],
+     "prop": "cutlass"
+    },
+    {
+     "character": "pirate1",
+     "pos": [
+      -4.6,
+      5.4
+     ],
+     "yaw": -100,
      "faces": [
       {
        "f": 0,
-       "v": "neutralTalk"
+       "v": "angryTalk"
       },
       {
-       "word": 14,
+       "word": 3,
+       "v": "angryFrown"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pointForward",
+       "at": 0
+      }
+     ],
+     "prop": "cutlass"
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -19,
+       1.0,
+       16
+      ],
+      "target": [
+       -9.5,
+       4.2,
+       4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -14.412999999999998,
+       2.7472000000000003,
+       9.448
+      ],
+      "target": [
+       -9.5,
+       4.2,
+       4
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 200,
+      "ampDeg": [
+       0.15,
+       0.25
+      ],
+      "mode": "alt",
+      "bursts": 1
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "sharkFins",
+     "centre": [
+      -17,
+      4
+     ],
+     "radius": 5,
+     "count": 3,
+     "y": -5,
+     "scale": 1.5,
+     "t0": 0.0
+    }
+   ],
+   "sfx": [
+    {
+     "type": "sword_draw",
+     "word": 2
+    },
+    {
+     "type": "whoosh_air",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "02_sharks",
+   "cue": 6,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 1.26
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     -8,
+     0,
+     4
+    ],
+    "extent": 14
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -11.0,
+      4.0
+     ],
+     "yaw": -60,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "balance",
+       "at": 0
+      }
+     ],
+     "prop": "coffeeCup",
+     "rise": [
+      {
+       "f": 0,
+       "v": 2.05
+      }
+     ],
+     "contactShadow": 0
+    }
+   ],
+   "camera": {
+    "fov": 52,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -9.5,
+       6.5,
+       10.5
+      ],
+      "target": [
+       -17,
+       -5,
+       4.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -10.5,
+       5.0,
+       9.5
+      ],
+      "target": [
+       -17.5,
+       -5,
+       3.0
+      ],
+      "ease": "easeOutQuad"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "sharkFins",
+     "centre": [
+      -17,
+      4
+     ],
+     "radius": 5,
+     "count": 3,
+     "y": -5,
+     "scale": 2.2,
+     "speed": 0.03,
+     "t0": 1.26
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_short",
+     "at": 0
+    },
+    {
+     "type": "splash",
+     "word": 7,
+     "gain": -8
+    },
+    {
+     "type": "riser_fear",
+     "word": 6,
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "03_crushed",
+   "cue": 9,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 2.22
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 20
+   },
+   "actors": [
+    {
+     "character": "captain",
+     "pos": [
+      -2,
+      2
+     ],
+     "yaw": 60,
+     "faces": [
+      {
+       "f": 0,
        "v": "angryTalk"
+      },
+      {
+       "word": 11,
+       "v": "grittedAngry"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "raiseRight",
+       "at": 0
+      }
+     ],
+     "prop": "crushedCup"
+    },
+    {
+     "character": "pirate3",
+     "pos": [
+      -5.5,
+      -1
+     ],
+     "yaw": 40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryFrown"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.0,
+       4.9,
+       9.8
+      ],
+      "target": [
+       -2,
+       4.75,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.3599999999999999,
+       4.888,
+       9.176
+      ],
+      "target": [
+       -2,
+       4.75,
+       2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 16,
+      "f1": 26,
+      "ampDeg": [
+       0.6,
+       0.6
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "crunch",
+     "at": 0
+    },
+    {
+     "type": "pop_c",
+     "word": 11
+    }
+   ]
+  },
+  {
+   "id": "04_latte",
+   "cue": 12,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 2.96
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 20
+   },
+   "actors": [],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.9,
+       4.6,
+       8.8
+      ],
+      "target": [
+       0,
+       1.0,
+       6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.3,
+       3.2,
+       7.3
+      ],
+      "target": [
+       0,
+       1.05,
+       6
+      ],
+      "ease": "easeOutQuad"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "latte",
+     "pos": [
+      0,
+      0,
+      6
+     ],
+     "scale": 0.9,
+     "art": "heart",
+     "artYaw": -20
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "cyl",
+       "pos": [
+        0,
+        -0.05,
+        6
+       ],
+       "size": [
+        2.4,
+        0.1
+       ],
+       "color": "#5a3e28"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "05_barista",
+   "cue": 14,
+   "set": "kitchen",
+   "setParams": {
+    "width": 24,
+    "depth": 16,
+    "height": 10,
+    "wall": "#8e5c44",
+    "wallDark": "#6e4232",
+    "mortar": "#cdbba8",
+    "brickRows": 18,
+    "brickRepeat": 4,
+    "tile": "#2e5a52",
+    "tileDark": "#21423c",
+    "tileBand": [
+     6.4,
+     7.0
+    ],
+    "stoneBand": null,
+    "floor": "#7a5a40",
+    "floorDark": "#5a402c",
+    "ceiling": "#3a302a",
+    "window": {
+     "z": -1.5,
+     "width": 6,
+     "y0": 3.0,
+     "y1": 8.6,
+     "glow": 1.0,
+     "sky": "#e8f0f8"
+    },
+    "table": null,
+    "chairs": [],
+    "t0": 4.28
+   },
+   "look": "CAFE_WARM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -3
+    ],
+    "extent": 14
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      1.0,
+      -3.2
+     ],
+     "yaw": -10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 18,
+       "v": "smug"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "holdOut",
+       "word": 17
+      }
+     ],
+     "prop": "coffeeCup",
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       2.6,
+       4.6,
+       8.8
+      ],
+      "target": [
+       -7.0,
+       3.9,
+       -3.2
+      ]
+     },
+     {
+      "f": 4,
+      "pos": [
+       2.6,
+       4.6,
+       8.8
+      ],
+      "target": [
+       1.0,
+       3.9,
+       -3.2
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.576,
+       4.327,
+       4.120000000000001
+      ],
+      "target": [
+       1.0,
+       3.9,
+       -3.2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        0,
+        1.5,
+        -6.3
+       ],
+       "size": [
+        12,
+        3.0,
+        2.4
+       ],
+       "color": "#3a2a20"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0,
+        3.06,
+        -6.3
+       ],
+       "size": [
+        12.2,
+        0.12,
+        2.6
+       ],
+       "color": "#e8e2d8"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -3,
+        7.0,
+        -7.85
+       ],
+       "size": [
+        6.5,
+        2.6,
+        0.2
+       ],
+       "color": "#1e1e20"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        4.2,
+        6.6,
+        -7.85
+       ],
+       "size": [
+        3,
+        2,
+        0.2
+       ],
+       "color": "#c89a5a"
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        -3.5,
+        8.6,
+        -3
+       ],
+       "size": [
+        0.5,
+        0.7
+       ],
+       "color": "#ffd890",
+       "glow": 1.6
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        2.5,
+        8.6,
+        -3
+       ],
+       "size": [
+        0.5,
+        0.7
+       ],
+       "color": "#ffd890",
+       "glow": 1.6
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -9,
+        1.6,
+        0
+       ],
+       "size": [
+        2.4,
+        0.15,
+        2.4
+       ],
+       "color": "#6a4a30"
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        -9,
+        0.8,
+        0
+       ],
+       "size": [
+        0.12,
+        1.6
+       ],
+       "color": "#2a2420"
       }
      ]
     },
     {
-     "character": "pip",
+     "type": "espressoMachine",
+     "pos": [
+      -1.5,
+      3.12,
+      -6.6
+     ],
+     "scale": 0.75
+    },
+    {
+     "type": "cupStack",
+     "pos": [
+      2.2,
+      3.12,
+      -6.8
+     ],
+     "count": 9,
+     "lids": 3,
+     "scale": 0.7,
+     "perRow": 6
+    },
+    {
+     "type": "beanSack",
+     "pos": [
+      4.6,
+      0,
+      -5.8
+     ],
+     "yaw": 30,
+     "scale": 0.0001
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "whoosh_short",
+     "at": 0
+    },
+    {
+     "type": "pop_b",
+     "word": 18
+    }
+   ]
+  },
+  {
+   "id": "06_steamed",
+   "cue": 23,
+   "set": "kitchen",
+   "setParams": {
+    "width": 24,
+    "depth": 16,
+    "height": 10,
+    "wall": "#8e5c44",
+    "wallDark": "#6e4232",
+    "mortar": "#cdbba8",
+    "brickRows": 18,
+    "brickRepeat": 4,
+    "tile": "#2e5a52",
+    "tileDark": "#21423c",
+    "tileBand": [
+     6.4,
+     7.0
+    ],
+    "stoneBand": null,
+    "floor": "#7a5a40",
+    "floorDark": "#5a402c",
+    "ceiling": "#3a302a",
+    "window": {
+     "z": -1.5,
+     "width": 6,
+     "y0": 3.0,
+     "y1": 8.6,
+     "glow": 1.0,
+     "sky": "#e8f0f8"
+    },
+    "table": null,
+    "chairs": [],
+    "t0": 6.6
+   },
+   "look": "CAFE_WARM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -3
+    ],
+    "extent": 14
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -0.2,
+      -4.4
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 27,
+       "v": "nervous"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "word": 25
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -6.5,
+       5.0,
+       -1.2
+      ],
+      "target": [
+       -1.0,
+       3.6,
+       -6.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -5.46,
+       4.888,
+       -1.6
+      ],
+      "target": [
+       -1.0,
+       3.6,
+       -6.2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        0,
+        1.5,
+        -6.3
+       ],
+       "size": [
+        12,
+        3.0,
+        2.4
+       ],
+       "color": "#3a2a20"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0,
+        3.06,
+        -6.3
+       ],
+       "size": [
+        12.2,
+        0.12,
+        2.6
+       ],
+       "color": "#e8e2d8"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -3,
+        7.0,
+        -7.85
+       ],
+       "size": [
+        6.5,
+        2.6,
+        0.2
+       ],
+       "color": "#1e1e20"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        4.2,
+        6.6,
+        -7.85
+       ],
+       "size": [
+        3,
+        2,
+        0.2
+       ],
+       "color": "#c89a5a"
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        -3.5,
+        8.6,
+        -3
+       ],
+       "size": [
+        0.5,
+        0.7
+       ],
+       "color": "#ffd890",
+       "glow": 1.6
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        2.5,
+        8.6,
+        -3
+       ],
+       "size": [
+        0.5,
+        0.7
+       ],
+       "color": "#ffd890",
+       "glow": 1.6
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -9,
+        1.6,
+        0
+       ],
+       "size": [
+        2.4,
+        0.15,
+        2.4
+       ],
+       "color": "#6a4a30"
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        -9,
+        0.8,
+        0
+       ],
+       "size": [
+        0.12,
+        1.6
+       ],
+       "color": "#2a2420"
+      }
+     ]
+    },
+    {
+     "type": "espressoMachine",
+     "pos": [
+      -1.5,
+      3.12,
+      -6.6
+     ],
+     "scale": 0.75,
+     "steam": 7
+    },
+    {
+     "type": "cupStack",
+     "pos": [
+      2.2,
+      3.12,
+      -6.8
+     ],
+     "count": 9,
+     "lids": 3,
+     "scale": 0.7,
+     "perRow": 6
+    },
+    {
+     "type": "beanSack",
+     "pos": [
+      4.6,
+      0,
+      -5.8
+     ],
+     "yaw": 30,
+     "scale": 0.0001
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hiss",
+     "word": 25,
+     "gain": -4
+    },
+    {
+     "type": "click",
+     "word": 24
+    }
+   ]
+  },
+  {
+   "id": "07_sohard",
+   "cue": 28,
+   "set": "kitchen",
+   "setParams": {
+    "width": 24,
+    "depth": 16,
+    "height": 10,
+    "wall": "#8e5c44",
+    "wallDark": "#6e4232",
+    "mortar": "#cdbba8",
+    "brickRows": 18,
+    "brickRepeat": 4,
+    "tile": "#2e5a52",
+    "tileDark": "#21423c",
+    "tileBand": [
+     6.4,
+     7.0
+    ],
+    "stoneBand": null,
+    "floor": "#7a5a40",
+    "floorDark": "#5a402c",
+    "ceiling": "#3a302a",
+    "window": {
+     "z": -1.5,
+     "width": 6,
+     "y0": 3.0,
+     "y1": 8.6,
+     "glow": 1.0,
+     "sky": "#e8f0f8"
+    },
+    "table": null,
+    "chairs": [],
+    "t0": 7.46
+   },
+   "look": "CAFE_WARM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -3
+    ],
+    "extent": 14
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -0.2,
+      -4.0
+     ],
+     "yaw": 25,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      },
+      {
+       "word": 29,
+       "v": "scream"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "tremble",
+       "word": 28
+      }
+     ],
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.4000000000000004,
+       4.9,
+       3.5999999999999996
+      ],
+      "target": [
+       -0.2,
+       4.75,
+       -4.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.8680000000000003,
+       4.891,
+       3.1439999999999997
+      ],
+      "target": [
+       -0.2,
+       4.75,
+       -4.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 10,
+      "f1": 40,
+      "ampDeg": [
+       0.3,
+       0.4
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        0,
+        1.5,
+        -6.3
+       ],
+       "size": [
+        12,
+        3.0,
+        2.4
+       ],
+       "color": "#3a2a20"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0,
+        3.06,
+        -6.3
+       ],
+       "size": [
+        12.2,
+        0.12,
+        2.6
+       ],
+       "color": "#e8e2d8"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -3,
+        7.0,
+        -7.85
+       ],
+       "size": [
+        6.5,
+        2.6,
+        0.2
+       ],
+       "color": "#1e1e20"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        4.2,
+        6.6,
+        -7.85
+       ],
+       "size": [
+        3,
+        2,
+        0.2
+       ],
+       "color": "#c89a5a"
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        -3.5,
+        8.6,
+        -3
+       ],
+       "size": [
+        0.5,
+        0.7
+       ],
+       "color": "#ffd890",
+       "glow": 1.6
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        2.5,
+        8.6,
+        -3
+       ],
+       "size": [
+        0.5,
+        0.7
+       ],
+       "color": "#ffd890",
+       "glow": 1.6
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -9,
+        1.6,
+        0
+       ],
+       "size": [
+        2.4,
+        0.15,
+        2.4
+       ],
+       "color": "#6a4a30"
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        -9,
+        0.8,
+        0
+       ],
+       "size": [
+        0.12,
+        1.6
+       ],
+       "color": "#2a2420"
+      }
+     ]
+    },
+    {
+     "type": "espressoMachine",
+     "pos": [
+      -1.5,
+      3.12,
+      -6.6
+     ],
+     "scale": 0.75,
+     "steam": -10,
+     "blast": 16
+    },
+    {
+     "type": "cupStack",
+     "pos": [
+      2.2,
+      3.12,
+      -6.8
+     ],
+     "count": 9,
+     "lids": 3,
+     "scale": 0.7,
+     "perRow": 6
+    },
+    {
+     "type": "beanSack",
+     "pos": [
+      4.6,
+      0,
+      -5.8
+     ],
+     "yaw": 30,
+     "scale": 0.0001
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hiss",
+     "word": 28
+    },
+    {
+     "type": "riser",
+     "word": 30,
+     "lead": 0.9,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "08_blasted",
+   "cue": 30,
+   "set": "kitchen",
+   "setParams": {
+    "width": 24,
+    "depth": 16,
+    "height": 10,
+    "wall": "#8e5c44",
+    "wallDark": "#6e4232",
+    "mortar": "#cdbba8",
+    "brickRows": 18,
+    "brickRepeat": 4,
+    "tile": "#2e5a52",
+    "tileDark": "#21423c",
+    "tileBand": [
+     6.4,
+     7.0
+    ],
+    "stoneBand": null,
+    "floor": "#7a5a40",
+    "floorDark": "#5a402c",
+    "ceiling": "#3a302a",
+    "window": {
+     "z": -1.5,
+     "width": 6,
+     "y0": 3.0,
+     "y1": 8.6,
+     "glow": 1.0,
+     "sky": "#e8f0f8"
+    },
+    "table": null,
+    "chairs": [],
+    "t0": 8.46
+   },
+   "look": "CAFE_WARM",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -3
+    ],
+    "extent": 14
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0.4,
+      -3.0
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 30
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        0.4,
+        -3.0
+       ]
+      },
+      {
+       "f": 12,
+       "pos": [
+        2.4,
+        1.0
+       ]
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 6,
+       "v": 2.4
+      },
+      {
+       "f": 12,
+       "v": 1.6
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4.1,
+       6.0,
+       12.5
+      ],
+      "target": [
+       0.6,
+       5.6,
+       -1.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.135,
+       5.843999999999999,
+       7.04
+      ],
+      "target": [
+       0.6,
+       5.6,
+       -1.5
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 10,
+      "ampDeg": [
+       0.6,
+       0.6
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        0,
+        1.5,
+        -6.3
+       ],
+       "size": [
+        12,
+        3.0,
+        2.4
+       ],
+       "color": "#3a2a20"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0,
+        3.06,
+        -6.3
+       ],
+       "size": [
+        12.2,
+        0.12,
+        2.6
+       ],
+       "color": "#e8e2d8"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -3,
+        7.0,
+        -7.85
+       ],
+       "size": [
+        6.5,
+        2.6,
+        0.2
+       ],
+       "color": "#1e1e20"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        4.2,
+        6.6,
+        -7.85
+       ],
+       "size": [
+        3,
+        2,
+        0.2
+       ],
+       "color": "#c89a5a"
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        -3.5,
+        8.6,
+        -3
+       ],
+       "size": [
+        0.5,
+        0.7
+       ],
+       "color": "#ffd890",
+       "glow": 1.6
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        2.5,
+        8.6,
+        -3
+       ],
+       "size": [
+        0.5,
+        0.7
+       ],
+       "color": "#ffd890",
+       "glow": 1.6
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -9,
+        1.6,
+        0
+       ],
+       "size": [
+        2.4,
+        0.15,
+        2.4
+       ],
+       "color": "#6a4a30"
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        -9,
+        0.8,
+        0
+       ],
+       "size": [
+        0.12,
+        1.6
+       ],
+       "color": "#2a2420"
+      }
+     ]
+    },
+    {
+     "type": "espressoMachine",
+     "pos": [
+      -1.5,
+      3.12,
+      -6.6
+     ],
+     "scale": 0.75,
+     "steam": -10,
+     "blast": -20
+    },
+    {
+     "type": "cupStack",
+     "pos": [
+      2.2,
+      3.12,
+      -6.8
+     ],
+     "count": 9,
+     "lids": 3,
+     "scale": 0.7,
+     "perRow": 6
+    },
+    {
+     "type": "beanSack",
+     "pos": [
+      4.6,
+      0,
+      -5.8
+     ],
+     "yaw": 30,
+     "scale": 0.0001
+    },
+    {
+     "type": "timeflash",
+     "pos": [
+      1.5,
+      4,
+      -1
+     ],
+     "f0": 14,
+     "size": 8,
+     "dur": 6
+    }
+   ],
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "riser_burst",
+     "word": 30,
+     "lead": 0.4
+    },
+    {
+     "type": "hit_low",
+     "word": 31
+    }
+   ]
+  },
+  {
+   "id": "09_300",
+   "cue": 33,
+   "set": "openSea",
+   "setParams": {
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 9.1
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     8,
+     0
+    ],
+    "extent": 50
+   },
+   "actors": [],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -40,
+       60,
+       70
+      ],
+      "target": [
+       0,
+       9,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -46,
+       22,
+       62
+      ],
+      "target": [
+       0,
+       10,
+       0
+      ],
+      "ease": "easeOutCubic"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "galleon",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "plank": [
+      4,
+      -1,
+      8
+     ],
+     "t0": 9.1
+    },
+    {
+     "type": "timeflash",
+     "pos": [
+      -30,
+      45,
+      40
+     ],
+     "f0": -2,
+     "size": 8,
+     "dur": 8
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "whoosh_air",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "10_crashed",
+   "cue": 36,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 10.8
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 20
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0.5,
+      4.0
+     ],
+     "yaw": -30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 40,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sitLanded",
+       "word": 37
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 9
+      },
+      {
+       "f": 6,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "character": "pirate1",
      "pos": [
       -3.5,
-      -5.8
+      -2.5
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 39,
+       "v": "blank"
+      }
+     ]
+    },
+    {
+     "character": "pirate4",
+     "pos": [
+      4.0,
+      -1.0
+     ],
+     "yaw": -40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 39,
+       "v": "blank"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.5,
+       5.2,
+       17.0
+      ],
+      "target": [
+       0.5,
+       3.9,
+       3.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.7300000000000001,
+       4.693,
+       11.54
+      ],
+      "target": [
+       0.5,
+       3.9,
+       3.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 6,
+      "f1": 16,
+      "ampDeg": [
+       0.6,
+       0.6
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "timeflash",
+     "pos": [
+      0.5,
+      7,
+      4
+     ],
+     "f0": -2,
+     "size": 14,
+     "dur": 12
+    },
+    {
+     "type": "steam",
+     "pos": [
+      0.5,
+      0.3,
+      4
+     ],
+     "count": 16,
+     "spread": 3,
+     "rise": 2,
+     "size": 3,
+     "period": 40,
+     "color": "#ffffff",
+     "opacity": 0.4
+    }
+   ],
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "hit_low",
+     "word": 37
+    }
+   ]
+  },
+  {
+   "id": "11_machine",
+   "cue": 42,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 12.22
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 20
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0.5,
+      4.0
+     ],
+     "yaw": 60,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 44,
+       "v": "worried"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sitLanded",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.0,
+       3.6,
+       10.5
+      ],
+      "target": [
+       3.4,
+       1.4,
+       5.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.2479999999999998,
+       3.424,
+       10.124
+      ],
+      "target": [
+       3.4,
+       1.4,
+       5.8
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "espressoMachine",
+     "pos": [
+      3.4,
+      0,
+      5.6
+     ],
+     "yaw": -60,
+     "scale": 0.7,
+     "steam": -10
+    },
+    {
+     "type": "timeflash",
+     "pos": [
+      3.4,
+      2,
+      5.6
+     ],
+     "f0": -4,
+     "size": 6,
+     "dur": 8
+    }
+   ],
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "metal_crash",
+     "at": 0,
+     "gain": -4
+    },
+    {
+     "type": "hiss",
+     "word": 44,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "12_sack",
+   "cue": 46,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 13.48
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 20
+   },
+   "actors": [],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.8,
+       3.4,
+       14.6
+      ],
+      "target": [
+       2.0,
+       1.0,
+       9.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.0559999999999996,
+       3.2079999999999997,
+       14.2
+      ],
+      "target": [
+       2.0,
+       1.0,
+       9.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "beanSack",
+     "pos": [
+      2.0,
+      0,
+      9.6
+     ],
+     "yaw": 30,
+     "spill": true
+    },
+    {
+     "type": "beans",
+     "mode": "blast",
+     "count": 90,
+     "from": [
+      2.0,
+      3.5,
+      9.6
+     ],
+     "dir": [
+      0.3,
+      -0.2,
+      0.4
+     ],
+     "speed": 0.25,
+     "spread": 1.0,
+     "ground": 0,
+     "f0": -6,
+     "size": 0.13
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rocks_drop",
+     "word": 47,
+     "gain": -8
+    },
+    {
+     "type": "pop_c",
+     "word": 49
+    }
+   ]
+  },
+  {
+   "id": "13_cups",
+   "cue": 50,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 14.4
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 20
+   },
+   "actors": [],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.2,
+       2.8,
+       13.2
+      ],
+      "target": [
+       -1.6,
+       1.2,
+       9.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.576,
+       2.6719999999999997,
+       12.863999999999999
+      ],
+      "target": [
+       -1.6,
+       1.2,
+       9.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "cupStack",
+     "pos": [
+      -2.4,
+      0,
+      9.0
+     ],
+     "count": 12,
+     "lids": 0,
+     "scale": 0.9,
+     "perRow": 6
+    },
+    {
+     "type": "cupStack",
+     "pos": [
+      -0.4,
+      0,
+      8.4
+     ],
+     "count": 1,
+     "lids": 4,
+     "scale": 0.8,
+     "perRow": 4
+    },
+    {
+     "type": "timeflash",
+     "pos": [
+      -1.6,
+      2,
+      9
+     ],
+     "f0": -4,
+     "size": 5,
+     "dur": 8
+    }
+   ],
+   "sfx": [
+    {
+     "type": "paper",
+     "word": 52
+    },
+    {
+     "type": "pop_b",
+     "word": 54
+    }
+   ]
+  },
+  {
+   "id": "14_treasure",
+   "cue": 56,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 16.12
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 20
+   },
+   "actors": [
+    {
+     "character": "pirate1",
+     "pos": [
+      -1.2,
+      4.4
+     ],
+     "yaw": 40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 62,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "word": 60
+      }
+     ]
+    },
+    {
+     "character": "pirate2",
+     "pos": [
+      2.6,
+      4.6
+     ],
+     "yaw": -40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 62,
+       "v": "laugh"
+      }
+     ]
+    },
+    {
+     "character": "pirate3",
+     "pos": [
+      0.6,
+      2.4
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 60,
+       "v": "laugh"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4.6,
+       6.4,
+       17.9
+      ],
+      "target": [
+       0.6,
+       3.2,
+       5.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.44,
+       5.152,
+       13.024999999999999
+      ],
+      "target": [
+       0.6,
+       3.2,
+       5.4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "beanSack",
+     "pos": [
+      0.6,
+      0,
+      6.4
+     ],
+     "yaw": 30,
+     "spill": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "money",
+     "word": 62
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "15_teeth",
+   "cue": 63,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 17.72
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 20
+   },
+   "actors": [
+    {
+     "character": "pirate2",
+     "pos": [
+      1.0,
+      4.4
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 64,
+       "v": "grittedAngry"
+      },
+      {
+       "word": 67,
+       "v": "scream"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "drink",
+       "word": 63
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.6000000000000001,
+       4.9,
+       11.8
+      ],
+      "target": [
+       1.0,
+       4.75,
+       4.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.104,
+       4.891,
+       11.356
+      ],
+      "target": [
+       1.0,
+       4.75,
+       4.4
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 11,
+      "f1": 21,
+      "ampDeg": [
+       0.6,
+       0.6
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "beanSack",
+     "pos": [
+      0.6,
+      0,
+      6.4
+     ],
+     "yaw": 30
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crunch",
+     "word": 64
+    },
+    {
+     "type": "ice_crack",
+     "word": 66,
+     "gain": -4
+    },
+    {
+     "type": "pop",
+     "word": 67
+    }
+   ]
+  },
+  {
+   "id": "16_espresso",
+   "cue": 70,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 19.8
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 20
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      3.0,
+      5.2
+     ],
+     "yaw": -140,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 73,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "word": 72
+      }
+     ],
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.6,
+       5.6,
+       -0.6
+      ],
+      "target": [
+       3.8,
+       3.8,
+       5.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.488,
+       5.4559999999999995,
+       -0.15200000000000002
+      ],
+      "target": [
+       3.8,
+       3.8,
+       5.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        4.6,
+        1.25,
+        6
+       ],
+       "size": [
+        2.4,
+        2.5,
+        5.0
+       ],
+       "color": "#6a4a30"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        4.6,
+        2.56,
+        6
+       ],
+       "size": [
+        2.7,
+        0.14,
+        5.3
+       ],
+       "color": "#3e2818"
+      }
+     ]
+    },
+    {
+     "type": "espressoMachine",
+     "pos": [
+      4.699999999999999,
+      2.63,
+      5.2
+     ],
+     "yaw": -90,
+     "scale": 0.55,
+     "steam": 35
+    },
+    {
+     "type": "cupStack",
+     "pos": [
+      4.3999999999999995,
+      2.63,
+      7.6
+     ],
+     "scale": 0.6,
+     "count": 7
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hiss",
+     "word": 72,
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "id": "17_served",
+   "cue": 75,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 21.3
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 20
+   },
+   "actors": [
+    {
+     "character": "captain",
+     "pos": [
+      -0.8,
+      2.6
+     ],
+     "yaw": 60,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryFrown"
+      },
+      {
+       "word": 77,
+       "v": "smug"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "holdOut",
+       "word": 75
+      },
+      {
+       "clip": "drink",
+       "word": 77
+      }
+     ],
+     "prop": "espressoCup"
+    },
+    {
+     "character": "me",
+     "pos": [
+      3.2,
+      -0.6
      ],
      "yaw": -70,
      "faces": [
       {
        "f": 0,
-       "v": "blank"
+       "v": "nervous"
+      },
+      {
+       "word": 77,
+       "v": "worried"
       }
      ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.6,
+       5.2,
+       9.6
+      ],
+      "target": [
+       -0.8,
+       4.6,
+       2.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.8480000000000003,
+       5.152,
+       9.04
+      ],
+      "target": [
+       -0.8,
+       4.6,
+       2.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 75
+    }
+   ]
+  },
+  {
+   "id": "18_eye",
+   "cue": 78,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 22.72
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 20
+   },
+   "actors": [
+    {
+     "character": "captain",
+     "pos": [
+      -0.8,
+      2.6
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 79,
+       "v": "hollowShock"
+      },
+      {
+       "f": 6,
+       "v": "blank"
+      },
+      {
+       "f": 10,
+       "v": "hollowShock"
+      },
+      {
+       "f": 14,
+       "v": "blank"
+      },
+      {
+       "f": 18,
+       "v": "hollowShock"
+      },
+      {
+       "f": 24,
+       "v": "blank"
+      },
+      {
+       "f": 28,
+       "v": "hollowShock"
+      }
+     ],
+     "prop": "espressoCup"
     }
    ],
    "camera": {
@@ -242,90 +3070,131 @@
      {
       "u": 0,
       "pos": [
-       9.6,
-       4.5,
-       2.6
+       0.9,
+       5.2,
+       7.2
       ],
       "target": [
-       -3,
-       4.0,
-       -3.4
+       -0.8,
+       5.1,
+       2.6
       ]
      },
      {
       "u": 1,
       "pos": [
-       8.4,
-       4.5,
-       2.1
+       0.21499999999999997,
+       5.195,
+       6.970000000000001
       ],
       "target": [
-       -3,
-       4.0,
-       -3.4
+       -0.8,
+       5.1,
+       2.6
       ],
       "ease": "linear"
      }
+    ],
+    "shake": [
+     {
+      "f0": 4,
+      "f1": 34,
+      "ampDeg": [
+       0.3,
+       0.4
+      ],
+      "mode": "random"
+     }
     ]
    },
-   "setParams": {
-    "chairs": []
-   }
+   "sfx": [
+    {
+     "type": "click",
+     "word": 79
+    },
+    {
+     "type": "click",
+     "word": 80
+    },
+    {
+     "type": "pop_soft",
+     "word": 80
+    }
+   ]
   },
   {
-   "id": "4_joking",
-   "cue": 16,
-   "set": "kitchen",
-   "look": "INTERIOR_NEUTRAL",
+   "id": "19_suddenly",
+   "cue": 81,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 24.12
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
    "shadow": {
     "focus": [
-     -3.5,
-     3,
-     -5.8
+     0,
+     0,
+     3
     ],
-    "extent": 26
-   },
-   "lookOverrides": {
-    "lights": {
-     "hemi": {
-      "sky": "#e6ddd2",
-      "ground": "#8a7a6a",
-      "intensity": 1.9
-     },
-     "key": {
-      "color": "#fff0dc",
-      "intensity": 1.8,
-      "from": [
-       0.5,
-       0.8,
-       0.7
-      ],
-      "shadow": true
-     }
-    }
+    "extent": 20
    },
    "actors": [
     {
-     "character": "pip",
+     "character": "captain",
      "pos": [
-      -3.5,
-      -5.8
+      -0.8,
+      2.6
      ],
-     "yaw": 60,
+     "yaw": 30,
      "faces": [
       {
        "f": 0,
-       "v": "smug"
-      },
-      {
-       "word": 20,
-       "v": "laugh"
+       "v": "scream"
       }
      ],
      "clips": [
       {
-       "clip": "shrugOut",
-       "word": 20
+       "clip": "armsUp",
+       "word": 81
+      }
+     ],
+     "prop": "espressoCup"
+    },
+    {
+     "character": "pirate1",
+     "pos": [
+      -5.5,
+      -1.5
+     ],
+     "yaw": 40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
       }
      ]
     }
@@ -336,229 +3205,5701 @@
      {
       "f": -1,
       "pos": [
-       3.0,
-       4.2,
-       -1.6
+       1.2,
+       4.6,
+       15.6
       ],
       "target": [
-       -3.5,
-       4,
-       -12
+       5.2,
+       3.9,
+       2.6
       ]
      },
      {
       "f": 4,
       "pos": [
-       3.0,
-       4.2,
-       -1.7
+       1.2,
+       4.6,
+       15.6
       ],
       "target": [
-       -3.5,
-       4.1,
-       -5.8
+       -0.8,
+       3.9,
+       2.6
       ],
       "ease": "easeOutCubic"
      },
      {
       "u": 1,
       "pos": [
-       2.3,
-       4.2,
-       -2.1
+       0.6299999999999998,
+       4.1905,
+       7.994999999999998
       ],
       "target": [
-       -3.5,
-       4.1,
-       -5.8
-      ],
-      "ease": "linear"
-     }
-    ]
-   },
-   "setParams": {
-    "chairs": []
-   }
-  },
-  {
-   "id": "5_went_out",
-   "cue": 21,
-   "set": "fireStreet",
-   "look": "NIGHT_EMBER",
-   "shadow": {
-    "focus": [
-     -2,
-     0,
-     -8
-    ],
-    "extent": 40
-   },
-   "setParams": {
-    "flames": false,
-    "houses": {
-     "lit": 0.05
-    }
-   },
-   "actors": [
-    {
-     "character": "pip",
-     "pos": [
-      -3.5,
-      -2
-     ],
-     "yaw": 25,
-     "faces": [
-      {
-       "f": 0,
-       "v": "worried"
-      },
-      {
-       "word": 24,
-       "v": "nervous"
-      }
-     ]
-    }
-   ],
-   "camera": {
-    "fov": 47,
-    "keys": [
-     {
-      "u": 0,
-      "pos": [
-       2.5,
-       5,
-       13
-      ],
-      "target": [
-       -3.4,
-       3.6,
-       -2
-      ]
-     },
-     {
-      "u": 1,
-      "pos": [
-       2.2,
-       5,
-       12
-      ],
-      "target": [
-       -3.4,
-       3.6,
-       -2
-      ],
-      "ease": "linear"
-     }
-    ]
-   },
-   "sound": "hit"
-  },
-  {
-   "id": "6_thank_you",
-   "cue": 26,
-   "set": "fireStreet",
-   "look": "NIGHT_EMBER",
-   "shadow": {
-    "focus": [
-     -2,
-     0,
-     -8
-    ],
-    "extent": 40
-   },
-   "setParams": {
-    "flames": false,
-    "houses": {
-     "lit": 0.05
-    }
-   },
-   "actors": [
-    {
-     "character": "pip",
-     "pos": [
-      -3.5,
-      -2
-     ],
-     "yaw": 20,
-     "faces": [
-      {
-       "f": 0,
-       "v": "nervous"
-      },
-      {
-       "word": 31,
-       "v": "hollowShock"
-      }
-     ],
-     "clips": [
-      {
-       "clip": "shrugOut",
-       "word": 31
-      }
-     ]
-    }
-   ],
-   "vfx": [
-    {
-     "type": "embers",
-     "count": 200,
-     "box": [
-      40,
-      20,
-      40
-     ],
-     "centre": [
-      -3,
-      9,
-      -14
-     ],
-     "size": 0.16,
-     "gain": 1.2
-    }
-   ],
-   "camera": {
-    "fov": 47,
-    "keys": [
-     {
-      "u": 0,
-      "pos": [
-       -2.4,
-       4.3,
-       5.2
-      ],
-      "target": [
-       -3.5,
-       4.3,
-       -2
-      ]
-     },
-     {
-      "u": 1,
-      "pos": [
-       -2.6,
-       4.3,
-       3.6
-      ],
-      "target": [
-       -3.5,
-       4.3,
-       -2
+       -0.8,
+       3.9,
+       2.6
       ],
       "ease": "linear"
      }
     ],
     "shake": [
      {
-      "f0": 55,
-      "f1": 80,
+      "f0": 0,
+      "f1": 20,
       "ampDeg": [
-       0.25,
-       0.35
+       0.05,
+       0.6
+      ],
+      "mode": "alt",
+      "bursts": 2
+     }
+    ]
+   },
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "word": 81
+    },
+    {
+     "type": "riser",
+     "word": 82,
+     "lead": 0.8,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "20_climbed",
+   "cue": 82,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 24.82
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     10,
+     -1
+    ],
+    "extent": 26
+   },
+   "actors": [
+    {
+     "character": "captain",
+     "pos": [
+      0.9,
+      0.55
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      },
+      {
+       "word": 86,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "climb",
+       "word": 82
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 48,
+       "v": 20.5
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 54,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       7.5,
+       2.0,
+       10.5
+      ],
+      "target": [
+       0.9,
+       3.5,
+       0.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       6.5,
+       6.0,
+       9.5
+      ],
+      "target": [
+       0.9,
+       20,
+       0.2
+      ],
+      "ease": "easeInOutSine"
+     }
+    ]
+   },
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "whoosh_quick",
+     "word": 83
+    },
+    {
+     "type": "whoosh_quick",
+     "word": 87
+    }
+   ]
+  },
+  {
+   "id": "21_more",
+   "cue": 89,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 26.44
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     10,
+     -1
+    ],
+    "extent": 26
+   },
+   "actors": [
+    {
+     "character": "captain",
+     "pos": [
+      0.9,
+      -1.9
+     ],
+     "yaw": 160,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      },
+      {
+       "word": 91,
+       "v": "angryTalk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "raiseRight",
+       "word": 90
+      }
+     ],
+     "prop": "espressoCup",
+     "talk": [
+      90,
+      91
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 22.15
+      }
+     ],
+     "contactShadow": 0
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4.5,
+       21.5,
+       -12.5
+      ],
+      "target": [
+       0.9,
+       25.6,
+       -1.9
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4.5384,
+       22.1396,
+       -10.8464
+      ],
+      "target": [
+       0.9,
+       25.6,
+       -1.9
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 18,
+      "f1": 28,
+      "ampDeg": [
+       0.6,
+       0.6
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "scream",
+     "word": 90,
+     "gain": -6
+    },
+    {
+     "type": "pop_b",
+     "word": 91
+    }
+   ]
+  },
+  {
+   "id": "22_lunch",
+   "cue": 92,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 28.32
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 20
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      3.1,
+      7.4
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "holdOut",
+       "word": 93
+      }
+     ],
+     "prop": "coffeeCup",
+     "talk": true
+    },
+    {
+     "character": "pirate1",
+     "pos": [
+      0.5,
+      7.4
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "raiseRight",
+       "at": 4
+      }
+     ],
+     "prop": "coffeeCup"
+    },
+    {
+     "character": "pirate2",
+     "pos": [
+      -1.8,
+      7.0
+     ],
+     "yaw": 80,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      }
+     ]
+    },
+    {
+     "character": "pirate3",
+     "pos": [
+      -4.0,
+      7.8
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ]
+    },
+    {
+     "character": "pirate4",
+     "pos": [
+      -5.4,
+      6.4
+     ],
+     "yaw": 70,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       7.4,
+       5.8,
+       11.2
+      ],
+      "target": [
+       -1.6,
+       4.2,
+       7.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4.226000000000001,
+       5.3424,
+       10.056
+      ],
+      "target": [
+       -1.6,
+       4.2,
+       7.2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        4.6,
+        1.25,
+        6
+       ],
+       "size": [
+        2.4,
+        2.5,
+        5.0
+       ],
+       "color": "#6a4a30"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        4.6,
+        2.56,
+        6
+       ],
+       "size": [
+        2.7,
+        0.14,
+        5.3
+       ],
+       "color": "#3e2818"
+      }
+     ]
+    },
+    {
+     "type": "espressoMachine",
+     "pos": [
+      4.699999999999999,
+      2.63,
+      5.2
+     ],
+     "yaw": -90,
+     "scale": 0.55,
+     "steam": 1000000
+    },
+    {
+     "type": "cupStack",
+     "pos": [
+      4.3999999999999995,
+      2.63,
+      7.6
+     ],
+     "scale": 0.6,
+     "count": 7
+    },
+    {
+     "type": "beanSack",
+     "pos": [
+      2.4,
+      0,
+      10.4
+     ],
+     "yaw": 30
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "whoosh_short",
+     "at": 0
+    },
+    {
+     "type": "clock_tick",
+     "at": 0,
+     "dur": "shot",
+     "gain": -10
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "23_everyone",
+   "cue": 94,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 29.2
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 20
+   },
+   "actors": [
+    {
+     "character": "pirate1",
+     "pos": [
+      -1.0,
+      5.0
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 96,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "raiseRight",
+       "at": 0
+      }
+     ],
+     "prop": "coffeeCup"
+    },
+    {
+     "character": "pirate2",
+     "pos": [
+      1.8,
+      4.2
+     ],
+     "yaw": -10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "word": 96,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "raiseRight",
+       "at": 3
+      }
+     ],
+     "prop": "coffeeCup"
+    },
+    {
+     "character": "pirate3",
+     "pos": [
+      -3.4,
+      3.0
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 96,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "raiseRight",
+       "at": 6
+      }
+     ],
+     "prop": "coffeeCup"
+    },
+    {
+     "character": "pirate4",
+     "pos": [
+      3.6,
+      2.6
+     ],
+     "yaw": -30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 96,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "raiseRight",
+       "at": 9
+      }
+     ],
+     "prop": "coffeeCup"
+    },
+    {
+     "character": "captain",
+     "pos": [
+      0.4,
+      1.8
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      },
+      {
+       "word": 96,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "raiseRight",
+       "at": 12
+      }
+     ],
+     "prop": "coffeeCup"
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.2,
+       6.0,
+       18.1
+      ],
+      "target": [
+       0.2,
+       4.2,
+       3.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.41,
+       5.298,
+       12.445
+      ],
+      "target": [
+       0.2,
+       4.2,
+       3.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "crowd_cheer",
+     "word": 95,
+     "dur": "shot",
+     "gain": -8
+    },
+    {
+     "type": "pop_b",
+     "word": 96
+    },
+    {
+     "type": "pop_c",
+     "word": 97
+    }
+   ]
+  },
+  {
+   "id": "24_hundred",
+   "cue": 98,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 30.66
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 20
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      3.1,
+      6.4
+     ],
+     "yaw": -110,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      },
+      {
+       "word": 102,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "holdOut",
+       "word": 99
+      }
+     ],
+     "prop": "latteCup",
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.6,
+       5.6,
+       9.8
+      ],
+      "target": [
+       3.4,
+       4.0,
+       6.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.44,
+       5.4719999999999995,
+       9.56
+      ],
+      "target": [
+       3.4,
+       4.0,
+       6.8
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        4.6,
+        1.25,
+        6
+       ],
+       "size": [
+        2.4,
+        2.5,
+        5.0
+       ],
+       "color": "#6a4a30"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        4.6,
+        2.56,
+        6
+       ],
+       "size": [
+        2.7,
+        0.14,
+        5.3
+       ],
+       "color": "#3e2818"
+      }
+     ]
+    },
+    {
+     "type": "espressoMachine",
+     "pos": [
+      4.699999999999999,
+      2.63,
+      5.2
+     ],
+     "yaw": -90,
+     "scale": 0.55,
+     "steam": 1000000
+    },
+    {
+     "type": "cupStack",
+     "pos": [
+      4.0,
+      2.63,
+      8.0
+     ],
+     "count": 1,
+     "lids": 18,
+     "scale": 0.62,
+     "perRow": 6
+    },
+    {
+     "type": "cupStack",
+     "pos": [
+      0.8,
+      0,
+      9.6
+     ],
+     "count": 1,
+     "lids": 24,
+     "scale": 0.9,
+     "perRow": 6
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 100
+    },
+    {
+     "type": "pop",
+     "word": 101
+    },
+    {
+     "type": "pop_b",
+     "word": 102
+    },
+    {
+     "type": "money",
+     "word": 103,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "25_scrubbed",
+   "cue": 104,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 32.66
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 20
+   },
+   "actors": [
+    {
+     "character": "pirate1",
+     "pos": [
+      -1.6,
+      2.0
+     ],
+     "yaw": 70,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 107,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "scrub",
+       "word": 104
+      }
+     ],
+     "prop": "mop"
+    },
+    {
+     "character": "pirate2",
+     "pos": [
+      2.2,
+      0.4
+     ],
+     "yaw": -60,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "word": 107,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "scrub",
+       "at": 5
+      }
+     ],
+     "prop": "mop"
+    },
+    {
+     "character": "pirate3",
+     "pos": [
+      -0.2,
+      -3.0
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "word": 107,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "scrub",
+       "at": 2
+      }
+     ],
+     "prop": "mop"
+    }
+   ],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4.8,
+       10.5,
+       10.5
+      ],
+      "target": [
+       0,
+       1.8,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.528,
+       7.107,
+       6.405
+      ],
+      "target": [
+       0,
+       1.8,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "steam",
+     "pos": [
+      -1.6,
+      0.1,
+      2.6
+     ],
+     "count": 10,
+     "spread": 1.5,
+     "rise": 1,
+     "size": 1.5,
+     "period": 40,
+     "color": "#ffffff",
+     "opacity": 0.25
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_quick",
+     "word": 106
+    }
+   ]
+  },
+  {
+   "id": "26_sails",
+   "cue": 109,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 34.06
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     10,
+     -1
+    ],
+    "extent": 26
+   },
+   "actors": [
+    {
+     "character": "pirate4",
+     "pos": [
+      0.2,
+      12.2
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "climb",
+       "word": 109
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 8
+      },
+      {
+       "f": 40,
+       "v": 11
+      }
+     ]
+    },
+    {
+     "character": "pirate3",
+     "pos": [
+      1.0,
+      -2.3
+     ],
+     "yaw": 160,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "climb",
+       "at": 4
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 12
+      },
+      {
+       "f": 40,
+       "v": 15
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 52,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       14,
+       6,
+       18
+      ],
+      "target": [
+       0.2,
+       9.5,
+       12.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       12,
+       8,
+       16
+      ],
+      "target": [
+       0.2,
+       11.5,
+       12.2
+      ],
+      "ease": "easeOutQuad"
+     }
+    ]
+   }
+  },
+  {
+   "id": "27_danced",
+   "cue": 112,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "night": true,
+    "t0": 35.16
+   },
+   "look": "SEA_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 18
+   },
+   "actors": [
+    {
+     "character": "pirate1",
+     "pos": [
+      -2.2,
+      3.0
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "dance",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "pirate2",
+     "pos": [
+      1.8,
+      4.0
+     ],
+     "yaw": -30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "dance",
+       "at": 4
+      }
+     ]
+    },
+    {
+     "character": "pirate3",
+     "pos": [
+      -0.2,
+      0.8
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "dance",
+       "at": 8
+      }
+     ]
+    },
+    {
+     "character": "pirate4",
+     "pos": [
+      3.6,
+      1.0
+     ],
+     "yaw": -40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "dance",
+       "at": 12
+      }
+     ]
+    },
+    {
+     "character": "captain",
+     "pos": [
+      -3.8,
+      0.4
+     ],
+     "yaw": 40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "dance",
+       "at": 16
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.0,
+       6.2,
+       17.4
+      ],
+      "target": [
+       0,
+       4.0,
+       2.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.8199999999999998,
+       5.3420000000000005,
+       11.549999999999999
+      ],
+      "target": [
+       0,
+       4.0,
+       2.4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "lanterns",
+     "pts": [
+      [
+       -4.6,
+       5.5,
+       0.5
+      ],
+      [
+       4.6,
+       5.5,
+       3.5
+      ],
+      [
+       -4.0,
+       5.2,
+       8.5
+      ],
+      [
+       3.8,
+       5.0,
+       -6.0
+      ]
+     ],
+     "power": 80,
+     "range": 16
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "crowd_cheer",
+     "word": 113,
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "28_three",
+   "cue": 115,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "night": true,
+    "t0": 35.88
+   },
+   "look": "SEA_NIGHT",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 18
+   },
+   "actors": [
+    {
+     "character": "captain",
+     "pos": [
+      0.2,
+      3.0
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      },
+      {
+       "word": 117,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "dance",
+       "word": 115
+      }
+     ],
+     "prop": "espressoCup"
+    },
+    {
+     "character": "pirate2",
+     "pos": [
+      3.0,
+      0.4
+     ],
+     "yaw": -30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "word": 117,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "dance",
+       "at": 3
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.4000000000000004,
+       4.9,
+       11.4
+      ],
+      "target": [
+       0.2,
+       4.75,
+       3.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.6460000000000004,
+       4.8895,
+       10.812000000000001
+      ],
+      "target": [
+       0.2,
+       4.75,
+       3.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "lanterns",
+     "pts": [
+      [
+       -4.6,
+       5.5,
+       0.5
+      ],
+      [
+       4.6,
+       5.5,
+       3.5
+      ],
+      [
+       -4.0,
+       5.2,
+       8.5
+      ],
+      [
+       3.8,
+       5.0,
+       -6.0
+      ]
+     ],
+     "power": 80,
+     "range": 16
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "cyl",
+       "pos": [
+        -30,
+        60,
+        -160
+       ],
+       "size": [
+        5,
+        0.2
+       ],
+       "color": "#f4f2e8",
+       "glow": 2.2,
+       "rotX": 80
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "clock_tick",
+     "word": 115,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "29_noslept",
+   "cue": 119,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 37.22
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 20
+   },
+   "actors": [
+    {
+     "character": "pirate1",
+     "pos": [
+      -2.4,
+      3.4
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 121,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "tremble",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "pirate3",
+     "pos": [
+      0.6,
+      4.2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 121,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "tremble",
+       "at": 2
+      }
+     ]
+    },
+    {
+     "character": "pirate4",
+     "pos": [
+      3.2,
+      2.6
+     ],
+     "yaw": -25,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 121,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "tremble",
+       "at": 4
+      }
+     ]
+    },
+    {
+     "character": "pirate2",
+     "pos": [
+      -0.8,
+      0.6
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 121,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "tremble",
+       "at": 6
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.2000000000000002,
+       5.4,
+       17.2
+      ],
+      "target": [
+       0.4,
+       3.9,
+       3.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.488,
+       4.815,
+       11.739999999999998
+      ],
+      "target": [
+       0.4,
+       3.9,
+       3.2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 60,
+      "ampDeg": [
+       0.3,
+       0.4
       ],
       "mode": "random"
      }
     ]
-   }
+   },
+   "sfx": [
+    {
+     "type": "clock_tick",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "30_blamed",
+   "cue": 124,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 39.16
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 20
+   },
+   "actors": [
+    {
+     "character": "captain",
+     "pos": [
+      -1.6,
+      1.6
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryFrown"
+      },
+      {
+       "word": 127,
+       "v": "angryTalk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pointForward",
+       "word": 127
+      }
+     ],
+     "prop": "cutlass"
+    },
+    {
+     "character": "me",
+     "pos": [
+      2.8,
+      7.4
+     ],
+     "yaw": 200,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      },
+      {
+       "word": 127,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.8,
+       5.6,
+       12.6
+      ],
+      "target": [
+       -1.6,
+       4.6,
+       1.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.3575999999999997,
+       5.444,
+       10.884
+      ],
+      "target": [
+       -1.6,
+       4.6,
+       1.6
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 17,
+      "f1": 27,
+      "ampDeg": [
+       0.6,
+       0.6
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "sword_draw",
+     "word": 127
+    },
+    {
+     "type": "pop_c",
+     "word": 128
+    }
+   ]
+  },
+  {
+   "id": "31_walk",
+   "cue": 129,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 41.0
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 20
+   },
+   "actors": [
+    {
+     "character": "captain",
+     "pos": [
+      -1.6,
+      1.6
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      },
+      {
+       "word": 132,
+       "v": "grittedAngry"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "raiseRight",
+       "at": 0
+      }
+     ],
+     "prop": "cutlass",
+     "talk": [
+      129,
+      133
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.800000000000001,
+       4.9,
+       9.2
+      ],
+      "target": [
+       -1.6,
+       4.75,
+       1.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -5.144,
+       4.888,
+       8.591999999999999
+      ],
+      "target": [
+       -1.6,
+       4.75,
+       1.6
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 13,
+      "f1": 23,
+      "ampDeg": [
+       0.6,
+       0.6
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 131
+    },
+    {
+     "type": "pop_c",
+     "word": 133
+    }
+   ]
+  },
+  {
+   "id": "32_growled",
+   "cue": 134,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 42.88
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     -8,
+     0,
+     4
+    ],
+    "extent": 14
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -7.2,
+      4.0
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 135,
+       "v": "nervous"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "balance",
+       "at": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -6.8,
+        4.0
+       ]
+      },
+      {
+       "f": 30,
+       "pos": [
+        -9.0,
+        4.0
+       ]
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 2.05
+      }
+     ],
+     "contactShadow": 0
+    },
+    {
+     "character": "captain",
+     "pos": [
+      -3.4,
+      4.0
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      },
+      {
+       "word": 135,
+       "v": "angryFrown"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pointForward",
+       "at": 0
+      }
+     ],
+     "prop": "cutlass"
+    },
+    {
+     "character": "pirate2",
+     "pos": [
+      -3.0,
+      2.0
+     ],
+     "yaw": -80,
+     "faces": [
+      {
+       "f": 0,
+       "v": "grittedAngry"
+      },
+      {
+       "word": 135,
+       "v": "angryTalk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pointForward",
+       "at": 0
+      }
+     ],
+     "prop": "cutlass"
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.0,
+       5.8,
+       14.0
+      ],
+      "target": [
+       -6.5,
+       4.2,
+       4.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.302,
+       5.5504,
+       12.44
+      ],
+      "target": [
+       -6.5,
+       4.2,
+       4.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "sharkFins",
+     "centre": [
+      -17,
+      4
+     ],
+     "radius": 5,
+     "count": 3,
+     "y": -5,
+     "scale": 1.5,
+     "t0": 42.88
+    }
+   ]
+  },
+  {
+   "id": "33_here",
+   "cue": 136,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 44.12
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     -8,
+     0,
+     4
+    ],
+    "extent": 14
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -11.0,
+      4.0
+     ],
+     "yaw": -60,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "word": 139,
+       "v": "worried"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "balance",
+       "at": 0
+      }
+     ],
+     "prop": "coffeeCup",
+     "rise": [
+      {
+       "f": 0,
+       "v": 2.05
+      }
+     ],
+     "contactShadow": 0
+    },
+    {
+     "character": "pirate2",
+     "pos": [
+      -5.0,
+      3.2
+     ],
+     "yaw": -80,
+     "faces": [
+      {
+       "f": 0,
+       "v": "grittedAngry"
+      },
+      {
+       "word": 139,
+       "v": "angryTalk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pointForward",
+       "at": 0
+      }
+     ],
+     "prop": "cutlass"
+    },
+    {
+     "character": "pirate1",
+     "pos": [
+      -4.6,
+      5.4
+     ],
+     "yaw": -100,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      },
+      {
+       "word": 139,
+       "v": "angryFrown"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pointForward",
+       "at": 0
+      }
+     ],
+     "prop": "cutlass"
+    }
+   ],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -23,
+       2.0,
+       18
+      ],
+      "target": [
+       -9.5,
+       4.2,
+       4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -17.457500000000003,
+       3.001,
+       11.63
+      ],
+      "target": [
+       -9.5,
+       4.2,
+       4
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 200,
+      "ampDeg": [
+       0.15,
+       0.25
+      ],
+      "mode": "alt",
+      "bursts": 1
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "sharkFins",
+     "centre": [
+      -17,
+      4
+     ],
+     "radius": 5,
+     "count": 3,
+     "y": -5,
+     "scale": 1.5,
+     "t0": 44.12
+    }
+   ],
+   "sfx": [
+    {
+     "type": "camera_shutter",
+     "word": 141,
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "id": "34_then",
+   "cue": 142,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 46.04
+   },
+   "look": "SEA_FOG",
+   "shadow": {
+    "focus": [
+     -3,
+     0,
+     3
+    ],
+    "extent": 18
+   },
+   "actors": [
+    {
+     "character": "pirate1",
+     "pos": [
+      -5.0,
+      2.0
+     ],
+     "yaw": -110,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 144,
+       "v": "nervous"
+      }
+     ]
+    },
+    {
+     "character": "pirate3",
+     "pos": [
+      -5.2,
+      -2.5
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 144,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4.0,
+       5.2,
+       9.0
+      ],
+      "target": [
+       -40,
+       6,
+       -4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.464,
+       5.3248,
+       6.9719999999999995
+      ],
+      "target": [
+       -40,
+       6,
+       -4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "fogBank",
+     "pos": [
+      -60,
+      -4,
+      -10
+     ],
+     "size": [
+      140,
+      16,
+      70
+     ],
+     "count": 46,
+     "opacity": 0.42,
+     "puff": 30
+    },
+    {
+     "type": "galleon",
+     "navy": true,
+     "flag": "navy",
+     "pos": [
+      -95,
+      0,
+      -6
+     ],
+     "yaw": 100,
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -110,
+        -10
+       ]
+      },
+      {
+       "f": 90,
+       "pos": [
+        -70,
+        -2
+       ]
+      }
+     ],
+     "bob": 0.6,
+     "t0": 46.04
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "riser_fear",
+     "word": 142,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "35_burst",
+   "cue": 146,
+   "set": "openSea",
+   "setParams": {
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 47.42
+   },
+   "look": "SEA_FOG",
+   "shadow": {
+    "focus": [
+     0,
+     8,
+     -10
+    ],
+    "extent": 40
+   },
+   "actors": [],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       55,
+       3,
+       42
+      ],
+      "target": [
+       0,
+       12,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       48,
+       4,
+       34
+      ],
+      "target": [
+       0,
+       14,
+       0
+      ],
+      "ease": "easeOutQuad"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 7,
+      "f1": 37,
+      "ampDeg": [
+       0.05,
+       0.6
+      ],
+      "mode": "alt",
+      "bursts": 2
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "galleon",
+     "navy": true,
+     "flag": "navy",
+     "pos": [
+      0,
+      0,
+      -20
+     ],
+     "yaw": 40,
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -12,
+        -34
+       ]
+      },
+      {
+       "f": 50,
+       "pos": [
+        6,
+        -8
+       ]
+      }
+     ],
+     "t0": 47.42
+    },
+    {
+     "type": "fogBank",
+     "pos": [
+      0,
+      -4,
+      -10
+     ],
+     "size": [
+      140,
+      16,
+      70
+     ],
+     "count": 46,
+     "opacity": 0.38,
+     "puff": 30,
+     "part": 0
+    }
+   ],
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "riser_burst",
+     "word": 147,
+     "lead": 0.6
+    }
+   ]
+  },
+  {
+   "id": "36_shook",
+   "cue": 151,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 48.84
+   },
+   "look": "SEA_FOG",
+   "shadow": {
+    "focus": [
+     -3,
+     0,
+     3
+    ],
+    "extent": 18
+   },
+   "actors": [
+    {
+     "character": "pirate1",
+     "pos": [
+      -3.0,
+      -6.0
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 154,
+       "v": "worried"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "tremble",
+       "word": 152
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -9.5,
+       4.6,
+       -3.8
+      ],
+      "target": [
+       -3.0,
+       4.3,
+       -6.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -8.38,
+       4.576,
+       -3.976
+      ],
+      "target": [
+       -3.0,
+       4.3,
+       -6.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 40,
+      "ampDeg": [
+       0.3,
+       0.4
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "chain_rattle",
+     "word": 153,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "37_cannon",
+   "cue": 155,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 49.9
+   },
+   "look": "SEA_FOG",
+   "shadow": {
+    "focus": [
+     -3,
+     0,
+     3
+    ],
+    "extent": 18
+   },
+   "actors": [
+    {
+     "character": "pirate3",
+     "pos": [
+      -2.3,
+      -1.4
+     ],
+     "yaw": -60,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 160,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "tremble",
+       "word": 155
+      }
+     ],
+     "prop": "mop"
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.4,
+       3.0,
+       5.0
+      ],
+      "target": [
+       -4.4,
+       1.8,
+       0.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.12,
+       2.904,
+       4.6
+      ],
+      "target": [
+       -4.4,
+       1.8,
+       0.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "cannon",
+     "pos": [
+      -4.55,
+      0,
+      0
+     ],
+     "yaw": -90,
+     "f0": 1000000
+    },
+    {
+     "type": "fogBank",
+     "pos": [
+      -60,
+      -4,
+      -10
+     ],
+     "size": [
+      140,
+      16,
+      70
+     ],
+     "count": 46,
+     "opacity": 0.3,
+     "puff": 30
+    }
+   ],
+   "sfx": [
+    {
+     "type": "click",
+     "word": 158
+    },
+    {
+     "type": "click",
+     "word": 160
+    }
+   ]
+  },
+  {
+   "id": "38_naturally",
+   "cue": 162,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 52.08
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     -8,
+     0,
+     4
+    ],
+    "extent": 14
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -11.0,
+      4.0
+     ],
+     "yaw": -120,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 163,
+       "v": "happyArcs"
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 2.05
+      }
+     ],
+     "contactShadow": 0
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -13.2,
+       6.95,
+       -3.8
+      ],
+      "target": [
+       -11.0,
+       6.8,
+       4.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -12.468,
+       6.941,
+       -3.332
+      ],
+      "target": [
+       -11.0,
+       6.8,
+       4.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "sharkFins",
+     "centre": [
+      -17,
+      4
+     ],
+     "radius": 5,
+     "count": 3,
+     "y": -5,
+     "scale": 1.5,
+     "t0": 52.08
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "at": 0
+    },
+    {
+     "type": "click",
+     "word": 163
+    }
+   ]
+  },
+  {
+   "id": "39_ran",
+   "cue": 164,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 53.16
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     -8,
+     0,
+     4
+    ],
+    "extent": 14
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -11.0,
+      4.0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "grittedAngry"
+      },
+      {
+       "word": 167,
+       "v": "angryTalk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "runLeaning",
+       "word": 164
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -11.0,
+        4.0
+       ]
+      },
+      {
+       "f": 18,
+       "pos": [
+        -6.6,
+        4.0
+       ]
+      },
+      {
+       "f": 26,
+       "pos": [
+        -3.6,
+        3.0
+       ]
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 2.05
+      },
+      {
+       "f": 18,
+       "v": 2.05
+      },
+      {
+       "f": 22,
+       "v": 2.6
+      },
+      {
+       "f": 26,
+       "v": 0
+      }
+     ],
+     "contactShadow": 0
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -10,
+       5.5,
+       15
+      ],
+      "target": [
+       -7,
+       3.5,
+       4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -5,
+       5.0,
+       14
+      ],
+      "target": [
+       -3.5,
+       3.0,
+       3
+      ],
+      "ease": "easeOutQuad"
+     }
+    ]
+   },
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "word": 164
+    },
+    {
+     "type": "hit_low",
+     "word": 168,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "40_loaded",
+   "cue": 170,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 54.32
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 20
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -2.6,
+      1.4
+     ],
+     "yaw": -100,
+     "faces": [
+      {
+       "f": 0,
+       "v": "grittedAngry"
+      },
+      {
+       "word": 175,
+       "v": "smug"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "hug",
+       "word": 170
+      }
+     ],
+     "prop": "beanBag"
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -6.4,
+       4.6,
+       7.0
+      ],
+      "target": [
+       -3.4,
+       2.8,
+       0.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -5.5600000000000005,
+       4.4559999999999995,
+       6.504
+      ],
+      "target": [
+       -3.4,
+       2.8,
+       0.8
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "cannon",
+     "pos": [
+      -4.55,
+      0,
+      0
+     ],
+     "yaw": -90,
+     "f0": 1000000
+    },
+    {
+     "type": "beans",
+     "mode": "blast",
+     "count": 160,
+     "from": [
+      -3.0,
+      2.3,
+      0.3
+     ],
+     "dir": [
+      -1,
+      -0.6,
+      0
+     ],
+     "speed": 0.18,
+     "spread": 0.4,
+     "ground": 1.25,
+     "f0": 22,
+     "over": 25,
+     "size": 0.12
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 176
+    }
+   ]
+  },
+  {
+   "id": "41_boom",
+   "cue": 179,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 56.92
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 20
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      1.2,
+      -3.0
+     ],
+     "yaw": -110,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 179
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 52,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.8,
+       4.4,
+       4.4
+      ],
+      "target": [
+       -14,
+       3.6,
+       -2.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.7567999999999998,
+       4.316800000000001,
+       3.7344000000000004
+      ],
+      "target": [
+       -14,
+       3.6,
+       -2.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 2,
+      "f1": 12,
+      "ampDeg": [
+       0.6,
+       0.6
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "cannon",
+     "pos": [
+      -4.55,
+      0,
+      0
+     ],
+     "yaw": -90,
+     "beanCount": 600,
+     "speed": 1.8,
+     "lift": 0.25,
+     "f0": 8,
+     "beans": true
+    }
+   ],
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "hit_low",
+     "word": 179
+    }
+   ]
+  },
+  {
+   "id": "42_rained",
+   "cue": 180,
+   "set": "shipDeck",
+   "setParams": {
+    "navy": true,
+    "flag": "navy",
+    "cannonsAt": [
+     -10,
+     -4.5,
+     6.5,
+     12
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 58.02
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d0dae2",
+     "density": 0.004
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 18
+   },
+   "actors": [
+    {
+     "character": "sailor",
+     "pos": [
+      -2.0,
+      4.0
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 183,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 181
+      }
+     ]
+    },
+    {
+     "character": "sailor2",
+     "pos": [
+      1.6,
+      2.6
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 183,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 181
+      }
+     ]
+    },
+    {
+     "character": "officer",
+     "pos": [
+      -0.2,
+      0.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 183,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 181
+      }
+     ]
+    },
+    {
+     "character": "sailor3",
+     "pos": [
+      3.2,
+      6.2
+     ],
+     "yaw": -40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 183,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 181
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.4,
+       6.5,
+       18.0
+      ],
+      "target": [
+       0.4,
+       4.6,
+       3.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.02,
+       5.7589999999999995,
+       12.149999999999999
+      ],
+      "target": [
+       0.4,
+       4.6,
+       3.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "beans",
+     "mode": "rain",
+     "count": 700,
+     "area": [
+      -6,
+      -6,
+      6,
+      10
+     ],
+     "top": 18,
+     "ground": 0,
+     "f0": -12,
+     "over": 40,
+     "size": 0.16,
+     "gravity": 0.04
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "crowd_gasp",
+     "word": 182,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "43_marbles",
+   "cue": 185,
+   "set": "shipDeck",
+   "setParams": {
+    "navy": true,
+    "flag": "navy",
+    "cannonsAt": [
+     -10,
+     -4.5,
+     6.5,
+     12
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 59.44
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d0dae2",
+     "density": 0.004
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 18
+   },
+   "actors": [],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.8,
+       1.4,
+       8.6
+      ],
+      "target": [
+       0.2,
+       0.3,
+       4.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.2720000000000002,
+       1.3119999999999998,
+       8.28
+      ],
+      "target": [
+       0.2,
+       0.3,
+       4.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "beans",
+     "mode": "rain",
+     "count": 600,
+     "area": [
+      -6,
+      -6,
+      6,
+      10
+     ],
+     "top": 18,
+     "ground": 0,
+     "f0": -40,
+     "over": 50,
+     "size": 0.16,
+     "gravity": 0.04
+    },
+    {
+     "type": "beans",
+     "mode": "scatter",
+     "count": 300,
+     "pos": [
+      0,
+      0,
+      4.5
+     ],
+     "radius": 4,
+     "ground": 0,
+     "size": 0.16
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 186
+    }
+   ]
+  },
+  {
+   "id": "44_slipped",
+   "cue": 187,
+   "set": "shipDeck",
+   "setParams": {
+    "navy": true,
+    "flag": "navy",
+    "cannonsAt": [
+     -10,
+     -4.5,
+     6.5,
+     12
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 60.4
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d0dae2",
+     "density": 0.004
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     2
+    ],
+    "extent": 18
+   },
+   "actors": [
+    {
+     "character": "sailor",
+     "pos": [
+      -2.0,
+      4.0
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 189,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "slip",
+       "word": 20
+      }
+     ]
+    },
+    {
+     "character": "sailor2",
+     "pos": [
+      1.6,
+      2.6
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 189,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "slip",
+       "word": 23
+      }
+     ]
+    },
+    {
+     "character": "officer",
+     "pos": [
+      -0.2,
+      0.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 189,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "slip",
+       "word": 26
+      }
+     ]
+    },
+    {
+     "character": "sailor3",
+     "pos": [
+      3.2,
+      6.2
+     ],
+     "yaw": -40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 189,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "slip",
+       "word": 29
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       7.4,
+       4.4,
+       13.0
+      ],
+      "target": [
+       0.4,
+       3.2,
+       3.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4.07,
+       3.9320000000000004,
+       9.1
+      ],
+      "target": [
+       0.4,
+       3.2,
+       3.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "beans",
+     "mode": "scatter",
+     "count": 900,
+     "pos": [
+      0,
+      0,
+      3
+     ],
+     "radius": 7,
+     "ground": 0,
+     "size": 0.16
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_panic",
+     "word": 189,
+     "dur": "shot",
+     "gain": -10
+    },
+    {
+     "type": "hit_low",
+     "word": 191,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "45_sea",
+   "cue": 191,
+   "set": "openSea",
+   "setParams": {
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 61.52
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#d0dae2",
+     "density": 0.003
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     2,
+     0
+    ],
+    "extent": 34
+   },
+   "actors": [
+    {
+     "character": "sailor",
+     "pos": [
+      -6,
+      7.6
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      },
+      {
+       "word": 193,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "slip",
+       "at": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -6,
+        7.6
+       ]
+      },
+      {
+       "f": 26,
+       "pos": [
+        -5.5,
+        13.1
+       ]
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 2.2
+      },
+      {
+       "f": 8,
+       "v": 4.0
+      },
+      {
+       "f": 26,
+       "v": -6.0
+      }
+     ],
+     "contactShadow": 0
+    },
+    {
+     "character": "sailor2",
+     "pos": [
+      1,
+      7.6
+     ],
+     "yaw": 160,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      },
+      {
+       "word": 193,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "slip",
+       "at": 7
+      }
+     ],
+     "path": [
+      {
+       "f": 7,
+       "pos": [
+        1,
+        7.6
+       ]
+      },
+      {
+       "f": 33,
+       "pos": [
+        1.5,
+        13.1
+       ]
+      }
+     ],
+     "rise": [
+      {
+       "f": 7,
+       "v": 2.2
+      },
+      {
+       "f": 15,
+       "v": 4.0
+      },
+      {
+       "f": 33,
+       "v": -6.0
+      }
+     ],
+     "contactShadow": 0
+    },
+    {
+     "character": "officer",
+     "pos": [
+      7,
+      7.6
+     ],
+     "yaw": 200,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      },
+      {
+       "word": 193,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "slip",
+       "at": 14
+      }
+     ],
+     "path": [
+      {
+       "f": 14,
+       "pos": [
+        7,
+        7.6
+       ]
+      },
+      {
+       "f": 40,
+       "pos": [
+        7.5,
+        13.1
+       ]
+      }
+     ],
+     "rise": [
+      {
+       "f": 14,
+       "v": 2.2
+      },
+      {
+       "f": 22,
+       "v": 4.0
+      },
+      {
+       "f": 40,
+       "v": -6.0
+      }
+     ],
+     "contactShadow": 0
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4,
+       3.0,
+       34
+      ],
+      "target": [
+       0,
+       0.5,
+       6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.456,
+       2.285,
+       25.991999999999997
+      ],
+      "target": [
+       0,
+       0.5,
+       6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "galleon",
+     "navy": true,
+     "flag": "navy",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 90,
+     "bob": 0.25,
+     "t0": 61.52
+    },
+    {
+     "type": "splash",
+     "pos": [
+      -5.5,
+      -5,
+      13.1
+     ],
+     "f0": 26,
+     "size": 1.3
+    },
+    {
+     "type": "splash",
+     "pos": [
+      1.5,
+      -5,
+      13.1
+     ],
+     "f0": 33,
+     "size": 1.3
+    },
+    {
+     "type": "splash",
+     "pos": [
+      7.5,
+      -5,
+      13.1
+     ],
+     "f0": 40,
+     "size": 1.3
+    }
+   ],
+   "sfx": [
+    {
+     "type": "scream",
+     "word": 191,
+     "gain": -8
+    },
+    {
+     "type": "splash",
+     "word": 192
+    },
+    {
+     "type": "splash",
+     "word": 193
+    },
+    {
+     "type": "splash",
+     "word": 194
+    }
+   ]
+  },
+  {
+   "id": "46_stared",
+   "cue": 195,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 63.12
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 20
+   },
+   "actors": [
+    {
+     "character": "captain",
+     "pos": [
+      -0.6,
+      2.2
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 198,
+       "v": "blank"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.2000000000000002,
+       4.9,
+       10.399999999999999
+      ],
+      "target": [
+       -0.6,
+       4.75,
+       2.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.4920000000000001,
+       4.891,
+       9.908
+      ],
+      "target": [
+       -0.6,
+       4.75,
+       2.2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 197
+    }
+   ]
+  },
+  {
+   "id": "47_breakfast",
+   "cue": 200,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 64.82
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 20
+   },
+   "actors": [
+    {
+     "character": "captain",
+     "pos": [
+      -0.6,
+      2.2
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "eyesClosedTalk"
+      },
+      {
+       "word": 202,
+       "v": "mouthSmall"
+      },
+      {
+       "word": 204,
+       "v": "dotSmile"
+      }
+     ],
+     "talk": [
+      200,
+      204
+     ]
+    },
+    {
+     "character": "me",
+     "pos": [
+      3.6,
+      -2.2
+     ],
+     "yaw": 210,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 203,
+       "v": "happyArcs"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3.4,
+       5.4,
+       9.8
+      ],
+      "target": [
+       -0.6,
+       4.8,
+       2.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.804,
+       5.3580000000000005,
+       9.268
+      ],
+      "target": [
+       -0.6,
+       4.8,
+       2.2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 204
+    }
+   ]
+  },
+  {
+   "id": "48_whispered",
+   "cue": 205,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 66.82
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 20
+   },
+   "actors": [
+    {
+     "character": "captain",
+     "pos": [
+      -0.6,
+      2.2
+     ],
+     "yaw": 60,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      }
+     ]
+    },
+    {
+     "character": "pirate1",
+     "pos": [
+      2.4,
+      0.6
+     ],
+     "yaw": -40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 206,
+       "v": "bigHappy"
+      }
+     ]
+    },
+    {
+     "character": "pirate3",
+     "pos": [
+      0.8,
+      -1.4
+     ],
+     "yaw": -15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 206,
+       "v": "laugh"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.4,
+       4.6,
+       16.0
+      ],
+      "target": [
+       0.6,
+       3.9,
+       3.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.59,
+       4.327,
+       10.93
+      ],
+      "target": [
+       0.6,
+       3.9,
+       3.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "crowd_laugh",
+     "word": 206,
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "49_firstmate",
+   "cue": 207,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "t0": 67.92
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "fog": {
+     "color": "#cfe0ee",
+     "density": 0.0016
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 20
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0.6,
+      3.0
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 211,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "raiseRight",
+       "word": 209
+      }
+     ],
+     "prop": "cutlass"
+    },
+    {
+     "character": "captain",
+     "pos": [
+      -2.6,
+      1.6
+     ],
+     "yaw": 40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 210,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cheerLoop",
+       "word": 210
+      }
+     ]
+    },
+    {
+     "character": "pirate2",
+     "pos": [
+      3.2,
+      1.2
+     ],
+     "yaw": -40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "word": 210,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cheerLoop",
+       "word": 209
+      }
+     ]
+    },
+    {
+     "character": "pirate4",
+     "pos": [
+      -0.6,
+      -1.4
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 210,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cheerLoop",
+       "word": 211
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.9,
+       5.8,
+       16.2
+      ],
+      "target": [
+       0.4,
+       4.6,
+       2.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.915,
+       5.332,
+       10.739999999999998
+      ],
+      "target": [
+       0.4,
+       4.6,
+       2.2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "crowd_cheer",
+     "word": 209,
+     "dur": "shot",
+     "gain": -6
+    },
+    {
+     "type": "fanfare",
+     "word": 211,
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "50_flag",
+   "cue": 213,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "flag": "cup",
+    "t0": 69.34
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "sky": {
+     "top": "#3a5a9a",
+     "horizon": "#f6c08a",
+     "gradientHeight": 0.4,
+     "haze": "#f8d0a0",
+     "hazeHeight": 0.05,
+     "cloudLight": "#ffd8b0",
+     "cloudDark": "#8a7a9a",
+     "cloudCover": 0.35,
+     "cloudScale": 1.0,
+     "cloudSeed": 14,
+     "sun": {
+      "color": "#fff0c8",
+      "size": 1.8,
+      "intensity": 5,
+      "glow": "#ffb060",
+      "glowSize": 5,
+      "glowStrength": 0.9
+     }
+    },
+    "fog": {
+     "color": "#e8c8a8",
+     "density": 0.0014
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#b8c0e0",
+      "ground": "#7a6050",
+      "intensity": 1.4
+     },
+     "key": {
+      "color": "#ffc890",
+      "intensity": 3.1,
+      "from": [
+       -0.6,
+       0.38,
+       0.6
+      ],
+      "shadow": true,
+      "softness": 3
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     2,
+     0,
+     5
+    ],
+    "extent": 20
+   },
+   "actors": [],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -14,
+       33,
+       12
+      ],
+      "target": [
+       0,
+       37.5,
+       -1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -10,
+       35,
+       9
+      ],
+      "target": [
+       2.4,
+       39,
+       -1
+      ],
+      "ease": "easeOutQuad"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "bell_pop",
+     "word": 217
+    }
+   ]
+  },
+  {
+   "id": "51_leftovers",
+   "cue": 221,
+   "set": "openSea",
+   "setParams": {
+    "sea": {
+     "sun": [
+      -0.6,
+      0.38,
+      0.6
+     ],
+     "sky": "#5a7ab0",
+     "horizon": "#f6d0a8",
+     "sunColor": "#ffd090"
+    },
+    "t0": 71.56
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "sky": {
+     "top": "#3a5a9a",
+     "horizon": "#f6c08a",
+     "gradientHeight": 0.4,
+     "haze": "#f8d0a0",
+     "hazeHeight": 0.05,
+     "cloudLight": "#ffd8b0",
+     "cloudDark": "#8a7a9a",
+     "cloudCover": 0.35,
+     "cloudScale": 1.0,
+     "cloudSeed": 14,
+     "sun": {
+      "color": "#fff0c8",
+      "size": 1.8,
+      "intensity": 5,
+      "glow": "#ffb060",
+      "glowSize": 5,
+      "glowStrength": 0.9
+     }
+    },
+    "fog": {
+     "color": "#e8c8a8",
+     "density": 0.0014
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#b8c0e0",
+      "ground": "#7a6050",
+      "intensity": 1.4
+     },
+     "key": {
+      "color": "#ffc890",
+      "intensity": 3.1,
+      "from": [
+       -0.6,
+       0.38,
+       0.6
+      ],
+      "shadow": true,
+      "softness": 3
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     8,
+     0
+    ],
+    "extent": 50
+   },
+   "actors": [],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       40,
+       14,
+       -70
+      ],
+      "target": [
+       0,
+       2,
+       -10
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       34,
+       12,
+       -60
+      ],
+      "target": [
+       0,
+       4,
+       -18
+      ],
+      "ease": "easeOutQuad"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "galleon",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "plank": [
+      4,
+      -1,
+      8
+     ],
+     "flag": "cup",
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        0,
+        0
+       ]
+      },
+      {
+       "f": 80,
+       "pos": [
+        0,
+        8
+       ]
+      }
+     ],
+     "t0": 71.56
+    },
+    {
+     "type": "sharkFins",
+     "centre": [
+      0,
+      -40
+     ],
+     "radius": 5,
+     "count": 4,
+     "y": -5,
+     "speed": 0.01,
+     "scale": 1.6,
+     "t0": 71.56
+    },
+    {
+     "type": "beans",
+     "mode": "scatter",
+     "count": 150,
+     "pos": [
+      0,
+      0,
+      -38
+     ],
+     "radius": 6,
+     "ground": -4.9,
+     "size": 0.2
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    }
+   ]
+  },
+  {
+   "id": "52_hasnt",
+   "cue": 229,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "flag": "cup",
+    "t0": 73.78
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "sky": {
+     "top": "#3a5a9a",
+     "horizon": "#f6c08a",
+     "gradientHeight": 0.4,
+     "haze": "#f8d0a0",
+     "hazeHeight": 0.05,
+     "cloudLight": "#ffd8b0",
+     "cloudDark": "#8a7a9a",
+     "cloudCover": 0.35,
+     "cloudScale": 1.0,
+     "cloudSeed": 14,
+     "sun": {
+      "color": "#fff0c8",
+      "size": 1.8,
+      "intensity": 5,
+      "glow": "#ffb060",
+      "glowSize": 5,
+      "glowStrength": 0.9
+     }
+    },
+    "fog": {
+     "color": "#e8c8a8",
+     "density": 0.0014
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#b8c0e0",
+      "ground": "#7a6050",
+      "intensity": 1.4
+     },
+     "key": {
+      "color": "#ffc890",
+      "intensity": 3.1,
+      "from": [
+       -0.6,
+       0.38,
+       0.6
+      ],
+      "shadow": true,
+      "softness": 3
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     2,
+     0,
+     5
+    ],
+    "extent": 20
+   },
+   "actors": [
+    {
+     "character": "captain",
+     "pos": [
+      0,
+      -24.2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 232,
+       "v": "blank"
+      },
+      {
+       "word": 234,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "tremble",
+       "at": 0
+      }
+     ],
+     "prop": "espressoCup",
+     "rise": [
+      {
+       "f": 0,
+       "v": 3.4
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4.2,
+       8.8,
+       -16.8
+      ],
+      "target": [
+       0,
+       8.0,
+       -24.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.3480000000000003,
+       8.752,
+       -17.244
+      ],
+      "target": [
+       0,
+       8.0,
+       -24.2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 60,
+      "ampDeg": [
+       0.3,
+       0.4
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "clock_tick",
+     "word": 229,
+     "gain": -8
+    },
+    {
+     "type": "pop_soft",
+     "word": 232
+    }
+   ]
+  },
+  {
+   "id": "53_shop",
+   "cue": 235,
+   "set": "shipDeck",
+   "setParams": {
+    "plank": [
+     4,
+     -1,
+     8
+    ],
+    "cannonsAt": [
+     -11,
+     -6,
+     10.5,
+     15
+    ],
+    "sea": {
+     "sun": [
+      -0.55,
+      0.62,
+      0.45
+     ]
+    },
+    "flag": "cup",
+    "t0": 75.94
+   },
+   "look": "SEA_DAY",
+   "lookOverrides": {
+    "sky": {
+     "top": "#3a5a9a",
+     "horizon": "#f6c08a",
+     "gradientHeight": 0.4,
+     "haze": "#f8d0a0",
+     "hazeHeight": 0.05,
+     "cloudLight": "#ffd8b0",
+     "cloudDark": "#8a7a9a",
+     "cloudCover": 0.35,
+     "cloudScale": 1.0,
+     "cloudSeed": 14,
+     "sun": {
+      "color": "#fff0c8",
+      "size": 1.8,
+      "intensity": 5,
+      "glow": "#ffb060",
+      "glowSize": 5,
+      "glowStrength": 0.9
+     }
+    },
+    "fog": {
+     "color": "#e8c8a8",
+     "density": 0.0014
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#b8c0e0",
+      "ground": "#7a6050",
+      "intensity": 1.4
+     },
+     "key": {
+      "color": "#ffc890",
+      "intensity": 3.1,
+      "from": [
+       -0.6,
+       0.38,
+       0.6
+      ],
+      "shadow": true,
+      "softness": 3
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     2,
+     0,
+     5
+    ],
+    "extent": 20
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      3.1,
+      7.4
+     ],
+     "yaw": -90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 239,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "holdOut",
+       "word": 236
+      }
+     ],
+     "prop": "latteCup",
+     "talk": true
+    },
+    {
+     "character": "pirate1",
+     "pos": [
+      0.5,
+      7.4
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 239,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "raiseRight",
+       "at": 4
+      }
+     ],
+     "prop": "coffeeCup"
+    },
+    {
+     "character": "pirate2",
+     "pos": [
+      -1.8,
+      7.0
+     ],
+     "yaw": 80,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 239,
+       "v": "happyArcs"
+      }
+     ]
+    },
+    {
+     "character": "pirate3",
+     "pos": [
+      -4.0,
+      7.8
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 239,
+       "v": "laugh"
+      }
+     ]
+    },
+    {
+     "character": "pirate4",
+     "pos": [
+      -5.4,
+      6.4
+     ],
+     "yaw": 70,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      },
+      {
+       "word": 239,
+       "v": "happyArcs"
+      }
+     ]
+    },
+    {
+     "character": "captain",
+     "pos": [
+      -6.8,
+      7.0
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 239,
+       "v": "blank"
+      }
+     ],
+     "prop": "espressoCup"
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       7.0,
+       5.8,
+       10.8
+      ],
+      "target": [
+       -1.6,
+       4.2,
+       7.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       12.0,
+       10.0,
+       20.0
+      ],
+      "target": [
+       -2.0,
+       6.0,
+       6.0
+      ],
+      "ease": "easeInQuad"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        4.6,
+        1.25,
+        6
+       ],
+       "size": [
+        2.4,
+        2.5,
+        5.0
+       ],
+       "color": "#6a4a30"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        4.6,
+        2.56,
+        6
+       ],
+       "size": [
+        2.7,
+        0.14,
+        5.3
+       ],
+       "color": "#3e2818"
+      }
+     ]
+    },
+    {
+     "type": "espressoMachine",
+     "pos": [
+      4.699999999999999,
+      2.63,
+      5.2
+     ],
+     "yaw": -90,
+     "scale": 0.55,
+     "steam": 1000000
+    },
+    {
+     "type": "cupStack",
+     "pos": [
+      4.3999999999999995,
+      2.63,
+      7.6
+     ],
+     "scale": 0.6,
+     "count": 7
+    },
+    {
+     "type": "beanSack",
+     "pos": [
+      2.4,
+      0,
+      10.4
+     ],
+     "yaw": 30
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "riser",
+     "word": 241,
+     "lead": 0.9,
+     "gain": -4
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
   }
  ]
 }

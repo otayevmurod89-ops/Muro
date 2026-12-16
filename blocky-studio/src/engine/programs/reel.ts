@@ -20,6 +20,7 @@ import "../vfx/viking"; // registers longship, goat and icecart
 import "../vfx/crane"; // registers the crawler crane
 import "../vfx/egypt"; // registers camel, crocodile, palanquin and splash
 import "../vfx/dino"; // registers the smooth dinosaurs
+import { paperCup, studioEnv } from "../vfx/pirate"; // registers ocean, galleon, sharkFins, cannon, beans, espressoMachine, beanSack, cupStack, latte, fogBank
 import { lollipop } from "../vfx/dental"; // registers chair, xray, timeflash, lollibag, beam, mouthInside
 import { hash01 } from "../core/rng";
 import type { Mouth } from "../avatar/faces";
@@ -147,6 +148,26 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
         const st = m("#c8ccd2", 0.2); st.metalness = 0.9;
         add(new THREE.BoxGeometry(0.12, 1.4, 0.18), st, -0.08, -0.6, 0.3, 0.1);
         add(new THREE.BoxGeometry(0.12, 1.4, 0.18), st, 0.08, -0.6, 0.3, -0.1);
+      } else if (a.prop === "coffeeCup" || a.prop === "crushedCup") { // a takeaway cup held upright in the fist
+        const c = paperCup(a.prop === "crushedCup"); c.scale.setScalar(0.95); c.position.set(0, -0.95, 0.42); g.add(c);
+      } else if (a.prop === "espressoCup") { // a small white espresso cup on a saucer, held level
+        const por = new THREE.MeshPhysicalMaterial({ color: "#f7f5f0", roughness: 0.2, clearcoat: 1 });
+        add(new THREE.CylinderGeometry(0.42, 0.42, 0.05, 24), por, 0, -0.58, 0.5);
+        add(new THREE.CylinderGeometry(0.24, 0.17, 0.34, 20), por, 0, -0.4, 0.5);
+        add(new THREE.CircleGeometry(0.2, 20), m("#3a1a0a", 0.3), 0, -0.23, 0.5, -Math.PI / 2);
+      } else if (a.prop === "latteCup") { // a wide latte cup with art, held level for the camera
+        const lt = vfx.get("latte")({ pos: [0, 0, 0], scale: 0.42 }, 3); lt.object.position.set(0, -0.98, 0.5); g.add(lt.object);
+      } else if (a.prop === "cutlass") { // a curved pirate sword pointing forward out of the fist
+        add(new THREE.BoxGeometry(0.2, 0.55, 0.2), m("#3a2414"), 0, -0.45, 0.2);
+        add(new THREE.TorusGeometry(0.32, 0.05, 6, 16, Math.PI), m("#c9a23a", 0.35), 0, -0.55, 0.25, Math.PI / 2);
+        const bl = new THREE.Shape(); bl.moveTo(0, 0); bl.quadraticCurveTo(0.25, 1.4, -0.15, 2.9); bl.lineTo(-0.02, 2.6); bl.quadraticCurveTo(0.08, 1.3, -0.14, 0); bl.closePath();
+        const blade = add(new THREE.ExtrudeGeometry(bl, { depth: 0.03, bevelEnabled: false }), new THREE.MeshStandardMaterial({ color: "#d8dde2", metalness: 1, roughness: 0.2, envMap: studioEnv() }), 0.0, -0.75, 0.35);
+        blade.rotation.set(Math.PI / 2, 0, Math.PI / 2);
+      } else if (a.prop === "mop") { // a deck swab: a long pole with a rope head on the deck
+        add(new THREE.CylinderGeometry(0.08, 0.08, 4.2, 8), m("#8a6a44"), 0, -1.8, 0.7, 0.35);
+        add(new THREE.CylinderGeometry(0.45, 0.25, 0.6, 10), m("#d8ccb0", 1), 0, -3.8, 1.45, 0.35);
+      } else if (a.prop === "beanBag") { // the coffee sack hugged in front of the chest
+        const sk = vfx.get("beanSack")({ pos: [0, 0, 0], scale: 0.55, count: 80 }, 5).object; sk.position.set(0.95, -0.9, 0.9); g.add(sk);
       } else if (a.prop === "stoneSpear") { // a long wooden spear with a grey stone head, standing beside the hand
         add(new THREE.CylinderGeometry(0.13, 0.13, 8.5, 8), m("#7a5636"), 0, 2.3, 0.66);
         add(new THREE.ConeGeometry(0.3, 1.1, 5), m("#8a8a90", 0.6), 0, 7.1, 0.66);

@@ -16,6 +16,7 @@ import { buildColosseum, COLOSSEUM_DEFAULTS, type ColosseumParams } from "./colo
 import { buildVikingVillage, VIKING_DEFAULTS, type VikingVillageParams } from "./vikingVillage";
 import { buildEgyptSite, EGYPT_DEFAULTS, type EgyptSiteParams } from "./egyptSite";
 import { buildJungle, JUNGLE_DEFAULTS, type JungleParams } from "./jungle";
+import { buildShipDeck, SHIP_DEFAULTS, type ShipDeckParams } from "./pirateShip";
 
 /** a set may return effects it placed itself (e.g. flames on its fire bowls); the shot updates them every frame */
 export type SetBuilder = (scene: THREE.Scene, params: Record<string, unknown>, seed: number) => void | Vfx[];
@@ -71,3 +72,6 @@ sets.add("cave", (scene, p, seed) => {
   const q = p as Partial<CaveParams>;
   return buildCave(scene, { ...CAVE_DEFAULTS, ...q, rock: { ...CAVE_DEFAULTS.rock, ...q.rock }, floor: { ...CAVE_DEFAULTS.floor, ...q.floor }, grass: { ...CAVE_DEFAULTS.grass, ...q.grass }, hill: q.hill === null ? null : { ...CAVE_DEFAULTS.hill!, ...q.hill } }, seed);
 });
+sets.add("shipDeck", (scene, p, seed) => buildShipDeck(scene, { ...SHIP_DEFAULTS, ...(p as Partial<ShipDeckParams>) }, seed));
+// open sea with no ship underfoot: the camera floats over the water (ships come in as effects)
+sets.add("openSea", (scene, p, seed) => { const q = p as { y?: number; sea?: Record<string, unknown>; t0?: number }; const s = vfx.get("ocean")({ y: q.y ?? -5, t0: q.t0 ?? 0, ...(q.sea ?? {}) }, seed); scene.add(s.object); return [s]; });

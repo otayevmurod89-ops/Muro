@@ -73,3 +73,54 @@ export const evalClip = (id: string, f: number): Pose => {
   for (const [name, keys] of Object.entries(c.tracks)) pose[name] = evalTrack(keys, lf);
   return pose;
 };
+
+// ---- pirate-story clips
+// climbing a mast or rigging: hands go up one over the other, knees alternate
+clips.add("climb", { loop: true, period: 14, tracks: {
+  "L.shoulderPitch": [{ f: 0, v: 150 }, { f: 7, v: 178, ease: "sine" }, { f: 14, v: 150, ease: "sine" }],
+  "R.shoulderPitch": [{ f: 0, v: 178 }, { f: 7, v: 150, ease: "sine" }, { f: 14, v: 178, ease: "sine" }],
+  "L.hipPitch": [{ f: 0, v: 45 }, { f: 7, v: 5, ease: "sine" }, { f: 14, v: 45, ease: "sine" }],
+  "R.hipPitch": [{ f: 0, v: 5 }, { f: 7, v: 45, ease: "sine" }, { f: 14, v: 5, ease: "sine" }],
+  ...both("shoulderRoll", [{ f: 0, v: 12 }]),
+} });
+// feet shoot out on rolling beans: the body tips backward, legs fly up, arms flail
+clips.add("slip", { tracks: {
+  torsoPitch: [{ f: 0, v: 0 }, { f: 4, v: 18, ease: "snap" }, { f: 12, v: -78, ease: "easeInQuad" }],
+  rootY: [{ f: 0, v: 0 }, { f: 6, v: 1.1, ease: "sine" }, { f: 12, v: 0.6, ease: "easeInQuad" }],
+  ...both("hipPitch", [{ f: 0, v: 0 }, { f: 5, v: 40, ease: "snap" }, { f: 12, v: 75 }]),
+  "L.shoulderPitch": [{ f: 0, v: 0 }, { f: 4, v: 150, ease: "snap" }, { f: 8, v: 120 }, { f: 12, v: 165 }],
+  "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 4, v: 120, ease: "snap" }, { f: 8, v: 165 }, { f: 12, v: 130 }],
+  ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 4, v: 45, ease: "snap" }]),
+} });
+// a jig: arms swing in turn, knees pump, the body bounces and the head bobs
+clips.add("dance", { loop: true, period: 16, tracks: {
+  "L.shoulderPitch": [{ f: 0, v: 40 }, { f: 8, v: 150, ease: "sine" }, { f: 16, v: 40, ease: "sine" }],
+  "R.shoulderPitch": [{ f: 0, v: 150 }, { f: 8, v: 40, ease: "sine" }, { f: 16, v: 150, ease: "sine" }],
+  ...both("shoulderRoll", [{ f: 0, v: 35 }]),
+  "L.hipPitch": [{ f: 0, v: 40 }, { f: 4, v: 0, ease: "sine" }, { f: 8, v: 0 }, { f: 12, v: 0 }, { f: 16, v: 40, ease: "sine" }],
+  "R.hipPitch": [{ f: 0, v: 0 }, { f: 8, v: 0 }, { f: 12, v: 40, ease: "sine" }, { f: 16, v: 0, ease: "sine" }],
+  rootY: [{ f: 0, v: 0 }, { f: 4, v: 0.3, ease: "sine" }, { f: 8, v: 0, ease: "sine" }, { f: 12, v: 0.3, ease: "sine" }, { f: 16, v: 0, ease: "sine" }],
+  headRoll: [{ f: 0, v: -8 }, { f: 8, v: 8, ease: "sine" }, { f: 16, v: -8, ease: "sine" }],
+} });
+// a cup lifted to the mouth and held there
+clips.add("drink", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 6, v: 128, ease: "smooth" }], "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 6, v: -22, ease: "smooth" }], headPitch: [{ f: 0, v: 0 }, { f: 6, v: -14, ease: "smooth" }] } });
+// both hands held out in front, shaking hard
+clips.add("tremble", { loop: true, period: 2, tracks: {
+  "L.shoulderPitch": [{ f: 0, v: 66 }, { f: 1, v: 72 }, { f: 2, v: 66 }], "R.shoulderPitch": [{ f: 0, v: 72 }, { f: 1, v: 66 }, { f: 2, v: 72 }],
+  "L.shoulderRoll": [{ f: 0, v: -6 }, { f: 1, v: -2 }, { f: 2, v: -6 }], "R.shoulderRoll": [{ f: 0, v: -2 }, { f: 1, v: -6 }, { f: 2, v: -2 }],
+} });
+// bent over, scrubbing the deck with both hands
+clips.add("scrub", { loop: true, period: 10, tracks: {
+  torsoPitch: [{ f: 0, v: 32 }], ...both("shoulderPitch", [{ f: 0, v: 40 }, { f: 5, v: 78, ease: "sine" }, { f: 10, v: 40, ease: "sine" }]), headPitch: [{ f: 0, v: 10 }],
+} });
+// pointing straight ahead with the right arm (a sword or a finger)
+clips.add("pointForward", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 3, v: 96, ease: "backOut" }, { f: 5, v: 90 }] } });
+// right arm raised high (a sword or a cup held up in triumph)
+clips.add("raiseRight", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 3, v: 160, ease: "backOut" }], "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 3, v: 12, ease: "snap" }] } });
+// holding something out at chest height, steady (a cup offered)
+clips.add("holdOut", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 5, v: 70, ease: "smooth" }] } });
+// arms wide for balance on a narrow board, wobbling
+clips.add("balance", { loop: true, period: 24, tracks: {
+  ...both("shoulderRoll", [{ f: 0, v: 80 }, { f: 12, v: 70, ease: "sine" }, { f: 24, v: 80, ease: "sine" }]),
+  headRoll: [{ f: 0, v: -5 }, { f: 12, v: 6, ease: "sine" }, { f: 24, v: -5, ease: "sine" }],
+} });
