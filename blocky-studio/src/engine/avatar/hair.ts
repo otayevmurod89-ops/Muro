@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import { taperTube } from "./beard";
 
-export type HairStyle = "sidePart" | "bob" | "long" | "ponytail" | "tufts" | "bun" | "curly" | "spikyTop" | "bald" | "beanie" | "rainHat" | "helmet" | "laurel" | "viking" | "vikingChief" | "paperHat" | "braids" | "hardHat" | "nemes" | "egyptWig" | "headCloth";
+export type HairStyle = "sidePart" | "bob" | "long" | "ponytail" | "tufts" | "bun" | "curly" | "spikyTop" | "bald" | "beanie" | "rainHat" | "helmet" | "laurel" | "viking" | "vikingChief" | "paperHat" | "braids" | "hardHat" | "nemes" | "egyptWig" | "headCloth" | "curlySoft";
 
 // cached canvas textures for metal, horn, paper and hair strands
 const tcache = new Map<string, THREE.Texture>();
@@ -137,6 +137,20 @@ export const buildHair = (style: HairStyle, color: string) => {
       add(grp, cap(R, 0.4), mat, [0, 0.9, 0]);
       add(grp, new THREE.IcosahedronGeometry(0.26, 0), mat, [0, 1.42, -0.1]);
       break;
+    case "curlySoft": { // soft natural curls: a smooth cap covered with many small rounded curls of varied size and shade
+      const base = new THREE.MeshPhysicalMaterial({ map: strandTex(color), roughness: 0.62, sheen: 0.5, sheenRoughness: 0.5, sheenColor: new THREE.Color(color).multiplyScalar(2.2) });
+      const c2 = new THREE.Color(color).multiplyScalar(1.25), dark = new THREE.MeshPhysicalMaterial({ color: c2, roughness: 0.6, sheen: 0.5, sheenRoughness: 0.5, sheenColor: c2.clone().multiplyScalar(1.6) });
+      add(grp, new THREE.SphereGeometry(0.66, 40, 20, 0, Math.PI * 2, 0, Math.PI * 0.55), base, [0, 0.86, -0.04], [-0.2, 0, 0], [1.02, 0.78, 1.05]);
+      const r = rnd(77), curl = new THREE.SphereGeometry(1, 14, 10);
+      for (let i = 0; i < 70; i++) { // curls over the crown and the back, a fringe of smaller ones at the front hairline
+        const u = r(), v = r(), th = u * Math.PI * 2, ph = Math.acos(1 - v * 0.95);
+        const x = Math.sin(ph) * Math.sin(th), y = Math.cos(ph), z = Math.sin(ph) * Math.cos(th);
+        if (z > 0.55 && y < 0.55) continue; // keep the forehead clear
+        const rr = 0.11 + r() * 0.07, p = new THREE.Vector3(x * 0.66, 0.86 + y * 0.52, z * 0.68 - 0.04);
+        add(grp, curl, r() < 0.4 ? dark : base, [p.x, p.y, p.z], [r() * 3, r() * 3, 0], [rr * 1.2, rr, rr]);
+      }
+      break;
+    }
     case "curly": // H07
       for (let i = 0; i < 9; i++) add(grp, new THREE.IcosahedronGeometry(0.3, 0), mat, [Math.cos(i * 0.7) * 0.42 * (i < 8 ? 1 : 0), 0.95 + (i % 3) * 0.13, Math.sin(i * 0.7) * 0.42 * (i < 8 ? 1 : 0) - 0.05]);
       break;

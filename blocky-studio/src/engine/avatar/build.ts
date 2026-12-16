@@ -10,6 +10,7 @@ import { faceKey, type FaceOpts } from "./faces";
 import { buildHair, ctex, gold, linenTex } from "./hair";
 import { beardTex, buildBeard, taperTube } from "./beard";
 import { armSide, headTexture, legSide, torsoFront, torsoSide } from "./outfits";
+import { apron, bandana, bootTop, buildHand, coatTails, cuff, eyePatch, sailorCap, sash, shirtHem, tricorn, wrinkle } from "./garments";
 
 const HEAD_PROFILE: [number, number][] = [[0, 0], [0.36, 0], [0.52, 0.06], [0.59, 0.18], [0.6, 0.3], [0.6, 0.92], [0.57, 1.06], [0.48, 1.16], [0.32, 1.2], [0, 1.2]];
 let HEAD: THREE.BufferGeometry | null = null;
@@ -29,7 +30,8 @@ const shaped = (g: THREE.BufferGeometry, f: (x: number, y: number, z: number) =>
   for (let i = 0; i < p.count; i++) { const [x, y, z] = f(p.getX(i), p.getY(i), p.getZ(i)); p.setXYZ(i, x, y, z); }
   return g;
 };
-const LIMB = shaped(new RoundedBoxGeometry(1, 2, 1, 6, 0.34), (x, y, z) => { const k = 1 - 0.07 * Math.max(0, -y); return [x * k, y, z * (k + 0.02 * Math.max(0, y))]; });
+// the upper arm and forearm (sleeve) without the hand: a separate hand with fingers hangs from the wrist
+const ARM = shaped(new RoundedBoxGeometry(0.92, 1.6, 0.92, 6, 0.32), (x, y, z) => { const k = 1 - 0.08 * Math.max(0, -y); return [x * k, y, z * (k + 0.02 * Math.max(0, y))]; });
 const LEG = shaped(new RoundedBoxGeometry(0.975, 2, 1, 6, 0.3), (x, y, z) => { const k = 1 - 0.06 * Math.max(0, -y - 0.2); return [x * k, y, z * k]; }); // calves narrow to the ankle
 const TORSO = shaped(new RoundedBoxGeometry(2, 2, 1, 7, 0.36), (x, y, z) => {
   const waist = Math.max(0, Math.min(1, (0.25 - y) / 1.0));            // 0 at the chest, 1 at the waist
@@ -105,7 +107,9 @@ export class Avatar {
     const skinTorso = outfit.torso.kind === "bare" || outfit.torso.kind === "collar";
     const tr = skinTorso ? "skin" : "weave";
     const side = mat({ map: torsoSide(outfit.torso) }, tr), top = mat({ color: outfit.torso.color }, tr);
-    const torso = shadow(new THREE.Mesh(TORSO, [side, side, top, top, mat({ map: torsoFront(outfit.torso) }, tr), side]));
+    // clothes crease: soft folds gathering toward the waist and under the arms (bare skin stays smooth)
+    const tgeo = skinTorso ? TORSO : wrinkle(TORSO, 0.016, hash(def.skin + outfit.torso.color) * 9, (y) => 0.35 + 0.65 * Math.max(0, Math.min(1, (-0.1 - y) / 0.8)));
+    const torso = shadow(new THREE.Mesh(tgeo, [side, side, top, top, mat({ map: torsoFront(outfit.torso) }, tr), side]));
     torso.position.y = 3;
     this.lean.add(torso);
 
@@ -117,9 +121,13 @@ export class Avatar {
       // shoulder pivot at the top corner of the torso; the arm box hangs outside it
       this.shoulder[s].position.set(sx * 1, 4, 0);
       this.shoulder[s].rotation.order = "ZXY";
-      const arm = shadow(new THREE.Mesh(LIMB, [armM, armM, armTop, hand, armM, armM]));
-      arm.position.set(sx * 0.5, -1, 0);
+      const sleeveEnd = (outfit.sleeves?.length ?? 1) >= 0.99 && armR !== "skin" ? mat({ color: "#2a211c" }) : hand;
+      const arm = shadow(new THREE.Mesh(ARM, [armM, armM, armTop, sleeveEnd, armM, armM]));
+      arm.position.set(sx * 0.5, -0.8, 0);
       this.shoulder[s].add(arm);
+      const hd = buildHand(hand, sx); hd.position.set(sx * 0.5, -1.52, 0); this.shoulder[s].add(hd);
+      if (outfit.cuffs) { const cf = cuff(outfit.cuffs.color, outfit.cuffs.trim); cf.position.set(sx * 0.5, -1.42, 0); cf.scale.set(0.95, 1, 0.95); this.shoulder[s].add(cf); }
+      if (outfit.boots) { const b = bootTop(outfit.boots); b.scale.set(0.9, 1, 0.92); this.hip[s].add(b); }
       this.lean.add(this.shoulder[s]);
       this.hip[s].position.set(sx * 0.5, 2, 0);
       const leg = shadow(new THREE.Mesh(LEG, [legM, legM, legTop, sole, legM, legM]));
@@ -214,6 +222,28 @@ export class Avatar {
       belt.scale.set(0.98, 1, 0.62); belt.position.y = 2.06; this.lean.add(belt);
       const knot = shadow(new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.3, 0.06), mat({ color: beltC, roughness: 0.45 }))); knot.position.set(0, 2.04, 0.68); this.lean.add(knot);
     }
+    const clothed = !skinTorso && outfit.torso.kind !== "fur" && !outfit.legs.kilt;
+    if (clothed && !outfit.tucked) { // the shirt hangs over the waistband instead of being painted on
+      const hem = shirtHem(outfit.torso.color); hem.position.y = 2.16; this.lean.add(hem);
+      this.addCloth(hem, this.skirtMove(2.16, 0.32, 0.4, hash(def.skin) * 6));
+    }
+    if (outfit.sash) {
+      const sa = sash(outfit.sash); this.lean.add(sa.group);
+      for (const e of sa.ends) this.addCloth(e, (p, out, t) => { const w = Math.max(0, Math.min(1, (2.02 - p.y) / 0.75)); out.set(0.04 * w * Math.sin(t * 0.21 + p.y * 3), 0, (0.05 * Math.sin(t * 0.17 + 1) - Math.min(0.3, this.speed * 1.5)) * w); });
+    }
+    if (outfit.coatTails) {
+      const ct = coatTails(outfit.coatTails); ct.tails.position.y = 2.22; this.lean.add(ct.tails);
+      this.addCloth(ct.tails, this.skirtMove(2.22, 1.5, 1, hash(outfit.coatTails.color) * 6));
+    }
+    if (outfit.apron) {
+      const ap = apron(outfit.apron); this.lean.add(ap.group);
+      this.addCloth(ap.skirt, this.skirtMove(2.12, 1.45, 0.6, hash(outfit.apron) * 6));
+    }
+    if (def.hat) {
+      const h = def.hat.style === "tricorn" ? tricorn(def.hat.color, def.hat.trim ?? "#d4a440") : def.hat.style === "bandana" ? bandana(def.hat.color, def.hat.trim) : sailorCap(def.hat.color, def.hat.trim ?? "#1c2a4a");
+      this.head.add(h);
+    }
+    if (def.eyepatch) this.head.add(eyePatch(-1));
     if (outfit.armbands) { // metal bands on the upper arms and the wrists
       const am = gold(); if (outfit.armbands !== "#d9a93a") am.color.set(outfit.armbands);
       for (const s of ["L", "R"] as const) for (const [y, h] of [[-0.6, 0.2], [-1.72, 0.16]] as const) {
@@ -222,6 +252,26 @@ export class Avatar {
     }
     this.lean.add(this.head);
     this.setExpression(expression);
+  }
+
+  /** hanging cloth from the waist (top y) to the hem (top - len): follows the legs, flutters, trails and never lets a leg through */
+  private skirtMove(top: number, len: number, flutter: number, ph: number): ClothPiece["move"] {
+    return (p, out, t) => {
+      const w = Math.max(0, Math.min(1, (top - p.y) / len)), w2 = w * w;
+      const lx = Math.max(0, Math.min(1, 0.5 + p.x * 1.6));
+      const phi = (lx * this.hip.L.rotation.x + (1 - lx) * this.hip.R.rotation.x) * Math.min(1, w * 1.5);
+      const yr = p.y - 2, cs = Math.cos(phi), sn = Math.sin(phi);
+      const ry = yr * cs - p.z * sn - yr, rz = yr * sn + p.z * cs - p.z;
+      const a = Math.atan2(p.x, p.z), rr = Math.hypot(p.x, p.z) || 1;
+      const fl = flutter * w2 * (0.03 * (1 + Math.sin(a * 6 + t * 0.29 + ph)) + 0.02 * (1 + Math.sin(a * 3 - t * 0.19 + ph * 2)) + this.speed * 0.2 * (1 + Math.sin(a * 8 + t * 0.8)));
+      out.set(p.x / rr * fl, ry, rz + p.z / rr * fl - w2 * Math.min(0.3, this.speed * 1.2) * (p.z < 0 ? 1 : 0.3));
+      if (Math.abs(p.x) < 1.05 && p.y < 2.05) {
+        const th = -(p.x >= 0 ? this.hip.L : this.hip.R).rotation.x, depth = Math.max(0, 2 - p.y);
+        const c = Math.cos(th), s = Math.sin(th), z = p.z + out.z, gap = 0.08 + 0.05 * w;
+        if (p.z > 0) { const front = 0.5 * c + depth * s + gap; if (z < front) out.z += front - z; }
+        else { const back = -0.5 * c + depth * s - gap; if (z > back) out.z -= z - back; }
+      }
+    };
   }
 
   private cloth: ClothPiece[] = [];
@@ -287,7 +337,7 @@ export class Avatar {
   /** attachment point at the end of an arm (for held props and hand VFX) */
   handAnchor(s: "L" | "R") {
     const a = new THREE.Object3D();
-    a.position.set((s === "L" ? 1 : -1) * 0.5, -2, 0);
+    a.position.set((s === "L" ? 1 : -1) * 0.5, -1.85, 0);
     this.shoulder[s].add(a);
     return a;
   }

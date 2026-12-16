@@ -2,7 +2,7 @@
 import { z } from "zod";
 
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "expected a #rrggbb colour");
-export const HAIR_STYLES = ["sidePart", "bob", "long", "ponytail", "tufts", "bun", "curly", "spikyTop", "bald", "beanie", "rainHat", "helmet", "laurel", "viking", "vikingChief", "paperHat", "braids", "hardHat", "nemes", "egyptWig", "headCloth"] as const;
+export const HAIR_STYLES = ["sidePart", "bob", "long", "ponytail", "tufts", "bun", "curly", "spikyTop", "bald", "beanie", "rainHat", "helmet", "laurel", "viking", "vikingChief", "paperHat", "braids", "hardHat", "nemes", "egyptWig", "headCloth", "curlySoft"] as const;
 export const BEARD_STYLES = ["full", "braided", "long", "pharaoh"] as const;
 
 const torso = z.discriminatedUnion("kind", [
@@ -40,7 +40,23 @@ export const characterDef = z.object({
     cape: hex.optional(),
     /** metal bands on the upper arms and wrists */
     armbands: hex.optional(),
+    /** long coat tails from the waist to the knees, open at the front (trim = gold edging and buttons) */
+    coatTails: z.object({ color: hex, trim: hex }).strict().optional(),
+    /** turned-back cuffs at the sleeve ends (trim = an edging) */
+    cuffs: z.object({ color: hex, trim: hex.optional() }).strict().optional(),
+    /** a real cloth apron: bib, pocket, ties and a skirt to the knees */
+    apron: hex.optional(),
+    /** a cloth sash round the waist, knotted at the hip */
+    sash: hex.optional(),
+    /** tall boots with a folded top */
+    boots: hex.optional(),
+    /** no loose shirt hem over the waistband (it is added to every clothed torso otherwise) */
+    tucked: z.boolean().optional(),
   }).strict(),
+  /** a hat over the hair: tricorn (felt colour, trim = gold braid), bandana (cloth, trim = dots), sailorCap (top, trim = band) */
+  hat: z.object({ style: z.enum(["tricorn", "bandana", "sailorCap"]), color: hex, trim: hex.optional() }).strict().optional(),
+  /** a black eye patch over the right eye */
+  eyepatch: z.boolean().optional(),
 }).strict();
 
 export const castFile = z.record(z.string().regex(/^[a-z][a-zA-Z0-9_]*$/), characterDef);
