@@ -155,7 +155,7 @@ CAFE_PROPS = lambda **mk: [props(dict(shape="box", pos=[0, 1.5, -6.3], size=[12,
 S("barista", at(14), "cafe", [A("me", 1.0, -3.2, -10, "bigHappy", faces=[(18, "smug")], prop="coffeeCup", clips=[("holdOut", 17)])],
   med(1.0, -3.2, side=1.6, dist=12, push=P, whip=-8), vfx=CAFE_PROPS(), sound="whoosh", sfx=[E("transition"), E("whoosh_short"), E("cafe_amb", dur="shot", gain=-14), E("pop_b", 18)])
 S("steamed", at(23), "cafe", [A("me", -0.2, -4.4, 180, "smug", faces=[(27, "nervous")], clips=[("reachForward", 25)], talk=False)],
-  cam([-1.0, 3.6, -6.2], [-6.5, 5.0, -1.2], push=0.12, fov=42), vfx=CAFE_PROPS(steam=L(25)), sfx=[E("hiss", 25, gain=-4), E("click", 24)])
+  cam([-0.6, 4.3, -4.9], [4.2, 6.1, -7.5], push=0.08, fov=50), vfx=[v for v in CAFE_PROPS(steam=L(25)) if v.get("type") != "cupStack"], sfx=[E("hiss", 25, gain=-4), E("click", 24)])
 S("sohard", at(28), "cafe", [A("me", -0.2, -4.0, 25, "nervous", faces=[(29, "scream")], clips=[("tremble", 28)])],
   close(-0.2, -4.0, side=-2.2, dist=7.6, push=0.06, shake=TREMBLE(L(29), 30)), vfx=CAFE_PROPS(steam=-10, blast=L(29) + 6), sfx=[E("hiss", 28), E("riser", 30, lead=0.9, gain=-6)])
 S("blasted", at(30), "cafe", [A("me", 0.4, -3.0, 20, "scream", clips=[("armsUp", 30)], path=[{"f": 0, "pos": [0.4, -3.0]}, {"f": 12, "pos": [2.4, 1.0]}], rise=[{"f": 0, "v": 0}, {"f": 6, "v": 2.4}, {"f": 12, "v": 1.6}])],
@@ -201,8 +201,10 @@ S("eye", at(78), "deck", [A("captain", *CAP, 30, "blank", faces=[(79, "hollowSho
 S("suddenly", at(81), "deck", [A("captain", *CAP, 30, "scream", prop="espressoCup", clips=[("armsUp", 81)], talk=False), A("pirate1", -5.5, -1.5, 40, "hollowShock", talk=False)],
   med(-0.8, 2.6, side=2.0, dist=13, push=0.45, whip=6, shake=RUMBLE(0, 20)), sound="whoosh", sfx=[E("whoosh_air", 81), E("riser", 82, lead=0.8, gain=-6)])
 CLIMB = (0.9, 0.55)
-S("climbed", at(82), "mast", [A("captain", *CLIMB, 180, "scream", clips=[("climb", 82)], rise=[{"f": 0, "v": 0}, {"f": L(89), "v": 20.5}], talk=False)],
-  move([0.9, 3.5, 0.6], [7.5, 2.0, 10.5], [6.5, 6.0, 9.5], fov=54, target2=[0.9, 20, 0.2], ease="easeInOutSine"), sound="whoosh",
+# up the starboard shrouds, facing inboard, so the deck camera sees his face as he climbs
+S("climbed", at(82), "mast", [A("captain", 8.1, -1.0, -90, "scream", clips=[("climb", 82)], path=[{"f": 0, "pos": [8.1, -1.0]}, {"f": L(89), "pos": [5.0, -1.0]}],
+                               rise=[{"f": 0, "v": 1.6}, {"f": L(89), "v": 10.5}], contactShadow=0, talk=False)],
+  move([7.4, 4.6, -1.0], [1.6, 3.4, 5.4], [2.2, 9.6, 5.0], fov=52, target2=[5.0, 14.4, -1.0], ease="linear"), sound="whoosh",
   sfx=[E("whoosh_quick", 83), E("wood_creak", 85, gain=-6), E("whoosh_quick", 87)])
 TOP = dict(rise=[{"f": 0, "v": 22.15}], contactShadow=0)
 S("more", at(89), "mast", [A("captain", 0.9, -1.9, 160, "scream", faces=[(91, "angryTalk")], prop="espressoCup", clips=[("raiseRight", 90)], talk=[90, 91], **TOP)],
@@ -221,9 +223,10 @@ S("hundred", at(98), "deck", [A("me", 3.1, 6.4, -110, "nervous", faces=[(102, "l
 S("scrubbed", at(104), "deck", [A("pirate1", -1.6, 2.0, 70, "bigHappy", clips=[("scrub", 104)], prop="mop", talk=False), A("pirate2", 2.2, 0.4, -60, "laugh", clips=[("scrub", AT(5))], prop="mop", talk=False),
                                 A("pirate3", -0.2, -3.0, 20, "happyArcs", clips=[("scrub", AT(2))], prop="mop", talk=False)],
   cam([0, 1.8, 0], [4.8, 10.5, 10.5], push=0.3, fov=48), vfx=[steam(-1.6, 0.1, 2.6, 10, "#ffffff", 1.5, 1.5, 0.25, 1)], sfx=[E("scrub_brush", 105, dur="shot", gain=-6), E("whoosh_quick", 106)])
-S("sails", at(109), "mast", [A("pirate4", 0.2, 12.2, 180, "bigHappy", clips=[("climb", 109)], rise=[{"f": 0, "v": 8}, {"f": 40, "v": 11}], talk=False),
-                             A("pirate3", 1.0, -2.3, 160, "laugh", clips=[("climb", AT(4))], rise=[{"f": 0, "v": 12}, {"f": 40, "v": 15}], talk=False)],
-  move([0.2, 9.5, 12.2], [14, 6, 18], [12, 8, 16], fov=52, target2=[0.2, 11.5, 12.2]), sfx=[E("sail_flap", 110, gain=-4), E("wood_creak", 111, gain=-8)])
+# two pirates up the fore shrouds, one above the other, the billowing foresail behind them
+S("sails", at(109), "mast", [A("pirate4", 5.2, 13.6, -90, "bigHappy", clips=[("climb", 109)], path=[{"f": 0, "pos": [5.2, 13.6]}, {"f": 40, "pos": [4.5, 13.6]}], rise=[{"f": 0, "v": 7.2}, {"f": 40, "v": 8.8}], contactShadow=0, talk=False),
+                             A("pirate3", 6.6, 11.4, -90, "laugh", clips=[("climb", AT(4))], path=[{"f": 0, "pos": [6.6, 11.4]}, {"f": 40, "pos": [5.9, 11.4]}], rise=[{"f": 0, "v": 2.6}, {"f": 40, "v": 4.2}], contactShadow=0, talk=False)],
+  move([5.6, 8.4, 12.2], [0.0, 7.6, 3.8], [0.4, 8.6, 5.0], fov=50, target2=[5.2, 9.6, 12.2]), sfx=[E("sail_flap", 110, gain=-4), E("wood_creak", 111, gain=-8)])
 LAMPS = {"type": "lanterns", "pts": [[-4.6, 5.5, 0.5], [4.6, 5.5, 3.5], [-4.0, 5.2, 8.5], [3.8, 5.0, -6.0]], "power": 80, "range": 16}
 S("danced", at(112), "night", [A(c, x, z, y, f, clips=[("dance", AT(k * 4))], talk=False) for k, (c, x, z, y, f) in enumerate([("pirate1", -2.2, 3.0, 30, "laugh"), ("pirate2", 1.8, 4.0, -30, "bigHappy"), ("pirate3", -0.2, 0.8, 0, "happyArcs"), ("pirate4", 3.6, 1.0, -40, "laugh"), ("captain", -3.8, 0.4, 40, "scream")])],
   med(0, 2.4, side=-2.0, dist=15, h=6.2, ty=4.0, push=P), vfx=[LAMPS], sound="whoosh", sfx=[E("transition"), E("shanty", dur="shot", gain=-8), E("crowd_cheer", 113, gain=-10)])
@@ -235,7 +238,7 @@ S("three", at(115), "night", [A("captain", 0.2, 3.0, 10, "scream", faces=[(117, 
 S("noslept", at(119), "deck", [A(c, x, z, y, "hollowShock", faces=[(121, "blank")], clips=[("tremble", AT(k * 2))], talk=False) for k, (c, x, z, y) in enumerate([("pirate1", -2.4, 3.4, 20), ("pirate3", 0.6, 4.2, 0), ("pirate4", 3.2, 2.6, -25), ("pirate2", -0.8, 0.6, 10)])],
   med(0.4, 3.2, side=0.8, dist=14, h=5.4, push=P, shake=TREMBLE(0, 60)), sfx=[E("clock_tick", dur="shot", gain=-6), E("crowd_murmur", dur="shot", gain=-16)])
 S("blamed", at(124), "deck", [A("captain", -1.6, 1.6, 20, "angryFrown", faces=[(127, "angryTalk")], prop="cutlass", clips=[("pointForward", 127)], talk=False), A("me", 2.8, 7.4, 200, "nervous", talk=False)],
-  cam([-1.6, 4.6, 1.6], [3.8, 5.6, 12.6], push=0.12, fov=46, shake=IMPACT(L(127))), sfx=[E("sword_draw", 127), E("pop_c", 128)])
+  cam([-1.6, 4.7, 1.6], [0.4, 5.3, 9.6], push=0.12, fov=44, shake=IMPACT(L(127))), sfx=[E("sword_draw", 127), E("pop_c", 128)])
 S("walk", at(129), "deck", [A("captain", -1.6, 1.6, 20, "angryTalk", faces=[(132, "grittedAngry")], prop="cutlass", clips=[("raiseRight", AT(0))], talk=[129, 133])],
   close(-1.6, 1.6, side=-3.2, dist=7.6, push=0.08, shake=IMPACT(L(131))), sfx=[E("pop_b", 131), E("pop_c", 133)])
 S("growled", at(134), "plank", [A("me", -7.2, 4.0, -90, "worried", faces=[(135, "nervous")], clips=[("balance", AT(0))], path=[{"f": 0, "pos": [-6.8, 4.0]}, {"f": 30, "pos": [-9.0, 4.0]}], talk=False, **ON_PLANK),
@@ -270,15 +273,15 @@ S("boom", at(179), "deck", [A("me", 1.2, -3.0, -110, "scream", clips=[("armsUp",
   sound="hit", sfx=[E("cannon_boom", 179), E("hit_low", 179)])
 
 # ================================================================ 9. marbles on the navy deck (180-194)
-SAILORS = lambda faces="hollowShock", clips=(), slip=None: [A(c, x, z, y, faces, clips=list(clips) + ([("slip", slip + k * 3)] if slip is not None else []), talk=False)
-                                                          for k, (c, x, z, y) in enumerate([("sailor", -2.0, 4.0, 20), ("sailor2", 1.6, 2.6, -20), ("officer", -0.2, 0.0, 0), ("sailor3", 3.2, 6.2, -40)])]
+SAILORS = lambda faces="hollowShock", clips=(), slip=None: [A(c, x, z, y, faces, clips=list(clips) + ([("slip", AT(slip + k * 3))] if slip is not None else []), talk=False)
+                                                          for k, (c, x, z, y) in enumerate([("sailor", -2.2, 4.4, 20), ("sailor2", 1.8, 2.4, -20), ("officer", -0.4, -0.6, 0), ("sailor3", 2.6, 6.6, -40)])]
 BEANRAIN = lambda f0=-10, over=40, n=700: {"type": "beans", "mode": "rain", "count": n, "area": [-6, -6, 6, 10], "top": 18, "ground": 0, "f0": f0, "over": over, "size": 0.16, "gravity": 0.04}
 S("rained", at(180), "navy", SAILORS("hollowShock", clips=[("armsUp", 181)]), med(0.4, 3.0, side=2.0, dist=15, h=6.5, ty=4.6, push=P), vfx=[BEANRAIN(-12)],
   sound="whoosh", sfx=[E("transition"), E("beans_rain", 180, dur="shot"), E("crowd_gasp", 182, gain=-6)])
 S("marbles", at(185), "navy", [], cam([0.2, 0.3, 4.6], [1.8, 1.4, 8.6], push=0.12, fov=40), vfx=[BEANRAIN(-40, 50, 600), {"type": "beans", "mode": "scatter", "count": 300, "pos": [0, 0, 4.5], "radius": 4, "ground": 0, "size": 0.16}],
   sfx=[E("beans_rain", 185, dur="shot", gain=-4), E("pop_soft", 186)])
-S("slipped", at(187), "navy", SAILORS("hollowShock", slip=L(190) - 6), med(0.4, 3.0, side=7.0, dist=10, h=4.4, ty=3.2, push=P),
-  vfx=[{"type": "beans", "mode": "scatter", "count": 900, "pos": [0, 0, 3], "radius": 7, "ground": 0, "size": 0.16}], sfx=[E("slip_whoosh", 190), E("crowd_panic", 189, dur="shot", gain=-10), E("hit_low", 191, gain=-6)])
+S("slipped", at(187), "navy", SAILORS("hollowShock", slip=1)[:3], med(0.2, 2.8, side=-2.6, dist=14, h=7.0, ty=2.4, push=0.22),
+  vfx=[{"type": "beans", "mode": "scatter", "count": 900, "pos": [0, 0, 3], "radius": 7, "ground": 0, "size": 0.16}], sfx=[E("slip_whoosh", 187), E("crowd_panic", 189, dur="shot", gain=-10), E("hit_low", 191, gain=-6)])
 FALL = lambda ch, x, z0, f0, yaw=0: A(ch, x, z0, yaw, "scream", clips=[("slip", AT(f0))], path=[{"f": f0, "pos": [x, z0]}, {"f": f0 + 26, "pos": [x + 0.5, z0 + 5.5]}], rise=[{"f": f0, "v": 2.2}, {"f": f0 + 8, "v": 4.0}, {"f": f0 + 26, "v": -6.0}], contactShadow=0, talk=False)
 S("sea", at(191), "navysea", [FALL("sailor", -6, 7.6, 0, 180), FALL("sailor2", 1, 7.6, 7, 160), FALL("officer", 7, 7.6, 14, 200)],
   cam([0, 0.5, 6], [4, 3.0, 34], push=0.22, fov=46), vfx=[NAVY([0, 0, 0], 90, bob=0.25)] + [{"type": "splash", "pos": [x + 0.5, -5, 13.1], "f0": f, "size": 1.3} for x, f in [(-6, 26), (1, 33), (7, 40)]],
