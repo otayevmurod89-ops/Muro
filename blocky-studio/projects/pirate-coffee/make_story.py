@@ -172,17 +172,17 @@ S("300", at(33), "sea", [], move([0, 9, 0], [-40, 60, 70], [-46, 22, 62], fov=46
 LAND = (0.5, 4.0)
 S("crashed", at(36), "deck", [A("me", *LAND, -30, "hollowShock", faces=[(40, "blank")], clips=[("sitLanded", 37)], rise=[{"f": 0, "v": 9}, {"f": 6, "v": 0}], talk=False),
                               A("pirate1", -3.5, -2.5, 30, "hollowShock", talk=False), A("pirate4", 4.0, -1.0, -40, "hollowShock", talk=False)],
-  med(0.5, 3.0, side=-3.0, dist=14, h=5.2, push=P, shake=IMPACT(L(37))), vfx=[{"type": "timeflash", "pos": [0.5, 7, 4], "f0": -2, "size": 14, "dur": 12}, steam(0.5, 0.3, 4, 16, "#ffffff", 3, 3, 0.4, 2)],
+  med(0.5, 3.0, side=-3.0, dist=14, h=5.2, push=P, shake=IMPACT(L(37))), vfx=[{"type": "timeflash", "pos": [0.5, 7, 4], "f0": -3, "size": 6, "dur": 6}, steam(0.5, 0.3, 4, 16, "#ffffff", 3, 3, 0.4, 2)],
   sound="hit", sfx=[E("hit_low", 37), E("wood_creak", 38, gain=-6), E("waves", dur="shot", gain=-14)])
 S("machine", at(42), "deck", [A("me", 0.5, 4.0, 60, "blank", clips=[("sitLanded", AT(0))], talk=False)],
   cam([3.4, 1.4, 5.8], [-1.0, 3.6, 10.5], push=0.25, fov=46),
-  vfx=[{"type": "espressoMachine", "pos": [3.4, 0, 5.6], "yaw": -60, "scale": 0.7, "steam": -10}, {"type": "timeflash", "pos": [3.4, 2, 5.6], "f0": -4, "size": 6, "dur": 8}],
+  vfx=[{"type": "espressoMachine", "pos": [3.4, 0, 5.6], "yaw": -60, "scale": 0.7, "steam": -10}, {"type": "timeflash", "pos": [3.4, 2, 5.6], "f0": -4, "size": 4.5, "dur": 5}],
   sound="hit", sfx=[E("metal_crash", gain=-4), E("hiss", 44, gain=-8)])
 S("sack", at(46), "deck", [], cam([2.0, 1.0, 9.6], [3.8, 3.4, 14.6], push=0.25, fov=44),
   vfx=[SACK(2.0, 9.6, spill=True), {"type": "beans", "mode": "blast", "count": 90, "from": [2.0, 3.5, 9.6], "dir": [0.3, -0.2, 0.4], "speed": 0.25, "spread": 1.0, "ground": 0, "f0": -6, "size": 0.13}],
   sfx=[E("rocks_drop", 47, gain=-8), E("pop_c", 49)])
 S("cups", at(50), "deck", [], cam([-1.6, 1.2, 9.0], [1.2, 2.8, 13.2], push=0.25, fov=44),
-  vfx=[CUPS(-2.4, 9.0, n=12, lids=0, scale=0.9), CUPS(-0.4, 8.4, n=1, lids=4, scale=0.8, per=4), {"type": "timeflash", "pos": [-1.6, 2, 9], "f0": -4, "size": 5, "dur": 8}],
+  vfx=[CUPS(-2.4, 9.0, n=12, lids=0, scale=0.9), CUPS(-0.4, 8.4, n=1, lids=4, scale=0.8, per=4), {"type": "timeflash", "pos": [-1.6, 2, 9], "f0": -7, "size": 2, "dur": 5}],
   sfx=[E("paper", 52), E("pop_b", 54)])
 
 # ================================================================ 3. treasure and gold teeth (56-69)
@@ -295,7 +295,7 @@ S("stared", at(195), "deck", [A("captain", -0.6, 2.2, 30, "hollowShock", faces=[
 S("breakfast", at(200), "deck", [A("captain", -0.6, 2.2, 30, "eyesClosedTalk", faces=[(202, "mouthSmall"), (204, "dotSmile")], talk=[200, 204]), A("me", 3.6, -2.2, 210, "smug", talk=False)],
   cam([-0.6, 4.8, 2.2], [-3.4, 5.4, 9.8], push=0.07, fov=44), sfx=[E("pop_b", 204)])
 S("whispered", at(205), "deck", [A("captain", -0.6, 2.2, 60, "smug", talk=False), A("pirate1", 2.4, 0.6, -40, "hollowShock", faces=[(206, "bigHappy")], talk=False), A("pirate3", 0.8, -1.4, -15, "blank", faces=[(206, "laugh")], talk=False)],
-  med(0.6, 3.0, side=-1.0, dist=13, push=P), sfx=[E("crowd_laugh", 206, gain=-8)])
+  med(0.6, 1.0, side=-3.0, dist=9.5, h=5.2, ty=4.2, push=P), sfx=[E("crowd_laugh", 206, gain=-8)])
 S("firstmate", at(207), "deck", [A("me", 0.6, 3.0, 10, "bigHappy", faces=[(211, "laugh")], prop="cutlass", clips=[("raiseRight", 209)], talk=False),
                                 A("captain", -2.6, 1.6, 40, "bigHappy", clips=[("cheerLoop", 210)], talk=False), A("pirate2", 3.2, 1.2, -40, "laugh", clips=[("cheerLoop", 209)], talk=False),
                                 A("pirate4", -0.6, -1.4, 10, "bigHappy", clips=[("cheerLoop", 211)], talk=False)],

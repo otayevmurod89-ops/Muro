@@ -134,3 +134,20 @@ Earlier:
 - Big creatures in the jungle: always pass `keepOut` zones (pos + path) to the set and keep the forest seed fixed across shots.
 - Measure a creature's head span from a top-down render before placing a human near it; keep a 2-3 unit gap in front of the snout.
 - Chunked renders: heavy jungle shots with several dinosaurs take ~1 h per 100 frames; budget for it and keep finished chunks on disk (a container restart only loses chunks in progress).
+
+## pirate-coffee (measured 73.8 before the last fixes; see scores.csv)
+- Render memory: one 1080x1920 galleon/ocean process holds ~3.4 GB. Four in parallel on a 16 GB machine made the
+  browser lose its WebGL context: whole shots came out pure white or near black, with no error in the log. Run at
+  most 3 parallel processes, and after every chunk scan its frames for mean luma > 235 or < 15
+  (`chk_chunks.sh` pattern) before concatenating.
+- Clip and face cues: in the generator, an int >= 0 is a WORD index. A local frame number must go through `AT(f)`,
+  or the clip fires on some early word (the sailors were already lying down at the start of "slipped").
+- `timeflash` near the camera whites out the frame: size 14 at 14 units = 0.4 s of pure white. Keep size <= 6, and
+  for close cameras (< 6 units) size <= 2 with f0 a few frames before the cut so only the fade shows.
+- The storyboard samples one middle frame per shot, so it misses flashes at shot starts and blocked cameras at the
+  end of a move: also check the first frames and the 85 % frame of shots with vfx bursts or a long camera move.
+- Climbing a mast: put the climber on the shrouds, facing inboard, with a deck camera tracking up beside them. On
+  the mast itself they face it and only their back is visible.
+- The loop ending (endHoldFrames 2) costs the sound category 50 points of its 5 % weight; keep it for retention.
+- Arc 51: the story ran day -> café -> day -> night -> fog -> sunset; the target wants the last third darker and
+  warmer than the first. Put the dusk and night beats later.
