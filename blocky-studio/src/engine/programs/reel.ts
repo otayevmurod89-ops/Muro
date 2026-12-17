@@ -22,6 +22,7 @@ import "../vfx/egypt"; // registers camel, crocodile, palanquin and splash
 import "../vfx/dino"; // registers the smooth dinosaurs
 import { paperCup, studioEnv } from "../vfx/pirate"; // registers ocean, galleon, sharkFins, cannon, beans, espressoMachine, beanSack, cupStack, latte, fogBank
 import { lollipop } from "../vfx/dental"; // registers chair, xray, timeflash, lollibag, beam, mouthInside
+import "../vfx/barber"; // registers barberChair, campfire, hairPile, hairBurst, wallPainting, standMirror, barberStation, hatPile
 import { hash01 } from "../core/rng";
 import type { Mouth } from "../avatar/faces";
 
@@ -168,6 +169,47 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
         add(new THREE.CylinderGeometry(0.45, 0.25, 0.6, 10), m("#d8ccb0", 1), 0, -3.8, 1.45, 0.35);
       } else if (a.prop === "beanBag") { // the coffee sack hugged in front of the chest
         const sk = vfx.get("beanSack")({ pos: [0, 0, 0], scale: 0.55, count: 80 }, 5).object; sk.position.set(0.95, -0.9, 0.9); g.add(sk);
+      } else if (a.prop === "clippers") { // electric hair clippers: a rounded black body with a steel comb blade, pointing forward
+        const bk = new THREE.MeshPhysicalMaterial({ color: a.propColor ?? "#1c1e22", roughness: 0.3, clearcoat: 0.7 }), st = m("#d0d4da", 0.2); st.metalness = 0.95;
+        const body = add(new THREE.CapsuleGeometry(0.24, 1.1, 6, 14), bk, 0, -0.75, 0.55, Math.PI / 2 - 0.25);
+        body.scale.set(1.25, 1, 0.8);
+        add(new THREE.BoxGeometry(0.6, 0.12, 0.2), st, 0, -0.9, 1.3, -0.25);
+        for (let i = 0; i < 7; i++) add(new THREE.BoxGeometry(0.04, 0.05, 0.16), st, -0.26 + i * 0.087, -0.98, 1.42, -0.25);
+        add(new THREE.BoxGeometry(0.1, 0.06, 0.18), m("#c8302a", 0.4), 0, -0.52, 0.55, -0.25);
+        add(new THREE.CylinderGeometry(0.05, 0.05, 0.9, 6), m("#202020", 0.6), 0, -0.55, -0.3, 1.3);
+      } else if (a.prop === "scissors") { // barber's scissors: two long steel blades, slightly open, two black finger rings
+        const st = new THREE.MeshStandardMaterial({ color: "#dfe3e8", metalness: 1, roughness: 0.18, envMap: studioEnv() });
+        for (const s of [-1, 1]) {
+          const bl = add(new THREE.BoxGeometry(0.07, 0.05, 1.5), st, s * 0.09, -0.72, 1.15);
+          bl.rotation.y = s * 0.09; bl.scale.set(1, 1, 1);
+          add(new THREE.ConeGeometry(0.06, 0.25, 6), st, s * 0.16, -0.72, 1.98, Math.PI / 2).rotation.z = 0;
+          const ring = add(new THREE.TorusGeometry(0.18, 0.05, 8, 18), m("#1c1c20", 0.4), s * 0.2, -0.72, 0.2, Math.PI / 2);
+          void ring;
+        }
+        add(new THREE.CylinderGeometry(0.06, 0.06, 0.14, 10), m("#9aa0a8", 0.3), 0, -0.72, 0.42);
+      } else if (a.prop === "hairDryer") { // a pink hair dryer: barrel pointing forward, handle in the fist
+        const pk = new THREE.MeshPhysicalMaterial({ color: a.propColor ?? "#e86aa0", roughness: 0.3, clearcoat: 0.8 });
+        add(new THREE.CylinderGeometry(0.22, 0.26, 1.0, 16), pk, 0, -0.55, 0.3, 0);
+        add(new THREE.CylinderGeometry(0.42, 0.42, 0.75, 22), pk, 0, -0.05, 0.75, Math.PI / 2);
+        add(new THREE.CylinderGeometry(0.3, 0.4, 0.7, 22), pk, 0, -0.05, 1.45, Math.PI / 2);
+        const gr = add(new THREE.CircleGeometry(0.29, 20), m("#2a2a2e", 0.6), 0, -0.05, 1.81); void gr;
+        add(new THREE.CylinderGeometry(0.43, 0.43, 0.08, 22), m("#f4f2f0", 0.4), 0, -0.05, 0.3, Math.PI / 2);
+      } else if (a.prop === "comb") {   // a black barber's comb
+        add(new THREE.BoxGeometry(0.08, 0.3, 1.5), m("#18181c", 0.35), 0, -0.6, 0.85);
+        for (let i = 0; i < 12; i++) add(new THREE.BoxGeometry(0.06, 0.28, 0.04), m("#18181c", 0.35), 0, -0.88, 0.2 + i * 0.12);
+      } else if (a.prop === "handMirror") { // a round hand mirror held up, glass toward the holder
+        add(new THREE.CylinderGeometry(0.1, 0.12, 1.0, 10), m("#8a5a2e", 0.5), 0, -0.3, 0.45);
+        const fr = add(new THREE.TorusGeometry(0.42, 0.07, 10, 28), m("#c9a23a", 0.35), 0, 0.75, 0.45); fr.rotation.set(0, 0, 0);
+        add(new THREE.CircleGeometry(0.4, 28), new THREE.MeshStandardMaterial({ color: "#cfe0ea", metalness: 1, roughness: 0.05, envMap: studioEnv() }), 0, 0.75, 0.44).rotation.y = Math.PI;
+        add(new THREE.CircleGeometry(0.42, 28), m("#8a5a2e", 0.5), 0, 0.75, 0.47);
+      } else if (a.prop === "sapBowl") { // a wooden bowl of glistening amber tree sap with a stick
+        add(new THREE.SphereGeometry(0.6, 16, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), m("#7a5232", 0.7), 0.95, -0.2, 0.75);
+        add(new THREE.CircleGeometry(0.55, 18), new THREE.MeshPhysicalMaterial({ color: "#d08a1a", roughness: 0.1, clearcoat: 1, transmission: 0.2, emissive: "#4a2000", emissiveIntensity: 0.1 }), 0.95, -0.22, 0.75, -Math.PI / 2);
+        add(new THREE.CylinderGeometry(0.05, 0.05, 1.4, 6), m("#6a4a2e"), 1.1, 0.3, 0.8, 0.4);
+      } else if (a.prop === "woolHat") { // a fluffy cream wool hat held out
+        add(new THREE.SphereGeometry(0.6, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), m("#ece2cc", 1), 0, -0.4, 0.8);
+        add(new THREE.TorusGeometry(0.58, 0.14, 8, 20), m("#e0d4ba", 1), 0, -0.4, 0.8, Math.PI / 2);
+        add(new THREE.SphereGeometry(0.2, 10, 8), m("#f6eedc", 1), 0, 0.25, 0.8);
       } else if (a.prop === "stoneSpear") { // a long wooden spear with a grey stone head, standing beside the hand
         add(new THREE.CylinderGeometry(0.13, 0.13, 8.5, 8), m("#7a5636"), 0, 2.3, 0.66);
         add(new THREE.ConeGeometry(0.3, 1.1, 5), m("#8a8a90", 0.6), 0, 7.1, 0.66);

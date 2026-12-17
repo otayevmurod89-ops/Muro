@@ -1,0 +1,8144 @@
+{
+ "audio": "audio/caveman-barber.wav",
+ "width": 1080,
+ "height": 1920,
+ "names": [],
+ "sfx": [],
+ "endHoldFrames": 2,
+ "shots": [
+  {
+   "id": "01_eat",
+   "cue": 0,
+   "set": "cave",
+   "setParams": {
+    "view": "inside",
+    "fire": null,
+    "paintings": true
+   },
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a0c08",
+     "density": 0.02
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a3030",
+      "ground": "#1a0c08",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#ffb486",
+      "intensity": 1.35,
+      "from": [
+       0.15,
+       0.6,
+       -0.8
+      ],
+      "shadow": false
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 16
+   },
+   "actors": [
+    {
+     "character": "chief_bald",
+     "pos": [
+      -0.6,
+      4.2
+     ],
+     "yaw": 175,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      },
+      {
+       "word": 4,
+       "v": "scream"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "drink",
+       "at": 3
+      }
+     ],
+     "prop": "hairDryer"
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.8,
+       5.8,
+       -5.6
+      ],
+      "target": [
+       -0.6,
+       5.6,
+       4.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.2908,
+       5.7844,
+       -4.8355999999999995
+      ],
+      "target": [
+       -0.6,
+       5.6,
+       4.2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 30,
+      "ampDeg": [
+       0.3,
+       0.4
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      2.8,
+      0,
+      1.4
+     ],
+     "power": 55,
+     "shadow": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "chew",
+     "word": 4,
+     "gain": -6
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "02_closein",
+   "cue": 5,
+   "set": "cave",
+   "setParams": {
+    "view": "inside",
+    "fire": null,
+    "paintings": true
+   },
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a0c08",
+     "density": 0.02
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a3030",
+      "ground": "#1a0c08",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#ffb486",
+      "intensity": 1.35,
+      "from": [
+       0.15,
+       0.6,
+       -0.8
+      ],
+      "shadow": false
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 16
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0.8,
+      0.6
+     ],
+     "yaw": 170,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      }
+     ]
+    },
+    {
+     "character": "cave1_bald",
+     "pos": [
+      -1.8,
+      4.0
+     ],
+     "yaw": 190,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "cave2_bald",
+     "pos": [
+      3.4,
+      4.4
+     ],
+     "yaw": 200,
+     "faces": [
+      {
+       "f": 0,
+       "v": "grittedAngry"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": 3
+      }
+     ]
+    },
+    {
+     "character": "chief_bald",
+     "pos": [
+      0.9,
+      6.4
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "raiseRight",
+       "at": 2
+      }
+     ],
+     "prop": "hairDryer"
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.2,
+       5.4,
+       -7.5
+      ],
+      "target": [
+       0.9,
+       4.4,
+       3.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.483,
+       5.010000000000001,
+       -3.4050000000000002
+      ],
+      "target": [
+       0.9,
+       4.4,
+       3.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      -2.6,
+      0,
+      -1.6
+     ],
+     "power": 55,
+     "shadow": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_short",
+     "at": 0
+    },
+    {
+     "type": "growl",
+     "word": 6,
+     "gain": -6
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "03_haircut",
+   "cue": 8,
+   "set": "jungle",
+   "setParams": {
+    "keepOut": [
+     [
+      -6,
+      -10,
+      9
+     ]
+    ]
+   },
+   "look": "JUNGLE_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 24
+   },
+   "actors": [
+    {
+     "character": "chief",
+     "pos": [
+      0,
+      -2
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 11,
+       "v": "scream"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sitLanded",
+       "at": 0
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 2.9
+      }
+     ],
+     "contactShadow": 0
+    },
+    {
+     "character": "me",
+     "pos": [
+      2.6,
+      -0.6
+     ],
+     "yaw": -110,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 11,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": 0
+      }
+     ],
+     "prop": "clippers"
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       6.2,
+       6.4,
+       9.0
+      ],
+      "target": [
+       0.5,
+       4.6,
+       -1.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4.9475,
+       5.815,
+       5.5875
+      ],
+      "target": [
+       0.5,
+       4.6,
+       -1.5
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "barberChair",
+     "pos": [
+      0,
+      0,
+      -2
+     ],
+     "yaw": 20
+    },
+    {
+     "type": "hairBurst",
+     "from": [
+      1.4,
+      6.2,
+      -2.2
+     ],
+     "dir": [
+      1,
+      0.5,
+      -0.7
+     ],
+     "f0": 2,
+     "over": 24,
+     "count": 22,
+     "color": "#3a2414",
+     "speed": 0.26
+    },
+    {
+     "type": "hairPile",
+     "pos": [
+      0.5,
+      0,
+      -0.8
+     ],
+     "radius": 2.6,
+     "count": 40,
+     "color": "#3a2414"
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "jungle_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "04_barber",
+   "cue": 13,
+   "set": "kitchen",
+   "setParams": {
+    "width": 24,
+    "depth": 16,
+    "height": 10,
+    "wall": "#e8e2d6",
+    "wallDark": "#c8c0b0",
+    "mortar": "#d0c8b8",
+    "brickRows": 18,
+    "tile": "#1e2a3a",
+    "tileDark": "#141c28",
+    "tileBand": [
+     0,
+     3.2
+    ],
+    "stoneBand": null,
+    "floor": "#e8e4dc",
+    "floorDark": "#2a2a2e",
+    "ceiling": "#f2f0ea",
+    "window": {
+     "z": -1.5,
+     "width": 5,
+     "y0": 3,
+     "y1": 8.6,
+     "glow": 0.6,
+     "sky": "#e8f0f8"
+    },
+    "table": null,
+    "chairs": []
+   },
+   "look": "INTERIOR_NEUTRAL",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 14
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0.6,
+      -2.6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 19,
+       "v": "smug"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "holdOut",
+       "word": 17
+      }
+     ],
+     "prop": "clippers",
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       2.6,
+       4.6,
+       8.9
+      ],
+      "target": [
+       -7.4,
+       3.9,
+       -2.6
+      ]
+     },
+     {
+      "f": 4,
+      "pos": [
+       2.6,
+       4.6,
+       8.9
+      ],
+      "target": [
+       0.6,
+       3.9,
+       -2.6
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.2200000000000002,
+       4.327,
+       4.415
+      ],
+      "target": [
+       0.6,
+       3.9,
+       -2.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "barberStation",
+     "pos": [
+      0,
+      0,
+      -6.6
+     ],
+     "buzz": 1000000
+    },
+    {
+     "type": "barberChair",
+     "pos": [
+      4.0,
+      0,
+      -3.0
+     ],
+     "yaw": -30
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "whoosh_short",
+     "at": 0
+    },
+    {
+     "type": "pop_b",
+     "word": 19
+    }
+   ]
+  },
+  {
+   "id": "05_sink",
+   "cue": 20,
+   "set": "kitchen",
+   "setParams": {
+    "width": 24,
+    "depth": 16,
+    "height": 10,
+    "wall": "#e8e2d6",
+    "wallDark": "#c8c0b0",
+    "mortar": "#d0c8b8",
+    "brickRows": 18,
+    "tile": "#1e2a3a",
+    "tileDark": "#141c28",
+    "tileBand": [
+     0,
+     3.2
+    ],
+    "stoneBand": null,
+    "floor": "#e8e4dc",
+    "floorDark": "#2a2a2e",
+    "ceiling": "#f2f0ea",
+    "window": {
+     "z": -1.5,
+     "width": 5,
+     "y0": 3,
+     "y1": 8.6,
+     "glow": 0.6,
+     "sky": "#e8f0f8"
+    },
+    "table": null,
+    "chairs": []
+   },
+   "look": "INTERIOR_NEUTRAL",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 14
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      2.8,
+      -3.8
+     ],
+     "yaw": 210,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 22,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "word": 22
+      }
+     ],
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.8,
+       6.6,
+       -2.6
+      ],
+      "target": [
+       -1.5,
+       3.2,
+       -6.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.136,
+       6.327999999999999,
+       -2.904
+      ],
+      "target": [
+       -1.5,
+       3.2,
+       -6.4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "barberStation",
+     "pos": [
+      0,
+      0,
+      -6.6
+     ],
+     "buzz": 1000000
+    }
+   ],
+   "sfx": [
+    {
+     "type": "splash",
+     "word": 23,
+     "gain": -4
+    },
+    {
+     "type": "click",
+     "word": 22
+    }
+   ]
+  },
+  {
+   "id": "06_bzzzt",
+   "cue": 26,
+   "set": "kitchen",
+   "setParams": {
+    "width": 24,
+    "depth": 16,
+    "height": 10,
+    "wall": "#e8e2d6",
+    "wallDark": "#c8c0b0",
+    "mortar": "#d0c8b8",
+    "brickRows": 18,
+    "tile": "#1e2a3a",
+    "tileDark": "#141c28",
+    "tileBand": [
+     0,
+     3.2
+    ],
+    "stoneBand": null,
+    "floor": "#e8e4dc",
+    "floorDark": "#2a2a2e",
+    "ceiling": "#f2f0ea",
+    "window": {
+     "z": -1.5,
+     "width": 5,
+     "y0": 3,
+     "y1": 8.6,
+     "glow": 0.6,
+     "sky": "#e8f0f8"
+    },
+    "table": null,
+    "chairs": []
+   },
+   "look": "INTERIOR_NEUTRAL",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 14
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      -4.4,
+      -4.6
+     ],
+     "yaw": 75,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "tremble",
+       "word": 26
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.8,
+       5.8,
+       -2.0
+      ],
+      "target": [
+       -2.4,
+       3.6,
+       -6.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.7039999999999997,
+       5.624,
+       -2.32
+      ],
+      "target": [
+       -2.4,
+       3.6,
+       -6.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 24,
+      "ampDeg": [
+       0.3,
+       0.4
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "barberStation",
+     "pos": [
+      0,
+      0,
+      -6.6
+     ],
+     "buzz": 0
+    }
+   ]
+  },
+  {
+   "id": "07_zapped",
+   "cue": 27,
+   "set": "kitchen",
+   "setParams": {
+    "width": 24,
+    "depth": 16,
+    "height": 10,
+    "wall": "#e8e2d6",
+    "wallDark": "#c8c0b0",
+    "mortar": "#d0c8b8",
+    "brickRows": 18,
+    "tile": "#1e2a3a",
+    "tileDark": "#141c28",
+    "tileBand": [
+     0,
+     3.2
+    ],
+    "stoneBand": null,
+    "floor": "#e8e4dc",
+    "floorDark": "#2a2a2e",
+    "ceiling": "#f2f0ea",
+    "window": {
+     "z": -1.5,
+     "width": 5,
+     "y0": 3,
+     "y1": 8.6,
+     "glow": 0.6,
+     "sky": "#e8f0f8"
+    },
+    "table": null,
+    "chairs": []
+   },
+   "look": "INTERIOR_NEUTRAL",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -4
+    ],
+    "extent": 14
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0.4,
+      -3.2
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 28
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 0
+      },
+      {
+       "f": 16,
+       "v": 1.6
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.4,
+       5.6,
+       9.3
+      ],
+      "target": [
+       0.4,
+       5.0,
+       -3.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.83,
+       5.366,
+       4.425000000000001
+      ],
+      "target": [
+       0.4,
+       5.0,
+       -3.2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 4,
+      "f1": 14,
+      "ampDeg": [
+       0.6,
+       0.6
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "barberStation",
+     "pos": [
+      0,
+      0,
+      -6.6
+     ],
+     "buzz": -20
+    },
+    {
+     "type": "timeflash",
+     "pos": [
+      0.4,
+      4.5,
+      -2.6
+     ],
+     "f0": 17,
+     "size": 3,
+     "dur": 4
+    }
+   ],
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "riser_burst",
+     "word": 30,
+     "lead": 0.4
+    }
+   ]
+  },
+  {
+   "id": "08_years",
+   "cue": 30,
+   "set": "jungle",
+   "setParams": {
+    "keepOut": [
+     [
+      -6,
+      -10,
+      9
+     ]
+    ]
+   },
+   "look": "JUNGLE_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 46
+   },
+   "actors": [],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -34,
+       52,
+       46
+      ],
+      "target": [
+       0,
+       6,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -22,
+       26,
+       34
+      ],
+      "target": [
+       0,
+       4,
+       -2
+      ],
+      "ease": "easeOutCubic"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "timeflash",
+     "pos": [
+      -14,
+      30,
+      20
+     ],
+     "f0": -2,
+     "size": 6,
+     "dur": 7
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "whoosh_air",
+     "at": 0
+    },
+    {
+     "type": "jungle_birds",
+     "word": 31,
+     "gain": -12
+    },
+    {
+     "type": "jungle_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "09_landed",
+   "cue": 33,
+   "set": "cave",
+   "setParams": {
+    "view": "inside",
+    "fire": null,
+    "paintings": true
+   },
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a0c08",
+     "density": 0.02
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a3030",
+      "ground": "#1a0c08",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#ffb486",
+      "intensity": 1.35,
+      "from": [
+       0.15,
+       0.6,
+       -0.8
+      ],
+      "shadow": false
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 16
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0.6,
+      0.0
+     ],
+     "yaw": 170,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 37,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sitLanded",
+       "word": 34
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 9
+      },
+      {
+       "f": 10,
+       "v": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.0,
+       5.2,
+       -11.9
+      ],
+      "target": [
+       0.6,
+       3.9,
+       0.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.5859999999999999,
+       4.693,
+       -7.025
+      ],
+      "target": [
+       0.6,
+       3.9,
+       0.6
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 10,
+      "f1": 20,
+      "ampDeg": [
+       0.6,
+       0.6
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      -2.6,
+      0,
+      3.0
+     ],
+     "power": 55,
+     "shadow": true
+    },
+    {
+     "type": "timeflash",
+     "pos": [
+      2.6,
+      5,
+      2.0
+     ],
+     "f0": 3,
+     "size": 1.6,
+     "dur": 4
+    }
+   ],
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "hit_low",
+     "word": 34
+    },
+    {
+     "type": "rocks_drop",
+     "word": 35,
+     "gain": -10
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "10_chair",
+   "cue": 38,
+   "set": "cave",
+   "setParams": {
+    "view": "inside",
+    "fire": null,
+    "paintings": true
+   },
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a0c08",
+     "density": 0.02
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a3030",
+      "ground": "#1a0c08",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#ffb486",
+      "intensity": 1.35,
+      "from": [
+       0.15,
+       0.6,
+       -0.8
+      ],
+      "shadow": false
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 16
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      1.2,
+      2.6
+     ],
+     "yaw": 160,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 41,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pointForward",
+       "word": 40
+      }
+     ],
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.4,
+       5.8,
+       -6.6
+      ],
+      "target": [
+       2.4,
+       4.4,
+       4.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.6768,
+       5.4724,
+       -4.1196
+      ],
+      "target": [
+       2.4,
+       4.4,
+       4.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      -1.6,
+      0,
+      3.2
+     ],
+     "power": 55,
+     "shadow": true
+    },
+    {
+     "type": "barberChair",
+     "pos": [
+      3.4,
+      0,
+      5.0
+     ],
+     "yaw": 200
+    },
+    {
+     "type": "timeflash",
+     "pos": [
+      3.4,
+      3,
+      5
+     ],
+     "f0": 8,
+     "size": 2,
+     "dur": 5
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 40
+    },
+    {
+     "type": "metal_creak",
+     "word": 41,
+     "gain": -8
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "11_mirror",
+   "cue": 42,
+   "set": "cave",
+   "setParams": {
+    "view": "inside",
+    "fire": null,
+    "paintings": true
+   },
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a0c08",
+     "density": 0.02
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a3030",
+      "ground": "#1a0c08",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#ffb486",
+      "intensity": 1.35,
+      "from": [
+       0.15,
+       0.6,
+       -0.8
+      ],
+      "shadow": false
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 16
+   },
+   "actors": [],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -5.6,
+       5.6,
+       8.6
+      ],
+      "target": [
+       1.3,
+       4.6,
+       2.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -5.648,
+       5.52,
+       8.136
+      ],
+      "target": [
+       1.3,
+       4.6,
+       2.8
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      -4.4,
+      0,
+      2.0
+     ],
+     "power": 55,
+     "shadow": true
+    },
+    {
+     "type": "standMirror",
+     "pos": [
+      1.3,
+      0,
+      2.8
+     ],
+     "yaw": -55
+    },
+    {
+     "type": "timeflash",
+     "pos": [
+      1.3,
+      4,
+      2.8
+     ],
+     "f0": 0,
+     "size": 2,
+     "dur": 5
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 43
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "12_combs",
+   "cue": 44,
+   "set": "cave",
+   "setParams": {
+    "view": "inside",
+    "fire": null,
+    "paintings": true
+   },
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a0c08",
+     "density": 0.02
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a3030",
+      "ground": "#1a0c08",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#ffb486",
+      "intensity": 1.35,
+      "from": [
+       0.15,
+       0.6,
+       -0.8
+      ],
+      "shadow": false
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 16
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0.6,
+      3.0
+     ],
+     "yaw": 175,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 47,
+       "v": "smug"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "holdOut",
+       "word": 46
+      }
+     ],
+     "prop": "comb",
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.9,
+       4.9,
+       -4.6
+      ],
+      "target": [
+       0.6,
+       4.75,
+       3.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.19500000000000006,
+       4.8895,
+       -4.068
+      ],
+      "target": [
+       0.6,
+       4.75,
+       3.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      2.6,
+      0,
+      4.6
+     ],
+     "power": 55,
+     "shadow": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 46
+    },
+    {
+     "type": "click",
+     "word": 48
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "13_never",
+   "cue": 49,
+   "set": "cave",
+   "setParams": {
+    "view": "inside",
+    "fire": null,
+    "paintings": true
+   },
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a0c08",
+     "density": 0.02
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a3030",
+      "ground": "#1a0c08",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#ffb486",
+      "intensity": 1.35,
+      "from": [
+       0.15,
+       0.6,
+       -0.8
+      ],
+      "shadow": false
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 16
+   },
+   "actors": [
+    {
+     "character": "chief",
+     "pos": [
+      -1.0,
+      4.4
+     ],
+     "yaw": 165,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 53,
+       "v": "blank"
+      }
+     ],
+     "look": [
+      0.3,
+      0.0
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -5.6,
+       5.6,
+       -5.4
+      ],
+      "target": [
+       -1.0,
+       5.0,
+       4.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -5.482399999999999,
+       5.506399999999999,
+       -3.9336
+      ],
+      "target": [
+       -1.0,
+       5.0,
+       4.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      3.0,
+      0,
+      6.6
+     ],
+     "power": 55,
+     "shadow": true
+    },
+    {
+     "type": "standMirror",
+     "pos": [
+      0.4,
+      0,
+      1.6
+     ],
+     "yaw": -15
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 52
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "14_punched",
+   "cue": 56,
+   "set": "cave",
+   "setParams": {
+    "view": "inside",
+    "fire": null,
+    "paintings": true
+   },
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a0c08",
+     "density": 0.02
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a3030",
+      "ground": "#1a0c08",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#ffb486",
+      "intensity": 1.35,
+      "from": [
+       0.15,
+       0.6,
+       -0.8
+      ],
+      "shadow": false
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 16
+   },
+   "actors": [
+    {
+     "character": "chief",
+     "pos": [
+      -1.0,
+      4.4
+     ],
+     "yaw": 165,
+     "faces": [
+      {
+       "f": 0,
+       "v": "grittedAngry"
+      },
+      {
+       "word": 58,
+       "v": "angryTalk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "castForward",
+       "word": 57
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -5.0,
+       5.0,
+       -3.4
+      ],
+      "target": [
+       -0.6,
+       4.8,
+       3.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.048,
+       4.984,
+       -2.872
+      ],
+      "target": [
+       -0.6,
+       4.8,
+       3.2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 6,
+      "f1": 16,
+      "ampDeg": [
+       0.6,
+       0.6
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      3.0,
+      0,
+      6.6
+     ],
+     "power": 55,
+     "shadow": true
+    },
+    {
+     "type": "standMirror",
+     "pos": [
+      0.4,
+      0,
+      1.6
+     ],
+     "yaw": -15
+    }
+   ],
+   "sfx": [
+    {
+     "type": "punch",
+     "word": 57
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "15_lost",
+   "cue": 61,
+   "set": "cave",
+   "setParams": {
+    "view": "inside",
+    "fire": null,
+    "paintings": true
+   },
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a0c08",
+     "density": 0.02
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a3030",
+      "ground": "#1a0c08",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#ffb486",
+      "intensity": 1.35,
+      "from": [
+       0.15,
+       0.6,
+       -0.8
+      ],
+      "shadow": false
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 16
+   },
+   "actors": [
+    {
+     "character": "chief",
+     "pos": [
+      -1.0,
+      4.4
+     ],
+     "yaw": 165,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      },
+      {
+       "word": 62,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "slip",
+       "word": 61
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -5.4,
+       5.4,
+       -7.6
+      ],
+      "target": [
+       -1.0,
+       3.9,
+       4.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.284,
+       4.815,
+       -2.92
+      ],
+      "target": [
+       -1.0,
+       3.9,
+       4.4
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 12,
+      "f1": 22,
+      "ampDeg": [
+       0.6,
+       0.6
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      3.0,
+      0,
+      6.6
+     ],
+     "power": 55,
+     "shadow": true
+    },
+    {
+     "type": "standMirror",
+     "pos": [
+      0.4,
+      0,
+      1.6
+     ],
+     "yaw": -15
+    }
+   ],
+   "sfx": [
+    {
+     "type": "slip_whoosh",
+     "word": 61
+    },
+    {
+     "type": "hit_low",
+     "word": 62
+    },
+    {
+     "type": "crowd_laugh",
+     "word": 62,
+     "gain": -14
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "16_naturally",
+   "cue": 63,
+   "set": "cave",
+   "setParams": {
+    "view": "inside",
+    "fire": null,
+    "paintings": true
+   },
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a0c08",
+     "density": 0.02
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a3030",
+      "ground": "#1a0c08",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#ffb486",
+      "intensity": 1.35,
+      "from": [
+       0.15,
+       0.6,
+       -0.8
+      ],
+      "shadow": false
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 16
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0.4,
+      2.6
+     ],
+     "yaw": 170,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 64,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "raiseRight",
+       "word": 64
+      }
+     ],
+     "prop": "clippers",
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.0,
+       4.9,
+       -5.0
+      ],
+      "target": [
+       0.4,
+       4.75,
+       2.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.2879999999999998,
+       4.8895,
+       -4.468
+      ],
+      "target": [
+       0.4,
+       4.75,
+       2.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      -2.4,
+      0,
+      4.2
+     ],
+     "power": 55,
+     "shadow": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "at": 0
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "17_shaved",
+   "cue": 65,
+   "set": "jungle",
+   "setParams": {
+    "keepOut": [
+     [
+      -6,
+      -10,
+      9
+     ]
+    ]
+   },
+   "look": "JUNGLE_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 24
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      2.6,
+      -0.6
+     ],
+     "yaw": -110,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 72,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "word": 71
+      }
+     ],
+     "prop": "clippers",
+     "talk": true
+    },
+    {
+     "character": "chief",
+     "pos": [
+      0,
+      -2
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 72,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sitLanded",
+       "at": 0
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 2.9
+      }
+     ],
+     "contactShadow": 0
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4.8,
+       6.0,
+       9.4
+      ],
+      "target": [
+       0.5,
+       4.6,
+       -1.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.6774999999999998,
+       5.545,
+       5.825
+      ],
+      "target": [
+       0.5,
+       4.6,
+       -1.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "barberChair",
+     "pos": [
+      0,
+      0,
+      -2
+     ],
+     "yaw": 20
+    },
+    {
+     "type": "hairBurst",
+     "from": [
+      -0.2,
+      6.2,
+      -2.4
+     ],
+     "dir": [
+      -1,
+      0.5,
+      -0.7
+     ],
+     "f0": 38,
+     "over": 24,
+     "count": 26,
+     "color": "#3a2414",
+     "speed": 0.26
+    },
+    {
+     "type": "hairPile",
+     "pos": [
+      0.5,
+      0,
+      -0.6
+     ],
+     "radius": 2.6,
+     "count": 30,
+     "color": "#3a2414"
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "jungle_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "18_mistake",
+   "cue": 75,
+   "set": "jungle",
+   "setParams": {
+    "keepOut": [
+     [
+      -6,
+      -10,
+      9
+     ]
+    ]
+   },
+   "look": "JUNGLE_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 24
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      2.6,
+      -0.6
+     ],
+     "yaw": -60,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      },
+      {
+       "word": 76,
+       "v": "worried"
+      }
+     ],
+     "prop": "clippers"
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.8,
+       4.9,
+       7.0
+      ],
+      "target": [
+       2.6,
+       4.75,
+       -0.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.526,
+       4.8895,
+       6.468
+      ],
+      "target": [
+       2.6,
+       4.75,
+       -0.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "barberChair",
+     "pos": [
+      0,
+      0,
+      -2
+     ],
+     "yaw": 20
+    },
+    {
+     "type": "hairPile",
+     "pos": [
+      0.5,
+      0,
+      -0.8
+     ],
+     "radius": 2.6,
+     "count": 80,
+     "color": "#3a2414"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 76
+    },
+    {
+     "type": "jungle_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "19_without",
+   "cue": 77,
+   "set": "jungle",
+   "setParams": {
+    "keepOut": [
+     [
+      -6,
+      -10,
+      9
+     ]
+    ]
+   },
+   "look": "JUNGLE_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 24
+   },
+   "actors": [
+    {
+     "character": "chief_bald",
+     "pos": [
+      0,
+      -2
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 82,
+       "v": "worried"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sitLanded",
+       "at": 0
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 2.9
+      }
+     ],
+     "contactShadow": 0
+    }
+   ],
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.4,
+       6.4,
+       6.6
+      ],
+      "target": [
+       0.0,
+       5.7,
+       -2.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.808,
+       6.344,
+       5.912
+      ],
+      "target": [
+       0.0,
+       5.7,
+       -2.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "barberChair",
+     "pos": [
+      0,
+      0,
+      -2
+     ],
+     "yaw": 20
+    },
+    {
+     "type": "hairPile",
+     "pos": [
+      0.5,
+      0,
+      -0.8
+     ],
+     "radius": 2.6,
+     "count": 90,
+     "color": "#3a2414"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "word": 79
+    },
+    {
+     "type": "riser",
+     "word": 85,
+     "lead": 0.6,
+     "gain": -10
+    },
+    {
+     "type": "jungle_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "20_egg",
+   "cue": 85,
+   "set": "jungle",
+   "setParams": {
+    "keepOut": [
+     [
+      -6,
+      -10,
+      9
+     ]
+    ]
+   },
+   "look": "JUNGLE_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 24
+   },
+   "actors": [
+    {
+     "character": "chief_bald",
+     "pos": [
+      0,
+      -2
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 87,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sitLanded",
+       "at": 0
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 2.9
+      }
+     ],
+     "contactShadow": 0,
+     "look": [
+      0,
+      0.1
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 34,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.6,
+       6.2,
+       2.8
+      ],
+      "target": [
+       0.0,
+       6.0,
+       -2.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.030000000000000027,
+       6.19,
+       2.5599999999999996
+      ],
+      "target": [
+       0.0,
+       6.0,
+       -2.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "barberChair",
+     "pos": [
+      0,
+      0,
+      -2
+     ],
+     "yaw": 20
+    }
+   ],
+   "sfx": [
+    {
+     "type": "bell_pop",
+     "word": 87,
+     "gain": -4
+    },
+    {
+     "type": "jungle_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "21_laughed",
+   "cue": 88,
+   "set": "jungle",
+   "setParams": {
+    "keepOut": [
+     [
+      -6,
+      -10,
+      9
+     ]
+    ]
+   },
+   "look": "JUNGLE_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 24
+   },
+   "actors": [
+    {
+     "character": "cave1",
+     "pos": [
+      -3.2,
+      2.4
+     ],
+     "yaw": 25,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "word": 91,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cheerLoop",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "cave2",
+     "pos": [
+      -0.8,
+      3.8
+     ],
+     "yaw": 5,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "word": 91,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cheerLoop",
+       "at": 3
+      }
+     ]
+    },
+    {
+     "character": "cave3",
+     "pos": [
+      1.8,
+      3.2
+     ],
+     "yaw": -15,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "word": 91,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cheerLoop",
+       "at": 6
+      }
+     ]
+    },
+    {
+     "character": "cave4",
+     "pos": [
+      4.2,
+      2.0
+     ],
+     "yaw": -35,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "word": 91,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cheerLoop",
+       "at": 9
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.7999999999999998,
+       6.0,
+       19.3
+      ],
+      "target": [
+       0.4,
+       4.4,
+       2.8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.127,
+       5.688,
+       16.0825
+      ],
+      "target": [
+       0.4,
+       4.4,
+       2.8
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "type": "crowd_laugh",
+     "word": 89,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "jungle_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "22_mammoth",
+   "cue": 93,
+   "set": "jungle",
+   "setParams": {
+    "keepOut": [
+     [
+      -6,
+      -10,
+      9
+     ]
+    ]
+   },
+   "look": "JUNGLE_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 46
+   },
+   "actors": [],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       16,
+       8,
+       20
+      ],
+      "target": [
+       -5,
+       5,
+       -9
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       12.124,
+       7.532,
+       15.475999999999999
+      ],
+      "target": [
+       -5,
+       5,
+       -9
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "dino",
+     "kind": "mammoth",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 0.75,
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        7,
+        -3
+       ]
+      },
+      {
+       "f": -855,
+       "pos": [
+        -7.6,
+        -12.6
+       ]
+      }
+     ],
+     "states": [
+      {
+       "f": 0,
+       "v": "charge"
+      }
+     ]
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "cyl",
+       "pos": [
+        -9.5,
+        12,
+        -15
+       ],
+       "size": [
+        1.7,
+        24
+       ],
+       "color": "#5a4632"
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        -9.5,
+        0.6,
+        -15
+       ],
+       "size": [
+        2.6,
+        1.2
+       ],
+       "color": "#4a3a28"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "stomp_heavy",
+     "word": 94
+    },
+    {
+     "type": "elephant_trumpet",
+     "word": 95,
+     "gain": -6
+    },
+    {
+     "type": "stomp_heavy",
+     "word": 97
+    },
+    {
+     "type": "jungle_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "23_tree",
+   "cue": 99,
+   "set": "jungle",
+   "setParams": {
+    "keepOut": [
+     [
+      -6,
+      -10,
+      9
+     ]
+    ]
+   },
+   "look": "JUNGLE_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 46
+   },
+   "actors": [],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       6.0,
+       7.4,
+       6.0
+      ],
+      "target": [
+       -7.0,
+       6,
+       -12.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       5.247999999999999,
+       7.2544,
+       4.128
+      ],
+      "target": [
+       -7.0,
+       6,
+       -12.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 10,
+      "ampDeg": [
+       0.6,
+       0.6
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "dino",
+     "kind": "mammoth",
+     "pos": [
+      -6.4,
+      0,
+      -11.4
+     ],
+     "yaw": 40,
+     "scale": 0.75,
+     "states": [
+      {
+       "f": 0,
+       "v": "dizzy"
+      }
+     ]
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "cyl",
+       "pos": [
+        -9.5,
+        12,
+        -15
+       ],
+       "size": [
+        1.7,
+        24
+       ],
+       "color": "#5a4632"
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        -9.5,
+        0.6,
+        -15
+       ],
+       "size": [
+        2.6,
+        1.2
+       ],
+       "color": "#4a3a28"
+      }
+     ]
+    },
+    {
+     "type": "beans",
+     "mode": "rain",
+     "count": 120,
+     "area": [
+      -14,
+      -20,
+      -4,
+      -10
+     ],
+     "top": 16,
+     "ground": 0,
+     "f0": -6,
+     "over": 40,
+     "size": 0.2,
+     "gravity": 0.01,
+     "color": "#5a8a2a"
+    }
+   ],
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "hit_low",
+     "at": 0
+    },
+    {
+     "type": "wood_snap",
+     "at": 0,
+     "gain": -4
+    },
+    {
+     "type": "jungle_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "24_suddenly",
+   "cue": 100,
+   "set": "jungle",
+   "setParams": {
+    "keepOut": [
+     [
+      -6,
+      -10,
+      9
+     ]
+    ]
+   },
+   "look": "JUNGLE_DAY",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 24
+   },
+   "actors": [
+    {
+     "character": "chief_bald",
+     "pos": [
+      2.4,
+      2.8
+     ],
+     "yaw": 210,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 105,
+       "v": "happyArcs"
+      }
+     ]
+    },
+    {
+     "character": "cave1",
+     "pos": [
+      -3.6,
+      4.6
+     ],
+     "yaw": 160,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 105,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pointForward",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "cave2",
+     "pos": [
+      -1.4,
+      6.0
+     ],
+     "yaw": 170,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 105,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pointForward",
+       "at": 4
+      }
+     ]
+    },
+    {
+     "character": "cave3",
+     "pos": [
+      1.4,
+      6.2
+     ],
+     "yaw": 190,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 105,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pointForward",
+       "at": 8
+      }
+     ]
+    },
+    {
+     "character": "cave4",
+     "pos": [
+      3.6,
+      4.8
+     ],
+     "yaw": 205,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 105,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pointForward",
+       "at": 12
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "f": -1,
+      "pos": [
+       -2.4,
+       6.4,
+       -8.4
+      ],
+      "target": [
+       6,
+       4.4,
+       2.6
+      ]
+     },
+     {
+      "f": 4,
+      "pos": [
+       -2.4,
+       6.4,
+       -8.4
+      ],
+      "target": [
+       0,
+       4.4,
+       2.6
+      ],
+      "ease": "easeOutCubic"
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.1759999999999997,
+       5.880000000000001,
+       -5.54
+      ],
+      "target": [
+       0,
+       4.4,
+       2.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "whoosh_air",
+     "word": 100
+    },
+    {
+     "type": "crowd_cheer",
+     "word": 102,
+     "dur": "shot",
+     "gain": -10
+    },
+    {
+     "type": "jungle_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "25_sunset",
+   "cue": 109,
+   "set": "jungle",
+   "setParams": {
+    "evening": true
+   },
+   "look": "JUNGLE_DUSK",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 24
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      2.6,
+      -0.6
+     ],
+     "yaw": -110,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 111,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": 0
+      }
+     ],
+     "prop": "clippers",
+     "talk": true
+    },
+    {
+     "character": "cave1",
+     "pos": [
+      0,
+      -2
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "word": 111,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sitLanded",
+       "at": 0
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 2.9
+      }
+     ],
+     "contactShadow": 0
+    },
+    {
+     "character": "cave2_bald",
+     "pos": [
+      -4.4,
+      3.0
+     ],
+     "yaw": 40,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 111,
+       "v": "happyArcs"
+      }
+     ]
+    },
+    {
+     "character": "cave3_bald",
+     "pos": [
+      -6.2,
+      1.2
+     ],
+     "yaw": 50,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 111,
+       "v": "laugh"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       5.8,
+       6.6,
+       10.4
+      ],
+      "target": [
+       0,
+       4.4,
+       -1.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4.741199999999999,
+       5.9708,
+       7.0252
+      ],
+      "target": [
+       0,
+       4.4,
+       -1.4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "barberChair",
+     "pos": [
+      0,
+      0,
+      -2
+     ],
+     "yaw": 20
+    },
+    {
+     "type": "hairBurst",
+     "from": [
+      1.4,
+      6.0,
+      -2.2
+     ],
+     "dir": [
+      1,
+      0.5,
+      -0.7
+     ],
+     "f0": 0,
+     "over": 24,
+     "count": 22,
+     "color": "#3a2414",
+     "speed": 0.26
+    },
+    {
+     "type": "hairPile",
+     "pos": [
+      0.5,
+      0,
+      -0.8
+     ],
+     "radius": 3.6,
+     "count": 160,
+     "color": "#3a2414"
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "jungle_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ]
+  },
+  {
+   "id": "26_forty",
+   "cue": 113,
+   "set": "jungle",
+   "setParams": {
+    "evening": true
+   },
+   "look": "JUNGLE_DUSK",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 24
+   },
+   "actors": [
+    {
+     "character": "chief_bald",
+     "pos": [
+      -0.4,
+      1.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 115,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cheerLoop",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "cave1_bald",
+     "pos": [
+      -3.0,
+      2.6
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "word": 115,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cheerLoop",
+       "at": 3
+      }
+     ]
+    },
+    {
+     "character": "cave2_bald",
+     "pos": [
+      2.4,
+      2.4
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "word": 115,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cheerLoop",
+       "at": 6
+      }
+     ]
+    },
+    {
+     "character": "cave3_bald",
+     "pos": [
+      -1.6,
+      4.8
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 115,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cheerLoop",
+       "at": 9
+      }
+     ]
+    },
+    {
+     "character": "cave4_bald",
+     "pos": [
+      1.4,
+      5.0
+     ],
+     "yaw": -10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "word": 115,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "cheerLoop",
+       "at": 12
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.6,
+       6.2,
+       19.6
+      ],
+      "target": [
+       0,
+       4.4,
+       2.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.6880000000000001,
+       5.849,
+       16.285
+      ],
+      "target": [
+       0,
+       4.4,
+       2.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "hairPile",
+     "pos": [
+      0,
+      0,
+      3
+     ],
+     "radius": 5,
+     "count": 200,
+     "color": "#3a2414"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crowd_cheer",
+     "word": 114,
+     "gain": -8
+    },
+    {
+     "type": "pop_b",
+     "word": 115
+    },
+    {
+     "type": "jungle_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ]
+  },
+  {
+   "id": "27_beards",
+   "cue": 116,
+   "set": "jungle",
+   "setParams": {
+    "evening": true
+   },
+   "look": "JUNGLE_DUSK",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 24
+   },
+   "actors": [
+    {
+     "character": "cave3_bald",
+     "pos": [
+      0.2,
+      1.0
+     ],
+     "yaw": -10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 117,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "holdOut",
+       "word": 116
+      }
+     ],
+     "prop": "handMirror"
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.8,
+       4.9,
+       8.6
+      ],
+      "target": [
+       0.2,
+       4.75,
+       1.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.288,
+       4.8895,
+       8.068
+      ],
+      "target": [
+       0.2,
+       4.75,
+       1.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "hairPile",
+     "pos": [
+      0.6,
+      0,
+      2
+     ],
+     "radius": 3,
+     "count": 120,
+     "color": "#3a2414"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 117
+    },
+    {
+     "type": "jungle_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ]
+  },
+  {
+   "id": "28_goat",
+   "cue": 119,
+   "set": "jungle",
+   "setParams": {
+    "evening": true
+   },
+   "look": "JUNGLE_DUSK",
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 24
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      2.8,
+      1.6
+     ],
+     "yaw": -100,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 121,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "word": 119
+      }
+     ],
+     "prop": "clippers"
+    }
+   ],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.8,
+       4.4,
+       8.4
+      ],
+      "target": [
+       0.4,
+       2.6,
+       1.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.0079999999999996,
+       4.256,
+       7.808
+      ],
+      "target": [
+       0.4,
+       2.6,
+       1.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 23,
+      "f1": 43,
+      "ampDeg": [
+       0.3,
+       0.4
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "goat",
+     "pos": [
+      0,
+      0,
+      1.0
+     ],
+     "yaw": 70,
+     "scale": 1.0,
+     "color": "#e8c8bc"
+    },
+    {
+     "type": "hairPile",
+     "pos": [
+      0.4,
+      0,
+      1.2
+     ],
+     "radius": 1.8,
+     "count": 60,
+     "color": "#ece6da"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "goat",
+     "word": 121
+    },
+    {
+     "type": "jungle_birds",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
+    }
+   ]
+  },
+  {
+   "id": "29_night",
+   "cue": 123,
+   "set": "jungle",
+   "setParams": {
+    "evening": true,
+    "keepOut": [
+     [
+      -2,
+      -14,
+      10
+     ]
+    ]
+   },
+   "look": "JUNGLE_DUSK",
+   "lookOverrides": {
+    "sky": {
+     "top": "#0a1024",
+     "horizon": "#3a2a3a",
+     "gradientHeight": 0.4,
+     "haze": "#2a2030",
+     "hazeHeight": 0.05,
+     "cloudLight": "#4a4050",
+     "cloudDark": "#1a1420",
+     "cloudCover": 0.3,
+     "cloudScale": 1,
+     "cloudSeed": 3
+    },
+    "fog": {
+     "color": "#0e1018",
+     "density": 0.018
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a8a",
+      "ground": "#100c0a",
+      "intensity": 1.05
+     },
+     "key": {
+      "color": "#9ab0e0",
+      "intensity": 1.3,
+      "from": [
+       0.4,
+       0.7,
+       0.6
+      ],
+      "shadow": true,
+      "softness": 3
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -5
+    ],
+    "extent": 26
+   },
+   "actors": [
+    {
+     "character": "chief_bald",
+     "pos": [
+      -1.6,
+      -0.6
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 126,
+       "v": "nervous"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "tremble",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "cave2_bald",
+     "pos": [
+      2.2,
+      -1.0
+     ],
+     "yaw": -30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 126,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "tremble",
+       "at": 3
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.0,
+       5.6,
+       11.0
+      ],
+      "target": [
+       0,
+       3.8,
+       0.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.82,
+       5.132,
+       8.244
+      ],
+      "target": [
+       0,
+       3.8,
+       0.4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      0,
+      0,
+      1.8
+     ],
+     "power": 70,
+     "shadow": true,
+     "embers": 14
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -8
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "30_really",
+   "cue": 128,
+   "set": "jungle",
+   "setParams": {
+    "evening": true,
+    "keepOut": [
+     [
+      -2,
+      -14,
+      10
+     ]
+    ]
+   },
+   "look": "JUNGLE_DUSK",
+   "lookOverrides": {
+    "sky": {
+     "top": "#0a1024",
+     "horizon": "#3a2a3a",
+     "gradientHeight": 0.4,
+     "haze": "#2a2030",
+     "hazeHeight": 0.05,
+     "cloudLight": "#4a4050",
+     "cloudDark": "#1a1420",
+     "cloudCover": 0.3,
+     "cloudScale": 1,
+     "cloudSeed": 3
+    },
+    "fog": {
+     "color": "#0e1018",
+     "density": 0.018
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a8a",
+      "ground": "#100c0a",
+      "intensity": 1.05
+     },
+     "key": {
+      "color": "#9ab0e0",
+      "intensity": 1.3,
+      "from": [
+       0.4,
+       0.7,
+       0.6
+      ],
+      "shadow": true,
+      "softness": 3
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -5
+    ],
+    "extent": 26
+   },
+   "actors": [
+    {
+     "character": "chief_bald",
+     "pos": [
+      -1.6,
+      -0.6
+     ],
+     "yaw": 30,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 129,
+       "v": "worried"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "tremble",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.0,
+       4.9,
+       6.800000000000001
+      ],
+      "target": [
+       -1.6,
+       4.75,
+       -0.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.696,
+       4.891,
+       6.356000000000001
+      ],
+      "target": [
+       -1.6,
+       4.75,
+       -0.6
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 40,
+      "ampDeg": [
+       0.3,
+       0.4
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      0,
+      0,
+      1.8
+     ],
+     "power": 70,
+     "shadow": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "31_bald",
+   "cue": 130,
+   "set": "cave",
+   "setParams": {
+    "view": "inside",
+    "fire": null,
+    "paintings": true
+   },
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a0c08",
+     "density": 0.02
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a3030",
+      "ground": "#1a0c08",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#ffb486",
+      "intensity": 1.35,
+      "from": [
+       0.15,
+       0.6,
+       -0.8
+      ],
+      "shadow": false
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 16
+   },
+   "actors": [
+    {
+     "character": "chief_bald",
+     "pos": [
+      0.4,
+      4.6
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 133,
+       "v": "nervous"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "tremble",
+       "at": 1
+      }
+     ]
+    },
+    {
+     "character": "cave1_bald",
+     "pos": [
+      -3.0,
+      4.0
+     ],
+     "yaw": 165,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 133,
+       "v": "nervous"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "tremble",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "cave2_bald",
+     "pos": [
+      3.0,
+      4.4
+     ],
+     "yaw": 195,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 133,
+       "v": "nervous"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "tremble",
+       "at": 2
+      }
+     ]
+    },
+    {
+     "character": "cave3_bald",
+     "pos": [
+      -1.4,
+      6.6
+     ],
+     "yaw": 175,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 133,
+       "v": "nervous"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "tremble",
+       "at": 4
+      }
+     ]
+    },
+    {
+     "character": "cave4_bald",
+     "pos": [
+      1.6,
+      6.8
+     ],
+     "yaw": 185,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 133,
+       "v": "nervous"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "tremble",
+       "at": 6
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.8,
+       6.2,
+       -8.6
+      ],
+      "target": [
+       0,
+       4.2,
+       4.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.1712,
+       5.628,
+       -4.9963999999999995
+      ],
+      "target": [
+       0,
+       4.2,
+       4.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      0,
+      0,
+      1.4
+     ],
+     "power": 55,
+     "shadow": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "32_teeth",
+   "cue": 135,
+   "set": "cave",
+   "setParams": {
+    "view": "inside",
+    "fire": null,
+    "paintings": true
+   },
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a0c08",
+     "density": 0.02
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a3030",
+      "ground": "#1a0c08",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#ffb486",
+      "intensity": 1.35,
+      "from": [
+       0.15,
+       0.6,
+       -0.8
+      ],
+      "shadow": false
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 16
+   },
+   "actors": [
+    {
+     "character": "cave1_bald",
+     "pos": [
+      0.0,
+      3.0
+     ],
+     "yaw": 175,
+     "faces": [
+      {
+       "f": 0,
+       "v": "grittedAngry"
+      },
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "f": 4,
+       "v": "grittedAngry"
+      },
+      {
+       "f": 8,
+       "v": "hollowShock"
+      },
+      {
+       "f": 12,
+       "v": "grittedAngry"
+      },
+      {
+       "f": 16,
+       "v": "hollowShock"
+      },
+      {
+       "f": 20,
+       "v": "grittedAngry"
+      },
+      {
+       "f": 24,
+       "v": "hollowShock"
+      },
+      {
+       "f": 28,
+       "v": "grittedAngry"
+      },
+      {
+       "f": 32,
+       "v": "hollowShock"
+      },
+      {
+       "f": 36,
+       "v": "grittedAngry"
+      },
+      {
+       "f": 40,
+       "v": "hollowShock"
+      },
+      {
+       "f": 44,
+       "v": "grittedAngry"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "tremble",
+       "at": 0
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.2,
+       4.9,
+       -4.2
+      ],
+      "target": [
+       0.0,
+       4.75,
+       3.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.5399999999999999,
+       4.8925,
+       -3.8400000000000003
+      ],
+      "target": [
+       0.0,
+       4.75,
+       3.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 40,
+      "ampDeg": [
+       0.3,
+       0.4
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      2.2,
+      0,
+      0.6
+     ],
+     "power": 55,
+     "shadow": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hit_low",
+     "word": 138,
+     "gain": -14
+    },
+    {
+     "type": "hit_low",
+     "word": 139,
+     "gain": -14
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "33_grabbed",
+   "cue": 140,
+   "set": "cave",
+   "setParams": {
+    "view": "inside",
+    "fire": null,
+    "paintings": true
+   },
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a0c08",
+     "density": 0.02
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a3030",
+      "ground": "#1a0c08",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#ffb486",
+      "intensity": 1.35,
+      "from": [
+       0.15,
+       0.6,
+       -0.8
+      ],
+      "shadow": false
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 16
+   },
+   "actors": [
+    {
+     "character": "chief_bald",
+     "pos": [
+      -1.2,
+      4.0
+     ],
+     "yaw": 160,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryFrown"
+      },
+      {
+       "word": 143,
+       "v": "smug"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "word": 142
+      }
+     ],
+     "prop": "hairDryer"
+    },
+    {
+     "character": "me",
+     "pos": [
+      2.0,
+      2.4
+     ],
+     "yaw": 230,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 147,
+       "v": "scream"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.6,
+       5.6,
+       -7.6
+      ],
+      "target": [
+       0.2,
+       4.4,
+       3.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.3992,
+       5.2568,
+       -4.453999999999999
+      ],
+      "target": [
+       0.2,
+       4.4,
+       3.4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      3.4,
+      0,
+      6.4
+     ],
+     "power": 55,
+     "shadow": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "whoosh_quick",
+     "word": 142
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "34_eatit",
+   "cue": 147,
+   "set": "cave",
+   "setParams": {
+    "view": "inside",
+    "fire": null,
+    "paintings": true
+   },
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a0c08",
+     "density": 0.02
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a3030",
+      "ground": "#1a0c08",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#ffb486",
+      "intensity": 1.35,
+      "from": [
+       0.15,
+       0.6,
+       -0.8
+      ],
+      "shadow": false
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 16
+   },
+   "actors": [
+    {
+     "character": "chief_bald",
+     "pos": [
+      -0.6,
+      4.2
+     ],
+     "yaw": 175,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 149,
+       "v": "scream"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "drink",
+       "word": 147
+      }
+     ],
+     "prop": "hairDryer"
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.2,
+       6.0,
+       -5.4
+      ],
+      "target": [
+       -0.6,
+       5.6,
+       4.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.4752,
+       5.9688,
+       -4.6512
+      ],
+      "target": [
+       -0.6,
+       5.6,
+       4.2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      2.8,
+      0,
+      1.4
+     ],
+     "power": 55,
+     "shadow": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "chew",
+     "word": 149
+    },
+    {
+     "type": "crunch",
+     "word": 150,
+     "gain": -6
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "35_fix",
+   "cue": 153,
+   "set": "cave",
+   "setParams": {
+    "view": "inside",
+    "fire": null,
+    "paintings": true
+   },
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a0c08",
+     "density": 0.02
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a3030",
+      "ground": "#1a0c08",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#ffb486",
+      "intensity": 1.35,
+      "from": [
+       0.15,
+       0.6,
+       -0.8
+      ],
+      "shadow": false
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 16
+   },
+   "actors": [
+    {
+     "character": "chief_bald",
+     "pos": [
+      -0.6,
+      4.2
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      },
+      {
+       "word": 157,
+       "v": "grittedAngry"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pointForward",
+       "word": 155
+      }
+     ],
+     "prop": "hairDryer",
+     "talk": [
+      153,
+      156
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.20000000000000007,
+       4.9,
+       -2.5999999999999996
+      ],
+      "target": [
+       -0.6,
+       4.75,
+       4.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.752,
+       4.891,
+       -2.1919999999999997
+      ],
+      "target": [
+       -0.6,
+       4.75,
+       4.2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 51,
+      "f1": 61,
+      "ampDeg": [
+       0.6,
+       0.6
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      1.6,
+      0,
+      1.0
+     ],
+     "power": 55,
+     "shadow": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "growl",
+     "word": 157
+    },
+    {
+     "type": "pop_c",
+     "word": 155
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "36_swept",
+   "cue": 158,
+   "set": "cave",
+   "setParams": {
+    "view": "inside",
+    "fire": null,
+    "paintings": true
+   },
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a0c08",
+     "density": 0.02
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a3030",
+      "ground": "#1a0c08",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#ffb486",
+      "intensity": 1.35,
+      "from": [
+       0.15,
+       0.6,
+       -0.8
+      ],
+      "shadow": false
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 16
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      0.8,
+      3.4
+     ],
+     "yaw": 200,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      },
+      {
+       "word": 162,
+       "v": "worried"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "scrub",
+       "word": 160
+      }
+     ],
+     "prop": "mop",
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.0,
+       4.4,
+       -6.0
+      ],
+      "target": [
+       0.8,
+       3.4,
+       3.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.1192000000000002,
+       4.166,
+       -3.8004000000000002
+      ],
+      "target": [
+       0.8,
+       3.4,
+       3.4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      -2.6,
+      0,
+      1.6
+     ],
+     "power": 55,
+     "shadow": true
+    },
+    {
+     "type": "hairPile",
+     "pos": [
+      0.0,
+      0,
+      5.0
+     ],
+     "radius": 3.0,
+     "count": 160,
+     "color": "#3a2414"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "scrub_brush",
+     "word": 160,
+     "dur": "shot",
+     "gain": -6
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "37_glued",
+   "cue": 167,
+   "set": "cave",
+   "setParams": {
+    "view": "inside",
+    "fire": null,
+    "paintings": true
+   },
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a0c08",
+     "density": 0.02
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a3030",
+      "ground": "#1a0c08",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#ffb486",
+      "intensity": 1.35,
+      "from": [
+       0.15,
+       0.6,
+       -0.8
+      ],
+      "shadow": false
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 16
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      1.4,
+      4.0
+     ],
+     "yaw": 230,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 171,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "word": 168
+      }
+     ],
+     "prop": "sapBowl",
+     "talk": true
+    },
+    {
+     "character": "chief_bald",
+     "pos": [
+      3.4,
+      5.0
+     ],
+     "yaw": 200,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 172,
+       "v": "nervous"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sitLanded",
+       "at": 0
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 2.9
+      }
+     ],
+     "contactShadow": 0
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.6,
+       6.2,
+       -4.4
+      ],
+      "target": [
+       2.6,
+       4.6,
+       4.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.8479999999999999,
+       5.784,
+       -2.0600000000000005
+      ],
+      "target": [
+       2.6,
+       4.6,
+       4.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      -1.6,
+      0,
+      2.0
+     ],
+     "power": 55,
+     "shadow": true
+    },
+    {
+     "type": "barberChair",
+     "pos": [
+      3.4,
+      0,
+      5.0
+     ],
+     "yaw": 200
+    }
+   ],
+   "sfx": [
+    {
+     "type": "mud_squelch",
+     "word": 168,
+     "gain": -4
+    },
+    {
+     "type": "splat",
+     "word": 172,
+     "gain": -6
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "38_stuck",
+   "cue": 176,
+   "set": "cave",
+   "setParams": {
+    "view": "inside",
+    "fire": null,
+    "paintings": true
+   },
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a0c08",
+     "density": 0.02
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a3030",
+      "ground": "#1a0c08",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#ffb486",
+      "intensity": 1.35,
+      "from": [
+       0.15,
+       0.6,
+       -0.8
+      ],
+      "shadow": false
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 16
+   },
+   "actors": [
+    {
+     "character": "chief_hog",
+     "pos": [
+      3.4,
+      5.0
+     ],
+     "yaw": 200,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 178,
+       "v": "worried"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sitLanded",
+       "at": 0
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 2.9
+      }
+     ],
+     "contactShadow": 0
+    }
+   ],
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.5999999999999999,
+       6.4,
+       -1.5999999999999996
+      ],
+      "target": [
+       3.4,
+       5.8,
+       5.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.308,
+       6.364000000000001,
+       -1.2039999999999997
+      ],
+      "target": [
+       3.4,
+       5.8,
+       5.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      -1.6,
+      0,
+      2.0
+     ],
+     "power": 55,
+     "shadow": true
+    },
+    {
+     "type": "barberChair",
+     "pos": [
+      3.4,
+      0,
+      5.0
+     ],
+     "yaw": 200
+    }
+   ],
+   "sfx": [
+    {
+     "type": "splat",
+     "word": 177,
+     "gain": -6
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "39_hedgehog",
+   "cue": 179,
+   "set": "cave",
+   "setParams": {
+    "view": "inside",
+    "fire": null,
+    "paintings": true
+   },
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a0c08",
+     "density": 0.02
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a3030",
+      "ground": "#1a0c08",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#ffb486",
+      "intensity": 1.35,
+      "from": [
+       0.15,
+       0.6,
+       -0.8
+      ],
+      "shadow": false
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 16
+   },
+   "actors": [
+    {
+     "character": "chief_hog",
+     "pos": [
+      0.4,
+      4.6
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 182,
+       "v": "blank"
+      }
+     ]
+    },
+    {
+     "character": "cave1_hog",
+     "pos": [
+      -3.0,
+      4.0
+     ],
+     "yaw": 165,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 182,
+       "v": "worried"
+      }
+     ]
+    },
+    {
+     "character": "cave2_hog",
+     "pos": [
+      3.0,
+      4.4
+     ],
+     "yaw": 195,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 182,
+       "v": "worried"
+      }
+     ]
+    },
+    {
+     "character": "cave3_hog",
+     "pos": [
+      -1.4,
+      6.6
+     ],
+     "yaw": 175,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 182,
+       "v": "worried"
+      }
+     ]
+    },
+    {
+     "character": "cave4_hog",
+     "pos": [
+      1.6,
+      6.8
+     ],
+     "yaw": 185,
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      },
+      {
+       "word": 182,
+       "v": "worried"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.4,
+       5.8,
+       -8.5
+      ],
+      "target": [
+       0.2,
+       4.4,
+       5.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.532,
+       5.254,
+       -3.2349999999999994
+      ],
+      "target": [
+       0.2,
+       4.4,
+       5.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      0,
+      0,
+      1.4
+     ],
+     "power": 55,
+     "shadow": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 182
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -14
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "40_cameback",
+   "cue": 184,
+   "set": "jungle",
+   "setParams": {
+    "evening": true,
+    "keepOut": [
+     [
+      -2,
+      -14,
+      10
+     ]
+    ]
+   },
+   "look": "JUNGLE_DUSK",
+   "lookOverrides": {
+    "sky": {
+     "top": "#0a1024",
+     "horizon": "#3a2a3a",
+     "gradientHeight": 0.4,
+     "haze": "#2a2030",
+     "hazeHeight": 0.05,
+     "cloudLight": "#4a4050",
+     "cloudDark": "#1a1420",
+     "cloudCover": 0.3,
+     "cloudScale": 1,
+     "cloudSeed": 3
+    },
+    "fog": {
+     "color": "#0e1018",
+     "density": 0.018
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a8a",
+      "ground": "#100c0a",
+      "intensity": 1.05
+     },
+     "key": {
+      "color": "#9ab0e0",
+      "intensity": 1.3,
+      "from": [
+       0.4,
+       0.7,
+       0.6
+      ],
+      "shadow": true,
+      "softness": 3
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -5
+    ],
+    "extent": 26
+   },
+   "actors": [
+    {
+     "character": "cave1_hog",
+     "pos": [
+      -5.4,
+      3.0
+     ],
+     "yaw": 150,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 187,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "tremble",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "cave2_hog",
+     "pos": [
+      5.0,
+      3.4
+     ],
+     "yaw": 210,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 187,
+       "v": "blank"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "tremble",
+       "at": 2
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.4,
+       5.2,
+       12.0
+      ],
+      "target": [
+       -2,
+       6,
+       -8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.9575999999999998,
+       5.3248,
+       8.879999999999999
+      ],
+      "target": [
+       -2,
+       6,
+       -8
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      0,
+      0,
+      2.0
+     ],
+     "power": 120,
+     "shadow": true,
+     "embers": 14
+    },
+    {
+     "type": "dino",
+     "kind": "mammoth",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 0.75,
+     "hairy": 1.5,
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -6,
+        -20
+       ]
+      },
+      {
+       "f": 50,
+       "pos": [
+        -2,
+        -14
+       ]
+      }
+     ],
+     "states": [
+      {
+       "f": 0,
+       "v": "walk"
+      },
+      {
+       "f": 50,
+       "v": "idle"
+      }
+     ]
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "stomp_heavy",
+     "word": 185
+    },
+    {
+     "type": "stomp_heavy",
+     "word": 187
+    },
+    {
+     "type": "riser_fear",
+     "word": 186,
+     "gain": -8
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -14
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "41_angry",
+   "cue": 189,
+   "set": "jungle",
+   "setParams": {
+    "evening": true,
+    "keepOut": [
+     [
+      -2,
+      -14,
+      10
+     ]
+    ]
+   },
+   "look": "JUNGLE_DUSK",
+   "lookOverrides": {
+    "sky": {
+     "top": "#0a1024",
+     "horizon": "#3a2a3a",
+     "gradientHeight": 0.4,
+     "haze": "#2a2030",
+     "hazeHeight": 0.05,
+     "cloudLight": "#4a4050",
+     "cloudDark": "#1a1420",
+     "cloudCover": 0.3,
+     "cloudScale": 1,
+     "cloudSeed": 3
+    },
+    "fog": {
+     "color": "#0e1018",
+     "density": 0.018
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a8a",
+      "ground": "#100c0a",
+      "intensity": 1.05
+     },
+     "key": {
+      "color": "#9ab0e0",
+      "intensity": 1.3,
+      "from": [
+       0.4,
+       0.7,
+       0.6
+      ],
+      "shadow": true,
+      "softness": 3
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -5
+    ],
+    "extent": 26
+   },
+   "actors": [],
+   "camera": {
+    "fov": 32,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.0,
+       6.4,
+       16.0
+      ],
+      "target": [
+       -1.6,
+       7.0,
+       -8.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.3296000000000001,
+       6.462400000000001,
+       13.504
+      ],
+      "target": [
+       -1.6,
+       7.0,
+       -8.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 10,
+      "ampDeg": [
+       0.6,
+       0.6
+      ],
+      "mode": "alt",
+      "decay": 0.75
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      1.6,
+      0,
+      2.0
+     ],
+     "power": 120,
+     "shadow": true
+    },
+    {
+     "type": "dino",
+     "kind": "mammoth",
+     "pos": [
+      -2,
+      0,
+      -14
+     ],
+     "yaw": 10,
+     "scale": 0.75,
+     "hairy": 1.5,
+     "states": [
+      {
+       "f": 0,
+       "v": "charge"
+      }
+     ]
+    }
+   ],
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "growl",
+     "at": 0
+    },
+    {
+     "type": "stomp_heavy",
+     "at": 0,
+     "gain": -4
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -14
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "42_hairy",
+   "cue": 190,
+   "set": "jungle",
+   "setParams": {
+    "evening": true,
+    "keepOut": [
+     [
+      -2,
+      -14,
+      10
+     ]
+    ]
+   },
+   "look": "JUNGLE_DUSK",
+   "lookOverrides": {
+    "sky": {
+     "top": "#0a1024",
+     "horizon": "#3a2a3a",
+     "gradientHeight": 0.4,
+     "haze": "#2a2030",
+     "hazeHeight": 0.05,
+     "cloudLight": "#4a4050",
+     "cloudDark": "#1a1420",
+     "cloudCover": 0.3,
+     "cloudScale": 1,
+     "cloudSeed": 3
+    },
+    "fog": {
+     "color": "#0e1018",
+     "density": 0.018
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a8a",
+      "ground": "#100c0a",
+      "intensity": 1.05
+     },
+     "key": {
+      "color": "#9ab0e0",
+      "intensity": 1.3,
+      "from": [
+       0.4,
+       0.7,
+       0.6
+      ],
+      "shadow": true,
+      "softness": 3
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -5
+    ],
+    "extent": 26
+   },
+   "actors": [],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       6.0,
+       1.4,
+       2.0
+      ],
+      "target": [
+       -2,
+       7.0,
+       -14.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4.5680000000000005,
+       1.9824,
+       0.33599999999999985
+      ],
+      "target": [
+       -2,
+       7.0,
+       -14.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      2.4,
+      0,
+      0.0
+     ],
+     "power": 120,
+     "shadow": true
+    },
+    {
+     "type": "dino",
+     "kind": "mammoth",
+     "pos": [
+      -2,
+      0,
+      -14
+     ],
+     "yaw": 20,
+     "scale": 0.75,
+     "hairy": 1.6,
+     "states": [
+      {
+       "f": 0,
+       "v": "idle"
+      }
+     ]
+    }
+   ],
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "hit_low",
+     "at": 0,
+     "gain": -8
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "gain": -10
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -14
+    }
+   ]
+  },
+  {
+   "id": "43_huge",
+   "cue": 191,
+   "set": "jungle",
+   "setParams": {
+    "evening": true,
+    "keepOut": [
+     [
+      -2,
+      -14,
+      10
+     ]
+    ]
+   },
+   "look": "JUNGLE_DUSK",
+   "lookOverrides": {
+    "sky": {
+     "top": "#0a1024",
+     "horizon": "#3a2a3a",
+     "gradientHeight": 0.4,
+     "haze": "#2a2030",
+     "hazeHeight": 0.05,
+     "cloudLight": "#4a4050",
+     "cloudDark": "#1a1420",
+     "cloudCover": 0.3,
+     "cloudScale": 1,
+     "cloudSeed": 3
+    },
+    "fog": {
+     "color": "#0e1018",
+     "density": 0.018
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a8a",
+      "ground": "#100c0a",
+      "intensity": 1.05
+     },
+     "key": {
+      "color": "#9ab0e0",
+      "intensity": 1.3,
+      "from": [
+       0.4,
+       0.7,
+       0.6
+      ],
+      "shadow": true,
+      "softness": 3
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -5
+    ],
+    "extent": 26
+   },
+   "actors": [
+    {
+     "character": "chief_hog",
+     "pos": [
+      8.0,
+      9.0
+     ],
+     "yaw": 200,
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "at": 4
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.0,
+       2.2,
+       17.0
+      ],
+      "target": [
+       -1,
+       7,
+       -9
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.976,
+       2.9488000000000003,
+       12.943999999999999
+      ],
+      "target": [
+       -1,
+       7,
+       -9
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 4,
+      "f1": 34,
+      "ampDeg": [
+       0.05,
+       0.6
+      ],
+      "mode": "alt",
+      "bursts": 2
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      0,
+      0,
+      2.4
+     ],
+     "power": 120,
+     "shadow": true
+    },
+    {
+     "type": "dino",
+     "kind": "mammoth",
+     "pos": [
+      -2,
+      0,
+      -14
+     ],
+     "yaw": 10,
+     "scale": 0.75,
+     "hairy": 1.6,
+     "states": [
+      {
+       "f": 0,
+       "v": "trumpet"
+      }
+     ]
+    }
+   ],
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "elephant_trumpet",
+     "at": 0
+    },
+    {
+     "type": "stomp_heavy",
+     "word": 191
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -14
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "44_naturally2",
+   "cue": 192,
+   "set": "jungle",
+   "setParams": {
+    "evening": true,
+    "keepOut": [
+     [
+      -2,
+      -14,
+      10
+     ]
+    ]
+   },
+   "look": "JUNGLE_DUSK",
+   "lookOverrides": {
+    "sky": {
+     "top": "#0a1024",
+     "horizon": "#3a2a3a",
+     "gradientHeight": 0.4,
+     "haze": "#2a2030",
+     "hazeHeight": 0.05,
+     "cloudLight": "#4a4050",
+     "cloudDark": "#1a1420",
+     "cloudCover": 0.3,
+     "cloudScale": 1,
+     "cloudSeed": 3
+    },
+    "fog": {
+     "color": "#0e1018",
+     "density": 0.018
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a8a",
+      "ground": "#100c0a",
+      "intensity": 1.05
+     },
+     "key": {
+      "color": "#9ab0e0",
+      "intensity": 1.3,
+      "from": [
+       0.4,
+       0.7,
+       0.6
+      ],
+      "shadow": true,
+      "softness": 3
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -5
+    ],
+    "extent": 26
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      1.6,
+      2.4
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 193,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "raiseRight",
+       "word": 193
+      }
+     ],
+     "prop": "clippers",
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.2,
+       4.9,
+       10.0
+      ],
+      "target": [
+       1.6,
+       4.75,
+       2.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.488,
+       4.8895,
+       9.468
+      ],
+      "target": [
+       1.6,
+       4.75,
+       2.4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      -1.0,
+      0,
+      1.0
+     ],
+     "power": 80,
+     "shadow": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft_in",
+     "at": 0
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -14
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "45_bighaircut",
+   "cue": 194,
+   "set": "jungle",
+   "setParams": {
+    "evening": true,
+    "keepOut": [
+     [
+      -2,
+      -14,
+      10
+     ]
+    ]
+   },
+   "look": "JUNGLE_DUSK",
+   "lookOverrides": {
+    "sky": {
+     "top": "#0a1024",
+     "horizon": "#3a2a3a",
+     "gradientHeight": 0.4,
+     "haze": "#2a2030",
+     "hazeHeight": 0.05,
+     "cloudLight": "#4a4050",
+     "cloudDark": "#1a1420",
+     "cloudCover": 0.3,
+     "cloudScale": 1,
+     "cloudSeed": 3
+    },
+    "fog": {
+     "color": "#0e1018",
+     "density": 0.018
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a5a8a",
+      "ground": "#100c0a",
+      "intensity": 1.05
+     },
+     "key": {
+      "color": "#9ab0e0",
+      "intensity": 1.3,
+      "from": [
+       0.4,
+       0.7,
+       0.6
+      ],
+      "shadow": true,
+      "softness": 3
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -5
+    ],
+    "extent": 26
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      4.6,
+      -10.4
+     ],
+     "yaw": -100,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 199,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "word": 195
+      }
+     ],
+     "prop": "clippers",
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       12.0,
+       7.4,
+       4.0
+      ],
+      "target": [
+       0.6,
+       5.0,
+       -12.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       10.376999999999999,
+       6.932,
+       0.8799999999999999
+      ],
+      "target": [
+       0.6,
+       5.0,
+       -12.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      5.0,
+      0,
+      -2.0
+     ],
+     "power": 120,
+     "shadow": true
+    },
+    {
+     "type": "dino",
+     "kind": "mammoth",
+     "pos": [
+      -2,
+      0,
+      -14
+     ],
+     "yaw": 70,
+     "scale": 0.75,
+     "hairy": 1.5,
+     "states": [
+      {
+       "f": 0,
+       "v": "idle"
+      },
+      {
+       "f": 26,
+       "v": "happy"
+      }
+     ]
+    },
+    {
+     "type": "hairBurst",
+     "from": [
+      3.0,
+      6.0,
+      -11.4
+     ],
+     "dir": [
+      0.6,
+      0.7,
+      0.3
+     ],
+     "f0": 4,
+     "over": 50,
+     "count": 90,
+     "color": "#5a3e26",
+     "speed": 0.3,
+     "spread": 1.2
+    },
+    {
+     "type": "hairPile",
+     "pos": [
+      2.0,
+      0,
+      -10.4
+     ],
+     "radius": 4.0,
+     "count": 200,
+     "color": "#5a3e26"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "elephant_trumpet",
+     "word": 199,
+     "gain": -10
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -14
+    },
+    {
+     "type": "wind",
+     "at": 0,
+     "dur": "shot",
+     "gain": -16
+    }
+   ]
+  },
+  {
+   "id": "46_hats",
+   "cue": 201,
+   "set": "cave",
+   "setParams": {
+    "view": "inside",
+    "fire": null,
+    "paintings": true
+   },
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a0c08",
+     "density": 0.02
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a3030",
+      "ground": "#1a0c08",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#ffb486",
+      "intensity": 1.35,
+      "from": [
+       0.15,
+       0.6,
+       -0.8
+      ],
+      "shadow": false
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 16
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      1.0,
+      3.2
+     ],
+     "yaw": 175,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 207,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "holdOut",
+       "word": 203
+      }
+     ],
+     "prop": "woolHat",
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.0,
+       4.6,
+       -8.9
+      ],
+      "target": [
+       1.0,
+       3.9,
+       3.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.38,
+       4.327,
+       -4.025
+      ],
+      "target": [
+       1.0,
+       3.9,
+       3.6
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      -4.4,
+      0,
+      -0.6
+     ],
+     "power": 55,
+     "shadow": true
+    },
+    {
+     "type": "hatPile",
+     "pos": [
+      3.4,
+      0,
+      4.6
+     ],
+     "count": 16
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_b",
+     "word": 206
+    },
+    {
+     "type": "pop_c",
+     "word": 207
+    },
+    {
+     "type": "pop",
+     "word": 208
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "47_warm",
+   "cue": 209,
+   "set": "cave",
+   "setParams": {
+    "view": "inside",
+    "fire": null,
+    "paintings": true
+   },
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a0c08",
+     "density": 0.02
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a3030",
+      "ground": "#1a0c08",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#ffb486",
+      "intensity": 1.35,
+      "from": [
+       0.15,
+       0.6,
+       -0.8
+      ],
+      "shadow": false
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 16
+   },
+   "actors": [
+    {
+     "character": "chief_hat",
+     "pos": [
+      0.2,
+      5.0
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 213,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "dance",
+       "at": 0
+      }
+     ]
+    },
+    {
+     "character": "cave1_hat",
+     "pos": [
+      -3.0,
+      3.6
+     ],
+     "yaw": 150,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "word": 213,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "dance",
+       "at": 4
+      }
+     ]
+    },
+    {
+     "character": "cave2_hat",
+     "pos": [
+      3.0,
+      3.8
+     ],
+     "yaw": 210,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "word": 213,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "dance",
+       "at": 8
+      }
+     ]
+    },
+    {
+     "character": "cave3_hat",
+     "pos": [
+      -1.6,
+      7.0
+     ],
+     "yaw": 170,
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "word": 213,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "dance",
+       "at": 12
+      }
+     ]
+    },
+    {
+     "character": "cave4_hat",
+     "pos": [
+      1.8,
+      7.2
+     ],
+     "yaw": 190,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 213,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "dance",
+       "at": 16
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.8,
+       6.2,
+       -12.6
+      ],
+      "target": [
+       0,
+       4.4,
+       4.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.049,
+       5.849,
+       -9.285
+      ],
+      "target": [
+       0,
+       4.4,
+       4.4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      0,
+      0,
+      1.4
+     ],
+     "power": 55,
+     "shadow": true
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "crowd_cheer",
+     "word": 210,
+     "dur": "shot",
+     "gain": -8
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "48_painted",
+   "cue": 216,
+   "set": "cave",
+   "setParams": {
+    "view": "inside",
+    "fire": null,
+    "paintings": true
+   },
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a0c08",
+     "density": 0.02
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a3030",
+      "ground": "#1a0c08",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#ffb486",
+      "intensity": 1.35,
+      "from": [
+       0.15,
+       0.6,
+       -0.8
+      ],
+      "shadow": false
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 16
+   },
+   "actors": [
+    {
+     "character": "chief_hat",
+     "pos": [
+      -4.4,
+      9.6
+     ],
+     "yaw": 60,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 221,
+       "v": "smug"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pointForward",
+       "word": 219
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.5,
+       6.6,
+       3.0
+      ],
+      "target": [
+       1.2,
+       6.4,
+       13.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.40859999999999996,
+       6.5636,
+       4.82
+      ],
+      "target": [
+       1.2,
+       6.4,
+       13.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      -0.6,
+      0,
+      6.0
+     ],
+     "power": 60,
+     "shadow": true
+    },
+    {
+     "type": "wallPainting",
+     "pos": [
+      1.5,
+      6.5,
+      13
+     ],
+     "yaw": 180,
+     "size": 6
+    }
+   ],
+   "sfx": [
+    {
+     "type": "stone_scrape",
+     "word": 219,
+     "gain": -8
+    },
+    {
+     "type": "pop_b",
+     "word": 221
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  },
+  {
+   "id": "49_scientists",
+   "cue": 226,
+   "set": "kitchen",
+   "setParams": {
+    "wall": "#d8c8ae",
+    "wallDark": "#b8a68a",
+    "mortar": "#a89474",
+    "tile": "#7a6a52",
+    "tileDark": "#5a4c3a",
+    "stoneBand": [
+     0,
+     2.2
+    ],
+    "stone": "#6a5a48",
+    "stoneDark": "#4a3e30",
+    "floor": "#8a6a4a",
+    "floorDark": "#6a4e34",
+    "ceiling": "#e8e0d0",
+    "table": null,
+    "chairs": [],
+    "window": {
+     "z": -5.5,
+     "width": 0.1,
+     "y0": 6.0,
+     "y1": 6.1,
+     "glow": 0.0,
+     "sky": "#000000"
+    }
+   },
+   "look": "INTERIOR_NEUTRAL",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#f0e4d0",
+      "ground": "#6a5440",
+      "intensity": 1.5
+     },
+     "key": {
+      "color": "#ffe8c8",
+      "intensity": 2.1,
+      "from": [
+       0.3,
+       0.9,
+       0.5
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 16
+   },
+   "actors": [],
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.6,
+       6.0,
+       6.0
+      ],
+      "target": [
+       0,
+       6.4,
+       -7.7
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.6789999999999998,
+       6.234,
+       -2.0145
+      ],
+      "target": [
+       0,
+       6.4,
+       -7.7
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "wallPainting",
+     "pos": [
+      0,
+      6.4,
+      -7.7
+     ],
+     "yaw": 0,
+     "size": 6.4
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        0,
+        6.4,
+        -7.85
+       ],
+       "size": [
+        7.6,
+        5.8,
+        0.1
+       ],
+       "color": "#5a4c3a"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0,
+        2.6,
+        -7.5
+       ],
+       "size": [
+        2.4,
+        0.7,
+        0.2
+       ],
+       "color": "#e8e2d0"
+      }
+     ]
+    }
+   ],
+   "sound": "whoosh",
+   "sfx": [
+    {
+     "type": "transition",
+     "at": 0
+    },
+    {
+     "type": "camera_shutter",
+     "word": 231,
+     "gain": -4
+    },
+    {
+     "type": "riser",
+     "word": 232,
+     "lead": 0.6,
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "50_pair",
+   "cue": 234,
+   "set": "kitchen",
+   "setParams": {
+    "wall": "#d8c8ae",
+    "wallDark": "#b8a68a",
+    "mortar": "#a89474",
+    "tile": "#7a6a52",
+    "tileDark": "#5a4c3a",
+    "stoneBand": [
+     0,
+     2.2
+    ],
+    "stone": "#6a5a48",
+    "stoneDark": "#4a3e30",
+    "floor": "#8a6a4a",
+    "floorDark": "#6a4e34",
+    "ceiling": "#e8e0d0",
+    "table": null,
+    "chairs": [],
+    "window": {
+     "z": -5.5,
+     "width": 0.1,
+     "y0": 6.0,
+     "y1": 6.1,
+     "glow": 0.0,
+     "sky": "#000000"
+    }
+   },
+   "look": "INTERIOR_NEUTRAL",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#f0e4d0",
+      "ground": "#6a5440",
+      "intensity": 1.5
+     },
+     "key": {
+      "color": "#ffe8c8",
+      "intensity": 2.1,
+      "from": [
+       0.3,
+       0.9,
+       0.5
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 16
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      2.4,
+      -3.0
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      },
+      {
+       "word": 238,
+       "v": "smug"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "holdOut",
+       "word": 235
+      }
+     ],
+     "prop": "scissors",
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.5999999999999999,
+       4.9,
+       4.8
+      ],
+      "target": [
+       2.4,
+       4.75,
+       -3.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.3259999999999998,
+       4.8895,
+       4.254
+      ],
+      "target": [
+       2.4,
+       4.75,
+       -3.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "wallPainting",
+     "pos": [
+      0,
+      6.4,
+      -7.7
+     ],
+     "yaw": 0,
+     "size": 6.4
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        0,
+        6.4,
+        -7.85
+       ],
+       "size": [
+        7.6,
+        5.8,
+        0.1
+       ],
+       "color": "#5a4c3a"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0,
+        2.6,
+        -7.5
+       ],
+       "size": [
+        2.4,
+        0.7,
+        0.2
+       ],
+       "color": "#e8e2d0"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_c",
+     "word": 238
+    }
+   ]
+  },
+  {
+   "id": "51_canttell",
+   "cue": 239,
+   "set": "kitchen",
+   "setParams": {
+    "wall": "#d8c8ae",
+    "wallDark": "#b8a68a",
+    "mortar": "#a89474",
+    "tile": "#7a6a52",
+    "tileDark": "#5a4c3a",
+    "stoneBand": [
+     0,
+     2.2
+    ],
+    "stone": "#6a5a48",
+    "stoneDark": "#4a3e30",
+    "floor": "#8a6a4a",
+    "floorDark": "#6a4e34",
+    "ceiling": "#e8e0d0",
+    "table": null,
+    "chairs": [],
+    "window": {
+     "z": -5.5,
+     "width": 0.1,
+     "y0": 6.0,
+     "y1": 6.1,
+     "glow": 0.0,
+     "sky": "#000000"
+    }
+   },
+   "look": "INTERIOR_NEUTRAL",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#f0e4d0",
+      "ground": "#6a5440",
+      "intensity": 1.5
+     },
+     "key": {
+      "color": "#ffe8c8",
+      "intensity": 2.1,
+      "from": [
+       0.3,
+       0.9,
+       0.5
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     -2
+    ],
+    "extent": 16
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      2.4,
+      -3.0
+     ],
+     "yaw": 10,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      },
+      {
+       "word": 242,
+       "v": "worried"
+      }
+     ],
+     "prop": "scissors",
+     "talk": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4.0,
+       4.9,
+       4.4
+      ],
+      "target": [
+       2.4,
+       4.75,
+       -3.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4.504,
+       4.891,
+       3.9560000000000004
+      ],
+      "target": [
+       2.4,
+       4.75,
+       -3.0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "wallPainting",
+     "pos": [
+      0,
+      6.4,
+      -7.7
+     ],
+     "yaw": 0,
+     "size": 6.4
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        0,
+        6.4,
+        -7.85
+       ],
+       "size": [
+        7.6,
+        5.8,
+        0.1
+       ],
+       "color": "#5a4c3a"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0,
+        2.6,
+        -7.5
+       ],
+       "size": [
+        2.4,
+        0.7,
+        0.2
+       ],
+       "color": "#e8e2d0"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop_soft",
+     "word": 241
+    }
+   ]
+  },
+  {
+   "id": "52_loop",
+   "cue": 244,
+   "set": "cave",
+   "setParams": {
+    "view": "inside",
+    "fire": null,
+    "paintings": true
+   },
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#1a0c08",
+     "density": 0.02
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#4a3030",
+      "ground": "#1a0c08",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#ffb486",
+      "intensity": 1.35,
+      "from": [
+       0.15,
+       0.6,
+       -0.8
+      ],
+      "shadow": false
+     }
+    }
+   },
+   "shadow": {
+    "focus": [
+     0,
+     0,
+     3
+    ],
+    "extent": 16
+   },
+   "actors": [
+    {
+     "character": "me",
+     "pos": [
+      1.0,
+      3.0
+     ],
+     "yaw": 200,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 247,
+       "v": "laugh"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "at": 2
+      }
+     ],
+     "prop": "clippers",
+     "talk": true
+    },
+    {
+     "character": "chief_hat",
+     "pos": [
+      3.4,
+      5.0
+     ],
+     "yaw": 200,
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      },
+      {
+       "word": 247,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sitLanded",
+       "at": 0
+      }
+     ],
+     "rise": [
+      {
+       "f": 0,
+       "v": 2.9
+      }
+     ],
+     "contactShadow": 0
+    },
+    {
+     "character": "cave1_hat",
+     "pos": [
+      -1.4,
+      6.6
+     ],
+     "yaw": 190,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 247,
+       "v": "laugh"
+      }
+     ]
+    },
+    {
+     "character": "cave2_hat",
+     "pos": [
+      -3.4,
+      7.6
+     ],
+     "yaw": 190,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 247,
+       "v": "laugh"
+      }
+     ]
+    },
+    {
+     "character": "cave3_hat",
+     "pos": [
+      0.6,
+      8.4
+     ],
+     "yaw": 190,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 247,
+       "v": "laugh"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2.6,
+       6.0,
+       -5.0
+      ],
+      "target": [
+       1.8,
+       4.6,
+       4.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.0,
+       8.6,
+       -12.0
+      ],
+      "target": [
+       1.8,
+       4.6,
+       4.6
+      ],
+      "ease": "easeInQuad"
+     }
+    ]
+   },
+   "vfx": [
+    {
+     "type": "campfire",
+     "pos": [
+      -3.0,
+      0,
+      7.0
+     ],
+     "power": 55,
+     "shadow": true
+    },
+    {
+     "type": "barberChair",
+     "pos": [
+      3.4,
+      0,
+      5.0
+     ],
+     "yaw": 200
+    },
+    {
+     "type": "hairPile",
+     "pos": [
+      2.6,
+      0,
+      4.2
+     ],
+     "radius": 2.0,
+     "count": 50,
+     "color": "#3a2414"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "riser",
+     "word": 248,
+     "lead": 0.9,
+     "gain": -4
+    },
+    {
+     "type": "fire",
+     "at": 0,
+     "dur": "shot",
+     "gain": -12
+    }
+   ]
+  }
+ ]
+}

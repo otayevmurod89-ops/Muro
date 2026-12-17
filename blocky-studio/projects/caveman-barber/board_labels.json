@@ -1,0 +1,522 @@
+[
+ {
+  "n": 1,
+  "id": "01_eat",
+  "t": 0,
+  "dur": 1.13,
+  "line": "Cavemen were about to eat",
+  "look": "NIGHT_EMBER",
+  "set": "cave",
+  "camera": "medium, push-in 7 %, shake"
+ },
+ {
+  "n": 2,
+  "id": "02_closein",
+  "t": 1.13,
+  "dur": 1.07,
+  "line": "my hair dryer.",
+  "look": "NIGHT_EMBER",
+  "set": "cave",
+  "camera": "close-up, push-in 39 %"
+ },
+ {
+  "n": 3,
+  "id": "03_haircut",
+  "t": 2.2,
+  "dur": 2.23,
+  "line": "All because of one haircut.",
+  "look": "JUNGLE_DAY",
+  "set": "jungle",
+  "camera": "medium, push-in 30 %"
+ },
+ {
+  "n": 4,
+  "id": "04_barber",
+  "t": 4.43,
+  "dur": 1.67,
+  "line": "On my first day as a barber,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, whip-in, push-in 54 %"
+ },
+ {
+  "n": 5,
+  "id": "05_sink",
+  "t": 6.1,
+  "dur": 1.7,
+  "line": "my clippers fell in the sink.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up"
+ },
+ {
+  "n": 6,
+  "id": "06_bzzzt",
+  "t": 7.8,
+  "dur": 0.73,
+  "line": "Bzzzt.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 14 %, shake"
+ },
+ {
+  "n": 7,
+  "id": "07_zapped",
+  "t": 8.53,
+  "dur": 0.7,
+  "line": "They zapped me",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 38 %, shake"
+ },
+ {
+  "n": 8,
+  "id": "08_years",
+  "t": 9.23,
+  "dur": 2.03,
+  "line": "50,000 years back.",
+  "look": "JUNGLE_DAY",
+  "set": "jungle",
+  "camera": "very wide, push-in 36 %"
+ },
+ {
+  "n": 9,
+  "id": "09_landed",
+  "t": 11.27,
+  "dur": 1,
+  "line": "I landed in a cave",
+  "look": "NIGHT_EMBER",
+  "set": "cave",
+  "camera": "close-up, push-in 38 %, shake"
+ },
+ {
+  "n": 10,
+  "id": "10_chair",
+  "t": 12.27,
+  "dur": 1.27,
+  "line": "with my barber chair,",
+  "look": "NIGHT_EMBER",
+  "set": "cave",
+  "camera": "medium, push-in 25 %"
+ },
+ {
+  "n": 11,
+  "id": "11_mirror",
+  "t": 13.53,
+  "dur": 0.63,
+  "line": "a mirror",
+  "look": "NIGHT_EMBER",
+  "set": "cave",
+  "camera": "medium"
+ },
+ {
+  "n": 12,
+  "id": "12_combs",
+  "t": 14.17,
+  "dur": 1.37,
+  "line": "and a bag of combs.",
+  "look": "NIGHT_EMBER",
+  "set": "cave",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 13,
+  "id": "13_never",
+  "t": 15.53,
+  "dur": 2.1,
+  "line": "The chief had never seen a mirror.",
+  "look": "NIGHT_EMBER",
+  "set": "cave",
+  "camera": "medium, push-in 13 %"
+ },
+ {
+  "n": 14,
+  "id": "14_punched",
+  "t": 17.63,
+  "dur": 1.2,
+  "line": "He punched his own reflection",
+  "look": "NIGHT_EMBER",
+  "set": "cave",
+  "camera": "close-up, push-in 12 %, shake"
+ },
+ {
+  "n": 15,
+  "id": "15_lost",
+  "t": 18.83,
+  "dur": 1.23,
+  "line": "and lost.",
+  "look": "NIGHT_EMBER",
+  "set": "cave",
+  "camera": "medium, push-in 37 %, shake"
+ },
+ {
+  "n": 16,
+  "id": "16_naturally",
+  "t": 20.07,
+  "dur": 1.27,
+  "line": "So, naturally,",
+  "look": "NIGHT_EMBER",
+  "set": "cave",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 17,
+  "id": "17_shaved",
+  "t": 21.33,
+  "dur": 2.4,
+  "line": "I sat him in my chair and shaved his head.",
+  "look": "JUNGLE_DAY",
+  "set": "jungle",
+  "camera": "medium, push-in 30 %"
+ },
+ {
+  "n": 18,
+  "id": "18_mistake",
+  "t": 23.73,
+  "dur": 1.13,
+  "line": "Big mistake.",
+  "look": "JUNGLE_DAY",
+  "set": "jungle",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 19,
+  "id": "19_without",
+  "t": 24.87,
+  "dur": 1.87,
+  "line": "Without his hair, the chief looked like a",
+  "look": "JUNGLE_DAY",
+  "set": "jungle",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 20,
+  "id": "20_egg",
+  "t": 26.73,
+  "dur": 1.23,
+  "line": "giant boiled egg.",
+  "look": "JUNGLE_DAY",
+  "set": "jungle",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 21,
+  "id": "21_laughed",
+  "t": 27.97,
+  "dur": 1.97,
+  "line": "The tribe laughed so hard",
+  "look": "JUNGLE_DAY",
+  "set": "jungle",
+  "camera": "medium, push-in 19 %"
+ },
+ {
+  "n": 22,
+  "id": "22_mammoth",
+  "t": 29.93,
+  "dur": 1.37,
+  "line": "that a mammoth ran into a",
+  "look": "JUNGLE_DAY",
+  "set": "jungle",
+  "camera": "wide, push-in 17 %"
+ },
+ {
+  "n": 23,
+  "id": "23_tree",
+  "t": 31.3,
+  "dur": 0.73,
+  "line": "tree.",
+  "look": "JUNGLE_DAY",
+  "set": "jungle",
+  "camera": "wide, push-in 9 %, shake"
+ },
+ {
+  "n": 24,
+  "id": "24_suddenly",
+  "t": 32.03,
+  "dur": 2.97,
+  "line": "Suddenly, every caveman wanted to look like an egg.",
+  "look": "JUNGLE_DAY",
+  "set": "jungle",
+  "camera": "medium, whip-in, push-in 40 %"
+ },
+ {
+  "n": 25,
+  "id": "25_sunset",
+  "t": 35,
+  "dur": 1.13,
+  "line": "By sunset, I had",
+  "look": "JUNGLE_DUSK",
+  "set": "jungle",
+  "camera": "medium, push-in 27 %"
+ },
+ {
+  "n": 26,
+  "id": "26_forty",
+  "t": 36.13,
+  "dur": 1.37,
+  "line": "shaved forty heads,",
+  "look": "JUNGLE_DUSK",
+  "set": "jungle",
+  "camera": "medium, push-in 20 %"
+ },
+ {
+  "n": 27,
+  "id": "27_beards",
+  "t": 37.5,
+  "dur": 1.13,
+  "line": "twelve beards and",
+  "look": "JUNGLE_DUSK",
+  "set": "jungle",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 28,
+  "id": "28_goat",
+  "t": 38.63,
+  "dur": 2.1,
+  "line": "one very surprised goat.",
+  "look": "JUNGLE_DUSK",
+  "set": "jungle",
+  "camera": "close-up, push-in 10 %, shake"
+ },
+ {
+  "n": 29,
+  "id": "29_night",
+  "t": 40.73,
+  "dur": 1.87,
+  "line": "Then the night got cold.",
+  "look": "JUNGLE_DUSK",
+  "set": "jungle",
+  "camera": "medium, push-in 24 %"
+ },
+ {
+  "n": 30,
+  "id": "30_really",
+  "t": 42.6,
+  "dur": 1.37,
+  "line": "Really cold.",
+  "look": "JUNGLE_DUSK",
+  "set": "jungle",
+  "camera": "close-up, push-in 7 %, shake"
+ },
+ {
+  "n": 31,
+  "id": "31_bald",
+  "t": 43.97,
+  "dur": 1.9,
+  "line": "Bald cavemen can't stay warm.",
+  "look": "NIGHT_EMBER",
+  "set": "cave",
+  "camera": "medium, push-in 28 %"
+ },
+ {
+  "n": 32,
+  "id": "32_teeth",
+  "t": 45.87,
+  "dur": 2.2,
+  "line": "Their teeth chattered like drums.",
+  "look": "NIGHT_EMBER",
+  "set": "cave",
+  "camera": "close-up, push-in 6 %, shake"
+ },
+ {
+  "n": 33,
+  "id": "33_grabbed",
+  "t": 48.07,
+  "dur": 1.87,
+  "line": "The chief grabbed my hair dryer and",
+  "look": "NIGHT_EMBER",
+  "set": "cave",
+  "camera": "medium, push-in 27 %"
+ },
+ {
+  "n": 34,
+  "id": "34_eatit",
+  "t": 49.93,
+  "dur": 1.6,
+  "line": "tried to eat it for warmth.",
+  "look": "NIGHT_EMBER",
+  "set": "cave",
+  "camera": "medium, push-in 9 %"
+ },
+ {
+  "n": 35,
+  "id": "35_fix",
+  "t": 51.53,
+  "dur": 2.57,
+  "line": "\"Bald man fix,\" he growled.",
+  "look": "NIGHT_EMBER",
+  "set": "cave",
+  "camera": "close-up, push-in 5 %, shake"
+ },
+ {
+  "n": 36,
+  "id": "36_swept",
+  "t": 54.1,
+  "dur": 2.33,
+  "line": "So I swept up every hair in the cave.",
+  "look": "NIGHT_EMBER",
+  "set": "cave",
+  "camera": "close-up, push-in 24 %"
+ },
+ {
+  "n": 37,
+  "id": "37_glued",
+  "t": 56.43,
+  "dur": 2.53,
+  "line": "I glued it all back on with tree sap.",
+  "look": "NIGHT_EMBER",
+  "set": "cave",
+  "camera": "medium, push-in 23 %"
+ },
+ {
+  "n": 38,
+  "id": "38_stuck",
+  "t": 58.97,
+  "dur": 0.87,
+  "line": "It stuck, but",
+  "look": "NIGHT_EMBER",
+  "set": "cave",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 39,
+  "id": "39_hedgehog",
+  "t": 59.83,
+  "dur": 1.93,
+  "line": "everyone looked like a hedgehog.",
+  "look": "NIGHT_EMBER",
+  "set": "cave",
+  "camera": "medium, push-in 38 %"
+ },
+ {
+  "n": 40,
+  "id": "40_cameback",
+  "t": 61.77,
+  "dur": 1.97,
+  "line": "Then the mammoth came back.",
+  "look": "JUNGLE_DUSK",
+  "set": "jungle",
+  "camera": "wide, push-in 16 %"
+ },
+ {
+  "n": 41,
+  "id": "41_angry",
+  "t": 63.73,
+  "dur": 0.6,
+  "line": "Angry.",
+  "look": "JUNGLE_DUSK",
+  "set": "jungle",
+  "camera": "wide, push-in 10 %, shake"
+ },
+ {
+  "n": 42,
+  "id": "42_hairy",
+  "t": 64.33,
+  "dur": 0.8,
+  "line": "Hairy.",
+  "look": "JUNGLE_DUSK",
+  "set": "jungle",
+  "camera": "wide, push-in 12 %"
+ },
+ {
+  "n": 43,
+  "id": "43_huge",
+  "t": 65.13,
+  "dur": 0.87,
+  "line": "Huge.",
+  "look": "JUNGLE_DUSK",
+  "set": "jungle",
+  "camera": "wide, push-in 15 %, shake"
+ },
+ {
+  "n": 44,
+  "id": "44_naturally2",
+  "t": 66,
+  "dur": 1.2,
+  "line": "So, naturally,",
+  "look": "JUNGLE_DUSK",
+  "set": "jungle",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 45,
+  "id": "45_bighaircut",
+  "t": 67.2,
+  "dur": 1.87,
+  "line": "I gave the mammoth a haircut too.",
+  "look": "JUNGLE_DUSK",
+  "set": "jungle",
+  "camera": "wide, push-in 18 %"
+ },
+ {
+  "n": 46,
+  "id": "46_hats",
+  "t": 69.07,
+  "dur": 2.73,
+  "line": "I turned its wool into forty fluffy hats.",
+  "look": "NIGHT_EMBER",
+  "set": "cave",
+  "camera": "close-up, push-in 40 %"
+ },
+ {
+  "n": 47,
+  "id": "47_warm",
+  "t": 71.8,
+  "dur": 2.5,
+  "line": "The whole tribe stayed warm all winter.",
+  "look": "NIGHT_EMBER",
+  "set": "cave",
+  "camera": "medium, push-in 19 %"
+ },
+ {
+  "n": 48,
+  "id": "48_painted",
+  "t": 74.3,
+  "dur": 2.87,
+  "line": "The chief even painted my scissors on the cave wall.",
+  "look": "NIGHT_EMBER",
+  "set": "cave",
+  "camera": "medium, push-in 20 %"
+ },
+ {
+  "n": 49,
+  "id": "49_scientists",
+  "t": 77.17,
+  "dur": 2.87,
+  "line": "Now scientists call it the first hunting tool.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 57 %"
+ },
+ {
+  "n": 50,
+  "id": "50_pair",
+  "t": 80.03,
+  "dur": 1.2,
+  "line": "It's a pair of scissors.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 51,
+  "id": "51_canttell",
+  "t": 81.23,
+  "dur": 1.23,
+  "line": "But I can't tell them",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 4 %"
+ },
+ {
+  "n": 52,
+  "id": "52_loop",
+  "t": 82.47,
+  "dur": 2.07,
+  "line": "I accidentally opened a barbershop for...",
+  "look": "NIGHT_EMBER",
+  "set": "cave",
+  "camera": "medium, pull-back x1.7"
+ }
+]

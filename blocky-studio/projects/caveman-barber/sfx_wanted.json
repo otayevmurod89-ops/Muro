@@ -1,0 +1,10 @@
+[
+ {"name": "clippers", "query": "hair clipper", "kind": "loop", "min": 2, "max": 120, "avoid": ["music"]},
+ {"name": "scissors", "query": "scissors cutting", "kind": "oneshot", "min": 0.3, "max": 20, "keep": 1.2},
+ {"name": "hair_dryer", "query": "hair dryer", "kind": "loop", "min": 2, "max": 200},
+ {"name": "zap", "query": "electric shock zap", "kind": "oneshot", "min": 0.3, "max": 20, "keep": 1.5, "avoid": ["game", "laser"]},
+ {"name": "teeth_chatter", "query": "teeth chattering", "kind": "oneshot", "min": 0.5, "max": 30, "keep": 2.0},
+ {"name": "punch", "query": "punch hit", "kind": "oneshot", "min": 0.2, "max": 10, "keep": 0.8},
+ {"name": "glass_crack", "query": "glass crack", "kind": "oneshot", "min": 0.3, "max": 15, "keep": 1.5},
+ {"name": "cave_amb", "query": "cave ambience", "kind": "loop", "min": 10, "max": 400}
+]
