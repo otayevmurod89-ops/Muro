@@ -908,5 +908,51 @@
   "kind": "oneshot",
   "seconds": 1.47,
   "check": "event stands 35 dB above the quiet parts, at 0.00 s"
+ },
+ "punch": {
+  "title": "Punch_02.wav",
+  "creator": "thefsoundman",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/thefsoundman/sounds/118513",
+  "source": "freesound",
+  "query": "punch hit",
+  "kind": "oneshot",
+  "seconds": 0.6,
+  "check": "event stands 113 dB above the quiet parts, at 0.04 s"
+ },
+ "clippers": {
+  "title": "clippers (synthesised in the studio)",
+  "creator": "blocky-studio",
+  "license": "own work"
+ },
+ "scissors": {
+  "title": "scissors (synthesised in the studio)",
+  "creator": "blocky-studio",
+  "license": "own work"
+ },
+ "hair_dryer": {
+  "title": "hair_dryer (synthesised in the studio)",
+  "creator": "blocky-studio",
+  "license": "own work"
+ },
+ "zap": {
+  "title": "zap (synthesised in the studio)",
+  "creator": "blocky-studio",
+  "license": "own work"
+ },
+ "teeth_chatter": {
+  "title": "teeth_chatter (synthesised in the studio)",
+  "creator": "blocky-studio",
+  "license": "own work"
+ },
+ "glass_crack": {
+  "title": "glass_crack (synthesised in the studio)",
+  "creator": "blocky-studio",
+  "license": "own work"
+ },
+ "cave_amb": {
+  "title": "cave_amb (synthesised in the studio)",
+  "creator": "blocky-studio",
+  "license": "own work"
  }
 }

@@ -131,6 +131,12 @@
    ],
    "sfx": [
     {
+     "type": "hair_dryer",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    },
+    {
      "type": "chew",
      "word": 4,
      "gain": -6
@@ -140,6 +146,12 @@
      "at": 0,
      "dur": "shot",
      "gain": -12
+    },
+    {
+     "type": "cave_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
     }
    ]
   },
@@ -320,6 +332,12 @@
      "at": 0,
      "dur": "shot",
      "gain": -12
+    },
+    {
+     "type": "cave_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
     }
    ]
   },
@@ -482,6 +500,12 @@
      "at": 0
     },
     {
+     "type": "clippers",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
      "type": "jungle_amb",
      "at": 0,
      "dur": "shot",
@@ -634,6 +658,11 @@
     {
      "type": "pop_b",
      "word": 19
+    },
+    {
+     "type": "clippers",
+     "word": 17,
+     "gain": -12
     }
    ]
   },
@@ -878,6 +907,17 @@
      ],
      "buzz": 0
     }
+   ],
+   "sfx": [
+    {
+     "type": "zap",
+     "word": 26
+    },
+    {
+     "type": "clippers",
+     "word": 26,
+     "gain": -4
+    }
    ]
   },
   {
@@ -1022,6 +1062,10 @@
    ],
    "sound": "hit",
    "sfx": [
+    {
+     "type": "zap",
+     "word": 28
+    },
     {
      "type": "riser_burst",
      "word": 30,
@@ -1280,6 +1324,12 @@
      "at": 0,
      "dur": "shot",
      "gain": -12
+    },
+    {
+     "type": "cave_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
     }
    ]
   },
@@ -1430,6 +1480,12 @@
      "at": 0,
      "dur": "shot",
      "gain": -12
+    },
+    {
+     "type": "cave_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
     }
    ]
   },
@@ -1549,6 +1605,12 @@
      "at": 0,
      "dur": "shot",
      "gain": -12
+    },
+    {
+     "type": "cave_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
     }
    ]
   },
@@ -1679,6 +1741,12 @@
      "at": 0,
      "dur": "shot",
      "gain": -12
+    },
+    {
+     "type": "cave_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
     }
    ]
   },
@@ -1810,6 +1878,12 @@
      "at": 0,
      "dur": "shot",
      "gain": -12
+    },
+    {
+     "type": "cave_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
     }
    ]
   },
@@ -1951,10 +2025,21 @@
      "word": 57
     },
     {
+     "type": "glass_crack",
+     "word": 58,
+     "gain": -4
+    },
+    {
      "type": "fire",
      "at": 0,
      "dur": "shot",
      "gain": -12
+    },
+    {
+     "type": "cave_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
     }
    ]
   },
@@ -2109,6 +2194,12 @@
      "at": 0,
      "dur": "shot",
      "gain": -12
+    },
+    {
+     "type": "cave_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
     }
    ]
   },
@@ -2231,10 +2322,21 @@
      "at": 0
     },
     {
+     "type": "clippers",
+     "word": 64,
+     "gain": -10
+    },
+    {
      "type": "fire",
      "at": 0,
      "dur": "shot",
      "gain": -12
+    },
+    {
+     "type": "cave_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
     }
    ]
   },
@@ -2396,6 +2498,12 @@
     {
      "type": "transition",
      "at": 0
+    },
+    {
+     "type": "clippers",
+     "word": 71,
+     "dur": "shot",
+     "gain": -4
     },
     {
      "type": "jungle_amb",
@@ -3617,6 +3725,12 @@
      "at": 0
     },
     {
+     "type": "clippers",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    },
+    {
      "type": "jungle_birds",
      "at": 0,
      "dur": "shot",
@@ -3915,6 +4029,14 @@
    ],
    "sfx": [
     {
+     "type": "scissors",
+     "word": 116
+    },
+    {
+     "type": "scissors",
+     "word": 117
+    },
+    {
      "type": "pop_c",
      "word": 117
     },
@@ -4037,6 +4159,11 @@
     }
    ],
    "sfx": [
+    {
+     "type": "clippers",
+     "word": 119,
+     "gain": -8
+    },
     {
      "type": "goat",
      "word": 121
@@ -4597,6 +4724,12 @@
      "at": 0,
      "dur": "shot",
      "gain": -12
+    },
+    {
+     "type": "cave_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
     }
    ]
   },
@@ -4768,6 +4901,10 @@
    ],
    "sfx": [
     {
+     "type": "teeth_chatter",
+     "word": 136
+    },
+    {
      "type": "hit_low",
      "word": 138,
      "gain": -14
@@ -4782,6 +4919,12 @@
      "at": 0,
      "dur": "shot",
      "gain": -12
+    },
+    {
+     "type": "cave_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
     }
    ]
   },
@@ -4921,10 +5064,22 @@
      "word": 142
     },
     {
+     "type": "hair_dryer",
+     "word": 144,
+     "dur": "shot",
+     "gain": -10
+    },
+    {
      "type": "fire",
      "at": 0,
      "dur": "shot",
      "gain": -12
+    },
+    {
+     "type": "cave_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
     }
    ]
   },
@@ -5051,10 +5206,22 @@
      "gain": -6
     },
     {
+     "type": "hair_dryer",
+     "at": 0,
+     "dur": "shot",
+     "gain": -10
+    },
+    {
      "type": "fire",
      "at": 0,
      "dur": "shot",
      "gain": -12
+    },
+    {
+     "type": "cave_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
     }
    ]
   },
@@ -5200,6 +5367,12 @@
      "at": 0,
      "dur": "shot",
      "gain": -12
+    },
+    {
+     "type": "cave_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
     }
    ]
   },
@@ -5339,6 +5512,12 @@
      "at": 0,
      "dur": "shot",
      "gain": -12
+    },
+    {
+     "type": "cave_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
     }
    ]
   },
@@ -5511,6 +5690,12 @@
      "at": 0,
      "dur": "shot",
      "gain": -12
+    },
+    {
+     "type": "cave_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
     }
    ]
   },
@@ -5652,6 +5837,12 @@
      "at": 0,
      "dur": "shot",
      "gain": -12
+    },
+    {
+     "type": "cave_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
     }
    ]
   },
@@ -5848,6 +6039,12 @@
      "at": 0,
      "dur": "shot",
      "gain": -12
+    },
+    {
+     "type": "cave_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
     }
    ]
   },
@@ -6693,6 +6890,11 @@
      "at": 0
     },
     {
+     "type": "clippers",
+     "word": 193,
+     "gain": -8
+    },
+    {
      "type": "fire",
      "at": 0,
      "dur": "shot",
@@ -6891,6 +7093,12 @@
    ],
    "sfx": [
     {
+     "type": "clippers",
+     "word": 195,
+     "dur": "shot",
+     "gain": -2
+    },
+    {
      "type": "elephant_trumpet",
      "word": 199,
      "gain": -10
@@ -7049,6 +7257,12 @@
      "at": 0,
      "dur": "shot",
      "gain": -12
+    },
+    {
+     "type": "cave_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
     }
    ]
   },
@@ -7276,6 +7490,12 @@
      "at": 0,
      "dur": "shot",
      "gain": -12
+    },
+    {
+     "type": "cave_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
     }
    ]
   },
@@ -7415,6 +7635,12 @@
      "at": 0,
      "dur": "shot",
      "gain": -12
+    },
+    {
+     "type": "cave_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
     }
    ]
   },
@@ -7737,6 +7963,14 @@
     }
    ],
    "sfx": [
+    {
+     "type": "scissors",
+     "word": 236
+    },
+    {
+     "type": "scissors",
+     "word": 237
+    },
     {
      "type": "pop_c",
      "word": 238
@@ -8133,10 +8367,22 @@
      "gain": -4
     },
     {
+     "type": "clippers",
+     "word": 245,
+     "dur": "shot",
+     "gain": -10
+    },
+    {
      "type": "fire",
      "at": 0,
      "dur": "shot",
      "gain": -12
+    },
+    {
+     "type": "cave_amb",
+     "at": 0,
+     "dur": "shot",
+     "gain": -18
     }
    ]
   }
