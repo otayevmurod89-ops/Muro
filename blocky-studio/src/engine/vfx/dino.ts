@@ -505,9 +505,152 @@ const buildSauro = (p: Record<string, any>, seed: number) => {
   return { object: outer, update };
 };
 
+
+// ------------------------------------------------------------------ woolly mammoth
+// kind "mammoth": a domed head, a three-part trunk that curls and lifts, curved ivory tusks, a high shoulder hump, and
+// a coat of fur: a strand-textured body plus thousands of hanging strands (a skirt along the belly and the legs).
+//   shorn: true   shaved: pinkish-grey stubble skin, no strands (after the haircut)
+//   hairy: n      strand length multiplier (1 = normal; 1.6 = angry and very hairy)
+//   states: idle, walk, charge (run, head low), trumpet (head and trunk up), dizzy (wobbling head), happy
+const furMaps = () => once("fur", () => {
+  const S = 512, c = document.createElement("canvas"); c.width = c.height = S;
+  const g = c.getContext("2d")!, r = rng(31);
+  g.fillStyle = "#6a6a6a"; g.fillRect(0, 0, S, S);
+  for (let i = 0; i < 9000; i++) {
+    const x = r() * S, y = r() * S, L = 10 + r() * 26, a = Math.PI / 2 + (r() - 0.5) * 0.7, v = Math.floor(70 + r() * 185);
+    g.strokeStyle = `rgb(${v},${v},${v})`; g.lineWidth = 0.8 + r() * 2.2; g.lineCap = "round";
+    g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a) * L * 0.5 + (r() - 0.5) * 6, y + Math.sin(a) * L * 0.5, x + Math.cos(a) * L, y + Math.sin(a) * L); g.stroke();
+    // wrap the strokes that leave the tile
+    if (y + L > S) { g.beginPath(); g.moveTo(x, y - S); g.lineTo(x + Math.cos(a) * L, y - S + Math.sin(a) * L); g.stroke(); }
+  }
+  const d = g.getImageData(0, 0, S, S).data, h = new Float32Array(S * S);
+  for (let i = 0; i < S * S; i++) h[i] = d[i * 4] / 255;
+  const field: Field = { data: h, size: S };
+  return { map: wrapTex(c, true), normal: wrapTex(normalCanvas(field, 3.2), false) };
+});
+const furMat = () => { const t = furMaps(); return new THREE.MeshStandardMaterial({ vertexColors: true, map: t.map, normalMap: t.normal, normalScale: new THREE.Vector2(1.4, 1.4), roughness: 0.95, metalness: 0 }); };
+/** hanging strands: instanced thin tapered tubes rooted on the given surface points, pointing mostly down */
+const strands = (parent: THREE.Object3D, roots: { p: THREE.Vector3; len: number; dir?: THREE.Vector3 }[], color: THREE.Color, seed: number) => {
+  const geo = new THREE.ConeGeometry(0.075, 1, 4, 1, true); geo.translate(0, -0.5, 0); // apex down, root at the origin
+  const m = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.95, side: THREE.DoubleSide });
+  const inst = new THREE.InstancedMesh(geo, m, roots.length); inst.castShadow = true; inst.receiveShadow = true;
+  const r = rng(seed), q = new THREE.Quaternion(), M = new THREE.Matrix4(), cc = new THREE.Color();
+  roots.forEach((o, i) => {
+    const dir = (o.dir ?? V((r() - 0.5) * 0.5, -1, (r() - 0.5) * 0.5)).normalize();
+    q.setFromUnitVectors(V(0, -1, 0), dir);
+    const w = 0.6 + r() * 0.9;
+    M.compose(o.p, q, V(w, o.len * (0.75 + r() * 0.5), w)); inst.setMatrixAt(i, M);
+    cc.copy(color).multiplyScalar(0.55 + r() * 0.6); inst.setColorAt(i, cc);
+  });
+  inst.instanceMatrix.needsUpdate = true; if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
+  parent.add(inst); return inst;
+};
+/** points on a lofted body whose outward normal faces sideways or down (where a fringe hangs from) */
+const fringeRoots = (geo: THREE.BufferGeometry, n: number, seed: number, len: number, uMin = 0, uMax = 1, maxNy = 0.35) => {
+  geo.computeVertexNormals();
+  const pos = geo.getAttribute("position"), nor = geo.getAttribute("normal"), u = geo.getAttribute("aU"), r = rng(seed);
+  const ok: number[] = [];
+  for (let i = 0; i < pos.count; i++) { const t = u ? u.getX(i) : 0.5; if (nor.getY(i) < maxNy && t >= uMin && t <= uMax) ok.push(i); }
+  const out: { p: THREE.Vector3; len: number }[] = [];
+  for (let k = 0; k < n && ok.length; k++) {
+    const i = ok[Math.floor(r() * ok.length)], ny = nor.getY(i);
+    const p = V(pos.getX(i), pos.getY(i), pos.getZ(i)).addScaledVector(V(nor.getX(i), ny, nor.getZ(i)), -0.15);
+    out.push({ p, len: len * (0.55 + 0.6 * clamp01(-ny + 0.4)) });
+  }
+  return out;
+};
+const MAMMOTH2: Record<string, Pose> = {
+  idle:    { head: 0, trunk: 0, gait: 0, run: 0, pitch: 0, wobble: 0, lid: 0 },
+  walk:    { head: 4, trunk: 0.1, gait: 1, run: 0, pitch: 0, wobble: 0, lid: 0 },
+  charge:  { head: 16, trunk: 0.5, gait: 1, run: 1, pitch: 4, wobble: 0, lid: 0 },
+  trumpet: { head: -18, trunk: -1, gait: 0, run: 0, pitch: -6, wobble: 0, lid: 0 },
+  dizzy:   { head: 6, trunk: 0.3, gait: 0, run: 0, pitch: 2, wobble: 1, lid: 0.5 },
+  happy:   { head: -6, trunk: -0.4, gait: 0, run: 0, pitch: 0, wobble: 0, lid: 0.45 },
+};
+const buildMammoth = (p: Record<string, any>, seed: number) => {
+  const C = p.colors ?? {}, shorn = !!p.shorn, hairy = p.hairy ?? 1;
+  const col: Colors = shorn
+    ? { back: new THREE.Color(C.back ?? "#b8968a"), belly: new THREE.Color(C.belly ?? "#a07e72"), stripe: new THREE.Color("#8a6a60"), stripes: 0 }
+    : { back: new THREE.Color(C.back ?? "#6e4228"), belly: new THREE.Color(C.belly ?? "#4a2c1a"), stripe: new THREE.Color("#3a2214"), stripes: 0 };
+  const coat = shorn ? skinMat("fine") : furMat();
+  const strandCol = new THREE.Color(C.strand ?? "#5a3620");
+  const outer = new THREE.Group(), root = pivot(outer), body = pivot(root);
+  // body: rump (-z) to the shoulder hump and neck (+z)
+  const bodyGeo = loft([V(0, 8.2, -8.6), V(0, 9.0, -6.2), V(0, 9.8, -2.5), V(0, 10.9, 1.2), V(0, 11.2, 3.6), V(0, 10.2, 6.2)],
+    [[1.6, 1.7], [3.4, 3.5], [3.9, 4.0, -0.2], [4.1, 4.5, 0.1], [3.8, 4.4, 0.3], [2.8, 3.0, -0.3]], col, 44, 30, 2.2, 0.15);
+  mesh(bodyGeo, coat, body);
+  const legGeos: THREE.BufferGeometry[] = [];
+  const legs = ([[1, 3.6], [-1, 3.6], [1, -4.8], [-1, -4.8]] as const).map(([s, z], i) => {
+    const front = z > 0, hip = pivot(body, s * 2.5, 7.4, z);
+    const g = loft([V(0, 1.8, 0), V(0, -1.8, front ? 0.2 : -0.2), V(0, -4.8, 0.1), V(0, -7.0, 0.1)], [[1.9, 2.1], [1.6, 1.7], [1.35, 1.4], [1.5, 1.55]], col, 18, 22, 2.2);
+    mesh(g, coat, hip); legGeos.push(g);
+    const pad = mesh(new THREE.CylinderGeometry(1.45, 1.55, 0.35, 22), new THREE.MeshStandardMaterial({ color: "#3a2e26", roughness: 0.9 }), hip); pad.position.set(0, -7.25, 0.1);
+    for (const tx of [-0.7, 0, 0.7]) { const n = mesh(new THREE.SphereGeometry(0.26, 10, 8), ivory(), hip); n.position.set(tx, -7.15, 1.45); n.scale.set(1, 0.6, 0.6); }
+    return { hip, i, front };
+  });
+  // head: a tall dome with the trunk hanging from its face
+  const neck = pivot(body, 0, 10.2, 6.6), head = pivot(neck);
+  const headCol: Colors = { ...col, belly: col.back.clone().multiplyScalar(0.92) };
+  const headGeo = loft([V(0, -2.2, 1.6), V(0, -0.6, 1.2), V(0, 1.4, 0.4), V(0, 3.0, -0.7)], [[1.6, 1.5], [2.2, 2.0], [2.1, 2.0], [1.0, 0.9]], headCol, 22, 24, 2.0);
+  mesh(headGeo, coat, head);
+  const trunk: THREE.Group[] = [];
+  let parentT: THREE.Object3D = head, at = V(0, -1.4, 2.9);
+  const segs: [number, number, number][] = [[1.25, 0.95, 2.6], [0.95, 0.7, 2.5], [0.7, 0.45, 2.3]];
+  segs.forEach(([r0, r1, L], k) => {
+    const piv = pivot(parentT, at.x, at.y, at.z);
+    mesh(loft([V(0, 0.6, -0.1), V(0, -L * 0.5, 0.05), V(0, -L - 0.25, 0.1)], [[r0, r0], [(r0 + r1) / 2, (r0 + r1) / 2], [r1, r1]], headCol, 12, 18, 1.6), coat, piv);
+    for (let w = 0; w < 5; w++) { const ring = mesh(new THREE.TorusGeometry(((r0 + r1) / 2) * 1.0, 0.05, 6, 20), new THREE.MeshStandardMaterial({ color: col.back.clone().multiplyScalar(0.55), roughness: 0.9 }), piv); ring.rotation.x = Math.PI / 2; ring.position.set(0, -L * (0.15 + w * 0.17), 0.06); } // wrinkles
+    if (k === segs.length - 1) { const tip = mesh(new THREE.SphereGeometry(r1 * 1.05, 14, 10), flesh(shorn ? "#9a7468" : "#4a3020", 0.7), piv); tip.position.set(0, -L - 0.2, 0.1); }
+    trunk.push(piv); parentT = piv; at = V(0, -L, 0.1);
+  });
+  // tusks: long, curving out, forward and up
+  for (const s of [1, -1]) {
+    const t = mesh(hornGeo(7.0, 0.5, -3.4, 14, 14), ivory(), head);
+    t.position.set(s * 1.35, -1.3, 2.4); t.rotation.set(2.45, s * 0.25, -s * 0.32);
+  }
+  // ears: small and round, close to the head
+  for (const s of [1, -1]) { const e = mesh(new THREE.SphereGeometry(1.1, 16, 12), coat, head); e.position.set(s * 2.2, 0.5, -0.2); e.scale.set(0.35, 1, 0.9); }
+  const eyes = ([1, -1] as const).map((sx) => makeEye(head, 0.3, V(sx * 1.75, 0.3, 1.5), V(sx * 0.8, 0.1, 0.6), "#8a5a2a", plainSkin(col.back), 0.75));
+  // tail with a tuft
+  mesh(loft([V(0, 8.6, -8.4), V(0, 6.8, -9.2), V(0, 5.2, -9.3)], [[0.45, 0.45], [0.3, 0.3], [0.2, 0.2]], col, 10, 12), coat, body);
+  // the coat of strands
+  if (!shorn) {
+    strands(body, fringeRoots(bodyGeo, 4200, seed + 1, 3.4 * hairy, 0.05, 0.95, 0.3), strandCol, seed + 2);
+    legs.forEach((L, i) => strands(L.hip, fringeRoots(legGeos[i], 520, seed + 10 + i, 1.8 * hairy, 0, 0.55, 0.6), strandCol, seed + 20 + i));
+    strands(head, fringeRoots(headGeo, 900, seed + 30, 1.6 * hairy, 0.0, 1.0, 0.5), strandCol, seed + 31);
+    // a shaggy crown on top of the dome
+    const r = rng(seed + 40), crown: { p: THREE.Vector3; len: number; dir: THREE.Vector3 }[] = [];
+    for (let i = 0; i < 240; i++) { const a = r() * Math.PI * 2, rr = r() * 1.0; crown.push({ p: V(Math.cos(a) * rr, 2.9, -0.5 + Math.sin(a) * rr), len: 1.4 * hairy, dir: V(Math.cos(a) * 0.7, 0.8, Math.sin(a) * 0.5 + 0.3) }); }
+    strands(head, crown, strandCol, seed + 41);
+  }
+  const S = p.scale ?? 1; root.scale.setScalar(S);
+  const yaw0 = (p.yaw ?? 0) * d2r;
+  const update = (f: number) => {
+    const [x, z, dist, heading] = along(p, f);
+    const pos = (p.pos ?? [0, 0, 0]) as number[];
+    outer.position.set(x, pos[1] ?? 0, z);
+    outer.rotation.y = p.yaw === undefined && heading !== null ? heading : yaw0;
+    const { pose } = statePose(p.states ?? [], MAMMOTH2, p.state ?? "idle", f, p.blend ?? 5);
+    const speed = pose.run ? 2.0 : 1, ph = (dist / (10 * S)) * Math.PI * 2 + (pose.gait > 0.01 && dist === 0 ? f * 0.22 * speed : 0);
+    body.position.y = Math.abs(Math.sin(ph)) * 0.35 * pose.gait + Math.sin(f * 0.09 + seed) * 0.06;
+    body.rotation.x = pose.pitch * d2r;
+    legs.forEach((L) => { const sw = Math.sin(ph + (L.i === 0 || L.i === 3 ? 0 : Math.PI)); L.hip.rotation.x = sw * 0.38 * pose.gait * (pose.run ? 1.35 : 1) - pose.pitch * d2r; });
+    neck.rotation.x = pose.head * d2r;
+    neck.rotation.z = pose.wobble * Math.sin(f * 0.35) * 0.12;
+    neck.rotation.y = pose.wobble * Math.sin(f * 0.2) * 0.15 + Math.sin(f * 0.03 + seed) * 0.05;
+    // trunk: positive curls it in under the face, negative lifts it up and out (a trumpet)
+    const tr = pose.trunk;
+    trunk.forEach((t, k) => { t.rotation.x = (tr >= 0 ? tr * 0.5 : tr * (0.9 + k * 0.25)) + Math.sin(f * 0.11 + k + seed) * 0.08 + (tr < 0 ? 0 : -0.18 * k + (k === 0 ? 0.15 : 0)); });
+    const lid = Math.max(pose.lid, blinkAt(f, seed + 3));
+    eyes.forEach((e) => e.set(lid, (p.look ?? [0, 0]) as [number, number]));
+  };
+  update(0);
+  return { object: outer, update };
+};
+
 vfx.add("dino", (p, seed) => {
   const kind = p.kind ?? "trex";
-  const d = kind === "trike" ? buildTrike(p, seed) : kind === "sauro" ? buildSauro(p, seed) : buildTrex(p, seed);
+  const d = kind === "trike" ? buildTrike(p, seed) : kind === "sauro" ? buildSauro(p, seed) : kind === "mammoth" ? buildMammoth(p, seed) : buildTrex(p, seed);
   d.object.traverse((o) => { if ((o as THREE.Mesh).isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   return { object: d.object, update: (f: number) => d.update(f) };
 });
