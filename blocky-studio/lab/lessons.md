@@ -151,3 +151,18 @@ Earlier:
 - The loop ending (endHoldFrames 2) costs the sound category 50 points of its 5 % weight; keep it for retention.
 - Arc 51: the story ran day -> café -> day -> night -> fog -> sunset; the target wants the last third darker and
   warmer than the first. Put the dusk and night beats later.
+
+## caveman-barber (final 72.3: measured 72.9, visual 71)
+- Firelit interiors: campfire point light power 45-60 in the cave (160+ burns every face orange-white), embers <= 14,
+  and add a camera-side warm key (~1.3, no shadow) plus hemi 1.0, or faces with the fire behind them go black.
+  Put the fire beside or behind the actors, never between the lens and a face.
+- Colour 65 / luma 54: half the video in cave/night drags brightness far below the target (101). Next time lift
+  night looks (exposure ~1.3, hemi 1.2) and keep at most a third of the runtime at night.
+- A woolly mammoth at scale 0.75 is ~16 units long: cameras need 20+ units from its centre (or fov 32 at ~24) or
+  they end up inside the fur. Give it its own keepOut zone in the jungle.
+- Standing mirrors: the avatar faces its reflection, so the camera sees its back. Stage the mirror in the
+  foreground at the frame edge with the character facing the camera 3/4 (yaw ~165 for a -z camera).
+- Flying hair (hairBurst) aimed toward the lens covers faces with dark sticks: aim it sideways/away, <= 26 tufts.
+- A container restart or context loss can leave a finished chunk with white/black runs AND wrong poses after
+  them: when the scan flags a chunk, re-render the whole chunk, not only the flagged frames.
+- Openverse may rate-limit for an hour: keep the synthesised fallbacks (scratch synth.py pattern) ready.
