@@ -1,0 +1,5 @@
+{
+ "me": {"skin": "#e8bd98", "hair": {"style": "rainHat", "color": "#f2c21a"},
+        "outfit": {"torso": {"kind": "hivis", "color": "#2a62c8", "vest": "#1e4fa8", "stripe": "#d8dde2"},
+                   "sleeves": {"color": "#2a62c8", "length": 0.55}, "legs": {"color": "#26324a", "shoes": "#f2c21a"}}}
+}

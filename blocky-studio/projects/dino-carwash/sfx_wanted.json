@@ -1,0 +1,7 @@
+[
+ {"name": "hose_spray", "query": "pressure washer water spray", "kind": "loop", "min": 2, "max": 200},
+ {"name": "explosion", "query": "explosion", "kind": "oneshot", "min": 0.5, "max": 20, "keep": 2.5, "avoid": ["game", "8bit", "laser"]},
+ {"name": "sneeze", "query": "sneeze", "kind": "oneshot", "min": 0.3, "max": 10, "keep": 1.5},
+ {"name": "squeeze", "query": "squeeze bottle squirt", "kind": "oneshot", "min": 0.2, "max": 10, "keep": 1.0},
+ {"name": "chime", "query": "magic chime sparkle", "kind": "oneshot", "min": 0.3, "max": 10, "keep": 2.0}
+]

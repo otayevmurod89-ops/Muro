@@ -954,5 +954,26 @@
   "title": "cave_amb (synthesised in the studio)",
   "creator": "blocky-studio",
   "license": "own work"
+ },
+ "sneeze": {
+  "title": "Man Sneezing Sneeze",
+  "creator": "deleted_user_7146007",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/deleted_user_7146007/sounds/383785",
+  "source": "freesound",
+  "query": "sneeze",
+  "kind": "oneshot",
+  "seconds": 1.5,
+  "check": "event stands 105 dB above the quiet parts, at 1.02 s"
+ },
+ "hose_spray": {
+  "title": "hose_spray (synthesised in the studio)",
+  "creator": "blocky-studio",
+  "license": "own work"
+ },
+ "squeeze": {
+  "title": "squeeze (synthesised in the studio)",
+  "creator": "blocky-studio",
+  "license": "own work"
  }
 }

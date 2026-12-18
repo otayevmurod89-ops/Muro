@@ -22,7 +22,8 @@ import "../vfx/egypt"; // registers camel, crocodile, palanquin and splash
 import "../vfx/dino"; // registers the smooth dinosaurs
 import { paperCup, studioEnv } from "../vfx/pirate"; // registers ocean, galleon, sharkFins, cannon, beans, espressoMachine, beanSack, cupStack, latte, fogBank
 import { lollipop } from "../vfx/dental"; // registers chair, xray, timeflash, lollibag, beam, mouthInside
-import "../vfx/barber"; // registers barberChair, campfire, hairPile, hairBurst, wallPainting, standMirror, barberStation, hatPile
+import "../vfx/barber";
+import "../vfx/carwash"; // registers hoseSpray, bubbles, foam, pressureWasher, car, ladder, mudPool, washBay // registers barberChair, campfire, hairPile, hairBurst, wallPainting, standMirror, barberStation, hatPile
 import { hash01 } from "../core/rng";
 import type { Mouth } from "../avatar/faces";
 
@@ -210,6 +211,17 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
         add(new THREE.SphereGeometry(0.6, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), m("#ece2cc", 1), 0, -0.4, 0.8);
         add(new THREE.TorusGeometry(0.58, 0.14, 8, 20), m("#e0d4ba", 1), 0, -0.4, 0.8, Math.PI / 2);
         add(new THREE.SphereGeometry(0.2, 10, 8), m("#f6eedc", 1), 0, 0.25, 0.8);
+      } else if (a.prop === "sprayGun") { // a pressure-washer gun: black pistol grip, yellow trigger body, a long steel lance forward
+        const st = new THREE.MeshStandardMaterial({ color: "#d8dce2", metalness: 1, roughness: 0.2, envMap: studioEnv() });
+        add(new THREE.BoxGeometry(0.22, 0.7, 0.3), m("#1c1c1e", 0.5), 0, -0.45, 0.25, 0.25);
+        add(new THREE.BoxGeometry(0.3, 0.35, 0.9), m(a.propColor ?? "#f2c21a", 0.4), 0, -0.85, 0.6);
+        add(new THREE.CylinderGeometry(0.05, 0.05, 2.4, 10), st, 0, -0.9, 2.2, Math.PI / 2);
+        add(new THREE.CylinderGeometry(0.09, 0.07, 0.25, 10), m("#1c1c1e", 0.5), 0, -0.9, 3.45, Math.PI / 2);
+        add(new THREE.CylinderGeometry(0.06, 0.06, 1.2, 8), m("#1c1c1e", 0.6), 0, -0.9, -0.3, 1.2);
+      } else if (a.prop === "soapBottle") { // a big pink bottle of soap
+        add(new THREE.CylinderGeometry(0.42, 0.42, 1.3, 18), new THREE.MeshPhysicalMaterial({ color: "#f06aa8", roughness: 0.2, clearcoat: 1 }), 0, -0.5, 0.6);
+        add(new THREE.CylinderGeometry(0.16, 0.2, 0.4, 12), m("#f4f4f4", 0.4), 0, 0.35, 0.6);
+        add(new THREE.BoxGeometry(0.5, 0.5, 0.02), m("#ffffff", 0.6), 0, -0.45, 1.03);
       } else if (a.prop === "stoneSpear") { // a long wooden spear with a grey stone head, standing beside the hand
         add(new THREE.CylinderGeometry(0.13, 0.13, 8.5, 8), m("#7a5636"), 0, 2.3, 0.66);
         add(new THREE.ConeGeometry(0.3, 1.1, 5), m("#8a8a90", 0.6), 0, 7.1, 0.66);
