@@ -1,0 +1,262 @@
+[
+ {
+  "n": 1,
+  "id": "01_plank",
+  "t": 0,
+  "dur": 0.93,
+  "line": "Pirates threw me to",
+  "look": "SEA_DAY",
+  "set": "shipDeck",
+  "camera": "close-up, push-in 52 %, shake"
+ },
+ {
+  "n": 2,
+  "id": "02_sharks",
+  "t": 0.93,
+  "dur": 0.63,
+  "line": "the sharks for",
+  "look": "SEA_DAY",
+  "set": "shipDeck",
+  "camera": "medium, push-in 9 %"
+ },
+ {
+  "n": 3,
+  "id": "03_lesson",
+  "t": 1.57,
+  "dur": 1.17,
+  "line": "a swimming lesson.",
+  "look": "SEA_DAY",
+  "set": "shipDeck",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 4,
+  "id": "04_pool",
+  "t": 2.73,
+  "dur": 2,
+  "line": "I was a swim teacher at a kids' pool.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, whip-in, push-in 36 %"
+ },
+ {
+  "n": 5,
+  "id": "05_slipped",
+  "t": 4.73,
+  "dur": 1.9,
+  "line": "Then I slipped on a rubber duck.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 5 %, shake"
+ },
+ {
+  "n": 6,
+  "id": "06_splash",
+  "t": 6.63,
+  "dur": 0.83,
+  "line": "Splash. Three",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 28 %, shake"
+ },
+ {
+  "n": 7,
+  "id": "07_300",
+  "t": 7.47,
+  "dur": 2,
+  "line": "hundred years back.",
+  "look": "SEA_DAY",
+  "set": "openSea",
+  "camera": "very wide, push-in 18 %"
+ },
+ {
+  "n": 8,
+  "id": "08_landed",
+  "t": 9.47,
+  "dur": 2.93,
+  "line": "I landed on a pirate ship far out at sea.",
+  "look": "SEA_DAY",
+  "set": "shipDeck",
+  "camera": "medium, push-in 40 %, shake"
+ },
+ {
+  "n": 9,
+  "id": "09_funfact",
+  "t": 12.4,
+  "dur": 2.3,
+  "line": "Fun fact: most pirates couldn't swim.",
+  "look": "SEA_DAY",
+  "set": "shipDeck",
+  "camera": "medium, push-in 16 %"
+ },
+ {
+  "n": 10,
+  "id": "10_school",
+  "t": 14.7,
+  "dur": 1.93,
+  "line": "So I opened a swim school.",
+  "look": "SEA_DAY",
+  "set": "shipDeck",
+  "camera": "medium, push-in 25 %"
+ },
+ {
+  "n": 11,
+  "id": "11_lesson1",
+  "t": 16.63,
+  "dur": 1.73,
+  "line": "Lesson one: the captain sank",
+  "look": "SEA_DAY",
+  "set": "openSea",
+  "camera": "medium, push-in 17 %"
+ },
+ {
+  "n": 12,
+  "id": "12_anchor",
+  "t": 18.37,
+  "dur": 1.17,
+  "line": "like an anchor.",
+  "look": "SEA_DAY",
+  "set": "openSea",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 13,
+  "id": "13_floaties",
+  "t": 19.53,
+  "dur": 1.73,
+  "line": "Lesson two: floaties.",
+  "look": "SEA_DAY",
+  "set": "openSea",
+  "camera": "medium, push-in 21 %"
+ },
+ {
+  "n": 14,
+  "id": "14_lots",
+  "t": 21.27,
+  "dur": 1.63,
+  "line": "Lots of floaties.",
+  "look": "SEA_DAY",
+  "set": "openSea",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 15,
+  "id": "15_showed",
+  "t": 22.9,
+  "dur": 1.7,
+  "line": "Then the sharks showed up.",
+  "look": "SEA_DAY",
+  "set": "openSea",
+  "camera": "wide, push-in 14 %, shake"
+ },
+ {
+  "n": 16,
+  "id": "16_hungry",
+  "t": 24.6,
+  "dur": 0.67,
+  "line": "Hungry.",
+  "look": "SEA_DAY",
+  "set": "openSea",
+  "camera": "close-up, push-in 9 %"
+ },
+ {
+  "n": 17,
+  "id": "17_fast",
+  "t": 25.27,
+  "dur": 0.8,
+  "line": "Fast.",
+  "look": "SEA_DAY",
+  "set": "openSea",
+  "camera": "medium, pan/whip"
+ },
+ {
+  "n": 18,
+  "id": "18_everywhere",
+  "t": 26.07,
+  "dur": 0.83,
+  "line": "Everywhere.",
+  "look": "SEA_DAY",
+  "set": "openSea",
+  "camera": "wide, push-in 16 %"
+ },
+ {
+  "n": 19,
+  "id": "19_jumped",
+  "t": 26.9,
+  "dur": 1.8,
+  "line": "The whole crew jumped back on the ship.",
+  "look": "SEA_DAY",
+  "set": "shipDeck",
+  "camera": "medium, push-in 26 %, shake"
+ },
+ {
+  "n": 20,
+  "id": "20_except",
+  "t": 28.7,
+  "dur": 1.27,
+  "line": "Except me.",
+  "look": "SEA_DAY",
+  "set": "openSea",
+  "camera": "close-up, push-in 10 %"
+ },
+ {
+  "n": 21,
+  "id": "21_voice",
+  "t": 29.97,
+  "dur": 2.7,
+  "line": "So I used my scariest teacher voice.",
+  "look": "SEA_DAY",
+  "set": "openSea",
+  "camera": "close-up, push-in 4 %"
+ },
+ {
+  "n": 22,
+  "id": "22_norunning",
+  "t": 32.67,
+  "dur": 1.73,
+  "line": "\"No running near the pool!\"",
+  "look": "SEA_DAY",
+  "set": "openSea",
+  "camera": "close-up, push-in 7 %, shake"
+ },
+ {
+  "n": 23,
+  "id": "23_swamaway",
+  "t": 34.4,
+  "dur": 1.73,
+  "line": "The sharks swam away.",
+  "look": "SEA_DAY",
+  "set": "openSea",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 24,
+  "id": "24_caribbean",
+  "t": 36.13,
+  "dur": 2.37,
+  "line": "Now every pirate in the Caribbean can swim.",
+  "look": "SEA_DAY",
+  "set": "openSea",
+  "camera": "medium, push-in 25 %"
+ },
+ {
+  "n": 25,
+  "id": "25_believe",
+  "t": 38.5,
+  "dur": 1.4,
+  "line": "But I still can't believe",
+  "look": "SEA_DAY",
+  "set": "shipDeck",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 26,
+  "id": "26_loop",
+  "t": 39.9,
+  "dur": 1.73,
+  "line": "I opened a swim school for...",
+  "look": "SEA_DAY",
+  "set": "shipDeck",
+  "camera": "medium, pull-back x1.8, rising"
+ }
+]

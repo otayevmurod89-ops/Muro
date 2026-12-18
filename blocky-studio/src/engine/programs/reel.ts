@@ -23,7 +23,8 @@ import "../vfx/dino"; // registers the smooth dinosaurs
 import { paperCup, studioEnv } from "../vfx/pirate"; // registers ocean, galleon, sharkFins, cannon, beans, espressoMachine, beanSack, cupStack, latte, fogBank
 import { lollipop } from "../vfx/dental"; // registers chair, xray, timeflash, lollibag, beam, mouthInside
 import "../vfx/barber";
-import "../vfx/carwash"; // registers hoseSpray, bubbles, foam, pressureWasher, car, ladder, mudPool, washBay // registers barberChair, campfire, hairPile, hairBurst, wallPainting, standMirror, barberStation, hatPile
+import "../vfx/carwash";
+import { duck } from "../vfx/swim"; // registers rubberDuck, swimRing, armFloaty, poolEdge // registers hoseSpray, bubbles, foam, pressureWasher, car, ladder, mudPool, washBay // registers barberChair, campfire, hairPile, hairBurst, wallPainting, standMirror, barberStation, hatPile
 import { hash01 } from "../core/rng";
 import type { Mouth } from "../avatar/faces";
 
@@ -222,6 +223,13 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
         add(new THREE.CylinderGeometry(0.42, 0.42, 1.3, 18), new THREE.MeshPhysicalMaterial({ color: "#f06aa8", roughness: 0.2, clearcoat: 1 }), 0, -0.5, 0.6);
         add(new THREE.CylinderGeometry(0.16, 0.2, 0.4, 12), m("#f4f4f4", 0.4), 0, 0.35, 0.6);
         add(new THREE.BoxGeometry(0.5, 0.5, 0.02), m("#ffffff", 0.6), 0, -0.45, 1.03);
+      } else if (a.prop === "whistle") { // an orange coach's whistle raised to the lips, its lanyard down to the fist
+        const w = new THREE.Group(); w.position.set(0, -0.55, 0.45); g.add(w);
+        const om = new THREE.MeshPhysicalMaterial({ color: "#ff7a12", roughness: 0.25, clearcoat: 1 });
+        const bx = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.3, 18), om); bx.rotation.z = Math.PI / 2; w.add(bx);
+        const tube = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.16, 0.42), om); tube.position.set(0, 0.06, 0.22); w.add(tube);
+      } else if (a.prop === "rubberDuck") { // a rubber duck held out
+        const d = duck(); d.scale.setScalar(0.7); d.position.set(0, -0.9, 0.55); g.add(d);
       } else if (a.prop === "stoneSpear") { // a long wooden spear with a grey stone head, standing beside the hand
         add(new THREE.CylinderGeometry(0.13, 0.13, 8.5, 8), m("#7a5636"), 0, 2.3, 0.66);
         add(new THREE.ConeGeometry(0.3, 1.1, 5), m("#8a8a90", 0.6), 0, 7.1, 0.66);

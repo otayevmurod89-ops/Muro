@@ -499,7 +499,8 @@ vfx.add("sharkFins", (p, seed) => {
   const update = (f: number) => {
     const t = f / 30;
     for (const s of sharks) {
-      const a = s.ph + f * sp * s.dir, x = c[0] + Math.cos(a) * s.r, z = c[1] + Math.sin(a) * s.r * 0.75;
+      const fl = p.flee != null && f > p.flee ? (f - p.flee) * (p.fleeSpeed ?? 0.45) : 0; // swim away: the circle widens fast
+      const a = s.ph + f * sp * s.dir, x = c[0] + Math.cos(a) * (s.r + fl), z = c[1] + Math.sin(a) * (s.r + fl) * 0.75;
       s.g.position.set(x, y0 + swell(x, z, t) * 0.9 - 0.1 + Math.sin(f * 0.15 + s.ph) * 0.06, z);
       s.g.rotation.y = Math.atan2(-Math.sin(a) * s.dir, Math.cos(a) * 0.75 * s.dir);
       for (const { w, k } of s.wake) { w.position.set(0, 0.06 - (k > 0 ? 0.02 : 0), -k * 0.9 * S + 0.6); const sc = S * (0.35 + k * 0.18); w.scale.set(sc * (k === 0 ? 0.6 : 0.9), sc * 1.1, 1); (w.material as THREE.MeshBasicMaterial).opacity = 0.32 * (1 - k / 7); }

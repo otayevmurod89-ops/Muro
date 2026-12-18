@@ -1,0 +1,5 @@
+[
+ {"name": "whistle_blow", "query": "referee whistle", "kind": "oneshot", "min": 0.3, "max": 10, "keep": 1.2},
+ {"name": "squeak", "query": "rubber duck squeak", "kind": "oneshot", "min": 0.2, "max": 10, "keep": 0.8},
+ {"name": "bubble_gurgle", "query": "underwater bubbles", "kind": "oneshot", "min": 0.5, "max": 30, "keep": 2.0}
+]
