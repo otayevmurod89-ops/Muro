@@ -166,3 +166,14 @@ Earlier:
 - A container restart or context loss can leave a finished chunk with white/black runs AND wrong poses after
   them: when the scan flags a chunk, re-render the whole chunk, not only the flagged frames.
 - Openverse may rate-limit for an hour: keep the synthesised fallbacks (scratch synth.py pattern) ready.
+
+## dino-carwash (measured 70.3, visual 73)
+- Yaw check before every storyboard: the narrator faces (sin yaw, cos yaw). The camera must sit on that side or
+  the shot is the back of his hat. The first storyboard had 9 such shots.
+- The strongest hook frame was the story's climax image staged in shot 1: creature's open jaws directly above a
+  screaming narrator who faces the camera (T-rex "open" state at z+8 from its usual spot, camera low in front).
+- lookOverrides replaces whole sub-objects: overriding post.exposure alone crashes (post.bloom undefined). Copy the
+  full post block of the look and change the exposure there.
+- Soap bubbles: MeshPhysical with iridescence, opacity ~0.16, envMapIntensity ~1.1; higher looks like white balls.
+- Timeflash on a cut word still whites out 6 frames at size 3 near the lens; use size <= 2 or put it off-centre.
+- Openverse 429 can last many hours: synthesise simple sounds (spray, squeeze) and map others to library sounds.
