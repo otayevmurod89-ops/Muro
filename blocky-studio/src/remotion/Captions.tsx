@@ -34,7 +34,7 @@ export const Captions: React.FC<{ captions: Caption[] }> = ({ captions }) => {
   let word: string | null = null;
   for (const c of captions) if (c.f <= frame) word = c.w; else break;
   if (!ready || word === null) return null;
-  const k = height / 960, size = CAPTION_TUNE.xHeight * EM_PER_XHEIGHT * k;
+  const k = height / 960, size = CAPTION_TUNE.xHeight * EM_PER_XHEIGHT * k * Math.min(1, 11.5 / Math.max(1, word.length)); // long words (e.g. Uzbek) shrink to fit the width
   const base: React.CSSProperties = {
     position: "absolute", left: 0, width, textAlign: "center", whiteSpace: "nowrap",
     top: CAPTION_TUNE.baseline * k - ASCENT * size, fontFamily: FONT, fontSize: size, lineHeight: 1.4, fontWeight: 700,
