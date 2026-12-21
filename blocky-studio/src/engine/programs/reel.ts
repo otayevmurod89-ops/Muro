@@ -25,7 +25,8 @@ import { lollipop } from "../vfx/dental"; // registers chair, xray, timeflash, l
 import "../vfx/barber";
 import "../vfx/carwash";
 import { duck } from "../vfx/swim";
-import "../vfx/extinct"; // registers asteroid, flare, skyGlow, controlDesk, chicken, egg // registers rubberDuck, swimRing, armFloaty, poolEdge // registers hoseSpray, bubbles, foam, pressureWasher, car, ladder, mudPool, washBay // registers barberChair, campfire, hairPile, hairBurst, wallPainting, standMirror, barberStation, hatPile
+import "../vfx/extinct";
+import "../vfx/real"; // registers asteroid, flare, skyGlow, controlDesk, chicken, egg // registers rubberDuck, swimRing, armFloaty, poolEdge // registers hoseSpray, bubbles, foam, pressureWasher, car, ladder, mudPool, washBay // registers barberChair, campfire, hairPile, hairBurst, wallPainting, standMirror, barberStation, hatPile
 import { hash01 } from "../core/rng";
 import type { Mouth } from "../avatar/faces";
 

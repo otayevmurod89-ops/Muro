@@ -17,7 +17,7 @@
   "line": "wiped out the dinosaurs?",
   "look": "JUNGLE_DUSK",
   "set": "jungle",
-  "camera": "wide, push-in 9 %, shake"
+  "camera": "wide, push-in 8 %, shake"
  },
  {
   "n": 3,
@@ -87,7 +87,7 @@
   "line": "I landed right in front of a T-rex.",
   "look": "JUNGLE_DAY",
   "set": "jungle",
-  "camera": "medium, push-in 12 %, shake"
+  "camera": "medium, push-in 13 %, shake"
  },
  {
   "n": 10,
@@ -97,7 +97,7 @@
   "line": "He was not happy.",
   "look": "JUNGLE_DAY",
   "set": "jungle",
-  "camera": "medium, push-in 10 %, shake"
+  "camera": "wide, push-in 9 %, shake"
  },
  {
   "n": 11,
@@ -177,7 +177,7 @@
   "line": "The T-rex looked up.",
   "look": "JUNGLE_DUSK",
   "set": "jungle",
-  "camera": "wide, push-in 8 %"
+  "camera": "wide, push-in 7 %"
  },
  {
   "n": 19,
@@ -247,7 +247,7 @@
   "line": "Scientists say chickens are cousins of the T-rex.",
   "look": "CAFE_WARM",
   "set": "kitchen",
-  "camera": "medium, push-in 5 %"
+  "camera": "close-up, push-in 5 %"
  },
  {
   "n": 26,

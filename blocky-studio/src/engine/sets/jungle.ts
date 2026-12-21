@@ -9,6 +9,7 @@ import { makeRng } from "../tex/pocRng";
 import { noiseCanvas, scatterStrokes } from "../tex/textures";
 import { fieldFromCanvas, groundRelief, reliefMaterial } from "../tex/relief";
 import { taperTube } from "../avatar/beard";
+import { fitHeight, hasModel, instance, shadowAll } from "../assets";
 
 export type JungleParams = {
   /** radius of the open clearing */
@@ -22,6 +23,8 @@ export type JungleParams = {
   evening?: boolean;
   /** circles [x, z, r] kept free of trees, tree ferns, ferns and boulders (where the dinosaurs stand) */
   keepOut?: [number, number, number][];
+  /** dress the clearing with real textured plant models (jungle trees, ferns, banana plants, palms) */
+  real?: boolean;
 };
 export const JUNGLE_DEFAULTS: JungleParams = { clearing: 26, trees: 16, ferns: 260, volcano: true };
 
@@ -207,7 +210,23 @@ export const buildJungle = (scene: THREE.Scene, p: JungleParams, seed: number) =
   for (let i = 0; i < p.trees; i++) { const a = (i / p.trees) * Math.PI * 2 + r() * 0.25, d = p.clearing + 6 + r() * 14; spots.push([Math.cos(a) * d, Math.sin(a) * d]); }
   for (let i = 0; i < 26; i++) { const a = (i / 26) * Math.PI * 2 + r() * 0.2, d = p.clearing + 30 + r() * 40; spots.push([Math.cos(a) * d, Math.sin(a) * d]); }
   const ko = p.keepOut ?? [], free = (x: number, z: number, pad: number) => ko.every(([kx, kz, kr]) => Math.hypot(x - kx, z - kz) > kr + pad);
-  spots.forEach(([x, z], i) => { const h = 34 + r() * 30; if (free(x, z, 7)) scene.add(bigTree(x, z, h, seed + i * 31, leaves, small, vines)); });
+  const real = !!p.real && hasModel("jtree");
+  const putModel = (name: string, x: number, z: number, h: number, yaw: number, cast = true) => {
+    const { object } = instance(name); shadowAll(object, cast);
+    object.traverse((m: any) => { if (m.isMesh && m.material) { const ms = Array.isArray(m.material) ? m.material : [m.material]; for (const mt of ms) { if (mt.transparent || mt.alphaTest > 0 || mt.map) { mt.alphaTest = Math.max(mt.alphaTest ?? 0, 0.4); mt.transparent = false; mt.depthWrite = true; } mt.side = THREE.DoubleSide; if (ev && mt.color) mt.color.multiply(new THREE.Color("#e0c8a0")); } } });
+    const w = fitHeight(object, h); w.position.set(x, 0, z); w.rotation.y = yaw; scene.add(w);
+  };
+  spots.forEach(([x, z], i) => {
+    const h = 34 + r() * 30;
+    if (!free(x, z, 7)) return;
+    if (real && i < p.trees) putModel("jtree", x, z, h * 1.05, r() * Math.PI * 2);
+    else scene.add(bigTree(x, z, h, seed + i * 31, leaves, small, vines));
+  });
+  if (real) {
+    for (let i = 0; i < 18; i++) { const a = r() * Math.PI * 2, d = p.clearing - 2 + r() * 12, x = Math.cos(a) * d, z = Math.sin(a) * d; if (free(x, z, 3)) putModel("banana", x, z, 6 + r() * 5, r() * 6.28); }
+    for (let i = 0; i < 9; i++) { const a = r() * Math.PI * 2, d = p.clearing + 4 + r() * 18, x = Math.cos(a) * d, z = Math.sin(a) * d; if (free(x, z, 4)) putModel("palm", x, z, 22 + r() * 14, r() * 6.28); }
+    if (hasModel("fern")) for (let i = 0; i < 16; i++) { const a = r() * Math.PI * 2, d = p.clearing * 0.75 + r() * 14, x = Math.cos(a) * d, z = Math.sin(a) * d; if (free(x, z, 2.5)) putModel("fern", x, z, 2.2 + r() * 1.8, r() * 6.28, false); }
+  }
   for (let i = 0; i < 40; i++) { // far wall: canopy masses only, on hidden trunks
     const a = (i / 40) * Math.PI * 2, d = 150 + r() * 60, h = 30 + r() * 30, x = Math.cos(a) * d, z = Math.sin(a) * d;
     const t = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 2.4, h, 10), barkMat()); t.position.set(x, h / 2, z); scene.add(t);

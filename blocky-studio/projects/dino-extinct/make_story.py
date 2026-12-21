@@ -17,13 +17,13 @@ HOME = {"width": 24, "depth": 16, "height": 10, "wall": "#e8dcc8", "wallDark": "
 HOMEN = dict(HOME, window={"z": -1.5, "width": 6, "y0": 3.2, "y1": 8.4, "glow": 0.25, "sky": "#101a3a"})
 POST = lambda exp, sat=1.1, gain=(1.02, 1.01, 0.96): {"post": {"toneMapping": "none", "exposure": exp, "bloom": {"strength": 0.32, "radius": 0.7, "threshold": 0.9}, "ao": {"radius": 1.6, "intensity": 1.0},
                                                      "grade": {"saturation": sat, "contrast": 1.04, "lift": [0.02, 0.03, 0.02], "gain": list(gain), "gamma": 1, "vignette": 0.1}}}
-KEEP = {"keepOut": [[2, -38, 16]]}
+KEEP = {"keepOut": [[2, -38, 16]], "real": True}
 SCENES = {
     "space":  dict(set="kitchen", setParams=SPACE, look="INTERIOR_NEUTRAL", lookOverrides={"lights": {"hemi": {"sky": "#cfe0ff", "ground": "#5a6470", "intensity": 1.6}, "key": {"color": "#e8f0ff", "intensity": 1.9, "from": [0.4, 0.8, 0.6], "shadow": True}}}, shadow={"focus": [0, 0, -3], "extent": 14}),
     "jungle": dict(set="jungle", setParams=KEEP, look="JUNGLE_DAY", lookOverrides=POST(1.32), shadow={"focus": [0, 0, -12], "extent": 36}),
-    "impact": dict(set="jungle", setParams=dict(KEEP, evening=True), look="JUNGLE_DUSK", lookOverrides=POST(1.28, 1.15, (1.08, 0.97, 0.9)), shadow={"focus": [0, 0, -12], "extent": 36}),
+    "impact": dict(set="jungle", setParams=KEEP, look="JUNGLE_DUSK", lookOverrides=dict(POST(1.0, 1.02, (1.0, 0.97, 0.96)), fog={"color": "#7a6c66", "density": 0.0026}, lights={"hemi": {"sky": "#9aa4cc", "ground": "#4a4430", "intensity": 1.7}, "key": {"color": "#ffd2a8", "intensity": 3.2, "from": [-0.45, 0.55, 0.7], "shadow": True, "softness": 3}}), shadow={"focus": [0, 0, -12], "extent": 36}),
     "home":   dict(set="kitchen", setParams=HOME, look="CAFE_WARM", shadow={"focus": [0, 0, -2], "extent": 12}),
-    "night":  dict(set="kitchen", setParams=HOMEN, look="CAFE_WARM", lookOverrides={"lights": {"hemi": {"sky": "#8a90c0", "ground": "#4a3828", "intensity": 1.1}, "key": {"color": "#ffc890", "intensity": 1.6, "from": [0.5, 0.7, 0.6], "shadow": True}}}, shadow={"focus": [0, 0, -2], "extent": 12}),
+    "night":  dict(set="kitchen", setParams=HOMEN, look="CAFE_WARM", lookOverrides=dict(POST(0.95, 0.95, (0.88, 0.95, 1.1)), lights={"hemi": {"sky": "#6a78c0", "ground": "#3a3028", "intensity": 0.85}, "key": {"color": "#b4c4ff", "intensity": 1.8, "from": [-0.3, 0.8, -0.6], "shadow": True}}), shadow={"focus": [0, 0, -2], "extent": 12}),
 }
 # ---------------------------------------------------------------- helpers (from the earlier generators)
 def A(ch, x, z, yaw=0, face="neutralTalk", faces=(), clips=(), **kw):
@@ -122,9 +122,9 @@ def F(ch, x, z, camera, face, faces=(), clips=(), turn=0, **k):
 # ---------------------------------------------------------------- the things
 TX, TZ = 2, -40
 def REX(states=(("idle", 0),), pos=None, yaw=0, **k):
-    return {"type": "dino", "kind": "trex", "pos": list(pos or [TX, 0, TZ]), "yaw": yaw, "scale": 0.95, "states": [{"f": f, "v": v} for v, f in states], **k}
+    return {"type": "realRex", "pos": list(pos or [TX, 0, TZ]), "yaw": yaw, "scale": 0.95, "states": [{"f": f, "v": v} for v, f in states], **k}
 ROCK = lambda path=None, pos=None, scale=9, **k: dict({"type": "asteroid", "scale": scale, "burn": 1, "light": k.pop("light", 60)}, **({"path": path} if path else {"pos": pos}), **k)
-GLOW = lambda f0=-30, pos=(-40, 90, -220), strength=0.35: {"type": "skyGlow", "f0": f0, "pos": list(pos), "strength": strength}
+GLOW = lambda f0=-30, pos=(-40, 90, -220), strength=0.12: {"type": "skyGlow", "f0": f0, "pos": list(pos), "strength": strength}
 FLASH = lambda pos, f0=-3, size=2, dur=4: {"type": "timeflash", "pos": list(pos), "f0": f0, "size": size, "dur": dur}
 DESK = lambda alarm=10 ** 6: {"type": "controlDesk", "pos": [0, 0, -5.4], "alarm": alarm}
 NEST = lambda x, z: [{"type": "hairPile", "pos": [x, 0, z], "radius": 1.6, "count": 70, "color": "#b89058"}] + [{"type": "egg", "pos": [x + dx, 0.1, z + dz], "scale": 0.5} for dx, dz in [(-0.5, 0.2), (0.5, -0.1), (0.0, -0.5)]]
@@ -132,14 +132,14 @@ SKULL = {"type": "dino", "kind": "trex", "skull": True, "pos": [-3.6, 3.2, -6.6]
 SHELF = props(dict(shape="box", pos=[-3.6, 3.0, -6.9], size=[3.4, 0.2, 1.2], color="#6a4a30"))
 TABLE = props(dict(shape="box", pos=[0, 1.6, -1.6], size=[4.4, 0.2, 2.6], color="#7a5236"), dict(shape="cyl", pos=[-1.8, 0.8, -2.6], size=[0.15, 1.6], color="#5a3a24"),
               dict(shape="cyl", pos=[1.8, 0.8, -2.6], size=[0.15, 1.6], color="#5a3a24"), dict(shape="cyl", pos=[-1.8, 0.8, -0.6], size=[0.15, 1.6], color="#5a3a24"), dict(shape="cyl", pos=[1.8, 0.8, -0.6], size=[0.15, 1.6], color="#5a3a24"))
-HEN = lambda x, z, yaw=0, st="idle", **k: {"type": "chicken", "pos": [x, k.pop("y", 0), z], "yaw": yaw, "scale": k.pop("scale", 1.0), "states": [{"f": 0, "v": st}] if isinstance(st, str) else st, **k}
+HEN = lambda x, z, yaw=0, st="idle", **k: {"type": "realHen", "pos": [x, k.pop("y", 0), z], "yaw": yaw, "scale": k.pop("scale", 1.0), "states": [{"f": 0, "v": st}] if isinstance(st, str) else st, **k}
 FLAREGUN = dict(prop="flareGun")
 
 # ================================================================ HOOK (0-9): the asteroid, the T-rex, the guilty face
 C = move([-30, 95, -190], [10, 80, 40], [4, 84, 26], fov=50, target2=[-20, 85, -180])
 S("asteroid", at(0), "impact", [], C, vfx=[ROCK(path=[{"f": 0, "pos": [-60, 125, -210]}, {"f": 60, "pos": [-8, 80, -185]}], scale=11, light=40)],
   sound="hit", sfx=[E("meteor"), E("rumble", gain=-6)])
-S("roar", at(3), "impact", [], cam([TX, 18, TZ + 21], [TX + 10, 8, TZ + 36], push=0.06, fov=46, shake=RUMBLE(0, 30)), vfx=[REX((("roar", 0),)), GLOW(-30)], sound="hit", sfx=[E("rex_roar"), E("hit_low")])
+S("roar", at(3), "impact", [], cam([TX, 15, TZ + 21], [TX + 6, 5, TZ + 41], push=0.06, fov=46, shake=RUMBLE(0, 30)), vfx=[REX((("roar", 0),))], sound="hit", sfx=[E("rex_roar"), E("hit_low")])
 C = close(0.6, -2, side=1.4, dist=7.6, push=0.07)
 S("me", at(7), "impact", [F("me", 0.6, -2, C, "nervous", faces=[(9, "deadpan")], **FLAREGUN)], C, vfx=[GLOW(-40)], sfx=[E("pop_soft_in", 7), E("pop_c", 9)])
 
@@ -159,16 +159,16 @@ S("years", at(26), "jungle", [], move([0, 10, -40], [0, 95, 12], [0, 62, 8], fov
   vfx=[REX((("walk", 0),), pos=[TX, 0, TZ - 6])], sound="whoosh", sfx=[E("transition"), E("whoosh_air"), E("jungle_birds", 28, gain=-12)])
 
 # ================================================================ 2. the T-rex, the chase (30-46)
-C = cam([1.0, 9.0, -10.0], [-0.6, 4.2, 4.0], push=0.1, fov=60, shake=IMPACT(L(31) + 4))
-S("landed", at(30), "jungle", [F("me", 0.6, -7.0, C, "hollowShock", faces=[(37, "scream")], clips=[("sitLanded", 31)], rise=[{"f": 0, "v": 8}, {"f": L(31) + 4, "v": 0}], talk=False)], C,
+C = cam([1.0, 8.0, -10.0], [-0.6, 3.6, 5.5], push=0.1, fov=60, shake=IMPACT(L(31) + 4))
+S("landed", at(30), "jungle", [F("me", 0.6, -1.6, C, "hollowShock", faces=[(37, "scream")], clips=[("sitLanded", 31)], rise=[{"f": 0, "v": 8}, {"f": L(31) + 4, "v": 0}], talk=False)], C,
   vfx=[REX((("idle", 0), ("open", L(37))), pos=[TX, 0, TZ + 8]), FLASH([-2, 5, -5], f0=L(31) - 3, size=1.5, dur=4)], sound="hit", sfx=[E("hit_low", 31), E("growl", 37)])
-S("nothappy", at(38), "jungle", [], cam([TX, 18.5, TZ + 21], [TX - 9, 16, TZ + 33], push=0.06, fov=40, shake=IMPACT(L(41))), vfx=[REX((("snap", 0), ("roar", L(41))))], sfx=[E("growl"), E("rex_roar", 41, gain=-6)])
+S("nothappy", at(38), "jungle", [], cam([TX, 13, TZ + 19], [TX - 10, 13, TZ + 37], push=0.06, fov=44, shake=IMPACT(L(41))), vfx=[REX((("snap", 0), ("roar", L(41))))], sfx=[E("growl"), E("rex_roar", 41, gain=-6)])
 RUN = [{"f": 0, "pos": [0.4, -8.0]}, {"f": 30, "pos": [0.4, 2.0]}]
 C = move([0.4, 4.0, -4.0], [0.4, 4.8, 9.0], [0.4, 4.8, 15.0], fov=50, ease="linear")
 S("ran", at(42), "jungle", [A("me", 0.4, -8.0, 0, "scream", clips=[("runLeaning", AT(0))], path=RUN, talk=False)], C,
   vfx=[REX((("walk", 0),), pos=[TX, 0, TZ], path=[{"f": 0, "pos": [TX, TZ]}, {"f": 30, "pos": [TX, TZ + 8]}], yaw=None)], sound="whoosh", sfx=[E("whoosh_quick"), E("stomp_heavy", 43)])
 C = cam([1.0, 6.0, -10.0], [4.0, 4.0, 12.0], push=0.12, fov=56, shake=RUMBLE(0, 40))
-S("faster", at(44), "jungle", [A("me", 0.4, -2.0, 15, "scream", clips=[("runLeaning", AT(0))], path=[{"f": 0, "pos": [0.4, -4.0]}, {"f": 30, "pos": [1.4, 4.0]}], talk=False)], C,
+S("faster", at(44), "jungle", [A("me", 0.4, -2.0, 15, "scream", clips=[("runLeaning", AT(0))], path=[{"f": 0, "pos": [0.4, -6.0]}, {"f": 30, "pos": [1.2, -0.5]}], talk=False)], C,
   vfx=[REX((("walk", 0),), path=[{"f": 0, "pos": [TX, TZ + 4]}, {"f": 30, "pos": [TX, TZ + 14]}], yaw=None)], sound="hit", sfx=[E("stomp_heavy", 44), E("stomp_heavy", 45), E("rex_roar", 46, gain=-8)])
 
 # ================================================================ 3. the flare, the asteroid (47-75)
@@ -183,12 +183,12 @@ S("hit", at(58), "impact", [], move([-35, 100, -170], [10, 85, 30], [6, 86, 20],
   vfx=[{"type": "flare", "from": [0.4, 7.4, -0.6], "to": [-30, 95, -150], "f0": -30, "dur": 30 + L(60), "size": 3}, ROCK(path=[{"f": 0, "pos": [-110, 120, -200]}, {"f": L(60) + 2, "pos": [-32, 97, -152]}, {"f": L(60) + 60, "pos": [-10, 70, -120]}], scale=9, light=30),
        FLASH([-32, 97, -152], f0=L(60) + 2, size=10, dur=6)], sound="hit", sfx=[E("hit_low", 60), E("explosion", 60, gain=-6)])
 S("earth", at(64), "impact", [], move([-10, 75, -160], [6, 66, 40], [4, 64, 30], fov=52, shake=RUMBLE(0, 40)),
-  vfx=[ROCK(path=[{"f": 0, "pos": [-30, 140, -260]}, {"f": 60, "pos": [-10, 60, -110]}], scale=14, light=40), GLOW(0, (-15, 90, -200), 0.4)], sfx=[E("meteor"), E("rumble", gain=-4), E("riser", 66, lead=0.8, gain=-8)])
-S("rexup", at(69), "impact", [], cam([TX, 17, TZ + 20], [TX + 8, 7, TZ + 33], push=0.05, fov=44), vfx=[REX((("spit", 0),)), GLOW(-30)], sfx=[E("growl", 70, gain=-10)])
+  vfx=[ROCK(path=[{"f": 0, "pos": [-30, 140, -260]}, {"f": 60, "pos": [-10, 60, -110]}], scale=14, light=40), GLOW(0, (-15, 90, -200), 0.18)], sfx=[E("meteor"), E("rumble", gain=-4), E("riser", 66, lead=0.8, gain=-8)])
+S("rexup", at(69), "impact", [], cam([TX, 15, TZ + 20], [TX - 5, 5, TZ + 41], push=0.05, fov=44), vfx=[REX((("spit", 0),))], sfx=[E("growl", 70, gain=-10)])
 C = close(0.8, -1.0, side=1.2, dist=7.0, push=0.05, y=-0.4)
 S("meup", at(73), "impact", [F("me", 0.8, -1.0, C, "hollowShock", look=[0, 0.8], **FLAREGUN)], C, vfx=[GLOW(-40)], sfx=[E("pop_soft", 74)])
 S("tenkm", at(76), "impact", [], cam([-8, 78, -170], [18, 64, 40], push=0.14, fov=56, shake=RUMBLE(0, 60)),
-  vfx=[ROCK(pos=[-10, 85, -190], scale=34, light=20), GLOW(-40, (-10, 85, -220), 0.45)], sound="hit", sfx=[E("meteor", gain=-2), E("rumble"), E("rex_roar", 79, gain=-10)])
+  vfx=[ROCK(pos=[-10, 85, -190], scale=34, light=10, burn=0.5), GLOW(-40, (-10, 85, -220), 0.15)], sound="hit", sfx=[E("meteor", gain=-2), E("rumble"), E("rex_roar", 79, gain=-10)])
 
 # ================================================================ 4. the egg (84-94)
 C = cam([-3.8, 1.6, -4.6], [1.0, 4.2, 4.2], push=0.15, fov=54)
@@ -204,18 +204,18 @@ S("hatched", at(95), "home", [F("me", 1.9, -3.4, C, "worried", faces=[(98, "holl
 C = cam([0, 3.0, -1.4], [0.6, 3.6, 3.6], push=0.05, fov=42)
 S("chicken", at(99), "home", [], C, vfx=[HEN(0, -1.4, 10, y=1.7, scale=0.8), {"type": "egg", "pos": [0.9, 1.7, -1.8], "scale": 0.6, "hatch": -20}, TABLE, SHELF, SKULL],
   sfx=[E("chicken_cluck", 100), E("pop_b", 101)])
-C = cam([-1.0, 3.2, -3.6], [2.6, 2.0, 4.0], push=0.1, fov=48)
-S("cousins", at(102), "home", [], C, vfx=[HEN(-1.0, -3.4, YAW(-1.0, -3.4, C), st="up", y=0, scale=1.2), TABLE, SHELF, SKULL], sfx=[E("chicken_cluck", 104, gain=-6), E("rex_roar", 108, gain=-18)])
+C = cam([-1.0, 2.7, 0.8], [1.6, 2.3, 7.4], push=0.1, fov=48)
+S("cousins", at(102), "home", [], C, vfx=[HEN(-1.0, 0.8, YAW(-1.0, 0.8, C), st="up", y=0, scale=1.2), TABLE, SHELF, SKULL], sfx=[E("chicken_cluck", 104, gain=-6), E("rex_roar", 108, gain=-18)])
 CH = [{"f": 0, "pos": [-6, -2.5]}, {"f": 30, "pos": [0, -0.5]}, {"f": 60, "pos": [2.5, 2.5]}]
 C = cam([0, 3.0, -1.0], [0, 6.0, 14.0], push=0.12, fov=60)
 S("chases", at(110), "home", [A("me", 0, 0, 90, "scream", faces=[(112, "hollowShock")], clips=[("runLeaning", AT(0))], path=[{"f": 0, "pos": [-3, -1]}, {"f": 30, "pos": [3, 1]}, {"f": 60, "pos": [3.5, 4]}], talk=False)], C,
-  vfx=[HEN(-5, -4, 90, st="run", path=CH, scale=1.0), TABLE, SHELF, SKULL], sfx=[E("chicken_cluck", 112), E("whoosh_quick", 113), E("scream", 114, gain=-10)])
+  vfx=[HEN(-5, -4, 90, st="run", path=CH, scale=1.3), TABLE, SHELF, SKULL], sfx=[E("chicken_cluck", 112), E("whoosh_quick", 113), E("scream", 114, gain=-10)])
 
 # ================================================================ 6. night: the stare, the loop (116-127)
 C = cam([0, 2.6, -5.0], [1.6, 3.6, 2.6], push=0.12, fov=46)
-S("stares", at(116), "night", [], C, vfx=[HEN(0, -5.0, YAW(0, -5.0, C), st="up", scale=1.0), SHELF, SKULL], sound="whoosh", sfx=[E("transition"), E("clock_tick", dur="shot", gain=-12)])
+S("stares", at(116), "night", [], C, vfx=[HEN(0, -5.0, YAW(0, -5.0, C), st="up", scale=1.35), SHELF, SKULL], sound="whoosh", sfx=[E("transition"), E("clock_tick", dur="shot", gain=-12)])
 C = cam([0, 3.1, -4.8], [0.6, 3.6, -0.8], push=0.1, fov=42)
-S("waiting", at(124), "night", [], C, vfx=[HEN(0, -5.0, YAW(0, -5.0, C), st="up", scale=1.0), SHELF], sfx=[E("riser", 126, lead=0.9, gain=-4)])
+S("waiting", at(124), "night", [], C, vfx=[HEN(0, -5.0, YAW(0, -5.0, C), st="up", scale=1.35), SHELF], sfx=[E("riser", 126, lead=0.9, gain=-4)])
 
 # two faces per actor in longer shots, so nobody holds one look
 for i, s in enumerate(shots):

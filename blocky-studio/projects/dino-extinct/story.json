@@ -18,13 +18,13 @@
       16
      ]
     ],
-    "evening": true
+    "real": true
    },
    "look": "JUNGLE_DUSK",
    "lookOverrides": {
     "post": {
      "toneMapping": "none",
-     "exposure": 1.28,
+     "exposure": 1.0,
      "bloom": {
       "strength": 0.32,
       "radius": 0.7,
@@ -35,7 +35,7 @@
       "intensity": 1.0
      },
      "grade": {
-      "saturation": 1.15,
+      "saturation": 1.02,
       "contrast": 1.04,
       "lift": [
        0.02,
@@ -43,12 +43,34 @@
        0.02
       ],
       "gain": [
-       1.08,
+       1.0,
        0.97,
-       0.9
+       0.96
       ],
       "gamma": 1,
       "vignette": 0.1
+     }
+    },
+    "fog": {
+     "color": "#7a6c66",
+     "density": 0.0026
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#9aa4cc",
+      "ground": "#4a4430",
+      "intensity": 1.7
+     },
+     "key": {
+      "color": "#ffd2a8",
+      "intensity": 3.2,
+      "from": [
+       -0.45,
+       0.55,
+       0.7
+      ],
+      "shadow": true,
+      "softness": 3
      }
     }
    },
@@ -144,13 +166,13 @@
       16
      ]
     ],
-    "evening": true
+    "real": true
    },
    "look": "JUNGLE_DUSK",
    "lookOverrides": {
     "post": {
      "toneMapping": "none",
-     "exposure": 1.28,
+     "exposure": 1.0,
      "bloom": {
       "strength": 0.32,
       "radius": 0.7,
@@ -161,7 +183,7 @@
       "intensity": 1.0
      },
      "grade": {
-      "saturation": 1.15,
+      "saturation": 1.02,
       "contrast": 1.04,
       "lift": [
        0.02,
@@ -169,12 +191,34 @@
        0.02
       ],
       "gain": [
-       1.08,
+       1.0,
        0.97,
-       0.9
+       0.96
       ],
       "gamma": 1,
       "vignette": 0.1
+     }
+    },
+    "fog": {
+     "color": "#7a6c66",
+     "density": 0.0026
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#9aa4cc",
+      "ground": "#4a4430",
+      "intensity": 1.7
+     },
+     "key": {
+      "color": "#ffd2a8",
+      "intensity": 3.2,
+      "from": [
+       -0.45,
+       0.55,
+       0.7
+      ],
+      "shadow": true,
+      "softness": 3
      }
     }
    },
@@ -193,26 +237,26 @@
      {
       "u": 0,
       "pos": [
-       12,
        8,
-       -4
+       5,
+       1
       ],
       "target": [
        2,
-       18,
+       15,
        -19
       ]
      },
      {
       "u": 1,
       "pos": [
-       10.620000000000001,
-       8.78,
-       -5.17
+       6.932,
+       5.78,
+       -0.56
       ],
       "target": [
        2,
-       18,
+       15,
        -19
       ],
       "ease": "linear"
@@ -233,8 +277,7 @@
    },
    "vfx": [
     {
-     "type": "dino",
-     "kind": "trex",
+     "type": "realRex",
      "pos": [
       2,
       0,
@@ -248,16 +291,6 @@
        "v": "roar"
       }
      ]
-    },
-    {
-     "type": "skyGlow",
-     "f0": -30,
-     "pos": [
-      -40,
-      90,
-      -220
-     ],
-     "strength": 0.35
     }
    ],
    "sound": "hit",
@@ -290,13 +323,13 @@
       16
      ]
     ],
-    "evening": true
+    "real": true
    },
    "look": "JUNGLE_DUSK",
    "lookOverrides": {
     "post": {
      "toneMapping": "none",
-     "exposure": 1.28,
+     "exposure": 1.0,
      "bloom": {
       "strength": 0.32,
       "radius": 0.7,
@@ -307,7 +340,7 @@
       "intensity": 1.0
      },
      "grade": {
-      "saturation": 1.15,
+      "saturation": 1.02,
       "contrast": 1.04,
       "lift": [
        0.02,
@@ -315,12 +348,34 @@
        0.02
       ],
       "gain": [
-       1.08,
+       1.0,
        0.97,
-       0.9
+       0.96
       ],
       "gamma": 1,
       "vignette": 0.1
+     }
+    },
+    "fog": {
+     "color": "#7a6c66",
+     "density": 0.0026
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#9aa4cc",
+      "ground": "#4a4430",
+      "intensity": 1.7
+     },
+     "key": {
+      "color": "#ffd2a8",
+      "intensity": 3.2,
+      "from": [
+       -0.45,
+       0.55,
+       0.7
+      ],
+      "shadow": true,
+      "softness": 3
      }
     }
    },
@@ -395,7 +450,7 @@
       90,
       -220
      ],
-     "strength": 0.35
+     "strength": 0.12
     }
    ],
    "sfx": [
@@ -1072,7 +1127,8 @@
       -38,
       16
      ]
-    ]
+    ],
+    "real": true
    },
    "look": "JUNGLE_DAY",
    "lookOverrides": {
@@ -1149,8 +1205,7 @@
    },
    "vfx": [
     {
-     "type": "dino",
-     "kind": "trex",
+     "type": "realRex",
      "pos": [
       2,
       0,
@@ -1200,7 +1255,8 @@
       -38,
       16
      ]
-    ]
+    ],
+    "real": true
    },
    "look": "JUNGLE_DAY",
    "lookOverrides": {
@@ -1247,9 +1303,9 @@
      "character": "me",
      "pos": [
       0.6,
-      -7.0
+      -1.6
      ],
-     "yaw": -6.2,
+     "yaw": -9.6,
      "faces": [
       {
        "f": 0,
@@ -1285,12 +1341,12 @@
       "u": 0,
       "pos": [
        -0.6,
-       4.2,
-       4.0
+       3.6,
+       5.5
       ],
       "target": [
        1.0,
-       9.0,
+       8.0,
        -10.0
       ]
      },
@@ -1298,12 +1354,12 @@
       "u": 1,
       "pos": [
        -0.992,
-       4.824,
-       2.1799999999999997
+       4.172000000000001,
+       3.485
       ],
       "target": [
        1.0,
-       9.0,
+       8.0,
        -10.0
       ],
       "ease": "linear"
@@ -1324,8 +1380,7 @@
    },
    "vfx": [
     {
-     "type": "dino",
-     "kind": "trex",
+     "type": "realRex",
      "pos": [
       2,
       0,
@@ -1385,7 +1440,8 @@
       -38,
       16
      ]
-    ]
+    ],
+    "real": true
    },
    "look": "JUNGLE_DAY",
    "lookOverrides": {
@@ -1429,32 +1485,32 @@
    },
    "actors": [],
    "camera": {
-    "fov": 40,
+    "fov": 44,
     "keys": [
      {
       "u": 0,
       "pos": [
-       -7,
-       16,
-       -7
+       -8,
+       13,
+       -3
       ],
       "target": [
        2,
-       18.5,
-       -19
+       13,
+       -21
       ]
      },
      {
       "u": 1,
       "pos": [
-       -5.698,
-       16.195,
-       -7.936
+       -6.62,
+       13.0,
+       -4.404
       ],
       "target": [
        2,
-       18.5,
-       -19
+       13,
+       -21
       ],
       "ease": "linear"
      }
@@ -1474,8 +1530,7 @@
    },
    "vfx": [
     {
-     "type": "dino",
-     "kind": "trex",
+     "type": "realRex",
      "pos": [
       2,
       0,
@@ -1524,7 +1579,8 @@
       -38,
       16
      ]
-    ]
+    ],
+    "real": true
    },
    "look": "JUNGLE_DAY",
    "lookOverrides": {
@@ -1638,8 +1694,7 @@
    },
    "vfx": [
     {
-     "type": "dino",
-     "kind": "trex",
+     "type": "realRex",
      "pos": [
       2,
       0,
@@ -1700,7 +1755,8 @@
       -38,
       16
      ]
-    ]
+    ],
+    "real": true
    },
    "look": "JUNGLE_DAY",
    "lookOverrides": {
@@ -1771,14 +1827,14 @@
        "f": 0,
        "pos": [
         0.4,
-        -4.0
+        -6.0
        ]
       },
       {
        "f": 30,
        "pos": [
-        1.4,
-        4.0
+        1.2,
+        -0.5
        ]
       }
      ]
@@ -1830,8 +1886,7 @@
    },
    "vfx": [
     {
-     "type": "dino",
-     "kind": "trex",
+     "type": "realRex",
      "pos": [
       2,
       0,
@@ -1897,7 +1952,8 @@
       -38,
       16
      ]
-    ]
+    ],
+    "real": true
    },
    "look": "JUNGLE_DAY",
    "lookOverrides": {
@@ -2015,8 +2071,7 @@
      "dur": 40
     },
     {
-     "type": "dino",
-     "kind": "trex",
+     "type": "realRex",
      "pos": [
       2,
       0,
@@ -2061,7 +2116,8 @@
       -38,
       16
      ]
-    ]
+    ],
+    "real": true
    },
    "look": "JUNGLE_DAY",
    "lookOverrides": {
@@ -2179,7 +2235,8 @@
       -38,
       16
      ]
-    ]
+    ],
+    "real": true
    },
    "look": "JUNGLE_DAY",
    "lookOverrides": {
@@ -2309,13 +2366,13 @@
       16
      ]
     ],
-    "evening": true
+    "real": true
    },
    "look": "JUNGLE_DUSK",
    "lookOverrides": {
     "post": {
      "toneMapping": "none",
-     "exposure": 1.28,
+     "exposure": 1.0,
      "bloom": {
       "strength": 0.32,
       "radius": 0.7,
@@ -2326,7 +2383,7 @@
       "intensity": 1.0
      },
      "grade": {
-      "saturation": 1.15,
+      "saturation": 1.02,
       "contrast": 1.04,
       "lift": [
        0.02,
@@ -2334,12 +2391,34 @@
        0.02
       ],
       "gain": [
-       1.08,
+       1.0,
        0.97,
-       0.9
+       0.96
       ],
       "gamma": 1,
       "vignette": 0.1
+     }
+    },
+    "fog": {
+     "color": "#7a6c66",
+     "density": 0.0026
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#9aa4cc",
+      "ground": "#4a4430",
+      "intensity": 1.7
+     },
+     "key": {
+      "color": "#ffd2a8",
+      "intensity": 3.2,
+      "from": [
+       -0.45,
+       0.55,
+       0.7
+      ],
+      "shadow": true,
+      "softness": 3
      }
     }
    },
@@ -2476,13 +2555,13 @@
       16
      ]
     ],
-    "evening": true
+    "real": true
    },
    "look": "JUNGLE_DUSK",
    "lookOverrides": {
     "post": {
      "toneMapping": "none",
-     "exposure": 1.28,
+     "exposure": 1.0,
      "bloom": {
       "strength": 0.32,
       "radius": 0.7,
@@ -2493,7 +2572,7 @@
       "intensity": 1.0
      },
      "grade": {
-      "saturation": 1.15,
+      "saturation": 1.02,
       "contrast": 1.04,
       "lift": [
        0.02,
@@ -2501,12 +2580,34 @@
        0.02
       ],
       "gain": [
-       1.08,
+       1.0,
        0.97,
-       0.9
+       0.96
       ],
       "gamma": 1,
       "vignette": 0.1
+     }
+    },
+    "fog": {
+     "color": "#7a6c66",
+     "density": 0.0026
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#9aa4cc",
+      "ground": "#4a4430",
+      "intensity": 1.7
+     },
+     "key": {
+      "color": "#ffd2a8",
+      "intensity": 3.2,
+      "from": [
+       -0.45,
+       0.55,
+       0.7
+      ],
+      "shadow": true,
+      "softness": 3
      }
     }
    },
@@ -2596,7 +2697,7 @@
       90,
       -200
      ],
-     "strength": 0.4
+     "strength": 0.18
     }
    ],
    "sfx": [
@@ -2629,13 +2730,13 @@
       16
      ]
     ],
-    "evening": true
+    "real": true
    },
    "look": "JUNGLE_DUSK",
    "lookOverrides": {
     "post": {
      "toneMapping": "none",
-     "exposure": 1.28,
+     "exposure": 1.0,
      "bloom": {
       "strength": 0.32,
       "radius": 0.7,
@@ -2646,7 +2747,7 @@
       "intensity": 1.0
      },
      "grade": {
-      "saturation": 1.15,
+      "saturation": 1.02,
       "contrast": 1.04,
       "lift": [
        0.02,
@@ -2654,12 +2755,34 @@
        0.02
       ],
       "gain": [
-       1.08,
+       1.0,
        0.97,
-       0.9
+       0.96
       ],
       "gamma": 1,
       "vignette": 0.1
+     }
+    },
+    "fog": {
+     "color": "#7a6c66",
+     "density": 0.0026
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#9aa4cc",
+      "ground": "#4a4430",
+      "intensity": 1.7
+     },
+     "key": {
+      "color": "#ffd2a8",
+      "intensity": 3.2,
+      "from": [
+       -0.45,
+       0.55,
+       0.7
+      ],
+      "shadow": true,
+      "softness": 3
      }
     }
    },
@@ -2678,26 +2801,26 @@
      {
       "u": 0,
       "pos": [
-       10,
-       7,
-       -7
+       -3,
+       5,
+       1
       ],
       "target": [
        2,
-       17,
+       15,
        -20
       ]
      },
      {
       "u": 1,
       "pos": [
-       8.88,
-       7.65,
-       -7.845
+       -2.0749999999999997,
+       5.65,
+       -0.365
       ],
       "target": [
        2,
-       17,
+       15,
        -20
       ],
       "ease": "linear"
@@ -2706,8 +2829,7 @@
    },
    "vfx": [
     {
-     "type": "dino",
-     "kind": "trex",
+     "type": "realRex",
      "pos": [
       2,
       0,
@@ -2721,16 +2843,6 @@
        "v": "spit"
       }
      ]
-    },
-    {
-     "type": "skyGlow",
-     "f0": -30,
-     "pos": [
-      -40,
-      90,
-      -220
-     ],
-     "strength": 0.35
     }
    ],
    "sfx": [
@@ -2759,13 +2871,13 @@
       16
      ]
     ],
-    "evening": true
+    "real": true
    },
    "look": "JUNGLE_DUSK",
    "lookOverrides": {
     "post": {
      "toneMapping": "none",
-     "exposure": 1.28,
+     "exposure": 1.0,
      "bloom": {
       "strength": 0.32,
       "radius": 0.7,
@@ -2776,7 +2888,7 @@
       "intensity": 1.0
      },
      "grade": {
-      "saturation": 1.15,
+      "saturation": 1.02,
       "contrast": 1.04,
       "lift": [
        0.02,
@@ -2784,12 +2896,34 @@
        0.02
       ],
       "gain": [
-       1.08,
+       1.0,
        0.97,
-       0.9
+       0.96
       ],
       "gamma": 1,
       "vignette": 0.1
+     }
+    },
+    "fog": {
+     "color": "#7a6c66",
+     "density": 0.0026
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#9aa4cc",
+      "ground": "#4a4430",
+      "intensity": 1.7
+     },
+     "key": {
+      "color": "#ffd2a8",
+      "intensity": 3.2,
+      "from": [
+       -0.45,
+       0.55,
+       0.7
+      ],
+      "shadow": true,
+      "softness": 3
      }
     }
    },
@@ -2863,7 +2997,7 @@
       90,
       -220
      ],
-     "strength": 0.35
+     "strength": 0.12
     }
    ],
    "sfx": [
@@ -2891,13 +3025,13 @@
       16
      ]
     ],
-    "evening": true
+    "real": true
    },
    "look": "JUNGLE_DUSK",
    "lookOverrides": {
     "post": {
      "toneMapping": "none",
-     "exposure": 1.28,
+     "exposure": 1.0,
      "bloom": {
       "strength": 0.32,
       "radius": 0.7,
@@ -2908,7 +3042,7 @@
       "intensity": 1.0
      },
      "grade": {
-      "saturation": 1.15,
+      "saturation": 1.02,
       "contrast": 1.04,
       "lift": [
        0.02,
@@ -2916,12 +3050,34 @@
        0.02
       ],
       "gain": [
-       1.08,
+       1.0,
        0.97,
-       0.9
+       0.96
       ],
       "gamma": 1,
       "vignette": 0.1
+     }
+    },
+    "fog": {
+     "color": "#7a6c66",
+     "density": 0.0026
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#9aa4cc",
+      "ground": "#4a4430",
+      "intensity": 1.7
+     },
+     "key": {
+      "color": "#ffd2a8",
+      "intensity": 3.2,
+      "from": [
+       -0.45,
+       0.55,
+       0.7
+      ],
+      "shadow": true,
+      "softness": 3
      }
     }
    },
@@ -2982,8 +3138,8 @@
     {
      "type": "asteroid",
      "scale": 34,
-     "burn": 1,
-     "light": 20,
+     "burn": 0.5,
+     "light": 10,
      "pos": [
       -10,
       85,
@@ -2998,7 +3154,7 @@
       85,
       -220
      ],
-     "strength": 0.45
+     "strength": 0.15
     }
    ],
    "sound": "hit",
@@ -3031,13 +3187,13 @@
       16
      ]
     ],
-    "evening": true
+    "real": true
    },
    "look": "JUNGLE_DUSK",
    "lookOverrides": {
     "post": {
      "toneMapping": "none",
-     "exposure": 1.28,
+     "exposure": 1.0,
      "bloom": {
       "strength": 0.32,
       "radius": 0.7,
@@ -3048,7 +3204,7 @@
       "intensity": 1.0
      },
      "grade": {
-      "saturation": 1.15,
+      "saturation": 1.02,
       "contrast": 1.04,
       "lift": [
        0.02,
@@ -3056,12 +3212,34 @@
        0.02
       ],
       "gain": [
-       1.08,
+       1.0,
        0.97,
-       0.9
+       0.96
       ],
       "gamma": 1,
       "vignette": 0.1
+     }
+    },
+    "fog": {
+     "color": "#7a6c66",
+     "density": 0.0026
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#9aa4cc",
+      "ground": "#4a4430",
+      "intensity": 1.7
+     },
+     "key": {
+      "color": "#ffd2a8",
+      "intensity": 3.2,
+      "from": [
+       -0.45,
+       0.55,
+       0.7
+      ],
+      "shadow": true,
+      "softness": 3
      }
     }
    },
@@ -3178,7 +3356,7 @@
       90,
       -220
      ],
-     "strength": 0.35
+     "strength": 0.12
     }
    ],
    "sfx": [
@@ -3210,13 +3388,13 @@
       16
      ]
     ],
-    "evening": true
+    "real": true
    },
    "look": "JUNGLE_DUSK",
    "lookOverrides": {
     "post": {
      "toneMapping": "none",
-     "exposure": 1.28,
+     "exposure": 1.0,
      "bloom": {
       "strength": 0.32,
       "radius": 0.7,
@@ -3227,7 +3405,7 @@
       "intensity": 1.0
      },
      "grade": {
-      "saturation": 1.15,
+      "saturation": 1.02,
       "contrast": 1.04,
       "lift": [
        0.02,
@@ -3235,12 +3413,34 @@
        0.02
       ],
       "gain": [
-       1.08,
+       1.0,
        0.97,
-       0.9
+       0.96
       ],
       "gamma": 1,
       "vignette": 0.1
+     }
+    },
+    "fog": {
+     "color": "#7a6c66",
+     "density": 0.0026
+    },
+    "lights": {
+     "hemi": {
+      "sky": "#9aa4cc",
+      "ground": "#4a4430",
+      "intensity": 1.7
+     },
+     "key": {
+      "color": "#ffd2a8",
+      "intensity": 3.2,
+      "from": [
+       -0.45,
+       0.55,
+       0.7
+      ],
+      "shadow": true,
+      "softness": 3
      }
     }
    },
@@ -3321,7 +3521,7 @@
       90,
       -220
      ],
-     "strength": 0.35
+     "strength": 0.12
     }
    ],
    "sfx": [
@@ -3640,7 +3840,7 @@
    },
    "vfx": [
     {
-     "type": "chicken",
+     "type": "realHen",
      "pos": [
       0,
       1.7,
@@ -3828,27 +4028,27 @@
      {
       "u": 0,
       "pos": [
-       2.6,
-       2.0,
-       4.0
+       1.6,
+       2.3,
+       7.4
       ],
       "target": [
        -1.0,
-       3.2,
-       -3.6
+       2.7,
+       0.8
       ]
      },
      {
       "u": 1,
       "pos": [
-       2.9120000000000004,
-       2.096,
-       3.392
+       1.992,
+       2.332,
+       6.872
       ],
       "target": [
        -1.0,
-       3.2,
-       -3.6
+       2.7,
+       0.8
       ],
       "ease": "linear"
      }
@@ -3856,13 +4056,13 @@
    },
    "vfx": [
     {
-     "type": "chicken",
+     "type": "realHen",
      "pos": [
       -1.0,
       0,
-      -3.4
+      0.8
      ],
-     "yaw": 25.9,
+     "yaw": 21.5,
      "scale": 1.2,
      "states": [
       {
@@ -4112,14 +4312,14 @@
    },
    "vfx": [
     {
-     "type": "chicken",
+     "type": "realHen",
      "pos": [
       -5,
       0,
       -4
      ],
      "yaw": 90,
-     "scale": 1.0,
+     "scale": 1.3,
      "states": [
       {
        "f": 0,
@@ -4304,19 +4504,48 @@
    },
    "look": "CAFE_WARM",
    "lookOverrides": {
+    "post": {
+     "toneMapping": "none",
+     "exposure": 0.95,
+     "bloom": {
+      "strength": 0.32,
+      "radius": 0.7,
+      "threshold": 0.9
+     },
+     "ao": {
+      "radius": 1.6,
+      "intensity": 1.0
+     },
+     "grade": {
+      "saturation": 0.95,
+      "contrast": 1.04,
+      "lift": [
+       0.02,
+       0.03,
+       0.02
+      ],
+      "gain": [
+       0.88,
+       0.95,
+       1.1
+      ],
+      "gamma": 1,
+      "vignette": 0.1
+     }
+    },
     "lights": {
      "hemi": {
-      "sky": "#8a90c0",
-      "ground": "#4a3828",
-      "intensity": 1.1
+      "sky": "#6a78c0",
+      "ground": "#3a3028",
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffc890",
-      "intensity": 1.6,
+      "color": "#b4c4ff",
+      "intensity": 1.8,
       "from": [
-       0.5,
-       0.7,
-       0.6
+       -0.3,
+       0.8,
+       -0.6
       ],
       "shadow": true
      }
@@ -4365,14 +4594,14 @@
    },
    "vfx": [
     {
-     "type": "chicken",
+     "type": "realHen",
      "pos": [
       0,
       0,
       -5.0
      ],
      "yaw": 11.9,
-     "scale": 1.0,
+     "scale": 1.35,
      "states": [
       {
        "f": 0,
@@ -4461,19 +4690,48 @@
    },
    "look": "CAFE_WARM",
    "lookOverrides": {
+    "post": {
+     "toneMapping": "none",
+     "exposure": 0.95,
+     "bloom": {
+      "strength": 0.32,
+      "radius": 0.7,
+      "threshold": 0.9
+     },
+     "ao": {
+      "radius": 1.6,
+      "intensity": 1.0
+     },
+     "grade": {
+      "saturation": 0.95,
+      "contrast": 1.04,
+      "lift": [
+       0.02,
+       0.03,
+       0.02
+      ],
+      "gain": [
+       0.88,
+       0.95,
+       1.1
+      ],
+      "gamma": 1,
+      "vignette": 0.1
+     }
+    },
     "lights": {
      "hemi": {
-      "sky": "#8a90c0",
-      "ground": "#4a3828",
-      "intensity": 1.1
+      "sky": "#6a78c0",
+      "ground": "#3a3028",
+      "intensity": 0.85
      },
      "key": {
-      "color": "#ffc890",
-      "intensity": 1.6,
+      "color": "#b4c4ff",
+      "intensity": 1.8,
       "from": [
-       0.5,
-       0.7,
-       0.6
+       -0.3,
+       0.8,
+       -0.6
       ],
       "shadow": true
      }
@@ -4522,14 +4780,14 @@
    },
    "vfx": [
     {
-     "type": "chicken",
+     "type": "realHen",
      "pos": [
       0,
       0,
       -5.0
      ],
      "yaw": 8.1,
-     "scale": 1.0,
+     "scale": 1.35,
      "states": [
       {
        "f": 0,
