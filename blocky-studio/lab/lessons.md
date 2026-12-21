@@ -177,3 +177,11 @@ Earlier:
 - Soap bubbles: MeshPhysical with iridescence, opacity ~0.16, envMapIntensity ~1.1; higher looks like white balls.
 - Timeflash on a cut word still whites out 6 frames at size 3 near the lens; use size <= 2 or put it off-centre.
 - Openverse 429 can last many hours: synthesise simple sounds (spray, squeeze) and map others to library sounds.
+
+## pirate-swim (measured 71.3, visual 72)
+- Open sea + daylight gives the target's brightness (luma 100) but low detail (49): add props on the water
+  (rings, crates, gulls) or keep the ship's rigging in frame.
+- Swimmers: rise -6.8 puts the chest at the openSea surface (y -5); swim rings at y -4.5. Yaw them toward the camera.
+- The pirate "ocean" vfx inside a room only renders far from its centre; use poolEdge's own water plane instead.
+- Fetched SFX can be the wrong sound with the right name ("whistle" came back as a machine): listen-check by name
+  and duration, and synthesise simple ones (whistle, squeak, bubbles) when unsure.
