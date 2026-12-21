@@ -1,0 +1,282 @@
+[
+ {
+  "n": 1,
+  "id": "01_asteroid",
+  "t": 0,
+  "dur": 0.87,
+  "line": "That asteroid that",
+  "look": "JUNGLE_DUSK",
+  "set": "jungle",
+  "camera": "very wide, push-in 11 %, pan/whip, rising"
+ },
+ {
+  "n": 2,
+  "id": "02_roar",
+  "t": 0.87,
+  "dur": 1.37,
+  "line": "wiped out the dinosaurs?",
+  "look": "JUNGLE_DUSK",
+  "set": "jungle",
+  "camera": "wide, push-in 9 %, shake"
+ },
+ {
+  "n": 3,
+  "id": "03_me",
+  "t": 2.23,
+  "dur": 1,
+  "line": "That was me.",
+  "look": "JUNGLE_DUSK",
+  "set": "jungle",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 4,
+  "id": "04_janitor",
+  "t": 3.23,
+  "dur": 2,
+  "line": "I was a janitor at a space center.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, whip-in, push-in 34 %"
+ },
+ {
+  "n": 5,
+  "id": "05_mopped",
+  "t": 5.23,
+  "dur": 1.6,
+  "line": "One night, I mopped the wrong",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 6,
+  "id": "06_alarm",
+  "t": 6.83,
+  "dur": 0.8,
+  "line": "button.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 33 %, shake"
+ },
+ {
+  "n": 7,
+  "id": "07_whoosh",
+  "t": 7.63,
+  "dur": 0.9,
+  "line": "Whoosh.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 38 %, shake"
+ },
+ {
+  "n": 8,
+  "id": "08_years",
+  "t": 8.53,
+  "dur": 2.13,
+  "line": "Sixty-six million years back.",
+  "look": "JUNGLE_DAY",
+  "set": "jungle",
+  "camera": "very wide, push-in 28 %, pan/whip"
+ },
+ {
+  "n": 9,
+  "id": "09_landed",
+  "t": 10.67,
+  "dur": 2.2,
+  "line": "I landed right in front of a T-rex.",
+  "look": "JUNGLE_DAY",
+  "set": "jungle",
+  "camera": "medium, push-in 12 %, shake"
+ },
+ {
+  "n": 10,
+  "id": "10_nothappy",
+  "t": 12.87,
+  "dur": 1.63,
+  "line": "He was not happy.",
+  "look": "JUNGLE_DAY",
+  "set": "jungle",
+  "camera": "medium, push-in 10 %, shake"
+ },
+ {
+  "n": 11,
+  "id": "11_ran",
+  "t": 14.5,
+  "dur": 0.8,
+  "line": "I ran.",
+  "look": "JUNGLE_DAY",
+  "set": "jungle",
+  "camera": "medium, pull-back x1.5"
+ },
+ {
+  "n": 12,
+  "id": "12_faster",
+  "t": 15.3,
+  "dur": 1.23,
+  "line": "He ran faster.",
+  "look": "JUNGLE_DAY",
+  "set": "jungle",
+  "camera": "wide, push-in 16 %, shake"
+ },
+ {
+  "n": 13,
+  "id": "13_flare",
+  "t": 16.53,
+  "dur": 1.43,
+  "line": "So I fired my emergency",
+  "look": "JUNGLE_DAY",
+  "set": "jungle",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 14,
+  "id": "14_sky",
+  "t": 17.97,
+  "dur": 1.4,
+  "line": "flare into the sky.",
+  "look": "JUNGLE_DAY",
+  "set": "jungle",
+  "camera": "very wide, pan/whip, rising"
+ },
+ {
+  "n": 15,
+  "id": "15_mistake",
+  "t": 19.37,
+  "dur": 1.1,
+  "line": "Big mistake.",
+  "look": "JUNGLE_DAY",
+  "set": "jungle",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 16,
+  "id": "16_hit",
+  "t": 20.47,
+  "dur": 1.57,
+  "line": "The flare hit a passing asteroid",
+  "look": "JUNGLE_DUSK",
+  "set": "jungle",
+  "camera": "very wide, push-in 6 %, pan/whip"
+ },
+ {
+  "n": 17,
+  "id": "17_earth",
+  "t": 22.03,
+  "dur": 1.67,
+  "line": "and pushed it toward Earth.",
+  "look": "JUNGLE_DUSK",
+  "set": "jungle",
+  "camera": "very wide, push-in 5 %, shake"
+ },
+ {
+  "n": 18,
+  "id": "18_rexup",
+  "t": 23.7,
+  "dur": 1.27,
+  "line": "The T-rex looked up.",
+  "look": "JUNGLE_DUSK",
+  "set": "jungle",
+  "camera": "wide, push-in 8 %"
+ },
+ {
+  "n": 19,
+  "id": "19_meup",
+  "t": 24.97,
+  "dur": 0.97,
+  "line": "I looked up.",
+  "look": "JUNGLE_DUSK",
+  "set": "jungle",
+  "camera": "close-up, push-in 3 %"
+ },
+ {
+  "n": 20,
+  "id": "20_tenkm",
+  "t": 25.93,
+  "dur": 3.03,
+  "line": "Fun fact: that asteroid was ten kilometers wide.",
+  "look": "JUNGLE_DUSK",
+  "set": "jungle",
+  "camera": "very wide, push-in 18 %, shake"
+ },
+ {
+  "n": 21,
+  "id": "21_grabbed",
+  "t": 28.97,
+  "dur": 2.5,
+  "line": "I grabbed the only thing I could save.",
+  "look": "JUNGLE_DUSK",
+  "set": "jungle",
+  "camera": "medium, push-in 17 %"
+ },
+ {
+  "n": 22,
+  "id": "22_egg",
+  "t": 31.47,
+  "dur": 1.3,
+  "line": "One little egg.",
+  "look": "JUNGLE_DUSK",
+  "set": "jungle",
+  "camera": "close-up, push-in 8 %"
+ },
+ {
+  "n": 23,
+  "id": "23_hatched",
+  "t": 32.77,
+  "dur": 1.5,
+  "line": "Back home, it hatched.",
+  "look": "CAFE_WARM",
+  "set": "kitchen",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 24,
+  "id": "24_chicken",
+  "t": 34.27,
+  "dur": 0.93,
+  "line": "It's a chicken.",
+  "look": "CAFE_WARM",
+  "set": "kitchen",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 25,
+  "id": "25_cousins",
+  "t": 35.2,
+  "dur": 2.9,
+  "line": "Scientists say chickens are cousins of the T-rex.",
+  "look": "CAFE_WARM",
+  "set": "kitchen",
+  "camera": "medium, push-in 5 %"
+ },
+ {
+  "n": 26,
+  "id": "26_chases",
+  "t": 38.1,
+  "dur": 2.3,
+  "line": "They're right. Mine still chases me.",
+  "look": "CAFE_WARM",
+  "set": "kitchen",
+  "camera": "medium, push-in 16 %"
+ },
+ {
+  "n": 27,
+  "id": "27_stares",
+  "t": 40.4,
+  "dur": 2.43,
+  "line": "And every night, it stares at the sky,",
+  "look": "CAFE_WARM",
+  "set": "kitchen",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 28,
+  "id": "28_waiting",
+  "t": 42.83,
+  "dur": 1.5,
+  "line": "waiting for that asteroid.",
+  "look": "CAFE_WARM",
+  "set": "kitchen",
+  "camera": "close-up, push-in 9 %"
+ }
+]

@@ -1,0 +1,23 @@
+{
+ "me": {
+  "skin": "#e8bd98",
+  "hair": {
+   "style": "sidePart",
+   "color": "#3a2618"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#4a6a8a"
+   },
+   "sleeves": {
+    "color": "#4a6a8a",
+    "length": 1
+   },
+   "legs": {
+    "color": "#3a5470",
+    "shoes": "#2a2a2e"
+   }
+  }
+ }
+}

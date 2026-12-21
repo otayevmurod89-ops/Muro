@@ -24,7 +24,8 @@ import { paperCup, studioEnv } from "../vfx/pirate"; // registers ocean, galleon
 import { lollipop } from "../vfx/dental"; // registers chair, xray, timeflash, lollibag, beam, mouthInside
 import "../vfx/barber";
 import "../vfx/carwash";
-import { duck } from "../vfx/swim"; // registers rubberDuck, swimRing, armFloaty, poolEdge // registers hoseSpray, bubbles, foam, pressureWasher, car, ladder, mudPool, washBay // registers barberChair, campfire, hairPile, hairBurst, wallPainting, standMirror, barberStation, hatPile
+import { duck } from "../vfx/swim";
+import "../vfx/extinct"; // registers asteroid, flare, skyGlow, controlDesk, chicken, egg // registers rubberDuck, swimRing, armFloaty, poolEdge // registers hoseSpray, bubbles, foam, pressureWasher, car, ladder, mudPool, washBay // registers barberChair, campfire, hairPile, hairBurst, wallPainting, standMirror, barberStation, hatPile
 import { hash01 } from "../core/rng";
 import type { Mouth } from "../avatar/faces";
 
@@ -230,6 +231,13 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
         const tube = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.16, 0.42), om); tube.position.set(0, 0.06, 0.22); w.add(tube);
       } else if (a.prop === "rubberDuck") { // a rubber duck held out
         const d = duck(); d.scale.setScalar(0.7); d.position.set(0, -0.9, 0.55); g.add(d);
+      } else if (a.prop === "flareGun") { // an orange emergency flare pistol pointing forward and up
+        const om = new THREE.MeshPhysicalMaterial({ color: "#ff6a12", roughness: 0.3, clearcoat: 0.8 });
+        add(new THREE.BoxGeometry(0.24, 0.7, 0.3), om, 0, -0.45, 0.25, 0.2);
+        add(new THREE.CylinderGeometry(0.2, 0.2, 1.1, 18), om, 0, -0.85, 0.85, Math.PI / 2);
+        add(new THREE.CylinderGeometry(0.22, 0.22, 0.08, 18), m("#1c1c1e", 0.5), 0, -0.85, 1.42, Math.PI / 2);
+      } else if (a.prop === "egg") { // a speckled dinosaur egg hugged in both hands
+        const e = vfx.get("egg")({ pos: [0, 0, 0], scale: 0.55 }, 3); e.object.position.set(0.95, -0.9, 0.95); g.add(e.object);
       } else if (a.prop === "stoneSpear") { // a long wooden spear with a grey stone head, standing beside the hand
         add(new THREE.CylinderGeometry(0.13, 0.13, 8.5, 8), m("#7a5636"), 0, 2.3, 0.66);
         add(new THREE.ConeGeometry(0.3, 1.1, 5), m("#8a8a90", 0.6), 0, 7.1, 0.66);

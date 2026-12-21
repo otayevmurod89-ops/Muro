@@ -990,5 +990,35 @@
   "title": "bubble_gurgle (synthesised in the studio)",
   "creator": "blocky-studio",
   "license": "own work"
+ },
+ "chicken_cluck": {
+  "title": "chicken_cluck (ElevenLabs sound effects, generated for this studio)",
+  "creator": "ElevenLabs text-to-sound",
+  "license": "generated on the user's ElevenLabs plan"
+ },
+ "alarm": {
+  "title": "alarm (ElevenLabs sound effects, generated for this studio)",
+  "creator": "ElevenLabs text-to-sound",
+  "license": "generated on the user's ElevenLabs plan"
+ },
+ "flare_shot": {
+  "title": "flare_shot (ElevenLabs sound effects, generated for this studio)",
+  "creator": "ElevenLabs text-to-sound",
+  "license": "generated on the user's ElevenLabs plan"
+ },
+ "meteor": {
+  "title": "meteor (ElevenLabs sound effects, generated for this studio)",
+  "creator": "ElevenLabs text-to-sound",
+  "license": "generated on the user's ElevenLabs plan"
+ },
+ "explosion": {
+  "title": "explosion (ElevenLabs sound effects, generated for this studio)",
+  "creator": "ElevenLabs text-to-sound",
+  "license": "generated on the user's ElevenLabs plan"
+ },
+ "egg_crack": {
+  "title": "egg_crack (ElevenLabs sound effects, generated for this studio)",
+  "creator": "ElevenLabs text-to-sound",
+  "license": "generated on the user's ElevenLabs plan"
  }
 }
