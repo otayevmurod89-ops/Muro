@@ -185,3 +185,10 @@ Earlier:
 - The pirate "ocean" vfx inside a room only renders far from its centre; use poolEdge's own water plane instead.
 - Fetched SFX can be the wrong sound with the right name ("whistle" came back as a machine): listen-check by name
   and duration, and synthesise simple ones (whistle, squeak, bubbles) when unsure.
+
+## dino-extinct (69.3)
+- F()/YAW() auto-facing fixed the back-to-camera fault: keep using them for every actor.
+- A full-orange look (JUNGLE_DUSK + warm POST) over a third of the video drags colour to 57: keep the impact look for 2–3 shots, and cut back to a neutral/cool look between them.
+- The night scene must be clearly darker (exposure ≤ 0.8, cool fill); check its storyboard luma against the day scene.
+- Push-ins are too gentle (median change 2.4 vs 9.6): use stronger creep-in or a small move on every shot.
+- Render of 1330 frames in 100-frame chunks with 3 processes took ~3 h 50 min; plan for it.
