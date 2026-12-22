@@ -199,3 +199,11 @@ Earlier:
 - One-off render glitch (10 white + 4 black frames) appeared mid-chunk and was not reproducible: always scan chunk luma (>235 / <15) and re-render the flagged range.
 - Orange/washed impact look came from additive GLOW sprites + evening tint + orange fog + backlit key. Keep GLOW <= 0.15 and front-light the hero.
 - Camera score fell to 38: the real-model shots used slower push-ins and a long static "years" crane. Next time: stronger creep-in on every shot, keep establishing shots under 1.5 s.
+
+## napoleon-phone (realistic "cinema" engine, src/cinema)
+- Characters no longer need to be blocky: rigged CC-BY humans (Fuse/UE skeletons) posed by two-bone IK in metres, one code path for both rigs. Fuse heads have a real mouth, teeth and eyelids: `face.ts` builds jaw, blink, brow, smile shapes from geometry. Loose tooth pieces must be sorted by component, not by geodesic distance.
+- Assemble people from parts: Napoleon = Napoleonic infantry body + Fuse head + scanned bicorne; uniforms are recoloured by painting 3D position into UV space.
+- Crowds: ten baked steps of a 6.5k-triangle soldier, instanced (600+ soldiers cost under a second a frame).
+- Rendering straight from a page with Playwright (no Remotion) takes about 0.65 s per 1080x1920 frame at 1.33x supersampling: a 36 s film in 12 minutes. Frames are files, so a stop loses nothing.
+- Preview the whole film at 432x768 (3 minutes) and tile 6-10 frames per shot before the final render; check mouths, hands and frame edges at full size.
+- ElevenLabs was down (query errors) for the whole session: Kokoro (local, free) gave a clean read at 190 wpm, with separate voices for the phone and for Napoleon.
