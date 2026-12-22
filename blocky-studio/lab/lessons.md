@@ -192,3 +192,10 @@ Earlier:
 - The night scene must be clearly darker (exposure ≤ 0.8, cool fill); check its storyboard luma against the day scene.
 - Push-ins are too gentle (median change 2.4 vs 9.6): use stronger creep-in or a small move on every shot.
 - Render of 1330 frames in 100-frame chunks with 3 processes took ~3 h 50 min; plan for it.
+
+## dino-extinct-v2 (real glTF models)
+- Real CC-BY glTF models (Objaverse/Sketchfab) look far better than procedural dinos: rigged T-rex with clip crossfades, rooster posed via bones, jungle trees/palms/ferns. Patch spec-gloss/unlit extensions to metal-rough before use. Credit authors in the description (public/models/credits.json).
+- Heavy model scenes render ~3-5 min/frame for the impact shots. Render those ranges as PNG sequences (resumable), never with a `timeout` shorter than the real time: a 50-min timeout restarted a 65-min chunk forever.
+- One-off render glitch (10 white + 4 black frames) appeared mid-chunk and was not reproducible: always scan chunk luma (>235 / <15) and re-render the flagged range.
+- Orange/washed impact look came from additive GLOW sprites + evening tint + orange fog + backlit key. Keep GLOW <= 0.15 and front-light the hero.
+- Camera score fell to 38: the real-model shots used slower push-ins and a long static "years" crane. Next time: stronger creep-in on every shot, keep establishing shots under 1.5 s.
