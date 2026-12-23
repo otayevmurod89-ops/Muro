@@ -1,0 +1,54 @@
+# Wrong Century: one-month challenge (2026-12-24 to 2027-01-23)
+Goal set by the owner: +400 subscribers and 100,000 views in a month. Two Shorts a day, 13:00 and 20:00 Asia/Tashkent.
+**Standing permission** (owner, 2026-12-24): make, approve, schedule and publish these two daily Shorts on @wrongcenturym without asking each time. It covers nothing else: no other platforms, no deleting or editing published videos, no purchases, no replies to comments.
+Growth is by the videos only: no bought or fake views, no misleading titles, no copied characters or stories.
+
+## Each film
+1. Take the top idea below (or a better one the numbers point to). Check `lab/lessons.md` first.
+2. Script 30-45 s, 100-150 words. Hook in the first sentence: a consequence that is already absurd, shown in motion in frame 1. One true fun fact, verified. A twist in the last line that loops back to the first.
+3. New story, new place, at least one new real 3D model as the star. CC-BY / CC0 only, credited in the description.
+4. Voice, words.json, shots, one-frame board, start/end board, low-res motion preview, fixes, full render.
+
+## A film is published only if ALL of these hold
+- every frame present, no frozen frames, no unexplained jumps (`toolbox/scan.py`)
+- looked at: whole-film tile, 9 frames of every shot, full-size faces of every speaking character
+- nobody cut in half by the frame edge, no floating or intersecting props in focus, no stray teeth, hands readable
+- captions readable and spelled right; nothing important under them
+- voice check has no problems; the final mix is still recognised word for word; -14 LUFS, peak below -1 dBFS
+- the fun fact is true
+If a film fails, fix it. If it cannot be fixed in time, skip the slot and tell the owner: a missed slot is better than a bad film.
+
+## Publishing (vidIQ, free, 3 uploads a day, resets 13:00 Tashkent)
+upload (`scripts/vidiq_put.sh`) -> thumbnail -> draft with publishAt (+05:00), public, category 24, containsSyntheticMedia false (owner's answer for these cartoons) -> publish -> check status -> log below.
+Before publishing, list posts for that day so nothing is ever sent twice.
+
+## Numbers
+vidIQ statistics cost 5 credits a call and the balance is empty; claim the free daily credits (after 05:00 Tashkent) and spend them once a day on top videos with averageViewPercentage and subscribersGained. Repeat what holds viewers, drop what does not.
+
+## Ideas (star of the film in brackets)
+1. I Caught Newton's Apple: gravity is cancelled, everybody floats [apple tree, floating street]
+2. I Gave a Pharaoh a Selfie Stick: the Sphinx lost its nose [Sphinx]
+3. I Was Leonardo's Worst Model: why the Mona Lisa smiles like that [Mona Lisa, studio]
+4. I Sold Umbrellas in Pompeii: "light ash expected" [Vesuvius]
+5. I Taught Vikings to Use Google Reviews: one star for England [longship]
+6. I Brought a Drone to a Medieval Battle: they crowned it king [castle, drone]
+7. I Fixed Big Ben: it now runs five minutes late [Big Ben]
+8. I Gave Cleopatra an Alarm Clock [Egyptian palace]
+9. I Brought the Trojans a Second Horse [Trojan horse]
+10. I Was the Referee at the First Olympics [Greek stadium]
+11. I Opened a Barber Shop for Beethoven [piano]
+12. I Gave Columbus Google Maps [caravel]
+13. I Built IKEA Stonehenge: one piece left over [Stonehenge]
+14. I Delivered Pizza to the Great Wall: 21,000 km, no address [Great Wall]
+15. I Taught a Samurai to Use a Vending Machine [Japanese street]
+16. I Brought a Vacuum Cleaner to the Moon Landing [lunar module]
+17. I Was a Lifeguard for Noah [ark]
+18. I Gave Shakespeare Autocorrect [Globe theatre]
+19. I Sold Sunscreen to Dracula [castle]
+20. I Parked at the Colosseum [Colosseum]
+
+## Log
+| Date | Slot | Film | Link | Notes |
+|---|---|---|---|---|
+| 12-24 | 00:19 | I Fixed the Leaning Tower of Pisa | https://www.youtube.com/watch?v=9Epr5YlDJzs | before the challenge |
+| 12-24 | 13:00 | I Gave Napoleon a Smartphone | post a226a2c7-4aa2-41ba-8067-b77628dffd91 | sent to vidIQ with publishAt 13:00 |
