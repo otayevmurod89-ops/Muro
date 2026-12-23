@@ -207,3 +207,12 @@ Earlier:
 - Rendering straight from a page with Playwright (no Remotion) takes about 0.65 s per 1080x1920 frame at 1.33x supersampling: a 36 s film in 12 minutes. Frames are files, so a stop loses nothing.
 - Preview the whole film at 432x768 (3 minutes) and tile 6-10 frames per shot before the final render; check mouths, hands and frame edges at full size.
 - ElevenLabs was down (query errors) for the whole session: Kokoro (local, free) gave a clean read at 190 wpm, with separate voices for the phone and for Napoleon.
+
+## pisa-tower (second film in the realistic cinema engine)
+- `people.ts` builds any Fuse-topology character from one call: the lips and chin sit at the same texture point on all of them, so faces, lip-sync and hands work without per-head tuning. Lower teeth = texture v < 0.9505.
+- A character without a skeleton (the police officer) can borrow one: copy skin weights from the nearest vertex of a rigged body of the same pose.
+- In 9:16 at 40-46 degrees, two or three people fit only with x within about 0.45 m and the camera 2.7 m or more away. Signs: 1 m wide at 4 m.
+- Sky-only fill light turns dark clothes and shadows violet: lower the environment to 0.4-0.6 and add a warm frontal fill plus a hemisphere light.
+- Tears: flat, translucent drops (opacity 0.4, squashed in depth). Round opaque ones look like pebbles.
+- A prop the viewer can read (parchment "TOWER FIXER") tells the twist better than a phone seen from behind.
+- Patch scripts: stop on the first failed match, and re-render only after the patch reports success.
