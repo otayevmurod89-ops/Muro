@@ -25,7 +25,7 @@ Before publishing, list posts for that day so nothing is ever sent twice.
 ## Numbers
 vidIQ statistics cost 5 credits a call and the balance is empty; claim the free daily credits (after 05:00 Tashkent) and spend them once a day on top videos with averageViewPercentage and subscribersGained. Repeat what holds viewers, drop what does not.
 
-## Ideas (star of the film in brackets)
+## Ideas (star of the film in brackets; the full calendar is in TOPICS.md)
 1. I Caught Newton's Apple: gravity is cancelled, everybody floats [apple tree, floating street]
 2. I Gave a Pharaoh a Selfie Stick: the Sphinx lost its nose [Sphinx]
 3. I Was Leonardo's Worst Model: why the Mona Lisa smiles like that [Mona Lisa, studio]
