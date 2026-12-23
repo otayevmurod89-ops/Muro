@@ -400,5 +400,35 @@
   "author": "neversleep",
   "license": "CC-BY-4.0",
   "source": "https://sketchfab.com/3d-models/5dab1dc5474b4bfc8a6f284fe25ab40b"
+ },
+ "apple": {
+  "title": "Apple",
+  "author": "fredfroehlich",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/152ca55383b2491e816f5ed5ac127677"
+ },
+ "appletree": {
+  "title": "Apple tree",
+  "author": "fakepad",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/e6396aea1101449e98a5dd3f24e0fce5"
+ },
+ "olddesk": {
+  "title": "Wenzel Hollar Desk 17th century",
+  "author": "space_hoshi",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/b35dce27313f4cd69836a81340f6e57f"
+ },
+ "telescope": {
+  "title": "Gregorian reflecting telescope (1700s)",
+  "author": "WirtualneMuzeaMalopolski",
+  "license": "CC0-1.0",
+  "source": "https://sketchfab.com/3d-models/385fa9f09a064c8b8d81e5085e2d76f4"
+ },
+ "cottage": {
+  "title": "1GGP03 Tom Pauwaert - English Cottage Diorama",
+  "author": "tompauwaert",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/36d26d2446be49e28e3ecabe7d9a690e"
  }
 }

@@ -1,0 +1,2 @@
+import { film } from "./film"; import { SHOTS } from "./newton_shots";
+film(SHOTS, ["andrew", "gordon", "infantry", "infantry_lod", "bicorne", "katrin", "police", "duke", "diana", "jamal", "kelly", "veronica", "nora", "maria", "nasier", "church", "palazzo", "assisi", "upine", "oaks", "grass", "cottage", "appletree", "apple", "olddesk", "telescope", "teleport", "cup", "pizza", "stall", "barrel", "fiat", "cuffs", "chandelier"], ["grass", "pave", "pave_n", "wall", "wall_n", "jacket_napoleon", "jacket_newton", "jacket_soldier", "cravat", "breeches"]);

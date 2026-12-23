@@ -1,0 +1,20 @@
+"""usage: python make_sounds.py <info.json>"""
+import json, sys, os
+here = os.path.dirname(os.path.abspath(__file__)); I = {s["id"]: (s["start"] / 30, s["end"] / 30) for s in json.load(open(sys.argv[1]))}; L = []
+def a(shot, off, typ, gain=0, dur=None): e = {"t": round(max(0, I[shot][0] + off), 3), "type": typ, "gain": gain}; e.update({"dur": round(dur, 2)} if dur else {}); L.append(e)
+def bed(s0, s1, typ, gain): a(s0, 0, typ, gain, I[s1][1] - I[s0][0])
+bed("gone", "one", "crowd_panic", -13); bed("travel", "upnewton", "jungle_birds", -14); bed("clouds", "clouds", "crowd_panic", -15); bed("officer", "flying", "crowd_murmur", -14); bed("fact", "bonk", "jungle_birds", -14); bed("back", "car", "crowd_murmur", -13); bed("history", "end", "jungle_birds", -13)
+a("gone", 0, "hit_low", 4); a("gone", 0, "slip_whoosh", 0); a("gone", .25, "crowd_gasp", -4); a("one", 0, "whoosh_quick", 0); a("one", .3, "pop_c", 3)
+a("travel", 0, "transition", 3); a("travel", 0, "zap", 0); a("england", 0, "whoosh_air", 0); a("england", .75, "hit", 3); a("isaac", 0, "whoosh_quick", -2); a("isaac", .8, "paper", 2)
+a("above", 0, "whoosh_short", -2); a("above", .5, "wood_creak", -4); a("above", 1.6, "riser_fear", -9, .75); a("above", 2.42, "wood_snap", 0); a("catch", 0, "slip_whoosh", 2); a("catch", .32, "slap", 3); a("welcome", 0, "whoosh_quick", 0); a("welcome", .12, "bell_pop", 1)
+a("noidea", .3, "pop_b", 2); a("noidea", .95, "power_down", -3); a("nogravity", 0, "whoosh_short", -4); a("nogravity", .95, "riser", -8, .9); a("nogravity", 1.0, "rumble", -8, .9)
+a("wig", 0, "slip_whoosh", 0); a("wig", .3, "squeak", -2); a("wig", .75, "crowd_gasp", -8); a("desk", 0, "whoosh_air", 0); a("desk", .1, "wood_creak", 0); a("upnewton", 0, "slip_whoosh", 2); a("upnewton", .1, "scream", -9, .7)
+a("clouds", 0, "transition", 2); a("clouds", .95, "whoosh_air", 0); a("clouds", 1.3, "horn", -8); a("ceiling", 0, "whoosh_quick", 0); a("ceiling", .2, "splat", 0); a("ceiling", .5, "pop_soft", 2)
+a("officer", 0, "whistle_blow", -5); a("officer", .55, "paper", 3); a("flying", 0, "whoosh_quick", 0); a("flying", .1, "hit", 3)
+a("fact", 0, "transition", -1); a("fact", .95, "whoosh_short", 0); a("fact", 2.0, "pop_soft", 3); a("watched", 0, "whoosh_quick", -2); a("watched", .65, "bell_pop", 3)
+a("drop", 0, "zap", -2); a("drop", .75, "pop_soft_in", 2); a("floats", 0, "whoosh_short", -3); a("floats", .5, "squeak", -6)
+a("throw", 0, "riser_burst", -10, .45); a("throw", .38, "whoosh_quick", 4); a("bonk", .16, "punch", 4); a("bonk", .17, "hit", 3)
+a("back", 0, "power_down", -4); a("back", .72, "slip_whoosh", 2); a("back", .8, "crowd_panic", -5, .7); a("back", 1.35, "stomp_heavy", 4); a("back", 1.5, "stomp_heavy", 1); a("back", 1.45, "metal_crash", -3)
+a("landed", 0, "whoosh_quick", -3); a("landed", .3, "pop_b", 2); a("car", 0, "slip_whoosh", 2); a("car", .42, "metal_crash", 3); a("car", .43, "hit_low", 4); a("car", .5, "glass_crack", -4)
+a("history", 0, "whoosh_short", -2); a("history", .3, "sob", -10, 1.2); a("end", 0, "whoosh_quick", 0); a("end", 1.1, "bell_pop", 2); a("end", I["end"][1] - I["end"][0] - .3, "hit_low", 3)
+L.sort(key=lambda e: e["t"]); json.dump(L, open(here + "/sounds.json", "w"), indent=1); print(len(L), "sounds", [x["type"] for x in L if x["type"] != "hit" and not os.path.exists(here + "/../../sfx/" + x["type"] + ".wav")])

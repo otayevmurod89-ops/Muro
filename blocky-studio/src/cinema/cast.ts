@@ -113,3 +113,13 @@ export const horse = () => {
   const mixer = new THREE.AnimationMixer(o), clip = g.animations[0]; if (clip) mixer.clipAction(clip).play();
   return { object: out, body, mesh, inner: o, set: (t: number) => { if (clip) mixer.setTime(((t % clip.duration) + clip.duration) % clip.duration); }, duration: clip?.duration ?? 1 };
 };
+
+const greys = new Map<THREE.Texture, THREE.Texture>();
+/** a hair texture without its dye */
+const undyed = (t: THREE.Texture, gain = 2.6) => { if (!greys.has(t)) { const i = t.image as any, c = document.createElement("canvas"); c.width = i.width; c.height = i.height; const g = c.getContext("2d")!; g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, c.width, c.height); for (let k = 0; k < d.data.length; k += 4) { const l = Math.min(255, Math.max(d.data[k], d.data[k + 1], d.data[k + 2]) * 0.7 * gain + 26); d.data[k] = l; d.data[k + 1] = l * 0.97; d.data[k + 2] = l * 0.92; } g.putImageData(d, 0, 0); const n = new THREE.CanvasTexture(c); n.flipY = t.flipY; n.wrapS = t.wrapS; n.wrapT = t.wrapT; n.colorSpace = THREE.SRGBColorSpace; n.anisotropy = 8; greys.set(t, n); } return greys.get(t)!; };
+export const wigMesh = () => { const p = skinned("katrin").parts.filter((q) => q.name === "Hairmat").reduce((a, b) => (b.geo.attributes.position.count > a.geo.attributes.position.count ? b : a)); const m = new THREE.Mesh(p.geo, std(p.mat, { map: undyed(p.mat.map!), roughness: 0.7, side: THREE.DoubleSide, alphaTest: 0.4, color: new THREE.Color("#fff6ea") })); m.castShadow = m.receiveShadow = true; m.position.set(0.11, -147.66, -10.42); const g = new THREE.Group(); g.add(m); return g; };
+/** Isaac Newton: a brown coat, white cravat and a long powdered wig that can fly off (h.wig) */
+export const newton = (): Human & { wig: THREE.Object3D } => {
+  napoleon(); const s = napSrc!, parts = s.parts.filter((_, i) => i !== 3).map((p) => p); parts[3] = { geo: parts[3].geo, mat: std(parts[3].mat as THREE.MeshStandardMaterial, { map: tex("jacket_newton"), roughness: 0.88, side: THREE.DoubleSide }) };
+  const h = makeHuman(s.rd, parts), j = s.rd.bind[s.rd.map.head], w = new THREE.Group(), m = wigMesh(); m.scale.setScalar(1.16); w.add(m); w.position.set(j.x - 0.14, j.y + 2.5, j.z + 11.4); h.attach("head", w); return Object.assign(h, { wig: w });
+};
