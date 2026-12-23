@@ -1,0 +1,2 @@
+import { film } from "./film"; import { SHOTS } from "./pisa_shots";
+film(SHOTS, ["andrew", "gordon", "police", "mayor", "maria", "duke", "diana", "jamal", "kelly", "veronica", "katrin", "nora", "clare", "daren", "nasier", "mason1", "mason2", "phone", "pisa", "church", "palazzo", "assisi", "cypress", "upine", "oaks", "grass", "medhouses", "crane", "cart", "bricks", "barrel", "teleport", "jack", "cup", "moka", "hardhat", "cuffs", "stall", "pizza", "pizzabox", "mic", "medal", "fiat"], ["grass", "pave", "pave_n", "evidence"]);

@@ -1,0 +1,515 @@
+[
+ {
+  "t": 0,
+  "type": "crowd_murmur",
+  "gain": -10,
+  "dur": 4.27
+ },
+ {
+  "t": 0,
+  "type": "hit_low",
+  "gain": 4
+ },
+ {
+  "t": 0,
+  "type": "alarm",
+  "gain": -10,
+  "dur": 1.2
+ },
+ {
+  "t": 0.05,
+  "type": "whistle_blow",
+  "gain": -4
+ },
+ {
+  "t": 0.1,
+  "type": "march",
+  "gain": -4,
+  "dur": 1.0
+ },
+ {
+  "t": 0.3,
+  "type": "crowd_panic",
+  "gain": -8,
+  "dur": 1.1
+ },
+ {
+  "t": 0.933,
+  "type": "whoosh_quick",
+  "gain": 2
+ },
+ {
+  "t": 0.993,
+  "type": "chain_rattle",
+  "gain": 2
+ },
+ {
+  "t": 1.833,
+  "type": "whoosh_short",
+  "gain": 0
+ },
+ {
+  "t": 1.983,
+  "type": "riser_burst",
+  "gain": -10,
+  "dur": 0.8
+ },
+ {
+  "t": 2.783,
+  "type": "stone_scrape",
+  "gain": 0
+ },
+ {
+  "t": 2.933,
+  "type": "hit",
+  "gain": 5
+ },
+ {
+  "t": 2.983,
+  "type": "rocks_drop",
+  "gain": -4
+ },
+ {
+  "t": 3.467,
+  "type": "whoosh_quick",
+  "gain": 0
+ },
+ {
+  "t": 3.767,
+  "type": "pop_c",
+  "gain": 3
+ },
+ {
+  "t": 4.267,
+  "type": "wind",
+  "gain": -10,
+  "dur": 12.6
+ },
+ {
+  "t": 4.267,
+  "type": "transition",
+  "gain": 3
+ },
+ {
+  "t": 4.267,
+  "type": "zap",
+  "gain": 0
+ },
+ {
+  "t": 4.617,
+  "type": "power_down",
+  "gain": -2
+ },
+ {
+  "t": 4.767,
+  "type": "fizzle",
+  "gain": -2
+ },
+ {
+  "t": 5.167,
+  "type": "zap",
+  "gain": -6
+ },
+ {
+  "t": 5.633,
+  "type": "whoosh_air",
+  "gain": 0
+ },
+ {
+  "t": 5.983,
+  "type": "hit",
+  "gain": 3
+ },
+ {
+  "t": 6.833,
+  "type": "cart",
+  "gain": -8
+ },
+ {
+  "t": 8.367,
+  "type": "whoosh_quick",
+  "gain": 0
+ },
+ {
+  "t": 8.667,
+  "type": "crowd_gasp",
+  "gain": -4
+ },
+ {
+  "t": 9.9,
+  "type": "whoosh_short",
+  "gain": -2
+ },
+ {
+  "t": 10.25,
+  "type": "stone_creak",
+  "gain": 3
+ },
+ {
+  "t": 10.5,
+  "type": "rumble",
+  "gain": -4,
+  "dur": 1.4
+ },
+ {
+  "t": 11.3,
+  "type": "rocks_drop",
+  "gain": -5
+ },
+ {
+  "t": 12.267,
+  "type": "whoosh_quick",
+  "gain": 2
+ },
+ {
+  "t": 12.517,
+  "type": "pop_soft",
+  "gain": 3
+ },
+ {
+  "t": 13.167,
+  "type": "hit",
+  "gain": 2
+ },
+ {
+  "t": 13.247,
+  "type": "metal_creak",
+  "gain": -1
+ },
+ {
+  "t": 13.467,
+  "type": "click",
+  "gain": 4
+ },
+ {
+  "t": 13.8,
+  "type": "whoosh_short",
+  "gain": 2
+ },
+ {
+  "t": 13.85,
+  "type": "squeeze",
+  "gain": 0
+ },
+ {
+  "t": 14.133,
+  "type": "pop_b",
+  "gain": 3
+ },
+ {
+  "t": 14.233,
+  "type": "slurp",
+  "gain": 2
+ },
+ {
+  "t": 14.683,
+  "type": "bell_pop",
+  "gain": 0
+ },
+ {
+  "t": 15.333,
+  "type": "whoosh_quick",
+  "gain": 0
+ },
+ {
+  "t": 15.633,
+  "type": "riser",
+  "gain": -6,
+  "dur": 0.7
+ },
+ {
+  "t": 16.333,
+  "type": "zap",
+  "gain": 2
+ },
+ {
+  "t": 16.353,
+  "type": "transition",
+  "gain": 2
+ },
+ {
+  "t": 16.867,
+  "type": "crowd_murmur",
+  "gain": -13,
+  "dur": 11.3
+ },
+ {
+  "t": 16.867,
+  "type": "hit_low",
+  "gain": 3
+ },
+ {
+  "t": 16.967,
+  "type": "bell_pop",
+  "gain": 0
+ },
+ {
+  "t": 18.7,
+  "type": "whoosh_quick",
+  "gain": 0
+ },
+ {
+  "t": 18.8,
+  "type": "pop_soft_in",
+  "gain": 2
+ },
+ {
+  "t": 19.953,
+  "type": "whoosh_air",
+  "gain": 0
+ },
+ {
+  "t": 20.7,
+  "type": "whoosh_short",
+  "gain": -2
+ },
+ {
+  "t": 21.1,
+  "type": "power_down",
+  "gain": -5
+ },
+ {
+  "t": 22.033,
+  "type": "whoosh_quick",
+  "gain": -2
+ },
+ {
+  "t": 22.933,
+  "type": "pop_soft",
+  "gain": 3
+ },
+ {
+  "t": 23.733,
+  "type": "whoosh_quick",
+  "gain": 0
+ },
+ {
+  "t": 24.393,
+  "type": "hit",
+  "gain": 4
+ },
+ {
+  "t": 24.413,
+  "type": "wood_snap",
+  "gain": -4
+ },
+ {
+  "t": 25.133,
+  "type": "whoosh_quick",
+  "gain": 0
+ },
+ {
+  "t": 25.793,
+  "type": "hit",
+  "gain": 4
+ },
+ {
+  "t": 25.813,
+  "type": "wood_snap",
+  "gain": -4
+ },
+ {
+  "t": 26.467,
+  "type": "notify",
+  "gain": 0
+ },
+ {
+  "t": 26.567,
+  "type": "sob",
+  "gain": 2,
+  "dur": 1.3
+ },
+ {
+  "t": 26.967,
+  "type": "camera_shutter",
+  "gain": -2
+ },
+ {
+  "t": 28.167,
+  "type": "transition",
+  "gain": 0
+ },
+ {
+  "t": 28.717,
+  "type": "pop_c",
+  "gain": 3
+ },
+ {
+  "t": 29.167,
+  "type": "bell_pop",
+  "gain": 0
+ },
+ {
+  "t": 29.733,
+  "type": "clock_tick",
+  "gain": 2,
+  "dur": 2.53
+ },
+ {
+  "t": 29.733,
+  "type": "riser",
+  "gain": -10,
+  "dur": 2.53
+ },
+ {
+  "t": 32.267,
+  "type": "wind",
+  "gain": -8,
+  "dur": 3.03
+ },
+ {
+  "t": 32.267,
+  "type": "zap",
+  "gain": -2
+ },
+ {
+  "t": 32.267,
+  "type": "transition",
+  "gain": 2
+ },
+ {
+  "t": 32.767,
+  "type": "squeeze",
+  "gain": -2
+ },
+ {
+  "t": 33.167,
+  "type": "stone_scrape",
+  "gain": 0
+ },
+ {
+  "t": 34.033,
+  "type": "whoosh_quick",
+  "gain": 0
+ },
+ {
+  "t": 34.383,
+  "type": "stone_creak",
+  "gain": 4
+ },
+ {
+  "t": 34.783,
+  "type": "rumble",
+  "gain": 0,
+  "dur": 0.8
+ },
+ {
+  "t": 35.063,
+  "type": "explosion",
+  "gain": -8
+ },
+ {
+  "t": 35.083,
+  "type": "rocks_drop",
+  "gain": 0
+ },
+ {
+  "t": 35.3,
+  "type": "crowd_murmur",
+  "gain": -10,
+  "dur": 8.6
+ },
+ {
+  "t": 35.3,
+  "type": "hit_low",
+  "gain": 4
+ },
+ {
+  "t": 35.8,
+  "type": "pop_b",
+  "gain": 2
+ },
+ {
+  "t": 36.733,
+  "type": "crowd_cheer",
+  "gain": 0,
+  "dur": 2.2
+ },
+ {
+  "t": 36.733,
+  "type": "whoosh_quick",
+  "gain": 0
+ },
+ {
+  "t": 37.953,
+  "type": "camera_shutter",
+  "gain": 2
+ },
+ {
+  "t": 38.203,
+  "type": "camera_shutter",
+  "gain": 2
+ },
+ {
+  "t": 38.453,
+  "type": "camera_shutter",
+  "gain": 2
+ },
+ {
+  "t": 38.703,
+  "type": "camera_shutter",
+  "gain": 2
+ },
+ {
+  "t": 38.9,
+  "type": "whoosh_short",
+  "gain": 0
+ },
+ {
+  "t": 39.22,
+  "type": "pop",
+  "gain": 4
+ },
+ {
+  "t": 39.44,
+  "type": "pop_b",
+  "gain": 4
+ },
+ {
+  "t": 39.933,
+  "type": "fanfare",
+  "gain": -4,
+  "dur": 1.6
+ },
+ {
+  "t": 40.533,
+  "type": "bell_pop",
+  "gain": 2
+ },
+ {
+  "t": 41.267,
+  "type": "paper",
+  "gain": 4
+ },
+ {
+  "t": 41.717,
+  "type": "riser_fear",
+  "gain": -6,
+  "dur": 0.9
+ },
+ {
+  "t": 41.887,
+  "type": "hit",
+  "gain": 3
+ },
+ {
+  "t": 41.933,
+  "type": "whoosh_quick",
+  "gain": 0
+ },
+ {
+  "t": 42.233,
+  "type": "chain_rattle",
+  "gain": -4
+ },
+ {
+  "t": 43.5,
+  "type": "whistle_blow",
+  "gain": -4
+ },
+ {
+  "t": 43.6,
+  "type": "hit_low",
+  "gain": 4
+ }
+]

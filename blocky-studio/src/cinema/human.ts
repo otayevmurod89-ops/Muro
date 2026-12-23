@@ -154,3 +154,10 @@ export const walk = (ph: number, stride = 0.8, lift = 0.12): Pose => {
   return { hips: [0, -0.035 + 0.018 * Math.cos(ph * Math.PI * 4), 0], hipsRot: [2, 5 * s, 1.5 * s], spine: [3, -9 * s, -1.5 * s], footL: [0.1, l[1] + up(l[2]), l[0]], footR: [-0.1, r[1] + up(r[2]), r[0]], toeL: l[2], toeR: r[2],
     L: { at: [0.27, 0.86 + 0.03 * Math.abs(s), 0.06 - 0.2 * s], curl: 0.5 }, R: { at: [-0.27, 0.86 + 0.03 * Math.abs(s), 0.06 + 0.2 * s], curl: 0.5 } };
 };
+
+/** a run: ph 0..1 */
+export const run = (ph: number, stride = 1.5): Pose => {
+  const foot = (p: number): [number, number, number] => { p = ((p % 1) + 1) % 1; if (p < 0.38) { const u = p / 0.38; return [stride * (0.34 - 0.74 * u), 0, u > 0.55 ? (u - 0.55) * 90 : -8 * (1 - u)]; } const u = (p - 0.38) / 0.62, k = u * u * (3 - 2 * u); return [stride * (-0.4 + 0.74 * k), Math.sin(Math.PI * Math.min(1, u * 1.12)) * 0.42 * (1 - 0.35 * u), 62 * (1 - u) - 12 * u]; };
+  const l = foot(ph), r = foot(ph + 0.5), s = Math.sin(ph * Math.PI * 2 + 0.9); const arm = (g: number, q: number): Hand => ({ at: [g * (0.3 - 0.1 * Math.max(0, q)), 1.08 + 0.16 * q, 0.06 + 0.3 * q], pole: [g * 0.4, -0.5, -1], curl: 1.1 });
+  return { hips: [0, -0.06 + 0.05 * Math.abs(Math.sin(ph * Math.PI * 2 + 0.6)), 0], hipsRot: [8, 9 * s, 2 * s], spine: [13, -16 * s, -2 * s], head: [-13, 6 * s, 0], footL: [0.09, l[1], l[0]], footR: [-0.09, r[1], r[0]], toeL: l[2], toeR: r[2], L: arm(1, -s), R: arm(-1, s) };
+};

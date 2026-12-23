@@ -1,0 +1,62 @@
+// Modern and medieval people: one loader for every Fuse-topology character. The face landmarks (lips, chin) are the same
+// texture point on all of them, so each one can talk, blink and smile.
+import * as THREE from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { faceSkin, gltf, skinned, std } from "./cast";
+import { eyeMarks, faceMorphs, type Marks } from "./face";
+import { makeHuman, Rig, rigFrom, V, type Human, type Pose, type RigData } from "./human";
+
+export const HEIGHT: Record<string, number> = { veronica: 1.68, katrin: 1.66, nasier: 1.77, kelly: 1.65, clare: 1.64, diana: 1.7, jamal: 1.8, nora: 1.68, daren: 1.81, duke: 1.85, mayor: 1.76, maria: 1.72, mason1: 1.76, mason2: 1.8, police: 1.84 };
+const LIP: [number, number] = [0.250986, 0.791028], CHIN: [number, number] = [0.250969, 0.735002];
+const count = (g: THREE.BufferGeometry) => g.attributes.position.count;
+const near = (g: THREE.BufferGeometry, uv: [number, number]) => { const U = g.attributes.uv, P = g.attributes.position; let b = 0, d = 1e9; for (let i = 0; i < U.count; i++) { const q = (U.getX(i) - uv[0]) ** 2 + (U.getY(i) - uv[1]) ** 2; if (q < d) { d = q; b = i; } } return V(P.getX(b), P.getY(b), P.getZ(b)); };
+const eyesOf = (g: THREE.BufferGeometry) => { // eyeballs that are part of the body mesh, found by their patch of texture
+  const U = g.attributes.uv, P = g.attributes.position, a: number[] = []; for (let i = 0; i < U.count; i++) if (U.getX(i) > 0.5 && U.getX(i) < 0.61 && U.getY(i) > 0.69 && Math.abs(P.getX(i)) > 0.8 && P.getZ(i) > 4) a.push(P.getX(i), P.getY(i), P.getZ(i));
+  const e = new THREE.BufferGeometry(); e.setAttribute("position", new THREE.Float32BufferAttribute(a, 3)); return e; };
+type Src = { rd: RigData; parts: { geo: THREE.BufferGeometry; mat: THREE.Material }[] };
+const cache = new Map<string, Src>();
+const TINT: Record<string, Record<string, string>> = { duke: { Topmat: "#ff6f61" }, jamal: { Topmat: "#ffe06a" }, kelly: { Topmat: "#7fe0d0" }, veronica: { Topmat: "#bfe2ff" }, nora: { Topmat: "#ff9ac0" }, clare: { Bottommat: "#9fd0ff" }, daren: { Topmat: "#ffffff" } };
+
+const build = (name: string): Src => {
+  if (cache.has(name)) return cache.get(name)!;
+  if (name === "police") return police();
+  const { parts, skel } = skinned(name), by = new Map<string, typeof parts>(); for (const p of parts) by.set(p.name, [...(by.get(p.name) ?? []), p]);
+  const bodyKey = [...by.keys()].find((k) => /^body/i.test(k))!, bodies = by.get(bodyKey)!, big = bodies.reduce((a, b) => (count(b.geo) > count(a.geo) ? b : a)), eye = bodies.find((b) => count(b.geo) > 700 && count(b.geo) < 900), lash = bodies.find((b) => count(b.geo) === 106);
+  const lip = near(big.geo, LIP), chin = near(big.geo, CHIN), e = eyeMarks(eye ? eye.geo : eyesOf(big.geo)), mk: Marks = { eyes: e.c, r: e.r, mouthY: lip.y, chinY: chin.y, noseY: lip.y + 3, lipZ: lip.z - 1 };
+  big.geo.computeBoundingBox(); let top = big.geo.boundingBox!.max.y; const rd = rigFrom(skel, HEIGHT[name], top); const out: Src["parts"] = [];
+  faceMorphs(big.geo, mk, "skin", !eye); out.push({ geo: big.geo, mat: faceSkin(big.mat) });
+  if (eye) { faceMorphs(eye.geo, mk, "eye"); out.push({ geo: eye.geo, mat: std(eye.mat, { roughness: 0.12, envMapIntensity: 1.3 }) }); }
+  if (lash) { faceMorphs(lash.geo, mk, "lash"); out.push({ geo: lash.geo, mat: std(lash.mat, { alphaTest: 0.35, side: THREE.DoubleSide }) }); }
+  for (const [k, l] of by) { if (k === bodyKey) continue; const hairy = /hair|beard|moustache/i.test(k), seen: number[] = []; // keep the finest level of detail only (each level is far lighter than the one before)
+    const best = l.reduce((a, b) => (count(b.geo) > count(a.geo) ? b : a)); for (const p of k === "Beard" ? l : [best]) { if (seen.includes(count(p.geo))) continue; seen.push(count(p.geo)); out.push({ geo: p.geo, mat: std(p.mat, { roughness: hairy ? 0.6 : /shoe|eyewear/i.test(k) ? 0.4 : 0.85, side: THREE.DoubleSide, ...(hairy ? { alphaTest: 0.4 } : {}), ...(TINT[name]?.[k] ? { color: new THREE.Color(TINT[name][k]) } : {}) }) }); } }
+  const s = { rd, parts: out }; cache.set(name, s); return s;
+};
+export const person = (name: string): Human => { const s = build(name); return makeHuman(s.rd, s.parts); };
+
+/** the officer has no skeleton: borrow Gordon's by copying each vertex's nearest skin weights */
+const police = (): Src => {
+  const g = gltf("police").scene, list: THREE.Mesh[] = []; g.updateMatrixWorld(true); g.traverse((m: any) => { if (m.isMesh) list.push(m); }); const src = list[0];
+  const geo = mergeGeometries(list.map((m) => { const g = new THREE.BufferGeometry(), q = m.geometry; for (const n of ["position", "uv"]) { const a = q.attributes[n], b = new Float32Array(a.count * a.itemSize); for (let i = 0; i < a.count; i++) for (let k = 0; k < a.itemSize; k++) b[i * a.itemSize + k] = a.getComponent(i, k); g.setAttribute(n, new THREE.BufferAttribute(b, a.itemSize)); } g.setIndex(q.index ? Array.from(q.index.array) : null); g.applyMatrix4(m.matrixWorld); return g; }))!, P = geo.attributes.position as THREE.BufferAttribute; geo.computeBoundingBox(); const b = geo.boundingBox!, ref = skinned("gordon"); let top = 0; for (const p of ref.parts) { p.geo.computeBoundingBox(); top = Math.max(top, p.geo.boundingBox!.max.y); }
+  const k = top / (b.max.y - b.min.y), cx = (b.max.x + b.min.x) / 2; for (let i = 0; i < P.count; i++) P.setXYZ(i, (P.getX(i) - cx) * k, (P.getY(i) - b.min.y) * k, P.getZ(i) * k);
+  const grid = new Map<string, [THREE.BufferGeometry, number][]>(), key = (x: number, y: number, z: number) => `${Math.floor(x / 6)},${Math.floor(y / 6)},${Math.floor(z / 6)}`; for (const p of ref.parts) { const q = p.geo.attributes.position; for (let i = 0; i < q.count; i += 1) { const s = key(q.getX(i), q.getY(i), q.getZ(i)); (grid.get(s) ?? grid.set(s, []).get(s)!).push([p.geo, i]); } }
+  const si = new Uint16Array(P.count * 4), sw = new Float32Array(P.count * 4); for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i); let best: [THREE.BufferGeometry, number] | null = null, d = 1e9; for (let R = 1; R < 5 && !best; R++) for (let a = -R; a <= R; a++) for (let c = -R; c <= R; c++) for (let e = -R; e <= R; e++) for (const q of grid.get(key(x + a * 6, y + c * 6, z + e * 6)) ?? []) { const w = q[0].attributes.position, D = (w.getX(q[1]) - x) ** 2 + (w.getY(q[1]) - y) ** 2 + (w.getZ(q[1]) - z) ** 2; if (D < d) { d = D; best = q; } } if (best) for (let n = 0; n < 4; n++) { si[i * 4 + n] = best[0].attributes.skinIndex.getComponent(best[1], n); sw[i * 4 + n] = best[0].attributes.skinWeight.getComponent(best[1], n); } }
+  geo.setAttribute("skinIndex", new THREE.BufferAttribute(si, 4)); geo.setAttribute("skinWeight", new THREE.BufferAttribute(sw, 4)); geo.computeVertexNormals(); const s = { rd: rigFrom(ref.skel, HEIGHT.police, top), parts: [{ geo, mat: std(src.material as THREE.MeshStandardMaterial, { roughness: 0.7, side: THREE.DoubleSide }) }] }; cache.set("police", s); return s;
+};
+
+const pix = new Map<THREE.Texture, ImageData>(); const pixels = (t: THREE.Texture) => { if (!pix.has(t)) { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d")!; g.drawImage(t.image as any, 0, 0, 256, 256); pix.set(t, g.getImageData(0, 0, 256, 256)); } return pix.get(t)!; };
+/** a frozen passer-by in one light mesh with baked colours; uses the coarsest level of detail the model has */
+export const bakePerson = (name: string, pose: Pose): THREE.BufferGeometry => {
+  const { parts } = skinned(name), full = build(name), rig = new Rig(full.rd).pose(pose), by = new Map<string, typeof parts>(); for (const p of parts) if (!(/^body/i.test(p.name) && count(p.geo) < 900)) by.set(p.name, [...(by.get(p.name) ?? []), p]);
+  const gs: THREE.BufferGeometry[] = [], v = V(), o = V(), c = new THREE.Color();
+  for (const [k, l] of by) { const p = l.reduce((a, b) => (count(b.geo) < count(a.geo) ? b : a)), src = p.geo.index ? p.geo.toNonIndexed() : p.geo, P = src.attributes.position, U = src.attributes.uv, I = src.attributes.skinIndex, W = src.attributes.skinWeight, n = P.count, a = new Float32Array(n * 3), col = new Float32Array(n * 3), px = p.mat.map ? pixels(p.mat.map) : null, tint = new THREE.Color(TINT[name]?.[k] ?? "#ffffff");
+    for (let i = 0; i < n; i++) { v.fromBufferAttribute(P, i); o.set(0, 0, 0); for (let q = 0; q < 4; q++) { const w = W.getComponent(i, q); if (w > 0) o.addScaledVector(v.clone().applyMatrix4(rig.D[I.getComponent(i, q)]), w); } o.multiplyScalar(full.rd.scale); a.set([o.x, o.y, o.z], i * 3); if (px) { const x = Math.min(255, Math.max(0, U.getX(i) * 256 | 0)), y = Math.min(255, Math.max(0, U.getY(i) * 256 | 0)), t = (y * 256 + x) * 4; c.setRGB(px.data[t] / 255, px.data[t + 1] / 255, px.data[t + 2] / 255, THREE.SRGBColorSpace).multiply(tint); } else c.copy(p.mat.color); col.set([c.r, c.g, c.b], i * 3); }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(a, 3)); g.setAttribute("color", new THREE.BufferAttribute(col, 3)); gs.push(g); }
+  const g = mergeGeometries(gs)!; g.computeVertexNormals(); return g;
+};
+const baked = new Map<string, THREE.BufferGeometry>();
+/** a scattered crowd: each entry is [model, pose key]; poses come from the given table */
+export const crowd = (list: { who: string; pose: string; x: number; z: number; yaw: number; y?: number }[], poses: Record<string, Pose>) => {
+  const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, side: THREE.DoubleSide }), by = new Map<string, typeof list>(); for (const e of list) by.set(e.who + ":" + e.pose, [...(by.get(e.who + ":" + e.pose) ?? []), e]);
+  const all: { m: THREE.InstancedMesh; l: typeof list }[] = []; for (const [k, l] of by) { if (!baked.has(k)) baked.set(k, bakePerson(l[0].who, poses[l[0].pose])); const m = new THREE.InstancedMesh(baked.get(k)!, mat, l.length); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; g.add(m); all.push({ m, l }); }
+  const M = new THREE.Matrix4(), q = new THREE.Quaternion(), up = V(0, 1, 0); return { object: g, tick: (t: number, hop = 0) => { let n = 0; for (const { m, l } of all) { l.forEach((e, i) => { n++; const h = hop ? Math.max(0, Math.sin(t * 7 + n * 1.7)) * hop : 0; M.compose(V(e.x, (e.y ?? 0) + h, e.z), q.setFromAxisAngle(up, e.yaw + Math.sin(t * 1.1 + n) * 0.05), V(1, 1, 1)); m.setMatrixAt(i, M); }); m.instanceMatrix.needsUpdate = true; } } };
+};

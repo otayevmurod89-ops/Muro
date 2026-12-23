@@ -14,7 +14,7 @@ export const tex = (n: string, repeat?: [number, number]) => { const t = texs.ge
 export const gltf = (n: string) => cache.get(n)!;
 
 type Src = { geo: THREE.BufferGeometry; mat: THREE.MeshStandardMaterial; name: string };
-const skinned = (n: string): { parts: Src[]; skel: THREE.Skeleton } => {
+export const skinned = (n: string): { parts: Src[]; skel: THREE.Skeleton } => {
   const parts: Src[] = []; let skel!: THREE.Skeleton;
   gltf(n).scene.traverse((o: any) => { if (o.isSkinnedMesh) { skel ??= o.skeleton; parts.push({ geo: o.geometry, mat: o.material, name: o.material.name }); } });
   return { parts, skel };
@@ -24,12 +24,12 @@ const cut = (g: THREE.BufferGeometry, keep: (y: number, i: number) => boolean) =
   for (let t = 0; t < ix.count; t += 3) { const a = [ix.getX(t), ix.getX(t + 1), ix.getX(t + 2)]; if (a.every((i) => keep(p.getY(i), i))) out.push(...a); }
   c.setIndex(out); return c;
 };
-const std = (m: THREE.MeshStandardMaterial, o: Partial<THREE.MeshStandardMaterialParameters>) => { const c = m.clone(); c.setValues({ transparent: false, depthWrite: true, side: THREE.FrontSide, ...o } as any); return c; };
+export const std = (m: THREE.MeshStandardMaterial, o: Partial<THREE.MeshStandardMaterialParameters>) => { const c = m.clone(); c.setValues({ transparent: false, depthWrite: true, side: THREE.FrontSide, ...o } as any); return c; };
 const skin = (m: THREE.MeshStandardMaterial, o: any = {}) => new THREE.MeshPhysicalMaterial({ map: m.map, normalMap: m.normalMap, roughness: 0.52, metalness: 0, specularIntensity: 0.55, sheen: 0.35, sheenRoughness: 0.5, sheenColor: new THREE.Color("#ff9a80"), ...o });
 const marks = (eye: THREE.BufferGeometry, mouthBelowEye: number, lipZ: number): Marks => { const e = eyeMarks(eye), y = e.c[0][1]; return { eyes: e.c, r: e.r, mouthY: y - mouthBelowEye, chinY: y - mouthBelowEye - 4, noseY: y - mouthBelowEye + 3, lipZ }; };
 
 /** face skin: also darkened by the cavity attribute from face.ts */
-const faceSkin = (m: THREE.MeshStandardMaterial, o: any = {}) => { const q = skin(m, o); q.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute float cav;varying float vCav;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvCav=cav;"); s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vCav;").replace("#include <opaque_fragment>", "outgoingLight*=vCav*vCav;\n#include <opaque_fragment>"); }; q.customProgramCacheKey = () => "cav"; return q; };
+export const faceSkin = (m: THREE.MeshStandardMaterial, o: any = {}) => { const q = skin(m, o); q.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute float cav;varying float vCav;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvCav=cav;"); s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vCav;").replace("#include <opaque_fragment>", "outgoingLight*=vCav*vCav;\n#include <opaque_fragment>"); }; q.customProgramCacheKey = () => "cav"; return q; };
 /** the narrator: a modern man in a bright shirt */
 let andrewSrc: { rd: RigData; parts: { geo: THREE.BufferGeometry; mat: THREE.Material }[] } | null = null;
 export const narrator = (): Human => {

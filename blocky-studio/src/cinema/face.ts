@@ -13,7 +13,7 @@ export const eyeMarks = (eye: THREE.BufferGeometry): { c: [number, number, numbe
   return { c: c.map((x) => [x.x, x.y, x.z]), r: s.y / 2 };
 };
 /** adds the morph targets to a geometry in bind space; kind: skin (head/body), eye, lash */
-export const faceMorphs = (geo: THREE.BufferGeometry, mk: Marks, kind: "skin" | "eye" | "lash") => {
+export const faceMorphs = (geo: THREE.BufferGeometry, mk: Marks, kind: "skin" | "eye" | "lash", eyesInside = false) => {
   const P = geo.attributes.position, n = P.count, X = new Float32Array(n), Y = new Float32Array(n), Z = new Float32Array(n);
   for (let i = 0; i < n; i++) { X[i] = P.getX(i); Y[i] = P.getY(i); Z[i] = P.getZ(i); }
   const D: Record<string, Float32Array> = {}; for (const s of SHAPES) D[s] = new Float32Array(n * 3);
@@ -31,13 +31,13 @@ export const faceMorphs = (geo: THREE.BufferGeometry, mk: Marks, kind: "skin" | 
     for (let i = 0; i < c; i++) if (comp[i] < 0) { const q = [i]; comp[i] = nc; while (q.length) for (const b of nb[q.pop()!].keys()) if (comp[b] < 0) { comp[b] = nc; q.push(b); } nc++; }
     for (let i = 0; i < n; i++) { const k = comp[w[i]]; ym[k] = (ym[k] ?? 0) + Y[i]; yn[k] = (yn[k] ?? 0) + 1; }
     // split the loose pieces into upper and lower teeth at the widest gap between their heights
-    const mz: number[] = [], mx: number[] = [], hi: number[] = [], lo: number[] = []; for (let i = 0; i < n; i++) { const k = comp[w[i]]; hi[k] = Math.max(hi[k] ?? -1e9, Y[i]); lo[k] = Math.min(lo[k] ?? 1e9, Y[i]); mz[k] = (mz[k] ?? 0) + Z[i] / yn[k]; mx[k] = Math.max(mx[k] ?? 0, Math.abs(X[i])); }
+    const mz: number[] = [], mx: number[] = [], hi: number[] = [], lo: number[] = [], vm: number[] = []; const Uv = geo.attributes.uv; for (let i = 0; i < n; i++) { const k = comp[w[i]]; hi[k] = Math.max(hi[k] ?? -1e9, Y[i]); vm[k] = (vm[k] ?? 0) + Uv.getY(i) / yn[k]; lo[k] = Math.min(lo[k] ?? 1e9, Y[i]); mz[k] = (mz[k] ?? 0) + Z[i] / yn[k]; mx[k] = Math.max(mx[k] ?? 0, Math.abs(X[i])); }
     const loose = [...new Set(Array.from(comp))].filter((k) => { const y = ym[k] / yn[k]; return yn[k] < 700 && Math.abs(y - mk.mouthY) < 3 && mz[k] > mk.lipZ - 8 && mx[k] < 4; }).map((k) => hi[k]).filter((v) => Math.abs(v - mk.mouthY) < 1.3).sort((a, b) => a - b);
     let split = mk.mouthY + 0.1, gap = 0; for (let i = 1; i < loose.length; i++) if (loose[i] - loose[i - 1] > gap) { gap = loose[i] - loose[i - 1]; split = (loose[i] + loose[i - 1]) / 2; }
     geo.userData.teeth = { split, mouth: mk.mouthY, loose: loose.map((v) => +v.toFixed(2)) };
     for (let i = 0; i < n; i++) {
       const a = chin[w[i]], b = nose[w[i]], isl = (a > 1e8 && b > 1e8) || (yn[comp[w[i]]] < 1500 && Math.abs(ym[comp[w[i]]] / yn[comp[w[i]]] - mk.mouthY) < 4);
-      let l = isl ? ((hi[comp[w[i]]] + lo[comp[w[i]]]) / 2 < mk.mouthY - 0.6 ? 1 : 0) : S(-1.6, 1.6, b - a);
+      let l = isl ? (vm[comp[w[i]]] < 0.945 ? 1 : 0) : S(-1.6, 1.6, b - a);
       if (!inR(i)) l = 0;
       const mouth = Math.abs(X[i]) < 3 && Math.abs(Y[i] - mk.mouthY) < 2.2; if (!isl && mouth && Z[i] > mk.lipZ - 7) l = b - a > 0 ? 1 : 0;
       const corner = S(3.4, 2.2, Math.abs(X[i])); if (!isl && mouth) l = l * corner + 0.5 * (1 - corner) * 1;
@@ -65,6 +65,7 @@ export const faceMorphs = (geo: THREE.BufferGeometry, mk: Marks, kind: "skin" | 
       const b = 0.34; set("lookY", 0, Math.sin(b) * (z - e[2]) + (Math.cos(b) - 1) * (y - e[1]), -Math.sin(b) * (y - e[1]) + (Math.cos(b) - 1) * (z - e[2])); continue;
     }
     if (low[i] > 0) { const a = ja * low[i], dy = y - hinge[0], dz = z - hinge[1]; set("jaw", 0, Math.cos(a) * dy - Math.sin(a) * dz - dy, Math.sin(a) * dy + Math.cos(a) * dz - dz); if (tooth[i]) set("jaw", 0, -0.35, -0.3); }
+    if (eyesInside && kind === "skin") { const u = geo.attributes.uv.getX(i), v = geo.attributes.uv.getY(i); if (u > 0.5 && u < 0.61 && v > 0.69) { const e = x > 0 ? eL : eR; if (Math.hypot(x - e[0], y - e[1], z - e[2]) < r * 1.2) { const a = 0.42; set("lookX", Math.sin(a) * (z - e[2]) + (Math.cos(a) - 1) * (x - e[0]), 0, -Math.sin(a) * (x - e[0]) + (Math.cos(a) - 1) * (z - e[2])); continue; } } }
     // eyelids: rotate the lid margin over the eyeball about the ear-to-ear axis
     for (const e of [eL, eR]) {
       const dx = (x - e[0]) / (r * 1.25), dy = y - e[1], dz = z - e[2], q = Math.hypot(dy, dz); if (Math.abs(dx) > 1 || dz < r * 0.45 || q > r * 1.75 || q < r * 0.75) continue;
