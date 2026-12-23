@@ -51,4 +51,5 @@ vidIQ statistics cost 5 credits a call and the balance is empty; claim the free 
 | Date | Slot | Film | Link | Notes |
 |---|---|---|---|---|
 | 12-24 | 00:19 | I Fixed the Leaning Tower of Pisa | https://www.youtube.com/watch?v=9Epr5YlDJzs | before the challenge |
-| 12-24 | 13:00 | I Gave Napoleon a Smartphone | post a226a2c7-4aa2-41ba-8067-b77628dffd91 | sent to vidIQ with publishAt 13:00 |
+| 12-24 | 13:00 | I Gave Napoleon a Smartphone | https://www.youtube.com/watch?v=-bZj-Bz7qdQ | uploaded with publishAt 13:00; the status no longer shows the time, so confirm it is private until then |
+| 12-24 | 20:00 | I Caught Newton's Apple | - | in work; models chosen: cottage 36d26d24, tree e6396aea, apple 152ca553, telescope 385fa9f0, desk b35dce27, balloon a0fe31af; Newton = napoleon() body in brown + Fuse head + long hair |
