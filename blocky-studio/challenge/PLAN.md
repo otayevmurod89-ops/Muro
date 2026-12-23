@@ -23,6 +23,8 @@ upload (`scripts/vidiq_put.sh`) -> thumbnail -> draft with publishAt (+05:00), p
 Before publishing, list posts for that day so nothing is ever sent twice.
 
 ## Numbers
+Free views and likes per video: `python toolbox/stats.py` (public feed, no credits). Run it every morning; also use it to check a title is not already on the channel, because the owner uploads too.
+Start (2026-12-24 00:40 Tashkent): 11 videos in 10 days, 615 to 2,107 views each, best: dinosaur car wash, pirate coffee, viking ice cream.
 vidIQ statistics cost 5 credits a call and the balance is empty; claim the free daily credits (after 05:00 Tashkent) and spend them once a day on top videos with averageViewPercentage and subscribersGained. Repeat what holds viewers, drop what does not.
 
 ## Ideas (star of the film in brackets; the full calendar is in TOPICS.md)
@@ -51,5 +53,5 @@ vidIQ statistics cost 5 credits a call and the balance is empty; claim the free 
 | Date | Slot | Film | Link | Notes |
 |---|---|---|---|---|
 | 12-24 | 00:19 | I Fixed the Leaning Tower of Pisa | https://www.youtube.com/watch?v=9Epr5YlDJzs | before the challenge |
-| 12-24 | 13:00 | I Gave Napoleon a Smartphone | https://www.youtube.com/watch?v=-bZj-Bz7qdQ | uploaded with publishAt 13:00; the status no longer shows the time, so confirm it is private until then |
-| 12-24 | 20:00 | I Caught Newton's Apple | - | in work; models chosen: cottage 36d26d24, tree e6396aea, apple 152ca553, telescope 385fa9f0, desk b35dce27, balloon a0fe31af; Newton = napoleon() body in brown + Fuse head + long hair |
+| - | cancelled | I Gave Napoleon a Smartphone (second copy) | -bZj-Bz7qdQ, private, never publish draft a226a2c7 | uploaded once. OWNER 12-24: it is already on the channel, never post it again. If another copy exists there, cancel this one |
+| 12-24 | 13:00 | I Caught Newton's Apple | - | in work; models chosen: cottage 36d26d24, tree e6396aea, apple 152ca553, telescope 385fa9f0, desk b35dce27, balloon a0fe31af; Newton = napoleon() body in brown + Fuse head + long hair |

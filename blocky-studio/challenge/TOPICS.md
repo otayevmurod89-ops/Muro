@@ -1,6 +1,6 @@
 # Topics by slot (13:00 | 20:00, Asia/Tashkent). Order may change with the numbers; every fun fact is checked at script time.
-12-24 | I Gave Napoleon a Smartphone | I Caught Newton's Apple
-12-25 | I Crashed Santa's Sleigh in 1843 | I Brought the Trojans a Second Horse
+12-24 | I Caught Newton's Apple | I Brought the Trojans a Second Horse
+12-25 | I Crashed Santa's Sleigh in 1843 | I Sold Umbrellas in Pompeii
 12-26 | I Was Leonardo's Worst Model | I Built Stonehenge Like IKEA
 12-27 | I Gave a Pharaoh a Selfie Stick | I Fixed Big Ben
 12-28 | I Brought a Drone to a Medieval Battle | I Gave Cleopatra an Alarm Clock
@@ -15,7 +15,7 @@
 01-06 | I Brought Bubble Wrap to a Knight | I Lost the Pharaoh's Cat
 01-07 | I Gave a Caveman a Lighter | I Was King Arthur's IT Support
 01-08 | I Raced a Chariot on an E-Scooter | I Gave Einstein a Hairbrush
-01-09 | I Sold Umbrellas in Pompeii | I Taught a T-Rex to High-Five
+01-09 | I Gave Archimedes a Shower | I Taught a T-Rex to High-Five
 01-10 | I Gave the Wright Brothers a Boarding Pass | I Was Van Gogh's Art Critic
 01-11 | I Opened a Drive-Thru in the Wild West | I Gave Genghis Khan a GPS Horse
 01-12 | I Put Wi-Fi in a Castle | I Taught Michelangelo to Use a Paint Roller
