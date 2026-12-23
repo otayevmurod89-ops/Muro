@@ -37,7 +37,7 @@ export const faceMorphs = (geo: THREE.BufferGeometry, mk: Marks, kind: "skin" | 
     geo.userData.teeth = { split, mouth: mk.mouthY, loose: loose.map((v) => +v.toFixed(2)) };
     for (let i = 0; i < n; i++) {
       const a = chin[w[i]], b = nose[w[i]], isl = (a > 1e8 && b > 1e8) || (yn[comp[w[i]]] < 1500 && Math.abs(ym[comp[w[i]]] / yn[comp[w[i]]] - mk.mouthY) < 4);
-      let l = isl ? (vm[comp[w[i]]] < 0.945 ? 1 : 0) : S(-1.6, 1.6, b - a);
+      let l = isl ? (Uv.getY(i) < 0.9505 ? 1 : 0) : S(-1.6, 1.6, b - a);
       if (!inR(i)) l = 0;
       const mouth = Math.abs(X[i]) < 3 && Math.abs(Y[i] - mk.mouthY) < 2.2; if (!isl && mouth && Z[i] > mk.lipZ - 7) l = b - a > 0 ? 1 : 0;
       const corner = S(3.4, 2.2, Math.abs(X[i])); if (!isl && mouth) l = l * corner + 0.5 * (1 - corner) * 1;
@@ -46,7 +46,7 @@ export const faceMorphs = (geo: THREE.BufferGeometry, mk: Marks, kind: "skin" | 
     }
   }
   // the strip of lower back teeth sits too far forward for an opening mouth: tuck it in
-  for (let i = 0; i < n; i++) if (tooth[i] === 2) { X[i] *= 0.72; Y[i] -= 0.55; Z[i] -= 1.3; P.setXYZ(i, X[i], Y[i], Z[i]); } P.needsUpdate = true;
+  for (let i = 0; i < n; i++) if (tooth[i] === 2) { X[i] *= 0.8; Y[i] -= 1.5; Z[i] -= 1.6; P.setXYZ(i, X[i], Y[i], Z[i]); } P.needsUpdate = true;
   if (kind === "skin") { // light does not reach into the nostrils and the mouth
     const cav = new Float32Array(n).fill(1), Nn = geo.attributes.normal, my = mk.mouthY; let tip = -1e9; for (let i = 0; i < n; i++) if (Math.abs(X[i]) < 0.6 && Y[i] > my + 2 && Y[i] < my + 5) tip = Math.max(tip, Z[i]);
     const uv = geo.attributes.uv; void Nn; void tip; void low;
