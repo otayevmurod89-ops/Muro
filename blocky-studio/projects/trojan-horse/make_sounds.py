@@ -1,0 +1,25 @@
+"""usage: python make_sounds.py <info.json>"""
+import json, sys, os
+here = os.path.dirname(os.path.abspath(__file__)); I = {s["id"]: (s["start"] / 30, s["end"] / 30) for s in json.load(open(sys.argv[1]))}; L = []
+def a(shot, off, typ, gain=0, dur=None): e = {"t": round(max(0, I[shot][0] + off), 3), "type": typ, "gain": gain}; e.update({"dur": round(dur, 2)} if dur else {}); L.append(e)
+def bed(s0, s1, typ, gain): a(s0, 0, typ, gain, I[s1][1] - I[s0][0])
+D = lambda s: I[s][1] - I[s][0]
+bed("won", "won", "march", -4); bed("won", "won", "cart", -5); bed("driver", "app", "engine_idle", -12); bed("arrive", "free", "wind", -13); bed("pull", "pull", "cart", -4); bed("pull", "party", "crowd_murmur", -12); bed("morning", "morning", "fire", -14); bed("fact", "late", "wind", -13); bed("traffic", "traffic", "engine_idle", -9); bed("one", "review", "wind", -14)
+a("won", 0, "hit_low", 4); a("won", 0, "horn", -4); a("won", .15, "scream", -8, 1.3); a("won", .9, "crowd_cheer", -10, 1.1)
+a("driver", 0, "whoosh_quick", 2); a("driver", .3, "pop_c", 2); a("app", 0, "notify", 3); a("app", .62, "pop", 3); a("app", 1.2, "pop_b", 3); a("app", 1.7, "bell_pop", 0)
+a("arrive", 0, "transition", 3); a("arrive", 0, "zap", 0); a("arrive", .4, "wood_creak", -2); a("arrive", .95, "hit", 3)
+a("knock", 0, "whoosh_quick", -2)
+for k in range(3): a("knock", .27 + k * .23, "stomp_heavy", -3)
+a("guard", 0, "metal_creak", 0); a("guard", .15, "crowd_gasp", -8); a("noorder", 0, "whoosh_short", -3); a("gift", 0, "whoosh_quick", 0); a("gift", .15, "pop_soft", 3); a("free", 0, "pop_c", 3); a("free", .1, "money", -2)
+a("pull", 0, "transition", 0); a("pull", .1, "wood_creak", 0); a("dance", 0, "whoosh_quick", 0); a("dance", 0, "shanty", -4, D("dance") + D("party")); a("party", 0, "crowd_cheer", -4, D("party")); a("party", .1, "fanfare", -10, 1.0)
+a("quiet", 0, "whoosh_air", -6); a("quiet", .2, "riser_fear", -6, .7); a("sneeze", .16, "sneeze", 6); a("sneeze", .18, "hit_low", 2); a("sneeze", .2, "wood_creak", 2)
+a("fallout", 0, "wood_snap", 2); a("fallout", .1, "crowd_panic", -4, 1.1); a("fallout", .6, "stomp_heavy", 0)
+for k in range(4): a("fallout", .75 + k * .13, "stomp_heavy", -3 + k % 2)
+a("pile", 0, "metal_crash", 0); a("pile", .15, "pop_soft", 3); a("morning", 0, "transition", -1); a("morning", .2, "chicken_cluck", -3); a("morning", .55, "slurp", 1); a("morning", 1.0, "crowd_cheer", -14, .8)
+a("fact", 0, "paper", 4); a("fact", .1, "bell_pop", 1); a("late", 0, "slip_whoosh", 3); a("late", .1, "cart", 0, .6); a("late", .45, "hit", 4); a("late", .5, "wood_creak", 0)
+a("traffic", 0, "whoosh_quick", 0); a("traffic", .1, "horn", -2); a("traffic", .75, "horn", -4); a("traffic", 1.3, "horn", -6)
+a("five", 0, "crowd_cheer", -4, D("five"))
+for k in range(5): a("five", .3 + k * .13, "bell_pop", -1 + k * .6)
+a("one", 0, "whoosh_short", 0); a("one", .4, "click", 4); a("one", .95, "hit", 4); a("one", 1.0, "power_down", -3); a("review", 0, "notify_low", 2); a("review", .4, "pop_soft_in", 2)
+a("full", 0, "whoosh_quick", 0); a("full", .1, "crowd_cheer", -10, D("full")); a("full", D("full") - .35, "hit_low", 4)
+L.sort(key=lambda e: e["t"]); json.dump(L, open(here + "/sounds.json", "w"), indent=1); print(len(L), "sounds", [x["type"] for x in L if x["type"] != "hit" and not os.path.exists(here + "/../../sfx/" + x["type"] + ".wav")])

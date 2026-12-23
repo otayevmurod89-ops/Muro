@@ -2,7 +2,7 @@
 // texture point on all of them, so each one can talk, blink and smile.
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { faceSkin, gltf, skinned, std } from "./cast";
+import { faceSkin, gltf, skinned, std, undyed } from "./cast";
 import { eyeMarks, faceMorphs, type Marks } from "./face";
 import { makeHuman, Rig, rigFrom, V, type Human, type Pose, type RigData } from "./human";
 
@@ -15,20 +15,22 @@ const eyesOf = (g: THREE.BufferGeometry) => { // eyeballs that are part of the b
   const e = new THREE.BufferGeometry(); e.setAttribute("position", new THREE.Float32BufferAttribute(a, 3)); return e; };
 type Src = { rd: RigData; parts: { geo: THREE.BufferGeometry; mat: THREE.Material }[] };
 const cache = new Map<string, Src>();
+/** "mason1:red" is mason1 with his tunic dyed red */
+export const DYE: Record<string, string> = { red: "#c8372a", blue: "#3f6fc4", sand: "#d9b98a" };
 const TINT: Record<string, Record<string, string>> = { duke: { Topmat: "#ff6f61" }, jamal: { Topmat: "#ffe06a" }, kelly: { Topmat: "#7fe0d0" }, veronica: { Topmat: "#bfe2ff" }, nora: { Topmat: "#ff9ac0" }, clare: { Bottommat: "#9fd0ff" }, daren: { Topmat: "#ffffff" } };
 
 const build = (name: string): Src => {
   if (cache.has(name)) return cache.get(name)!;
   if (name === "police") return police();
-  const { parts, skel } = skinned(name), by = new Map<string, typeof parts>(); for (const p of parts) by.set(p.name, [...(by.get(p.name) ?? []), p]);
+  const [base, dye] = name.split(":"), { parts, skel } = skinned(base), by = new Map<string, typeof parts>(); for (const p of parts) by.set(p.name, [...(by.get(p.name) ?? []), p]);
   const bodyKey = [...by.keys()].find((k) => /^body/i.test(k))!, bodies = by.get(bodyKey)!, big = bodies.reduce((a, b) => (count(b.geo) > count(a.geo) ? b : a)), eye = bodies.find((b) => count(b.geo) > 700 && count(b.geo) < 900), lash = bodies.find((b) => count(b.geo) === 106);
   const lip = near(big.geo, LIP), chin = near(big.geo, CHIN), e = eyeMarks(eye ? eye.geo : eyesOf(big.geo)), mk: Marks = { eyes: e.c, r: e.r, mouthY: lip.y, chinY: chin.y, noseY: lip.y + 3, lipZ: lip.z - 1 };
-  big.geo.computeBoundingBox(); let top = big.geo.boundingBox!.max.y; const rd = rigFrom(skel, HEIGHT[name], top); const out: Src["parts"] = [];
+  big.geo.computeBoundingBox(); let top = big.geo.boundingBox!.max.y; const rd = rigFrom(skel, HEIGHT[base], top); const out: Src["parts"] = [];
   faceMorphs(big.geo, mk, "skin", !eye); out.push({ geo: big.geo, mat: faceSkin(big.mat) });
   if (eye) { faceMorphs(eye.geo, mk, "eye"); out.push({ geo: eye.geo, mat: std(eye.mat, { roughness: 0.12, envMapIntensity: 1.3 }) }); }
   if (lash) { faceMorphs(lash.geo, mk, "lash"); out.push({ geo: lash.geo, mat: std(lash.mat, { alphaTest: 0.35, side: THREE.DoubleSide }) }); }
-  for (const [k, l] of by) { if (k === bodyKey) continue; const hairy = /hair|beard|moustache/i.test(k), seen: number[] = []; // keep the finest level of detail only (each level is far lighter than the one before)
-    const best = l.reduce((a, b) => (count(b.geo) > count(a.geo) ? b : a)); for (const p of k === "Beard" ? l : [best]) { if (seen.includes(count(p.geo))) continue; seen.push(count(p.geo)); out.push({ geo: p.geo, mat: std(p.mat, { roughness: hairy ? 0.6 : /shoe|eyewear/i.test(k) ? 0.4 : 0.85, side: THREE.DoubleSide, ...(hairy ? { alphaTest: 0.4 } : {}), ...(TINT[name]?.[k] ? { color: new THREE.Color(TINT[name][k]) } : {}) }) }); } }
+  for (const [k, l] of by) { if (k === bodyKey || (dye && /^hair/i.test(k))) continue; const hairy = /hair|beard|moustache/i.test(k), seen: number[] = []; // keep the finest level of detail only (each level is far lighter than the one before)
+    const best = l.reduce((a, b) => (count(b.geo) > count(a.geo) ? b : a)); for (const p of k === "Beard" ? l : [best]) { if (seen.includes(count(p.geo))) continue; seen.push(count(p.geo)); out.push({ geo: p.geo, mat: std(p.mat, { roughness: hairy ? 0.6 : /shoe|eyewear/i.test(k) ? 0.4 : 0.85, side: THREE.DoubleSide, ...(hairy ? { alphaTest: 0.4 } : {}), ...(TINT[base]?.[k] ? { color: new THREE.Color(TINT[base][k]) } : {}), ...(dye && /^(material|Top)/.test(k) && p.mat.map ? { map: undyed(p.mat.map, 3.4), color: new THREE.Color(DYE[dye]) } : {}) }) }); } }
   const s = { rd, parts: out }; cache.set(name, s); return s;
 };
 export const person = (name: string): Human => { const s = build(name); return makeHuman(s.rd, s.parts); };
@@ -46,9 +48,9 @@ const police = (): Src => {
 const pix = new Map<THREE.Texture, ImageData>(); const pixels = (t: THREE.Texture) => { if (!pix.has(t)) { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d")!; g.drawImage(t.image as any, 0, 0, 256, 256); pix.set(t, g.getImageData(0, 0, 256, 256)); } return pix.get(t)!; };
 /** a frozen passer-by in one light mesh with baked colours; uses the coarsest level of detail the model has */
 export const bakePerson = (name: string, pose: Pose): THREE.BufferGeometry => {
-  const { parts } = skinned(name), full = build(name), rig = new Rig(full.rd).pose(pose), by = new Map<string, typeof parts>(); for (const p of parts) if (!(/^body/i.test(p.name) && count(p.geo) < 900)) by.set(p.name, [...(by.get(p.name) ?? []), p]);
+  const [base, dye] = name.split(":"), { parts } = skinned(base), full = build(name), rig = new Rig(full.rd).pose(pose), by = new Map<string, typeof parts>(); for (const p of parts) if (!(/^body/i.test(p.name) && count(p.geo) < 900)) by.set(p.name, [...(by.get(p.name) ?? []), p]);
   const gs: THREE.BufferGeometry[] = [], v = V(), o = V(), c = new THREE.Color();
-  for (const [k, l] of by) { const p = l.reduce((a, b) => (count(b.geo) < count(a.geo) ? b : a)), src = p.geo.index ? p.geo.toNonIndexed() : p.geo, P = src.attributes.position, U = src.attributes.uv, I = src.attributes.skinIndex, W = src.attributes.skinWeight, n = P.count, a = new Float32Array(n * 3), col = new Float32Array(n * 3), px = p.mat.map ? pixels(p.mat.map) : null, tint = new THREE.Color(TINT[name]?.[k] ?? "#ffffff");
+  for (const [k, l] of by) { if (dye && /^hair/i.test(k)) continue; const p = l.reduce((a, b) => (count(b.geo) < count(a.geo) ? b : a)), src = p.geo.index ? p.geo.toNonIndexed() : p.geo, P = src.attributes.position, U = src.attributes.uv, I = src.attributes.skinIndex, W = src.attributes.skinWeight, n = P.count, a = new Float32Array(n * 3), col = new Float32Array(n * 3), dyed = dye && /^(material|Top)/.test(k), px = p.mat.map ? pixels(dyed ? undyed(p.mat.map, 3.4) : p.mat.map) : null, tint = new THREE.Color(dyed ? DYE[dye] : TINT[base]?.[k] ?? "#ffffff");
     for (let i = 0; i < n; i++) { v.fromBufferAttribute(P, i); o.set(0, 0, 0); for (let q = 0; q < 4; q++) { const w = W.getComponent(i, q); if (w > 0) o.addScaledVector(v.clone().applyMatrix4(rig.D[I.getComponent(i, q)]), w); } o.multiplyScalar(full.rd.scale); a.set([o.x, o.y, o.z], i * 3); if (px) { const x = Math.min(255, Math.max(0, U.getX(i) * 256 | 0)), y = Math.min(255, Math.max(0, U.getY(i) * 256 | 0)), t = (y * 256 + x) * 4; c.setRGB(px.data[t] / 255, px.data[t + 1] / 255, px.data[t + 2] / 255, THREE.SRGBColorSpace).multiply(tint); } else c.copy(p.mat.color); col.set([c.r, c.g, c.b], i * 3); }
     const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(a, 3)); g.setAttribute("color", new THREE.BufferAttribute(col, 3)); gs.push(g); }
   const g = mergeGeometries(gs)!; g.computeVertexNormals(); return g;
@@ -59,4 +61,13 @@ export const crowd = (list: { who: string; pose: string; x: number; z: number; y
   const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, side: THREE.DoubleSide }), by = new Map<string, typeof list>(); for (const e of list) by.set(e.who + ":" + e.pose, [...(by.get(e.who + ":" + e.pose) ?? []), e]);
   const all: { m: THREE.InstancedMesh; l: typeof list }[] = []; for (const [k, l] of by) { if (!baked.has(k)) baked.set(k, bakePerson(l[0].who, poses[l[0].pose])); const m = new THREE.InstancedMesh(baked.get(k)!, mat, l.length); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; g.add(m); all.push({ m, l }); }
   const M = new THREE.Matrix4(), q = new THREE.Quaternion(), up = V(0, 1, 0); return { object: g, tick: (t: number, hop = 0) => { let n = 0; for (const { m, l } of all) { l.forEach((e, i) => { n++; const h = hop ? Math.max(0, Math.sin(t * 7 + n * 1.7)) * hop : 0; M.compose(V(e.x, (e.y ?? 0) + h, e.z), q.setFromAxisAngle(up, e.yaw + Math.sin(t * 1.1 + n) * 0.05), V(1, 1, 1)); m.setMatrixAt(i, M); }); m.instanceMatrix.needsUpdate = true; } } };
+};
+
+const helmet = () => { const g = gltf("ghelmet").scene.clone(true), b = new THREE.Box3().setFromObject(g), s = b.getSize(V()), c = b.getCenter(V()), w = new THREE.Group(), k = 41 / s.z; g.position.set(-c.x, -c.y, -c.z); w.add(g); w.scale.setScalar(k); w.traverse((m: any) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; m.material.side = THREE.DoubleSide; } }); return w; };
+/** a warrior: one of the bearded builders in a dyed tunic and a bronze helmet  */
+export const warrior = (name: string, up = false): Human => { const h = person(name), j = h.rig.d.bind[h.rig.d.map.head], g = new THREE.Group(); g.add(helmet()); g.position.set(j.x, j.y + (up ? 14.5 : 16.2), j.z + (up ? 0.5 : 3.2)); g.rotation.x = up ? -0.42 : -0.06; h.attach("head", g); return h; };
+/** the same, frozen in one pose as a light mesh for crowds */
+export const bakeWarrior = (name: string, pose: Pose): THREE.BufferGeometry => {
+  const body = bakePerson(name, pose), h = warrior(name); h.pose(pose); h.object.updateMatrixWorld(true); const gs = [body]; h.object.traverse((m: any) => { if (!m.isMesh || m.isSkinnedMesh) return; const s = (m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone()) as THREE.BufferGeometry, q = new THREE.BufferGeometry(), n = s.attributes.position.count, col = new Float32Array(n * 3); for (let i = 0; i < n; i++) col.set([0.42, 0.25, 0.08], i * 3); q.setAttribute("position", s.attributes.position.clone()); q.setAttribute("color", new THREE.BufferAttribute(col, 3)); q.applyMatrix4(m.matrixWorld); q.computeVertexNormals(); gs.push(q); });
+  return mergeGeometries(gs)!;
 };
