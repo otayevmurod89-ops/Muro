@@ -284,33 +284,23 @@
  },
  {
   "t": 25.067,
-  "type": "rumble",
-  "gain": -9,
+  "type": "wind",
+  "gain": -20,
   "dur": 2.83
  },
  {
   "t": 25.067,
   "type": "whoosh_short",
-  "gain": -2
+  "gain": -8
  },
  {
-  "t": 26.417,
+  "t": 26.307,
   "type": "hit",
-  "gain": 4
+  "gain": 0
  },
  {
-  "t": 26.437,
-  "type": "hit_low",
-  "gain": 4
- },
- {
-  "t": 26.567,
+  "t": 27.45,
   "type": "power_down",
-  "gain": -3
- },
- {
-  "t": 27.2,
-  "type": "notify_low",
-  "gain": 1
+  "gain": -4
  }
 ]

@@ -231,3 +231,4 @@ Earlier:
 - A frame-to-frame jump list that is empty (apart from flashes) is the goal; every entry must be explained by looking at the frames.
 - Characters without animation can still gallop: turn the named leg bones about the world side axis (`reindeer().run`).
 - Snow on models: use the true surface slope from screen derivatives (`capped`), not the normal map, or roofs look like salt and pepper.
+- The word check caught the last joke buried under sounds (5 of 85 words lost). No low rumble or big hit under a punchline: check that the final mix gives 0 interpolated words.
