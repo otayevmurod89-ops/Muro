@@ -216,3 +216,11 @@ Earlier:
 - Tears: flat, translucent drops (opacity 0.4, squashed in depth). Round opaque ones look like pebbles.
 - A prop the viewer can read (parchment "TOWER FIXER") tells the twist better than a phone seen from behind.
 - Patch scripts: stop on the first failed match, and re-render only after the patch reports success.
+
+## newton-apple and trojan-horse
+- One memory limit covers everything: a second render beside a 4-worker Full HD render got it killed. Final render alone; previews with one worker.
+- Each film gets its own page folder (`LAB=.lab_<name>`), so a new bundle never changes a running render. Do not touch models a running render uses.
+- Show a prop from its readable side: the wooden horse from the front looked like a cross, in profile it is a horse at once.
+- Dyed clothes: remove the colour from the texture (`undyed`) and tint it; multiplying a dark cloth only makes it darker.
+- Captions sit at 64-71 % of the height: seated people and people in front of tall things need the camera aimed lower so the face stays above.
+- A joke needs a readable cue on screen (light bulb, ticket, stars, ACHOO).
