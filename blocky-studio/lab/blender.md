@@ -7,3 +7,7 @@
 - Smoke is a crowd of displaced balls, clear at the rim. Small additive sprites are skipped; the lamp itself lights the scene.
 - LOOK AT EVERY FACE AT FULL SIZE. For five films the lips of the two bearded men were dragged into their necks (the jaw code took the whole light face for a tooth) and I missed it in small tiles.
 - Hide the body under clothes, or it pokes through sleeves and hems.
+- Sun and sky (user rule 12-25): `look.sky` names a photographed sky in `public/cinema/sky`; its sun is taken out and one hard lamp (0.6 degrees, 5.2) stands in its place, no fill lamps. `look.sun` puts the sun in the picture (a real disc with glare), `look.fill` lifts the shade, `look.ev` shifts exposure. Never draw a sun icon in a sky.
+- Vesuvius is the real one: `public/cinema/terrain/vesuvius.npz` (elevation, AWS Terrain Tiles) with Sentinel-2 colours, towns painted out, 60,000 trees. For other places change the coordinates in `toolbox/terrain/get.py` and `build.py`. Credit: "Contains modified Copernicus Sentinel data 2023" and "Terrain Tiles, Mapzen/AWS".
+- People get one level of subdivision; skin roughness 0.44, saturation 1.1. More made faces red.
+- One render process needs 7 to 9 GB: never two at once at full size.

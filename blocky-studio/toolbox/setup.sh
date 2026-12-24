@@ -14,3 +14,9 @@ cd $W/ov; D=$H/datasets/allenai/objaverse/resolve/main; [ -f paths.json.gz ] || 
 [ -f idx.tsv ] || { python3 -c "print('\n'.join(f'000-{i:03d}' for i in range(160)))" | xargs -P8 -I{} sh -c "[ -f meta/{}.json.gz ] || curl -sSfL --retry 3 -o meta/{}.json.gz $D/metadata/{}.json.gz"; python3 ../mkidx.py; }
 curl -sI localhost:8765/ >/dev/null || (cd $W/ov && nohup python3 -m http.server 8765 >/dev/null 2>&1 &); curl -sI localhost:8766/ >/dev/null || (cd $R && nohup python3 -m http.server 8766 >/dev/null 2>&1 &)
 echo ready
+# Blender (Cycles) as a Python module, and the photographed skies (Poly Haven, CC0)
+[ -x $W/blv/bin/python ] || { uv venv -q -p 3.13 $W/blv && uv pip install -q -p $W/blv/bin/python bpy pillow numpy scipy rasterio pyproj; }
+SK=/home/user/Muro/blocky-studio/public/cinema/sky; mkdir -p $SK; for n in kloofendal_48d_partly_cloudy drackenstein_quarry kloppenheim_06 autumn_field; do
+  [ -f $SK/${n}_8k.png ] || curl -sSL --retry 3 -o $SK/${n}_8k.png https://huggingface.co/datasets/Azily/polyhaven_outdoor/resolve/main/${n}_puresky_8k.png
+  [ -f $SK/${n}_1k.exr ] || curl -sSL --retry 3 -o $SK/${n}_1k.exr https://huggingface.co/datasets/leodriesch/open-hdri-1k/resolve/main/data/polyhaven/${n}_puresky/${n}_puresky_1k.exr
+done

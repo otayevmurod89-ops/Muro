@@ -1,7 +1,7 @@
 // Film look: MSAA half-float render -> depth of field -> bloom -> ACES-like curve, grade, vignette, fine grain.
 import * as THREE from "three";
 import { FullScreenQuad } from "three/examples/jsm/postprocessing/Pass.js";
-export type Look = { exposure?: number; bloom?: number; dof?: { focus: number; range: number; max: number } | null; sat?: number; contrast?: number; tint?: [number, number, number]; vignette?: number; black?: number };
+export type Look = { exposure?: number; bloom?: number; dof?: { focus: number; range: number; max: number } | null; sat?: number; contrast?: number; tint?: [number, number, number]; vignette?: number; black?: number; /** Blender only: a photographed sky and where its sun stands */ sky?: string; sun?: [number, number, number]; fill?: number; ev?: number };
 const vs = "varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,1.,1.);}";
 export class Film {
   readonly main: THREE.WebGLRenderTarget; private half: THREE.WebGLRenderTarget; private a: THREE.WebGLRenderTarget; private b: THREE.WebGLRenderTarget; private c: THREE.WebGLRenderTarget; private d: THREE.WebGLRenderTarget;

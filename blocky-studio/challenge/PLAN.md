@@ -64,3 +64,11 @@ vidIQ statistics cost 5 credits a call and the balance is empty; claim the free 
 | 12-24 | 20:00 | I Accidentally Won the Trojan War | https://www.youtube.com/watch?v=7FFBp56P0eo | went public at 20:00 (checked) |
 | 12-25 | 13:00 | I Crashed Santa's Sleigh | https://www.youtube.com/watch?v=vpV6DsvxV0A | post 71f7b16c, publishAt 13:00 |
 | 12-25 | 20:00 | I Told Pompeii It Would Be Sunny | https://www.youtube.com/watch?v=lN-C8l3xkt4 | post 63f378ae, publishAt 20:00 |
+
+## The user's standing look rules (12-25, "miyyanga quyib ol")
+1. The sun must look and light like the real one: a real glaring disc in a real sky, never a drawn icon; one hard sun, blue sky light in the shade.
+2. Shadows as in life: sharp where things touch, softer with distance, dark enough.
+3. Strong, rich colours.
+4. Skin and every material smooth, clean and clear.
+5. Mountains and landscapes from real 3D models or real terrain, never procedural lumps.
+6. 4K files, Blender Cycles, Zack D Films as the bar. Every face checked at full size.

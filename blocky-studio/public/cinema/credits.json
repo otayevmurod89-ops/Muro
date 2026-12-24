@@ -574,5 +574,17 @@
   "author": "shedmon",
   "license": "CC-BY-4.0",
   "source": "https://sketchfab.com/3d-models/b44d66b16ba543c9825af6f95bd3d678"
+ },
+ "vesuvius": {
+  "title": "Vesuvius: Terrain Tiles (AWS/Mapzen) and Copernicus Sentinel-2, July 2023, modified",
+  "author": "Copernicus / Mapzen",
+  "license": "open data",
+  "source": "https://registry.opendata.aws/terrain-tiles/"
+ },
+ "skies": {
+  "title": "Kloofendal 48d, Drackenstein Quarry, Kloppenheim 06, Autumn Field (pure skies)",
+  "author": "Poly Haven",
+  "license": "CC0",
+  "source": "https://polyhaven.com/hdris"
  }
 }

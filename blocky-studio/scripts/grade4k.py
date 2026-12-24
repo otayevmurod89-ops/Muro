@@ -8,7 +8,7 @@ for f in fr:
     if os.path.exists(q) or not os.path.exists(p): continue
     im = Image.open(p).convert("RGB"); a = np.asarray(im, np.float32) / 255
     hot = np.clip(a.max(2, keepdims=True) - 0.86, 0, 1) * 5 * a; g = np.asarray(Image.fromarray((np.clip(hot, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(im.width / 60)), np.float32) / 255; a = 1 - (1 - np.clip(a, 0, 1)) * (1 - g * 0.22)
-    a = np.clip((a - 0.02) / 0.94, 0, 1); a = a + 0.42 * (a * a * (3 - 2 * a) - a); y = (a @ np.array([.2126, .7152, .0722], np.float32))[..., None]; a = np.clip(y + (a - y) * 1.24, 0, 1)
+    a = np.clip((a - 0.02) / 0.94, 0, 1); a = a + 0.5 * (a * a * (3 - 2 * a) - a); y = (a @ np.array([.2126, .7152, .0722], np.float32))[..., None]; a = np.clip(y + (a - y) * 1.34, 0, 1)
     b = Image.fromarray((a * 255 + .5).astype(np.uint8)).resize((W, H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2.2, 70, 2)); b = Image.fromarray(np.clip(np.asarray(b, np.float32) * vig + np.random.default_rng(f).normal(0, 1.3, (H, W, 1)).astype(np.float32), 0, 255).astype(np.uint8))
     ov = f"{D}/d{f:05d}.png"
     if os.path.exists(ov): t = Image.open(ov).convert("RGBA"); t = t if t.size == (W, H) else t.resize((W, H), Image.LANCZOS); b.paste(t, (0, 0), t)
