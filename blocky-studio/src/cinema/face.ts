@@ -30,13 +30,14 @@ export const faceMorphs = (geo: THREE.BufferGeometry, mk: Marks, kind: "skin" | 
     const comp = new Int32Array(c).fill(-1); const ym: number[] = [], yn: number[] = []; let nc = 0;
     for (let i = 0; i < c; i++) if (comp[i] < 0) { const q = [i]; comp[i] = nc; while (q.length) for (const b of nb[q.pop()!].keys()) if (comp[b] < 0) { comp[b] = nc; q.push(b); } nc++; }
     for (let i = 0; i < n; i++) { const k = comp[w[i]]; ym[k] = (ym[k] ?? 0) + Y[i]; yn[k] = (yn[k] ?? 0) + 1; }
+    const main = yn.reduce((m, v, k) => (v > yn[m] ? k : m), 0); // the face itself is never a tooth, however light the model
     // split the loose pieces into upper and lower teeth at the widest gap between their heights
     const mz: number[] = [], mx: number[] = [], hi: number[] = [], lo: number[] = [], vm: number[] = []; const Uv = geo.attributes.uv; for (let i = 0; i < n; i++) { const k = comp[w[i]]; hi[k] = Math.max(hi[k] ?? -1e9, Y[i]); vm[k] = (vm[k] ?? 0) + Uv.getY(i) / yn[k]; lo[k] = Math.min(lo[k] ?? 1e9, Y[i]); mz[k] = (mz[k] ?? 0) + Z[i] / yn[k]; mx[k] = Math.max(mx[k] ?? 0, Math.abs(X[i])); }
     const loose = [...new Set(Array.from(comp))].filter((k) => { const y = ym[k] / yn[k]; return yn[k] < 700 && Math.abs(y - mk.mouthY) < 3 && mz[k] > mk.lipZ - 8 && mx[k] < 4; }).map((k) => hi[k]).filter((v) => Math.abs(v - mk.mouthY) < 1.3).sort((a, b) => a - b);
     let split = mk.mouthY + 0.1, gap = 0; for (let i = 1; i < loose.length; i++) if (loose[i] - loose[i - 1] > gap) { gap = loose[i] - loose[i - 1]; split = (loose[i] + loose[i - 1]) / 2; }
     geo.userData.teeth = { split, mouth: mk.mouthY, loose: loose.map((v) => +v.toFixed(2)) };
     for (let i = 0; i < n; i++) {
-      const a = chin[w[i]], b = nose[w[i]], isl = (a > 1e8 && b > 1e8) || (yn[comp[w[i]]] < 1500 && Math.abs(ym[comp[w[i]]] / yn[comp[w[i]]] - mk.mouthY) < 4);
+      const a = chin[w[i]], b = nose[w[i]], isl = (a > 1e8 && b > 1e8) || (comp[w[i]] !== main && yn[comp[w[i]]] < 1500 && Math.abs(ym[comp[w[i]]] / yn[comp[w[i]]] - mk.mouthY) < 4);
       let l = isl ? (Uv.getY(i) < 0.9505 ? 1 : 0) : S(-1.6, 1.6, b - a);
       if (!inR(i)) l = 0;
       const mouth = Math.abs(X[i]) < 3 && Math.abs(Y[i] - mk.mouthY) < 2.2; if (!isl && mouth && Z[i] > mk.lipZ - 7) l = b - a > 0 ? 1 : 0;

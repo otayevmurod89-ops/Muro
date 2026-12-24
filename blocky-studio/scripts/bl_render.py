@@ -1,0 +1,194 @@
+"""Renders dumped frames with Blender Cycles.  python scripts/cycles.py <dumpdir> <outdir> <f1,f2|a-b> [w h spp threads]"""
+import sys, json, base64, io, os, math, time, tempfile
+import numpy as np, bpy
+from mathutils import Matrix, Vector
+D, O, SPEC = sys.argv[1:4]; W, H, SPP, TH = (list(map(int, sys.argv[4:8])) + [1080, 1920, 24, 4][len(sys.argv[4:8]):]); os.makedirs(O, exist_ok=True)
+fl = lambda s, n: np.frombuffer(base64.b64decode(s), np.float32).reshape(-1, n)
+frames = list(range(*(lambda a, b: (a, b + 1))(*map(int, SPEC.split("-"))))) if "-" in SPEC else [int(x) for x in SPEC.split(",")]
+info = json.load(open(D + "/info.json")); shot = lambda f: next(i for i, s in enumerate(info) if s["start"] <= f < s["end"])
+UP = Matrix.Rotation(math.pi / 2, 4, "X"); M4 = lambda a: Matrix(np.array(a, float).reshape(4, 4).T.tolist()); up3 = lambda p: np.stack([p[:, 0], -p[:, 2], p[:, 1]], 1)
+tmp = tempfile.mkdtemp()
+class Shot:
+    def __init__(s, d):
+        bpy.ops.wm.read_factory_settings(use_empty=True); s.sc = bpy.context.scene; s.d = d; s.img = {}; s.geo = {}; s.mesh = {}; s.mat = {}; s.obj = {}; s.lights = []; s.puffs = {}; s.flakes = None; s.setup(d)
+    def setup(s, d):
+        c = s.sc; c.render.engine = "CYCLES"; y = c.cycles; y.device = "CPU"; y.samples = SPP; y.use_adaptive_sampling = True; y.adaptive_threshold = 0.04; y.use_denoising = True; y.denoiser = "OPENIMAGEDENOISE"; y.denoising_input_passes = "RGB_ALBEDO_NORMAL"; y.denoising_prefilter = "FAST"; y.max_bounces = 5; y.diffuse_bounces = 2; y.glossy_bounces = 2; y.transmission_bounces = 3; y.transparent_max_bounces = 10; y.volume_bounces = 0; y.caustics_reflective = y.caustics_refractive = False; y.sample_clamp_indirect = 4; y.sample_clamp_direct = 12; y.blur_glossy = 1; y.use_light_tree = False
+        c.render.use_persistent_data = True; c.render.threads_mode = "FIXED"; c.render.threads = TH; c.render.resolution_x, c.render.resolution_y = W, H; c.render.resolution_percentage = 100; c.render.image_settings.file_format = "PNG"; c.render.image_settings.compression = 15; c.render.film_transparent = False; c.render.filter_size = 1.2
+        c.view_settings.view_transform = "AgX"; c.view_settings.look = "AgX - Punchy"; c.view_settings.exposure = float(os.environ.get("EXPO", 1.0))
+        cam = bpy.data.cameras.new("cam"); s.cam = bpy.data.objects.new("cam", cam); c.collection.objects.link(s.cam); c.camera = s.cam; cam.sensor_fit = "VERTICAL"; cam.sensor_height = 24
+        w = bpy.data.worlds.new("w"); c.world = w; w.use_nodes = True; nt = w.node_tree; bg = nt.nodes["Background"]
+        if d["sky"]:
+            k = d["sky"]; px = np.frombuffer(base64.b64decode(k["px"]), np.float32).reshape(-1, 3); a = np.ones((len(px), 4), np.float32); a[:, :3] = px; im = bpy.data.images.new("sky", k["w"], k["h"], float_buffer=True); im.pixels.foreach_set(a.ravel()); im.update(); e = nt.nodes.new("ShaderNodeTexEnvironment"); e.image = im; nt.links.new(e.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = 1.0
+        else: v = d["bg"] or [0.5, 0.5, 0.5]; bg.inputs[0].default_value = (*v[:3], 1); bg.inputs[1].default_value = 0.8
+    def image(s, id, data):
+        if id in s.img and not data: return s.img[id]
+        h, b = data.split(",", 1); p = f"{tmp}/{len(os.listdir(tmp))}.{'png' if 'png' in h else 'jpg'}"; open(p, "wb").write(base64.b64decode(b))
+        if id in s.img: s.img[id].filepath = p; s.img[id].reload(); return s.img[id]
+        s.img[id] = bpy.data.images.load(p); return s.img[id]
+    def material(s, m, skinned):
+        k = m["id"] + ("s" if skinned else "")
+        if (m["bl"] or {}).get("kind") == "beam": return s.beam(k, m["bl"])
+        if k in s.mat: return s.mat[k]
+        M = bpy.data.materials.new(m["name"] or "m"); M.use_nodes = True; nt = M.node_tree; N, L = nt.nodes, nt.links; b = N["Principled BSDF"]; outn = N["Material Output"]; s.mat[k] = M
+        def tex(t, data):
+            n = N.new("ShaderNodeTexImage"); n.image = s.img[t["id"]]; n.interpolation = "Cubic" if not data else "Linear"; n.extension = "CLIP" if t["wrap"] == "clip" else "REPEAT"
+            if data and n.image.colorspace_settings.name != "Non-Color": n.image = n.image.copy(); n.image.colorspace_settings.name = "Non-Color"
+            u = N.new("ShaderNodeUVMap"); u.uv_map = "uv1" if t["uv"] == 1 else "uv"; mp = N.new("ShaderNodeMapping"); rx, ry = t["rep"]; ox, oy = t["off"]
+            if t["flip"]: mp.inputs[1].default_value = (ox, oy, 0); mp.inputs[3].default_value = (rx, ry, 1)
+            else: mp.inputs[1].default_value = (ox, 1 - oy, 0); mp.inputs[3].default_value = (rx, -ry, 1)
+            L.new(u.outputs[0], mp.inputs[0]); L.new(mp.outputs[0], n.inputs[0]); return n
+        def mul(a, col):
+            n = N.new("ShaderNodeMix"); n.data_type = "RGBA"; n.blend_type = "MULTIPLY"; n.inputs[0].default_value = 1; L.new(a, n.inputs[6])
+            if isinstance(col, (list, tuple)): n.inputs[7].default_value = (*col[:3], 1)
+            else: L.new(col, n.inputs[7])
+            return n.outputs[2]
+        c = m["color"]; cur = None; t = m["map"]; mapn = None; bl = m["bl"] or {}
+        if bl.get("kind") == "mountain": cur = s.mountain(N, L, bl["h"], b)
+        else:
+            if t: mapn = tex(t, False); cur = mapn.outputs[0]; cur = mul(cur, c) if min(c) < 0.999 or max(c) > 1.001 else cur
+            if m["vc"]: v = N.new("ShaderNodeVertexColor"); v.layer_name = "col"; cur = mul(cur, v.outputs[0]) if cur else mul(v.outputs[0], c)
+        if bl.get("kind") == "snow":
+            g = N.new("ShaderNodeNewGeometry"); sp = N.new("ShaderNodeSeparateXYZ"); L.new(g.outputs["Normal"], sp.inputs[0]); r = N.new("ShaderNodeMapRange"); r.inputs[1].default_value = bl["lo"]; r.inputs[2].default_value = bl["lo"] + 0.3; L.new(sp.outputs[2], r.inputs[0]); x = N.new("ShaderNodeMix"); x.data_type = "RGBA"; L.new(r.outputs[0], x.inputs[0]); x.inputs[7].default_value = (0.86, 0.9, 0.96, 1)
+            if cur: L.new(cur, x.inputs[6])
+            else: x.inputs[6].default_value = (*c, 1)
+            cur = x.outputs[2]
+        if bl.get("kind") == "soot" and cur:
+            n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 5.5; n.inputs["Detail"].default_value = 4; tc = N.new("ShaderNodeUVMap"); tc.uv_map = "uv"; L.new(tc.outputs[0], n.inputs["Vector"]); mr = N.new("ShaderNodeMapRange"); mr.inputs[1].default_value = 0.54; mr.inputs[2].default_value = 0.66; mr.inputs[3].default_value = 1; mr.inputs[4].default_value = 0.22; L.new(n.outputs[0], mr.inputs[0]); cc = N.new("ShaderNodeCombineColor"); [L.new(mr.outputs[0], cc.inputs[i]) for i in range(3)]; cur = mul(cur, cc.outputs[0])
+        if "needle" in (m["name"] or "").lower() and cur: cur = mul(cur, (0.62, 1.25, 0.6))
+        if cur: L.new(cur, b.inputs["Base Color"])
+        else: b.inputs["Base Color"].default_value = (*c, 1)
+        b.inputs["Roughness"].default_value = max(0.12, m["rough"]); b.inputs["Metallic"].default_value = m["metal"]
+        for key, inp, ch in (("roughMap", "Roughness", 1), ("metalMap", "Metallic", 2)):
+            if m[key]: n = tex(m[key], True); q = N.new("ShaderNodeSeparateColor"); L.new(n.outputs[0], q.inputs[0]); mm = N.new("ShaderNodeMath"); mm.operation = "MULTIPLY"; mm.inputs[1].default_value = m["rough" if key == "roughMap" else "metal"]; L.new(q.outputs[ch], mm.inputs[0]); L.new(mm.outputs[0], b.inputs[inp])
+        if m["normal"]: n = tex(m["normal"], True); q = N.new("ShaderNodeNormalMap"); q.uv_map = "uv1" if m["normal"]["uv"] == 1 else "uv"; q.inputs[0].default_value = (m["nscale"] or [1, 1])[0]; L.new(n.outputs[0], q.inputs[1]); L.new(q.outputs[0], b.inputs["Normal"])
+        if m["sheen"] > 0:
+            hs = N.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = 1.22; hs.inputs["Value"].default_value = 0.94
+            if cur: L.new(cur, hs.inputs["Color"]); L.new(hs.outputs[0], b.inputs["Base Color"])
+            b.inputs["Subsurface Weight"].default_value = 0.22; b.inputs["Subsurface Radius"].default_value = (1, 0.35, 0.2); b.inputs["Subsurface Scale"].default_value = 0.012; b.inputs["Roughness"].default_value = 0.46; b.inputs["Specular IOR Level"].default_value = 0.42
+        elif skinned and not m["roughMap"]: b.inputs["Sheen Weight"].default_value = 0.12; b.inputs["Specular IOR Level"].default_value = 0.3
+        if m["sheen"] > 0: # the inside of the mouth, nostrils and lids is dark
+            cv = N.new("ShaderNodeAttribute"); cv.attribute_name = "cav"; src = b.inputs["Base Color"].links[0].from_socket if b.inputs["Base Color"].links else None
+            if src: q2 = N.new("ShaderNodeMath"); q2.operation = "POWER"; q2.inputs[1].default_value = 1.2; L.new(cv.outputs["Fac"], q2.inputs[0]); cc = N.new("ShaderNodeCombineColor"); [L.new(q2.outputs[0], cc.inputs[i]) for i in range(3)]; L.new(mul(src, cc.outputs[0]), b.inputs["Base Color"])
+        if any(w in (m["name"] or "").lower() for w in ("hair", "beard", "moustache", "brow")): b.inputs["Specular IOR Level"].default_value = 0.12; b.inputs["Roughness"].default_value = 0.75; b.inputs["Sheen Weight"].default_value = 0
+        if m["trans"] > 0: b.inputs["Transmission Weight"].default_value = m["trans"]
+        em = m["emissive"] or [0, 0, 0]
+        if m["type"] == "MeshBasicMaterial" or (m["emit"] and max(em) > 0):
+            e = "Emission Color"; basic = m["type"] == "MeshBasicMaterial"
+            if basic: b.inputs["Base Color"].default_value = (0, 0, 0, 1); [L.remove(l) for l in list(b.inputs["Base Color"].links)]
+            src = cur if basic else (tex(m["emissiveMap"], False).outputs[0] if m["emissiveMap"] else None)
+            if src: L.new(src if basic else mul(src, em), b.inputs[e])
+            else: b.inputs[e].default_value = (*(c if basic else em), 1)
+            b.inputs["Emission Strength"].default_value = 1 if basic else m["emit"]
+        a = None
+        if mapn and (m["transparent"] or m["alphaTest"] > 0): a = mapn.outputs[1]
+        if a is not None and m["alphaTest"] > 0: q = N.new("ShaderNodeMath"); q.operation = "GREATER_THAN"; q.inputs[1].default_value = m["alphaTest"]; L.new(a, q.inputs[0]); a = q.outputs[0]
+        if a is not None: L.new(a, b.inputs["Alpha"])
+        elif m["transparent"] and m["opacity"] < 0.97: b.inputs["Alpha"].default_value = m["opacity"]
+        s.fog(nt, b.outputs[0], outn); return M
+    def beam(s, k, bl):
+        """a column of light: adds to what is behind it, brightest at its foot, with running rings"""
+        M = s.mat.get(k)
+        if M is None:
+            M = s.mat[k] = bpy.data.materials.new("beam"); M.use_nodes = True; nt = M.node_tree; N, L = nt.nodes, nt.links; N.remove(N["Principled BSDF"]); u = N.new("ShaderNodeUVMap"); u.uv_map = "uv"; sp = N.new("ShaderNodeSeparateXYZ"); L.new(u.outputs[0], sp.inputs[0]); w = N.new("ShaderNodeMath"); w.operation = "MULTIPLY_ADD"; w.inputs[1].default_value = -60; w.name = "phase"; L.new(sp.outputs[1], w.inputs[0]); sn = N.new("ShaderNodeMath"); sn.operation = "SINE"; L.new(w.outputs[0], sn.inputs[0]); a = N.new("ShaderNodeMath"); a.operation = "MULTIPLY_ADD"; a.inputs[1].default_value = 0.3; a.inputs[2].default_value = 0.65; L.new(sn.outputs[0], a.inputs[0]); b = N.new("ShaderNodeMath"); b.operation = "MULTIPLY"; L.new(a.outputs[0], b.inputs[0]); iv = N.new("ShaderNodeMath"); iv.operation = "SUBTRACT"; iv.inputs[0].default_value = 1; L.new(sp.outputs[1], iv.inputs[1]); L.new(iv.outputs[0], b.inputs[1]); c = N.new("ShaderNodeMath"); c.operation = "MULTIPLY"; c.name = "power"; L.new(b.outputs[0], c.inputs[0])
+            e = N.new("ShaderNodeEmission"); e.inputs[0].default_value = (0.30, 0.72, 1, 1); L.new(c.outputs[0], e.inputs[1]); t = N.new("ShaderNodeBsdfTransparent"); ad = N.new("ShaderNodeAddShader"); L.new(e.outputs[0], ad.inputs[0]); L.new(t.outputs[0], ad.inputs[1]); L.new(ad.outputs[0], N["Material Output"].inputs[0])
+        M.node_tree.nodes["phase"].inputs[2].default_value = -bl["t"] * 30; M.node_tree.nodes["power"].inputs[1].default_value = 0.95 * bl["p"]; return M
+    def fog(s, nt, sh, outn):
+        f = s.d["fog"]
+        if not f or f["d"] <= 0: return
+        N, L = nt.nodes, nt.links; c = N.new("ShaderNodeCameraData"); a = N.new("ShaderNodeMath"); a.operation = "MULTIPLY"; a.inputs[1].default_value = f["d"]; L.new(c.outputs[2], a.inputs[0]); b = N.new("ShaderNodeMath"); b.operation = "POWER"; b.inputs[1].default_value = 2; L.new(a.outputs[0], b.inputs[0]); e = N.new("ShaderNodeMath"); e.operation = "MULTIPLY"; e.inputs[1].default_value = -1; L.new(b.outputs[0], e.inputs[0]); x = N.new("ShaderNodeMath"); x.operation = "EXPONENT"; L.new(e.outputs[0], x.inputs[0]); o = N.new("ShaderNodeMath"); o.operation = "SUBTRACT"; o.inputs[0].default_value = 1; L.new(x.outputs[0], o.inputs[1]); lp = N.new("ShaderNodeLightPath"); z = N.new("ShaderNodeMath"); z.operation = "MULTIPLY"; L.new(o.outputs[0], z.inputs[0]); L.new(lp.outputs[0], z.inputs[1]); em = N.new("ShaderNodeEmission"); em.inputs[0].default_value = (*f["color"], 1); mx = N.new("ShaderNodeMixShader"); L.new(z.outputs[0], mx.inputs[0]); L.new(sh, mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], outn.inputs[0])
+    def mountain(s, N, L, h, b):
+        g = N.new("ShaderNodeNewGeometry"); sp = N.new("ShaderNodeSeparateXYZ"); L.new(g.outputs["Position"], sp.inputs[0]); n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 0.12; n.inputs["Detail"].default_value = 12; n.inputs["Roughness"].default_value = 0.62; L.new(g.outputs["Position"], n.inputs["Vector"])
+        r = N.new("ShaderNodeMapRange"); r.inputs[1].default_value = -5; r.inputs[2].default_value = h - 5; L.new(sp.outputs[2], r.inputs[0]); a = N.new("ShaderNodeMath"); a.operation = "MULTIPLY_ADD"; a.inputs[1].default_value = 0.7; a.inputs[2].default_value = -0.35; L.new(n.outputs[0], a.inputs[0]); q = N.new("ShaderNodeMath"); q.operation = "ADD"; L.new(r.outputs[0], q.inputs[0]); L.new(a.outputs[0], q.inputs[1])
+        ns = N.new("ShaderNodeSeparateXYZ"); L.new(g.outputs["Normal"], ns.inputs[0]); st = N.new("ShaderNodeMath"); st.operation = "MULTIPLY_ADD"; st.inputs[1].default_value = -0.45; st.inputs[2].default_value = 0.33; L.new(ns.outputs[2], st.inputs[0]); q2 = N.new("ShaderNodeMath"); q2.operation = "ADD"; L.new(q.outputs[0], q2.inputs[0]); L.new(st.outputs[0], q2.inputs[1])
+        cr = N.new("ShaderNodeValToRGB"); e = cr.color_ramp.elements; e[0].position = 0.22; e[0].color = (0.045, 0.10, 0.018, 1); e[1].position = 0.86; e[1].color = (0.30, 0.20, 0.15, 1); x = e.new(0.40); x.color = (0.11, 0.16, 0.035, 1); x = e.new(0.52); x.color = (0.14, 0.09, 0.055, 1); L.new(q2.outputs[0], cr.inputs[0])
+        n2 = N.new("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value = 0.9; n2.inputs["Detail"].default_value = 14; n2.inputs["Roughness"].default_value = 0.7; L.new(g.outputs["Position"], n2.inputs["Vector"]); bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.9; bp.inputs["Distance"].default_value = 1.6; L.new(n2.outputs[0], bp.inputs["Height"]); L.new(bp.outputs[0], b.inputs["Normal"]); return cr.outputs[0]
+    def build(s, id, g, weld):
+        """a mesh; welded ones (people) keep one vertex per place so they can be smoothed"""
+        p = up3(fl(g["pos"], 3)); n = len(p); idx = np.frombuffer(base64.b64decode(g["idx"]), np.uint32).astype(np.int64) if g["idx"] else np.arange(n); a, k = g["range"]; idx = idx[a:a + k] if k >= 0 else idx[a:]; idx = idx[: len(idx) // 3 * 3]; tri = idx.reshape(-1, 3); mi = np.zeros(len(tri), np.int32)
+        for q in g["groups"]: mi[(q["start"] - a) // 3:(q["start"] - a + min(q["count"], 1 << 40)) // 3] = q.get("materialIndex", 0)
+        first = np.arange(n); inv = first
+        if weld: key = np.round(fl(g["pos"], 3) * 1e4 if np.ptp(fl(g["pos"], 3)) < 10 else fl(g["pos"], 3) * 1e2).astype(np.int64); _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True); inv = inv.ravel()
+        vt = inv[tri]; ok = (vt[:, 0] != vt[:, 1]) & (vt[:, 1] != vt[:, 2]) & (vt[:, 0] != vt[:, 2]); tri, vt, mi = tri[ok], vt[ok], mi[ok]
+        if weld: srt = np.sort(vt, 1); _, u = np.unique(srt, axis=0, return_index=True); u = np.sort(u); tri, vt, mi = tri[u], vt[u], mi[u]
+        m = bpy.data.meshes.new(id[:20]); m.vertices.add(len(first)); m.vertices.foreach_set("co", p[first].ravel()); m.loops.add(vt.size); m.loops.foreach_set("vertex_index", vt.ravel().astype(np.int32)); m.polygons.add(len(vt)); m.polygons.foreach_set("loop_start", np.arange(0, vt.size, 3, dtype=np.int32)); m.polygons.foreach_set("material_index", mi); lp = tri.ravel()
+        for nm in ("uv", "uv1"):
+            if g[nm]: m.uv_layers.new(name=nm).data.foreach_set("uv", fl(g[nm], 2)[lp].ravel())
+        if g["col"]: m.attributes.new("col", "FLOAT_COLOR", "CORNER").data.foreach_set("color", fl(g["col"], 4)[lp].ravel())
+        a = m.attributes.new("cav", "FLOAT", "CORNER"); a.data.foreach_set("value", fl(g["cav"], 1)[lp].ravel() if g["cav"] else np.ones(len(lp), np.float32))
+        m.update(calc_edges=True); m.polygons.foreach_set("use_smooth", np.ones(len(vt), bool)); 
+        if not weld and g["nor"]: m.normals_split_custom_set(up3(fl(g["nor"], 3))[lp].tolist())
+        return m, first
+    def frame(s, d, f):
+        for k, v in d["images"].items(): s.image(k, v)
+        s.geo.update(d["geos"]); sc = s.sc; seen = set()
+        for o in d["objs"]:
+            [s.material(q, False) for q in o["mats"] if (q["bl"] or {}).get("kind") == "beam"]
+            dyn = "def" in o; key = (o["geo"], dyn, o["id"] if dyn else "", tuple(m["id"] for m in o["mats"])); 
+            if key not in s.mesh:
+                m, first = s.build(o["geo"], s.geo[o["geo"]], dyn or ("inst" in o and o["mats"][0]["vc"]))
+                for q in o["mats"]: m.materials.append(s.material(q, dyn))
+                s.mesh[key] = (m, first)
+            m, first = s.mesh[key]; ms = [M4(o["m"])] if "inst" not in o else [M4(x) for x in fl(o["inst"], 16)]
+            for i, w in enumerate(ms):
+                ok = (o["id"], i); seen.add(ok); b = s.obj.get(ok)
+                if b is None: b = s.obj[ok] = bpy.data.objects.new(o["name"] or "o", m); sc.collection.objects.link(b); 
+                if b.data is not m: b.data = m
+                b.hide_render = False; b.visible_shadow = bool(o["cast"])
+                if not dyn: w = UP @ w @ UP.inverted(); (b.matrix_world != w) and setattr(b, "matrix_world", w)
+            if dyn:
+                m.vertices.foreach_set("co", up3(fl(o["def"]["pos"], 3))[first].ravel()); m.update()
+        for k, b in s.obj.items():
+            if k not in seen: b.hide_render = True
+        s.light(d); s.sprites(d); s.points(d); c = d["cam"]; cd = s.cam.data; s.cam.matrix_world = UP @ M4(c["m"]); cd.lens = 12 / math.tan(math.radians(c["fov"]) / 2); cd.clip_start = 0.03; cd.clip_end = 2500; df = (d["look"] or {}).get("dof")
+        cd.dof.use_dof = bool(df)
+        if df: fm = cd.lens / 1000; dia = 2 * df["max"] / 720 * 0.024 * W / H * 0.75; cd.dof.focus_distance = df["focus"]; cd.dof.aperture_fstop = max(0.3, fm * fm / (df["focus"] * dia))
+        sc.render.filepath = os.path.abspath(f"{O}/f{f:05d}.png"); sc.cycles.seed = f; bpy.ops.render.render(write_still=True)
+    def light(s, d):
+        for i, l in enumerate(d["lights"]):
+            if l["type"] == "HemisphereLight" or l["type"] == "AmbientLight": continue
+            while len(s.lights) <= i: s.lights.append(None)
+            kind = {"DirectionalLight": "SUN", "PointLight": "POINT", "SpotLight": "SPOT", "RectAreaLight": "AREA"}.get(l["type"], "POINT"); L = s.lights[i]
+            if L is None: q = bpy.data.lights.new("l", kind); L = s.lights[i] = bpy.data.objects.new("l", q); s.sc.collection.objects.link(L)
+            q = L.data; q.color = [1 + (x - 1) * 0.6 for x in l["color"]]; p = Vector((l["pos"][0], -l["pos"][2], l["pos"][1])); L.location = p
+            if kind == "SUN": t = l["to"] or [0, 0, 0]; v = Vector((t[0], -t[2], t[1])) - p; L.rotation_euler = v.to_track_quat("-Z", "Y").to_euler(); q.energy = l["I"] * (1.0 if l["cast"] else 0.3); q.angle = math.radians(2.2 if l["cast"] else 40)
+            else: q.energy = l["I"] * 4 * math.pi * (0.6 if kind == "POINT" else 1); q.shadow_soft_size = 0.12
+    def cloudmat(s, col, add, soft=False, thin=False):
+        k = ("puff", tuple(round(x, 2) for x in col), add, soft, thin)
+        if k in s.mat: return s.mat[k]
+        M = bpy.data.materials.new("puff"); M.use_nodes = True; nt = M.node_tree; b = nt.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (*col, 1); b.inputs["Roughness"].default_value = 1; b.inputs["Specular IOR Level"].default_value = 0
+        if add: b.inputs["Emission Color"].default_value = (*col, 1); b.inputs["Emission Strength"].default_value = 6
+        if soft:
+            N, L = nt.nodes, nt.links; w = N.new("ShaderNodeLayerWeight"); w.inputs[0].default_value = 0.5; mr = N.new("ShaderNodeMapRange"); mr.interpolation_type = "SMOOTHSTEP"; mr.inputs[1].default_value = 0.92; mr.inputs[2].default_value = 0.35; mr.inputs[3].default_value = 0; mr.inputs[4].default_value = 0.92 if not thin else 0.35; L.new(w.outputs[1], mr.inputs[0]); L.new(mr.outputs[0], b.inputs["Alpha"])
+            n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 3.2; n.inputs["Detail"].default_value = 8; n.inputs["Roughness"].default_value = 0.65; tc = N.new("ShaderNodeTexCoord"); L.new(tc.outputs["Object"], n.inputs["Vector"]); bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.8; bp.inputs["Distance"].default_value = 0.25; L.new(n.outputs[0], bp.inputs["Height"]); L.new(bp.outputs[0], b.inputs["Normal"])
+        s.mat[k] = M; return M
+    def sprites(s, d):
+        """smoke is a crowd of billowed balls: real light and shadow, no flat cards"""
+        if d["sprites"] and "ball" not in s.mesh:
+            L = []
+            for v in range(5):
+                bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=5, radius=1); o = bpy.context.object; t = bpy.data.textures.new("b%d" % v, "CLOUDS"); t.noise_scale = 0.8; t.noise_depth = 3; q = o.modifiers.new("d", "DISPLACE"); q.texture = t; q.strength = 0.55; q.mid_level = 0.55; e = bpy.data.objects.new("e%d" % v, None); e.location = (v * 7.3, 3, 1); s.sc.collection.objects.link(e); q.texture_coords = "OBJECT"; q.texture_coords_object = e; bpy.context.view_layer.update(); m = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); m.polygons.foreach_set("use_smooth", np.ones(len(m.polygons), bool)); L.append(m); bpy.data.objects.remove(o)
+            s.mesh["ball"] = L
+        live = set()
+        for p in d["sprites"]:
+            M = M4(p["m"]); W0 = M.to_scale()[0]
+            if p["add"] and W0 < 5: continue # a lamp glow: the light itself is in the scene
+            col = p["color"] if p["add"] else [sum(p["color"]) / 3 * 0.65 + x * 0.35 for x in p["color"]]; mt = s.cloudmat(col, p["add"], not p["add"], W0 < 5); live.add(p["id"]); rec = s.puffs.get(p["id"])
+            if rec is None: n = len(s.puffs); o = bpy.data.objects.new("p", s.mesh["ball"][n % 5].copy()); o.data.materials.append(mt); s.sc.collection.objects.link(o); rec = s.puffs[p["id"]] = (o, n)
+            o, n = rec; o.data.materials[0] = mt; sz = W0 * (0.1 if p["add"] else 0.56 if W0 > 5 else 0.3) * min(1, p["op"] / 0.55) ** 0.5; o.matrix_world = Matrix.LocRotScale(UP @ M.translation, Matrix.Rotation(p["rot"] + n, 3, (0.4, 0.5, 0.77)).to_quaternion(), Vector((sz, sz, sz))); o.hide_render = False
+        for k, (o, n) in s.puffs.items():
+            if k not in live: o.hide_render = True
+    def points(s, d):
+        if s.flakes: s.flakes.hide_render = True
+        if not d["points"]: return
+        P = d["points"][0]; u = P["u"]; p = fl(P["pos"], 3).astype(float); B = u["B"]; c = np.array(d["cam"]["m"][12:15]) * [1, 1, 1]; q = p + np.array(u["w"]) * u["t"]; q = np.mod(q - c + B / 2, B) - B / 2 + c; keep = (np.linalg.norm(q - c, axis=1) > 4.5) & (np.linalg.norm(q - c, axis=1) < B * 0.5); q[~keep] = [0, -500, 0]; n = len(q)
+        r = (u["S"] or 0.03) * (0.45 if (u["br"] or 1) > 0.5 else 0.2); g_ = (1 + 5 ** 0.5) / 2; tet = np.array([[-1, g_, 0], [1, g_, 0], [-1, -g_, 0], [1, -g_, 0], [0, -1, g_], [0, 1, g_], [0, -1, -g_], [0, 1, -g_], [g_, 0, -1], [g_, 0, 1], [-g_, 0, -1], [-g_, 0, 1]]) / 1.9 * r; v = (up3(q)[:, None] + tet[None]).reshape(-1, 3); 
+        if not s.flakes: fc = np.array([[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]]); m = bpy.data.meshes.new("fl"); m.from_pydata(v.tolist(), [], (np.arange(n)[:, None, None] * 12 + fc[None]).reshape(-1, 3).tolist()); m.polygons.foreach_set("use_smooth", np.ones(len(m.polygons), bool)); m.materials.append(s.cloudmat([u["br"] or 0.9] * 3, False)); s.flakes = bpy.data.objects.new("fl", m); s.sc.collection.objects.link(s.flakes)
+        s.flakes.data.vertices.foreach_set("co", v.ravel().astype(np.float32)); s.flakes.data.update(); s.flakes.hide_render = False
+cur = None; S = None
+for f in frames:
+    if os.path.exists(f"{O}/f{f:05d}.png"): continue
+    t = time.time(); d = json.load(open(f"{D}/d{f:05d}.json")); k = shot(f)
+    if k != cur:
+        if not d["geos"] or not d["objs"]: raise SystemExit("first frame of a shot must carry its geometry")
+        S = Shot(d); cur = k
+    S.frame(d, f); print("FRAME", f, round(time.time() - t, 1), "s", flush=True)
