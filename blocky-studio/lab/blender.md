@@ -11,3 +11,9 @@
 - Vesuvius is the real one: `public/cinema/terrain/vesuvius.npz` (elevation, AWS Terrain Tiles) with Sentinel-2 colours, towns painted out, 60,000 trees. For other places change the coordinates in `toolbox/terrain/get.py` and `build.py`. Credit: "Contains modified Copernicus Sentinel data 2023" and "Terrain Tiles, Mapzen/AWS".
 - People get one level of subdivision; skin roughness 0.44, saturation 1.1. More made faces red.
 - One render process needs 7 to 9 GB: never two at once at full size.
+
+## Seats and hands (found on 2026-12-24 in the finished Santa frames)
+- Measure the seat before anyone sits: cast rays down on the real model (top of the bench, floor, inner walls, backrest) and place hips = seat top + 0.10 m. The first render had Santa's thighs buried in the bench and a foot through the side of the sleigh.
+- Long tunics fold into a spike over bent legs: `santa(true)` is the seated version without the skirt.
+- Whatever is held must touch both hands: a sign has a hand on each edge, reins start in the fists, a closed fist needs `thumb: 1.9`.
+- Look at finished shots while the film is still rendering, not after it.
