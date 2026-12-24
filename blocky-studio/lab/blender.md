@@ -17,3 +17,11 @@
 - Long tunics fold into a spike over bent legs: `santa(true)` is the seated version without the skirt.
 - Whatever is held must touch both hands: a sign has a hand on each edge, reins start in the fists, a closed fist needs `thumb: 1.9`.
 - Look at finished shots while the film is still rendering, not after it.
+
+## Nothing floats (test board before every long render)
+- Render one frame of EVERY shot (`sbt1`, about 5 min for 8 frames) and look at it before the long render, never after.
+- Signs stand on posts or are held by both hands with the fingers visible on the front edge. Hands sit just outside the sign's width.
+- Buildings: check the contact line with the ground, not only the look. The temple model hung 1.3 m in the air because its lowest point was hanging leaves.
+- `S.xmas` instead of the raw tree: gold star, no smeary tinsel, no toys under the lowest branches.
+- Two umbrellas, trees or roofs side by side must not cut into each other.
+- Cards at the top must not cover a head at the END of a push-in: test the last frame of the shot too.

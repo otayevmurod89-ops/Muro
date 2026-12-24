@@ -12,6 +12,19 @@ export const put = (name: string, h: number, x: number, y: number, z: number, ya
   o.scale.multiplyScalar(k); o.position.sub(V(c.x * k, b.min.y * k, c.z * k)); g.add(o); g.position.set(x, y, z); g.rotation.y = yaw * Math.PI / 180;
   o.traverse((m: any) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; if (tweak) { m.material = m.material.clone(); tweak(m); } } }); return g;
 };
+/** Christmas tree: a real gold star, no smeary tinsel, and none of the toys that hang under the lowest branches (from afar they look like they float) */
+export const xmas = (h: number, x: number, y: number, z: number, low = 0.3, tweak?: (m: any) => void) => {
+  const g = put("xmastree", h, 0, 0, 0, 0, "h", (m) => { const k = m.material; if (/Golden_Star/.test(k.name)) { k.color.set("#ffc23c"); k.metalness = 0.35; k.roughness = 0.3; } if (/Metal_Material/.test(k.name)) k.color.set("#d8b25a"); if (/Tinsel/.test(k.name)) m.visible = false; tweak?.(m); }); g.updateMatrixWorld(true);
+  type P = { m: any; tris: number[]; b: THREE.Box3 }; const parts: P[] = [];
+  g.traverse((m: any) => { if (!m.isMesh || !m.visible || /Earth|Barrel|Pine|Bark|Golden/.test(m.material.name)) return; const q = m.geometry.attributes.position, ix: ArrayLike<number> = m.geometry.index ? m.geometry.index.array : Array.from({ length: q.count }, (_, i) => i), up = Array.from({ length: q.count }, (_, i) => i), f = (a: number): number => { while (up[a] !== a) a = up[a] = up[up[a]]; return a; }, key = new Map<string, number>();
+    for (let i = 0; i < q.count; i++) { const k = `${q.getX(i).toFixed(3)},${q.getY(i).toFixed(3)},${q.getZ(i).toFixed(3)}`, o = key.get(k); if (o === undefined) key.set(k, i); else up[f(i)] = f(o); }
+    for (let i = 0; i < ix.length; i += 3) { up[f(ix[i + 1])] = f(ix[i]); up[f(ix[i + 2])] = f(ix[i]); } const by = new Map<number, P>();
+    for (let i = 0; i < ix.length; i += 3) { const r = f(ix[i]); let e = by.get(r); if (!e) { e = { m, tris: [], b: new THREE.Box3() }; by.set(r, e); } for (let j = 0; j < 3; j++) { e.tris.push(ix[i + j]); e.b.expandByPoint(V(q.getX(ix[i + j]), q.getY(ix[i + j]), q.getZ(ix[i + j])).applyMatrix4(m.matrixWorld)); } } parts.push(...by.values()); });
+  /* a toy and its hook are separate pieces that touch: whatever touches a dropped piece goes too */
+  const drop = new Set(parts.filter((p) => p.b.min.y < h * low)), near = 0.004 * h; for (let n = -1; n !== drop.size;) { n = drop.size; for (const p of parts) if (!drop.has(p)) for (const d of drop) if (d.b.clone().expandByScalar(near).intersectsBox(p.b)) { drop.add(p); break; } }
+  for (const m of new Set(parts.map((p) => p.m))) { const keep = parts.filter((p) => p.m === m && !drop.has(p)).flatMap((p) => p.tris); m.geometry = m.geometry.clone(); m.geometry.setIndex(keep); if (!keep.length) m.visible = false; }
+  console.log(`xmas dropped ${drop.size} of ${parts.length}`); g.position.set(x, y, z); return g;
+};
 const cutout = (m: any) => { if (m.material.transparent || m.material.alphaTest > 0 || m.material.alphaMap) { m.material.transparent = false; m.material.alphaTest = 0.4; m.material.depthWrite = true; m.material.side = THREE.DoubleSide; } };
 /** many copies of a model as instanced meshes */
 export const scatter = (name: string, h: number, at: { x: number; y?: number; z: number; s?: number; r?: number }[], tweak?: (m: THREE.MeshStandardMaterial) => void, cast = true) => {
