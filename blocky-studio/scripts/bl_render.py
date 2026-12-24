@@ -12,7 +12,7 @@ class Shot:
     def __init__(s, d):
         bpy.ops.wm.read_factory_settings(use_empty=True); s.sc = bpy.context.scene; s.d = d; s.img = {}; s.geo = {}; s.mesh = {}; s.mat = {}; s.obj = {}; s.lights = []; s.puffs = {}; s.flakes = None; s.setup(d)
     def setup(s, d):
-        c = s.sc; c.render.engine = "CYCLES"; y = c.cycles; y.device = "CPU"; y.samples = SPP; y.use_adaptive_sampling = True; y.adaptive_threshold = 0.04; y.use_denoising = True; y.denoiser = "OPENIMAGEDENOISE"; y.denoising_input_passes = "RGB_ALBEDO_NORMAL"; y.denoising_prefilter = "FAST"; y.max_bounces = 5; y.diffuse_bounces = 2; y.glossy_bounces = 2; y.transmission_bounces = 3; y.transparent_max_bounces = 10; y.volume_bounces = 0; y.caustics_reflective = y.caustics_refractive = False; y.sample_clamp_indirect = 4; y.sample_clamp_direct = 12; y.blur_glossy = 1; y.use_light_tree = False
+        c = s.sc; c.render.engine = "CYCLES"; y = c.cycles; y.device = "CPU"; y.samples = SPP; y.use_adaptive_sampling = True; y.adaptive_threshold = 0.04; y.use_denoising = True; y.denoiser = "OPENIMAGEDENOISE"; y.denoising_input_passes = "RGB_ALBEDO_NORMAL"; y.denoising_prefilter = "FAST"; y.max_bounces = 5; y.diffuse_bounces = 2; y.glossy_bounces = 2; y.transmission_bounces = 3; y.transparent_max_bounces = 48; y.volume_bounces = 0; y.caustics_reflective = y.caustics_refractive = False; y.sample_clamp_indirect = 4; y.sample_clamp_direct = 12; y.blur_glossy = 1; y.use_light_tree = False
         c.render.use_persistent_data = True; c.render.threads_mode = "FIXED"; c.render.threads = TH; c.render.resolution_x, c.render.resolution_y = W, H; c.render.resolution_percentage = 100; c.render.image_settings.file_format = "PNG"; c.render.image_settings.compression = 15; c.render.film_transparent = False; c.render.filter_size = 1.2
         c.view_settings.view_transform = "AgX"; c.view_settings.look = "AgX - Punchy"; c.view_settings.exposure = float(os.environ.get("EXPO", 1.0))
         cam = bpy.data.cameras.new("cam"); s.cam = bpy.data.objects.new("cam", cam); c.collection.objects.link(s.cam); c.camera = s.cam; cam.sensor_fit = "VERTICAL"; cam.sensor_height = 24
@@ -54,7 +54,7 @@ class Shot:
             cur = x.outputs[2]
         if bl.get("kind") == "soot" and cur:
             n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 5.5; n.inputs["Detail"].default_value = 4; tc = N.new("ShaderNodeUVMap"); tc.uv_map = "uv"; L.new(tc.outputs[0], n.inputs["Vector"]); mr = N.new("ShaderNodeMapRange"); mr.inputs[1].default_value = 0.54; mr.inputs[2].default_value = 0.66; mr.inputs[3].default_value = 1; mr.inputs[4].default_value = 0.22; L.new(n.outputs[0], mr.inputs[0]); cc = N.new("ShaderNodeCombineColor"); [L.new(mr.outputs[0], cc.inputs[i]) for i in range(3)]; cur = mul(cur, cc.outputs[0])
-        if "needle" in (m["name"] or "").lower() and cur: cur = mul(cur, (0.62, 1.25, 0.6))
+        if "needle" in (m["name"] or "").lower() and cur: cur = mul(cur, (1.7, 3.4, 1.6))
         if cur: L.new(cur, b.inputs["Base Color"])
         else: b.inputs["Base Color"].default_value = (*c, 1)
         b.inputs["Roughness"].default_value = max(0.12, m["rough"]); b.inputs["Metallic"].default_value = m["metal"]
@@ -84,7 +84,12 @@ class Shot:
         if a is not None and m["alphaTest"] > 0: q = N.new("ShaderNodeMath"); q.operation = "GREATER_THAN"; q.inputs[1].default_value = m["alphaTest"]; L.new(a, q.inputs[0]); a = q.outputs[0]
         if a is not None: L.new(a, b.inputs["Alpha"])
         elif m["transparent"] and m["opacity"] < 0.97: b.inputs["Alpha"].default_value = m["opacity"]
-        s.fog(nt, b.outputs[0], outn); return M
+        sh = b.outputs[0]
+        if "needle" in (m["name"] or "").lower() and cur: # leaves let light through
+            tl = N.new("ShaderNodeBsdfTranslucent"); L.new(cur, tl.inputs[0]); mx = N.new("ShaderNodeMixShader"); mx.inputs[0].default_value = 0.4; tp = N.new("ShaderNodeBsdfTransparent"); m2 = N.new("ShaderNodeMixShader"); L.new(b.outputs[0], mx.inputs[1]); L.new(tl.outputs[0], mx.inputs[2]); al = b.inputs["Alpha"].links[0].from_socket if b.inputs["Alpha"].links else None
+            if al: L.new(al, m2.inputs[0]); L.new(tp.outputs[0], m2.inputs[1]); L.new(mx.outputs[0], m2.inputs[2]); L.remove(b.inputs["Alpha"].links[0]); sh = m2.outputs[0]
+            else: sh = mx.outputs[0]
+        s.fog(nt, sh, outn); return M
     def beam(s, k, bl):
         """a column of light: adds to what is behind it, brightest at its foot, with running rings"""
         M = s.mat.get(k)
@@ -94,7 +99,7 @@ class Shot:
         M.node_tree.nodes["phase"].inputs[2].default_value = -bl["t"] * 30; M.node_tree.nodes["power"].inputs[1].default_value = 0.95 * bl["p"]; return M
     def fog(s, nt, sh, outn):
         f = s.d["fog"]
-        if not f or f["d"] <= 0: return
+        if not f or f["d"] <= 0: nt.links.new(sh, outn.inputs[0]); return
         N, L = nt.nodes, nt.links; c = N.new("ShaderNodeCameraData"); a = N.new("ShaderNodeMath"); a.operation = "MULTIPLY"; a.inputs[1].default_value = f["d"]; L.new(c.outputs[2], a.inputs[0]); b = N.new("ShaderNodeMath"); b.operation = "POWER"; b.inputs[1].default_value = 2; L.new(a.outputs[0], b.inputs[0]); e = N.new("ShaderNodeMath"); e.operation = "MULTIPLY"; e.inputs[1].default_value = -1; L.new(b.outputs[0], e.inputs[0]); x = N.new("ShaderNodeMath"); x.operation = "EXPONENT"; L.new(e.outputs[0], x.inputs[0]); o = N.new("ShaderNodeMath"); o.operation = "SUBTRACT"; o.inputs[0].default_value = 1; L.new(x.outputs[0], o.inputs[1]); lp = N.new("ShaderNodeLightPath"); z = N.new("ShaderNodeMath"); z.operation = "MULTIPLY"; L.new(o.outputs[0], z.inputs[0]); L.new(lp.outputs[0], z.inputs[1]); em = N.new("ShaderNodeEmission"); em.inputs[0].default_value = (*f["color"], 1); mx = N.new("ShaderNodeMixShader"); L.new(z.outputs[0], mx.inputs[0]); L.new(sh, mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], outn.inputs[0])
     def mountain(s, N, L, h, b):
         g = N.new("ShaderNodeNewGeometry"); sp = N.new("ShaderNodeSeparateXYZ"); L.new(g.outputs["Position"], sp.inputs[0]); n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 0.12; n.inputs["Detail"].default_value = 12; n.inputs["Roughness"].default_value = 0.62; L.new(g.outputs["Position"], n.inputs["Vector"])

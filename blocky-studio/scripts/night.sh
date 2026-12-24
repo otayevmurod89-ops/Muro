@@ -7,7 +7,7 @@ for s in $(python3 -c "import json;print(' '.join(f\"{x['start']}-{x['end']-1}\"
   for try in 1 2 3; do
     need=$(python3 -c "import os;a,b=map(int,'$s'.split('-'));print(','.join(str(f) for f in range(a,b+1) if not os.path.exists(f'out/${NM}_bl/f{f:05d}.png')))"); todo=$(python3 -c "import os;a,b=map(int,'$s'.split('-'));print(','.join(str(f) for f in range(a,b+1) if not os.path.exists(f'out/${NM}_4k/f{f:05d}.jpg')))"); [ -z "$todo" ] && break
     node scripts/blender_dump.js $T ${need:-$todo} >/dev/null 2>&1
-    [ -n "$need" ] && $B scripts/bl_render.py $T out/${NM}_bl $need $W $H $SPP 4 2>&1 | grep -E "^FRAME|Error:" 
+    [ -n "$need" ] && $B scripts/bl_render.py $T out/${NM}_bl $need $W $H $SPP 4 2>&1 | grep --line-buffered -E "^FRAME|Error:" 
     [ -n "$need" ] && [ "$need" != "$todo" ] && node scripts/blender_dump.js $T $todo >/dev/null 2>&1
     .venv/bin/python scripts/grade4k.py out/${NM}_bl $T out/${NM}_4k $todo
   done; rm -f $T/d*; echo "SHOT $s $(ls out/${NM}_4k | wc -l) $(date -u +%H:%M)"
