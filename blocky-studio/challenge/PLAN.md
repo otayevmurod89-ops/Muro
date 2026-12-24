@@ -61,4 +61,6 @@ vidIQ statistics cost 5 credits a call and the balance is empty; claim the free 
 | 12-24 | 00:19 | I Fixed the Leaning Tower of Pisa | https://www.youtube.com/watch?v=9Epr5YlDJzs | before the challenge |
 | - | cancelled | I Gave Napoleon a Smartphone (second copy) | -bZj-Bz7qdQ, private, never publish draft a226a2c7 | uploaded once. OWNER 12-24: it is already on the channel, never post it again. If another copy exists there, cancel this one |
 | 12-24 | 13:00 | I Caught Newton's Apple | https://www.youtube.com/watch?v=TtXFanzLEjs | post 877ca7c2, scheduled, went public at 13:00 (checked) |
-| 12-24 | 20:00 | I Accidentally Won the Trojan War | post f65515fb | uploaded 13:10 with publishAt 20:00 |
+| 12-24 | 20:00 | I Accidentally Won the Trojan War | https://www.youtube.com/watch?v=7FFBp56P0eo | went public at 20:00 (checked) |
+| 12-25 | 13:00 | I Crashed Santa's Sleigh | https://www.youtube.com/watch?v=vpV6DsvxV0A | post 71f7b16c, publishAt 13:00 |
+| 12-25 | 20:00 | I Told Pompeii It Would Be Sunny | - | final render in out/ps9 (LAB=.lab_pomp) |

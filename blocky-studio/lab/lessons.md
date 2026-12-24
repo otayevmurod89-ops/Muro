@@ -224,3 +224,10 @@ Earlier:
 - Dyed clothes: remove the colour from the texture (`undyed`) and tint it; multiplying a dark cloth only makes it darker.
 - Captions sit at 64-71 % of the height: seated people and people in front of tall things need the camera aimed lower so the face stays above.
 - A joke needs a readable cue on screen (light bulb, ticket, stars, ACHOO).
+
+## santa-lesson and pompeii-weather
+- 26 to 28 s, 17 or 18 shots. The last second carries a card with the next film and SUBSCRIBE.
+- Never write `//` comments inside one-line code: everything after them is dead, silently. The volcano erupted next to the camera because of one.
+- A frame-to-frame jump list that is empty (apart from flashes) is the goal; every entry must be explained by looking at the frames.
+- Characters without animation can still gallop: turn the named leg bones about the world side axis (`reindeer().run`).
+- Snow on models: use the true surface slope from screen derivatives (`capped`), not the normal map, or roofs look like salt and pepper.
