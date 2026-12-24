@@ -1,6 +1,7 @@
 // The cast, assembled from real models: Napoleon (rigged Napoleonic body + realistic head + scanned bicorne), his soldiers,
 // the narrator (rigged modern man), the horse with saddle, the phone.
 import * as THREE from "three";
+import { clone as skClone } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { makeHuman, rigFrom, V, type Human, type Pose, Rig, type RigData } from "./human";
@@ -123,3 +124,11 @@ export const newton = (): Human & { wig: THREE.Object3D } => {
   napoleon(); const s = napSrc!, parts = s.parts.filter((_, i) => i !== 3).map((p) => p); parts[3] = { geo: parts[3].geo, mat: std(parts[3].mat as THREE.MeshStandardMaterial, { map: tex("jacket_newton"), roughness: 0.88, side: THREE.DoubleSide }) };
   const h = makeHuman(s.rd, parts), j = s.rd.bind[s.rd.map.head], w = new THREE.Group(), m = wigMesh(); m.scale.setScalar(1.16); w.add(m); w.position.set(j.x - 0.14, j.y + 2.5, j.z + 11.4); h.attach("head", w); return Object.assign(h, { wig: w });
 };
+
+/** a reindeer driven by its own animation; nose towards +z, `h` metres to the antler tips */
+export const reindeer = (h = 1.9, yaw = 0) => { const g = gltf("reindeer"), o = skClone(g.scene) as THREE.Object3D, out = new THREE.Group(), w = new THREE.Group(); o.traverse((m: any) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.material = m.material.clone(); m.material.roughness = 0.85; m.material.metalness = 0; } }); const mixer = new THREE.AnimationMixer(o), clip = g.animations[0]; if (clip) mixer.clipAction(clip).play(); mixer.setTime(0); o.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(o, true), k = h / (b.max.y - b.min.y), c = b.getCenter(new THREE.Vector3()); o.position.set(-c.x, -b.min.y, -c.z); w.add(o); w.scale.setScalar(k); w.rotation.y = yaw; out.add(w); 
+  const B: Record<string, THREE.Bone> = {}; o.traverse((q: any) => { if (q.isBone) B[q.name.replace(/_JNT.*/, "")] = q; }); out.updateMatrixWorld(true); const rest = Object.fromEntries(Object.entries(B).map(([n, b]) => [n, { q: b.quaternion.clone(), p: b.parent!.getWorldQuaternion(new THREE.Quaternion()) }])), side = new THREE.Vector3(1, 0, 0), R = new THREE.Quaternion();
+  const turn = (n: string, a: number) => { const b = B[n], r = rest[n]; if (!b) return; R.setFromAxisAngle(side, a); b.quaternion.copy(r.p).invert().multiply(R).multiply(r.p).multiply(r.q); };
+  /** a gallop: ph 0..1, amt 0..1 */
+  const run = (ph: number, amt = 1) => { const s = (x: number) => Math.sin((ph + x) * Math.PI * 2); for (const [l, x] of [["F_L", 0], ["F_R", 0.12], ["B_L", 0.5], ["B_R", 0.62]] as [string, number][]) { const h = s(x), k = Math.max(0, s(x + 0.22)); turn(l + "_hip", -0.62 * h * amt); turn(l + "_knee", (l[0] === "F" ? 1.1 : 0.7) * k * amt); turn(l + "_ankle", (l[0] === "F" ? 0.5 : -0.3) * k * amt); } turn("neck01", 0.1 * s(0.3) * amt); w.position.y = 0.09 * Math.abs(s(0.1)) * amt; w.rotation.x = 0.07 * s(0.35) * amt; };
+  return { object: out, run, look: (a: number) => turn("neck03", a), set: (t: number) => mixer.setTime(((t % clip.duration) + clip.duration) % clip.duration), duration: clip.duration }; };

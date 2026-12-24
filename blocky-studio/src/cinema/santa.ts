@@ -1,0 +1,2 @@
+import { film } from "./film"; import { SHOTS } from "./santa_shots";
+film(SHOTS, ["andrew", "gordon", "infantry", "infantry_lod", "bicorne", "katrin", "mason1", "mason2", "santahat", "sleigh", "reindeer", "vichouse", "vichouse_lod", "bluehouse", "lamppost", "xmastree", "gifts", "scaffold", "fireplace", "armchair", "desk", "chandelier", "globe", "candelabra", "mirror", "curtains", "map"], ["snow", "snow_n", "brick", "wall", "wall_n", "parquet", "parquet_n", "jacket_napoleon", "jacket_newton", "jacket_soldier", "cravat", "breeches"]);
