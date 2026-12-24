@@ -27,6 +27,12 @@ Free views and likes per video: `python toolbox/stats.py` (public feed, no credi
 Start (2026-12-24 00:40 Tashkent): 11 videos in 10 days, 615 to 2,107 views each, best: dinosaur car wash, pirate coffee, viking ice cream.
 vidIQ statistics cost 5 credits a call and the balance is empty; claim the free daily credits (after 05:00 Tashkent) and spend them once a day on top videos with averageViewPercentage and subscribersGained. Repeat what holds viewers, drop what does not.
 
+### Readings
+- **2026-12-24 10:25** (baseline): 19 subscribers, 11 public videos, 16,533 views in the feed. Pisa 1,244 views in 10 hours, the fastest start with Napoleon (1,679 in 20 h).
+- About half of the views are swiped away in the first moment (engaged / views = 0.5), and those who stay watch 33 to 66 %. Best: pirate swim school 66 %, Roman pizza 56 %. Worst: caveman barber 33 %, caveman shoes 36 %.
+- 1.3 subscribers per 1,000 views. At that rate 100,000 views bring about 130 subscribers; the goal of 400 needs 4 per 1,000.
+- So: films of 28 to 35 s; frame 1 already in motion with the absurd thing in it; no shot over 2.5 s; a reason to subscribe inside the story (from 12-25: a short on-screen line in the last second that names the next film, such as "Tomorrow: Santa. Subscribe").
+
 ## Ideas (star of the film in brackets; the full calendar is in TOPICS.md)
 1. I Caught Newton's Apple: gravity is cancelled, everybody floats [apple tree, floating street]
 2. I Gave a Pharaoh a Selfie Stick: the Sphinx lost its nose [Sphinx]
