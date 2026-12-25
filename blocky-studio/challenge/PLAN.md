@@ -32,6 +32,7 @@ vidIQ statistics cost 5 credits a call and the balance is empty; claim the free 
 - About half of the views are swiped away in the first moment (engaged / views = 0.5), and those who stay watch 33 to 66 %. Best: pirate swim school 66 %, Roman pizza 56 %. Worst: caveman barber 33 %, caveman shoes 36 %.
 - 1.3 subscribers per 1,000 views. At that rate 100,000 views bring about 130 subscribers; the goal of 400 needs 4 per 1,000.
 - So: films of 28 to 35 s; frame 1 already in motion with the absurd thing in it; no shot over 2.5 s; a reason to subscribe inside the story (from 12-25: a short on-screen line in the last second that names the next film, such as "Tomorrow: Santa. Subscribe").
+- **2026-12-25 10:25** (vidIQ, 5 credits; it has no rows yet for the films from 12-23 on: Napoleon, Pisa, Newton, Troy). Best held: pirate swim school 65 %, Roman pizza 56 %; worst: caveman barber 33 %, caveman shoes 36 %. Roman pizza brought the most subscribers (5). Unchanged since yesterday. The free feed answered 503 this morning, so no new view totals.
 
 ## Ideas (star of the film in brackets; the full calendar is in TOPICS.md)
 1. I Caught Newton's Apple: gravity is cancelled, everybody floats [apple tree, floating street]
@@ -62,8 +63,8 @@ vidIQ statistics cost 5 credits a call and the balance is empty; claim the free 
 | - | cancelled | I Gave Napoleon a Smartphone (second copy) | -bZj-Bz7qdQ, private, never publish draft a226a2c7 | uploaded once. OWNER 12-24: it is already on the channel, never post it again. If another copy exists there, cancel this one |
 | 12-24 | 13:00 | I Caught Newton's Apple | https://www.youtube.com/watch?v=TtXFanzLEjs | post 877ca7c2, scheduled, went public at 13:00 (checked) |
 | 12-24 | 20:00 | I Accidentally Won the Trojan War | https://www.youtube.com/watch?v=7FFBp56P0eo | went public at 20:00 (checked) |
-| 12-25 | 13:00 | I Crashed Santa's Sleigh | https://www.youtube.com/watch?v=vpV6DsvxV0A | post 71f7b16c, publishAt 13:00 |
-| 12-25 | 20:00 | I Told Pompeii It Would Be Sunny | https://www.youtube.com/watch?v=lN-C8l3xkt4 | post 63f378ae, publishAt 20:00 |
+| 12-25 | 13:00 | I Crashed Santa's Sleigh | new version rendering | old version vpV6DsvxV0A (post 71f7b16c) is private and unscheduled, never publish it |
+| 12-25 | 20:00 | I Told Pompeii It Would Be Sunny | new version rendering | old version lN-C8l3xkt4 (post 63f378ae) is private and unscheduled, never publish it |
 
 ## The user's standing look rules (12-25, "miyyanga quyib ol")
 1. The sun must look and light like the real one: a real glaring disc in a real sky, never a drawn icon; one hard sun, blue sky light in the shade.
