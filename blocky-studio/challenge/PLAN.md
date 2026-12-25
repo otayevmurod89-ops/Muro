@@ -64,7 +64,7 @@ vidIQ statistics cost 5 credits a call and the balance is empty; claim the free 
 | 12-24 | 13:00 | I Caught Newton's Apple | https://www.youtube.com/watch?v=TtXFanzLEjs | post 877ca7c2, scheduled, went public at 13:00 (checked) |
 | 12-24 | 20:00 | I Accidentally Won the Trojan War | https://www.youtube.com/watch?v=7FFBp56P0eo | went public at 20:00 (checked) |
 | 12-25 | 13:00 | I Crashed Santa's Sleigh | https://www.youtube.com/watch?v=jNbJx9TNCUE | public 13:04, Blender version, post 469978b6; old version vpV6DsvxV0A (post 71f7b16c) is private, never publish it |
-| 12-25 | 20:00 | I Told Pompeii It Would Be Sunny | new version rendering | old version lN-C8l3xkt4 (post 63f378ae) is private and unscheduled, never publish it |
+| 12-25 | 20:00 | I Told Pompeii It Would Be Sunny | [IGMjtbdVQXY](https://www.youtube.com/watch?v=IGMjtbdVQXY) (went out 20:32, publish call was cut off at 19:10) | old version lN-C8l3xkt4 (post 63f378ae) is private and unscheduled, never publish it |
 
 ## The user's standing look rules (12-25, "miyyanga quyib ol")
 1. The sun must look and light like the real one: a real glaring disc in a real sky, never a drawn icon; one hard sun, blue sky light in the shade.
