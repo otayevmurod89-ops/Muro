@@ -1,0 +1,347 @@
+[
+ {
+  "t": 0,
+  "type": "rocks_drop",
+  "gain": 1
+ },
+ {
+  "t": 0,
+  "type": "rumble",
+  "gain": -4,
+  "dur": 1.2
+ },
+ {
+  "t": 0,
+  "type": "scream",
+  "gain": -9,
+  "dur": 1.0
+ },
+ {
+  "t": 0.1,
+  "type": "hit_low",
+  "gain": 1
+ },
+ {
+  "t": 0.25,
+  "type": "stomp_heavy",
+  "gain": 1
+ },
+ {
+  "t": 0.4,
+  "type": "hit_low",
+  "gain": 1
+ },
+ {
+  "t": 0.55,
+  "type": "stomp_heavy",
+  "gain": 1
+ },
+ {
+  "t": 1.4,
+  "type": "wind",
+  "gain": -17,
+  "dur": 26.93
+ },
+ {
+  "t": 1.4,
+  "type": "transition",
+  "gain": 0
+ },
+ {
+  "t": 1.7,
+  "type": "slap",
+  "gain": 1
+ },
+ {
+  "t": 3.433,
+  "type": "slip_whoosh",
+  "gain": 1
+ },
+ {
+  "t": 3.853,
+  "type": "hit_low",
+  "gain": 5
+ },
+ {
+  "t": 3.863,
+  "type": "wood_snap",
+  "gain": -2
+ },
+ {
+  "t": 3.933,
+  "type": "crowd_gasp",
+  "gain": -7
+ },
+ {
+  "t": 4.367,
+  "type": "bell_pop",
+  "gain": 2
+ },
+ {
+  "t": 4.867,
+  "type": "pop_soft",
+  "gain": 1
+ },
+ {
+  "t": 6.233,
+  "type": "whoosh_short",
+  "gain": -1
+ },
+ {
+  "t": 6.433,
+  "type": "wood_creak",
+  "gain": 0
+ },
+ {
+  "t": 6.733,
+  "type": "pop_b",
+  "gain": 3
+ },
+ {
+  "t": 7.233,
+  "type": "squeak",
+  "gain": -5
+ },
+ {
+  "t": 8.033,
+  "type": "paper",
+  "gain": 4
+ },
+ {
+  "t": 9.033,
+  "type": "pop_c",
+  "gain": 0
+ },
+ {
+  "t": 9.767,
+  "type": "whoosh_quick",
+  "gain": 0
+ },
+ {
+  "t": 9.817,
+  "type": "pop",
+  "gain": 3
+ },
+ {
+  "t": 9.867,
+  "type": "mud_squelch",
+  "gain": 1
+ },
+ {
+  "t": 10.417,
+  "type": "mud_squelch",
+  "gain": 0
+ },
+ {
+  "t": 11.0,
+  "type": "whoosh_quick",
+  "gain": 0
+ },
+ {
+  "t": 11.05,
+  "type": "pop_b",
+  "gain": 3
+ },
+ {
+  "t": 11.05,
+  "type": "stone_scrape",
+  "gain": 0,
+  "dur": 0.9
+ },
+ {
+  "t": 11.92,
+  "type": "stomp_heavy",
+  "gain": 5
+ },
+ {
+  "t": 11.92,
+  "type": "hit_low",
+  "gain": 3
+ },
+ {
+  "t": 12.433,
+  "type": "whoosh_quick",
+  "gain": 0
+ },
+ {
+  "t": 12.483,
+  "type": "pop_c",
+  "gain": 3
+ },
+ {
+  "t": 12.733,
+  "type": "click",
+  "gain": 4
+ },
+ {
+  "t": 13.433,
+  "type": "chicken_cluck",
+  "gain": -9
+ },
+ {
+  "t": 14.367,
+  "type": "bell_pop",
+  "gain": 2
+ },
+ {
+  "t": 14.367,
+  "type": "whoosh_air",
+  "gain": -3
+ },
+ {
+  "t": 15.667,
+  "type": "whoosh_short",
+  "gain": -1
+ },
+ {
+  "t": 16.767,
+  "type": "pop",
+  "gain": 2
+ },
+ {
+  "t": 17.347,
+  "type": "pop_c",
+  "gain": 2
+ },
+ {
+  "t": 17.933,
+  "type": "stomp_heavy",
+  "gain": 5
+ },
+ {
+  "t": 17.933,
+  "type": "click",
+  "gain": 5
+ },
+ {
+  "t": 18.033,
+  "type": "whoosh_quick",
+  "gain": -2
+ },
+ {
+  "t": 18.533,
+  "type": "pop_soft",
+  "gain": 1
+ },
+ {
+  "t": 19.267,
+  "type": "crowd_cheer",
+  "gain": -6,
+  "dur": 1.37
+ },
+ {
+  "t": 19.317,
+  "type": "fanfare",
+  "gain": -9,
+  "dur": 1.0
+ },
+ {
+  "t": 20.633,
+  "type": "whoosh_short",
+  "gain": -1
+ },
+ {
+  "t": 21.433,
+  "type": "power_down",
+  "gain": -5
+ },
+ {
+  "t": 21.433,
+  "type": "pop_b",
+  "gain": 2
+ },
+ {
+  "t": 22.267,
+  "type": "stone_scrape",
+  "gain": 0,
+  "dur": 0.5
+ },
+ {
+  "t": 22.687,
+  "type": "stomp_heavy",
+  "gain": 1
+ },
+ {
+  "t": 23.0,
+  "type": "stone_creak",
+  "gain": 0,
+  "dur": 0.4
+ },
+ {
+  "t": 23.1,
+  "type": "rocks_drop",
+  "gain": 2
+ },
+ {
+  "t": 23.2,
+  "type": "rumble",
+  "gain": -1,
+  "dur": 1.0
+ },
+ {
+  "t": 23.3,
+  "type": "hit_low",
+  "gain": 2
+ },
+ {
+  "t": 23.45,
+  "type": "stomp_heavy",
+  "gain": 2
+ },
+ {
+  "t": 23.6,
+  "type": "hit_low",
+  "gain": 2
+ },
+ {
+  "t": 23.75,
+  "type": "stomp_heavy",
+  "gain": 2
+ },
+ {
+  "t": 23.9,
+  "type": "hit_low",
+  "gain": 2
+ },
+ {
+  "t": 24.233,
+  "type": "transition",
+  "gain": 0
+ },
+ {
+  "t": 24.333,
+  "type": "crowd_murmur",
+  "gain": -10,
+  "dur": 1.7
+ },
+ {
+  "t": 24.633,
+  "type": "camera_shutter",
+  "gain": -2
+ },
+ {
+  "t": 25.133,
+  "type": "camera_shutter",
+  "gain": -3
+ },
+ {
+  "t": 25.453,
+  "type": "pop",
+  "gain": 1
+ },
+ {
+  "t": 26.033,
+  "type": "whoosh_quick",
+  "gain": -1
+ },
+ {
+  "t": 27.033,
+  "type": "bell_pop",
+  "gain": 2
+ },
+ {
+  "t": 27.483,
+  "type": "notify",
+  "gain": 1
+ }
+]

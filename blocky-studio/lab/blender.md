@@ -31,3 +31,9 @@
 - Nearly all the time is path tracing, linear in samples: 900x1600 took 47 s at 10 samples, 16 s at 4. After denoising, 4 and 10 look almost the same (mean difference 1.8 of 255). Use **4 or 5 samples** unless there is time to spare.
 - Fewer bounces, other samplers, static BVH, no tiles: no real gain. A cheaper denoiser: 4 s at most.
 - The container seems to stop when the session is idle and no background task is waiting (2026-12-25: render stood still from 03:42 to 04:21, right after the waiter ended). While a render runs, always leave one background waiter alive (max 2 h each) and start the next one when it ends.
+
+## Free material and model sources that work here (2026-12-25)
+- CC0 textures: 872 Poly Haven materials at 1k (`<name>/<name>_diff_1k.jpg`, `_nor_gl_1k.jpg`, `_rough_1k.jpg`) in the Hugging Face dataset `hanshuo123i/polyhaven-textures-1k`.
+- Real monuments: cut single pieces out of a photogrammetry scan (drop the ground by height, take connected parts, close the foot, box-map a clean rock texture so the old baked sunlight is gone). The Stonehenge film uses the seven real stones this way (`sarsens.glb`).
+- Rigged models whose joints have helper nodes between them (`*_scaleCompensation`) need `rooted()` from `mona_cast.ts`, or hands stay behind in the air.
+- Check the soles: a model whose shoes start above y = 0 floats (Newton: 4.5 cm).
