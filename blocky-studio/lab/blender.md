@@ -45,3 +45,4 @@
 - Sitting people: straight legs (`footL z` about 0.95 with hips at -0.79), otherwise the knees go under the floor.
 - Look at frame 1 full size before the long render: it is the hook.
 
+- **Watch the transitions, not only the poses** (Pompeii, 12-25): a prop placed "between the hands" floats while the hands are still at rest (start the shot already holding it); a hand that lets go of a page must swing out sideways, not through it; a flat sea shows inside an open boat (add `deck()`); people on the time machine stand on the pad by raycast, never a guessed height; a crown must be on the head or in the hands, never in the air. View frames every 2-3 within the first second of each shot.
