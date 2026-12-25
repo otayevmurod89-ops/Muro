@@ -3,6 +3,7 @@ import sys, json, base64, io, os, math, time, tempfile
 import numpy as np, bpy
 from mathutils import Matrix, Vector
 D, O, SPEC = sys.argv[1:4]; W, H, SPP, TH = (list(map(int, sys.argv[4:8])) + [1080, 1920, 24, 4][len(sys.argv[4:8]):]); os.makedirs(O, exist_ok=True)
+SUBMAX = int(os.environ.get("SUBMAX", 120000)) # polygons that may be smoothed once more in one shot: a crowd of dense models does not fit in memory
 SKYL, SKYV, SUNE = float(os.environ.get("SKYL", 0.5)), float(os.environ.get("SKYV", 1.1)), float(os.environ.get("SUNE", 5.2))
 fl = lambda s, n: np.frombuffer(base64.b64decode(s), np.float32).reshape(-1, n)
 frames = list(range(*(lambda a, b: (a, b + 1))(*map(int, SPEC.split("-"))))) if "-" in SPEC else [int(x) for x in SPEC.split(",")]
@@ -11,7 +12,7 @@ UP = Matrix.Rotation(math.pi / 2, 4, "X"); M4 = lambda a: Matrix(np.array(a, flo
 tmp = tempfile.mkdtemp()
 class Shot:
     def __init__(s, d):
-        bpy.ops.wm.read_factory_settings(use_empty=True); s.sc = bpy.context.scene; s.d = d; s.img = {}; s.geo = {}; s.mesh = {}; s.mat = {}; s.obj = {}; s.lights = []; s.puffs = {}; s.flakes = None; s.sundir = None; s.setup(d)
+        bpy.ops.wm.read_factory_settings(use_empty=True); s.sc = bpy.context.scene; s.d = d; s.img = {}; s.geo = {}; s.mesh = {}; s.mat = {}; s.obj = {}; s.lights = []; s.puffs = {}; s.smooth = 0; s.flakes = None; s.sundir = None; s.setup(d)
     def setup(s, d):
         c = s.sc; c.render.engine = "CYCLES"; y = c.cycles; y.device = "CPU"; y.samples = SPP; y.use_adaptive_sampling = True; y.adaptive_threshold = 0.04; y.use_denoising = True; y.denoiser = "OPENIMAGEDENOISE"; y.denoising_input_passes = "RGB_ALBEDO_NORMAL"; y.denoising_prefilter = "FAST"; y.max_bounces = 5; y.diffuse_bounces = 2; y.glossy_bounces = 2; y.transmission_bounces = 3; y.transparent_max_bounces = 48; y.volume_bounces = 0; y.caustics_reflective = y.caustics_refractive = False; y.sample_clamp_indirect = 4; y.sample_clamp_direct = 12; y.blur_glossy = 1; y.use_light_tree = False
         c.render.use_persistent_data = True; c.render.threads_mode = "FIXED"; c.render.threads = TH; c.render.resolution_x, c.render.resolution_y = W, H; c.render.resolution_percentage = 100; c.render.image_settings.file_format = "PNG"; c.render.image_settings.compression = 15; c.render.film_transparent = False; c.render.filter_size = 1.2
@@ -172,7 +173,7 @@ class Shot:
                 ok = (o["id"], i); seen.add(ok); b = s.obj.get(ok)
                 if b is None: b = s.obj[ok] = bpy.data.objects.new(o["name"] or "o", m); sc.collection.objects.link(b); 
                 if b.data is not m: b.data = m
-                if dyn and not b.modifiers and not (o["mats"][0]["alphaTest"] > 0 or o["mats"][0]["transparent"]) and len(m.polygons) < 40000: q = b.modifiers.new("smooth", "SUBSURF"); q.levels = 0; q.render_levels = 1; q.uv_smooth = "PRESERVE_BOUNDARIES"
+                if dyn and not b.modifiers and not (o["mats"][0]["alphaTest"] > 0 or o["mats"][0]["transparent"]) and len(m.polygons) < 40000 and s.smooth + len(m.polygons) < SUBMAX: s.smooth += len(m.polygons); q = b.modifiers.new("smooth", "SUBSURF"); q.levels = 0; q.render_levels = 1; q.uv_smooth = "PRESERVE_BOUNDARIES"
                 b.hide_render = False; b.visible_shadow = bool(o["cast"])
                 if not dyn: w = UP @ w @ UP.inverted(); (b.matrix_world != w) and setattr(b, "matrix_world", w)
             if dyn:
@@ -199,9 +200,14 @@ class Shot:
         if k in s.mat: return s.mat[k]
         M = bpy.data.materials.new("puff"); M.use_nodes = True; nt = M.node_tree; b = nt.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (*col, 1); b.inputs["Roughness"].default_value = 1; b.inputs["Specular IOR Level"].default_value = 0
         if add: b.inputs["Emission Color"].default_value = (*col, 1); b.inputs["Emission Strength"].default_value = 6
+        if thin: b.inputs["Emission Color"].default_value = (1, 1, 1, 1); b.inputs["Emission Strength"].default_value = 0.12 # mist glows a little instead of going grey
         if soft:
-            N, L = nt.nodes, nt.links; w = N.new("ShaderNodeLayerWeight"); w.inputs[0].default_value = 0.5; mr = N.new("ShaderNodeMapRange"); mr.interpolation_type = "SMOOTHSTEP"; mr.inputs[1].default_value = 0.92; mr.inputs[2].default_value = 0.35 if not thin else 0.0; mr.inputs[3].default_value = 0; mr.inputs[4].default_value = 0.92 if not thin else 0.13; L.new(w.outputs[1], mr.inputs[0]); L.new(mr.outputs[0], b.inputs["Alpha"])
-            n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 3.2; n.inputs["Detail"].default_value = 8; n.inputs["Roughness"].default_value = 0.65; tc = N.new("ShaderNodeTexCoord"); L.new(tc.outputs["Object"], n.inputs["Vector"]); bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.8; bp.inputs["Distance"].default_value = 0.25; L.new(n.outputs[0], bp.inputs["Height"]); L.new(bp.outputs[0], b.inputs["Normal"])
+            N, L = nt.nodes, nt.links; w = N.new("ShaderNodeLayerWeight"); w.inputs[0].default_value = 0.5; mr = N.new("ShaderNodeMapRange"); mr.interpolation_type = "SMOOTHSTEP"; mr.inputs[1].default_value = 0.92; mr.inputs[2].default_value = 0.35 if not thin else 0.0; mr.inputs[3].default_value = 0; mr.inputs[4].default_value = 0.92 if not thin else 0.16; L.new(w.outputs[1], mr.inputs[0]); L.new(mr.outputs[0], b.inputs["Alpha"])
+            n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 3.2; n.inputs["Detail"].default_value = 8; n.inputs["Roughness"].default_value = 0.65; tc = N.new("ShaderNodeTexCoord"); L.new(tc.outputs["Object"], n.inputs["Vector"]); bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.8 if not thin else 0; bp.inputs["Distance"].default_value = 0.25; L.new(n.outputs[0], bp.inputs["Height"]); L.new(bp.outputs[0], b.inputs["Normal"])
+            if thin: # a wisp: gaussian from the middle to the rim, broken up by noise
+                def mth(op, x, y): q = N.new("ShaderNodeMath"); q.operation = op; (L.new(x, q.inputs[0]) if not isinstance(x, (int, float)) else setattr(q.inputs[0], "default_value", x)); (L.new(y, q.inputs[1]) if not isinstance(y, (int, float)) else setattr(q.inputs[1], "default_value", y)); return q.outputs[0]
+                nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 1.7; nz.inputs["Detail"].default_value = 5; g_ = N.new("ShaderNodeNewGeometry"); vm = N.new("ShaderNodeVectorMath"); vm.operation = "SCALE"; vm.inputs[3].default_value = 5; L.new(g_.outputs["Position"], vm.inputs[0]); L.new(vm.outputs[0], nz.inputs["Vector"])
+                w = mth("MULTIPLY", mth("POWER", mth("SUBTRACT", 1.0, w.outputs[1]), 4.0), mth("MAXIMUM", mth("MULTIPLY", mth("SUBTRACT", nz.outputs[0], 0.32), 0.62), 0.0)); L.new(w, b.inputs["Alpha"])
         s.mat[k] = M; return M
     def sprites(s, d):
         """smoke is a crowd of billowed balls: real light and shadow, no flat cards"""
@@ -210,13 +216,14 @@ class Shot:
             for v in range(5):
                 bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=6, radius=1); o = bpy.context.object; t = bpy.data.textures.new("b%d" % v, "CLOUDS"); t.noise_scale = 0.8; t.noise_depth = 3; q = o.modifiers.new("d", "DISPLACE"); q.texture = t; q.strength = 0.55; q.mid_level = 0.55; e = bpy.data.objects.new("e%d" % v, None); e.location = (v * 7.3, 3, 1); s.sc.collection.objects.link(e); q.texture_coords = "OBJECT"; q.texture_coords_object = e; t2 = bpy.data.textures.new("c%d" % v, "CLOUDS"); t2.noise_scale = 0.24; t2.noise_depth = 4; q2 = o.modifiers.new("d2", "DISPLACE"); q2.texture = t2; q2.strength = 0.26; q2.mid_level = 0.5; q2.texture_coords = "OBJECT"; q2.texture_coords_object = e; bpy.context.view_layer.update(); m = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); m.polygons.foreach_set("use_smooth", np.ones(len(m.polygons), bool)); L.append(m); bpy.data.objects.remove(o)
             s.mesh["ball"] = L
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1); o = bpy.context.object; m = s.mesh["mist"] = o.data; m.polygons.foreach_set("use_smooth", np.ones(len(m.polygons), bool)); bpy.data.objects.remove(o) # small puffs: smooth, fading to nothing at the rim
         live = set()
         for p in d["sprites"]:
             M = M4(p["m"]); W0 = M.to_scale()[0]
             if p["add"] and W0 < 5: continue # a lamp glow: the light itself is in the scene
             col = p["color"] if p["add"] else [sum(p["color"]) / 3 * 0.65 + x * 0.35 for x in p["color"]]; mt = s.cloudmat(col, p["add"], not p["add"], W0 < 5); live.add(p["id"]); rec = s.puffs.get(p["id"])
-            if rec is None: n = len(s.puffs); o = bpy.data.objects.new("p", s.mesh["ball"][n % 5]); (not o.data.materials) and o.data.materials.append(mt); o.material_slots[0].link = "OBJECT"; s.sc.collection.objects.link(o); rec = s.puffs[p["id"]] = (o, n)
-            o, n = rec; o.material_slots[0].material = mt; sz = W0 * (0.1 if p["add"] else 0.56 if W0 > 5 else 0.5) * min(1, p["op"] / 0.55) ** 0.5; o.matrix_world = Matrix.LocRotScale(UP @ M.translation, Matrix.Rotation(p["rot"] + n, 3, (0.4, 0.5, 0.77)).to_quaternion(), Vector((sz, sz, sz))); o.hide_render = False
+            if rec is None: n = len(s.puffs); o = bpy.data.objects.new("p", s.mesh["ball"][n % 5] if W0 >= 5 else s.mesh["mist"]); o.visible_shadow = W0 >= 5; (not o.data.materials) and o.data.materials.append(mt); o.material_slots[0].link = "OBJECT"; s.sc.collection.objects.link(o); rec = s.puffs[p["id"]] = (o, n)
+            o, n = rec; o.material_slots[0].material = mt; sz = W0 * (0.1 if p["add"] else 0.56 if W0 > 5 else 0.85) * min(1, p["op"] / 0.55) ** 0.5; o.matrix_world = Matrix.LocRotScale(UP @ M.translation, Matrix.Rotation(p["rot"] + n, 3, (0.4, 0.5, 0.77)).to_quaternion(), Vector((sz, sz, sz))); o.hide_render = False
         for k, (o, n) in s.puffs.items():
             if k not in live: o.hide_render = True
     def points(s, d):

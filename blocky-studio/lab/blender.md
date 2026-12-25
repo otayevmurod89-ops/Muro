@@ -46,3 +46,5 @@
 - Look at frame 1 full size before the long render: it is the hook.
 
 - **Watch the transitions, not only the poses** (Pompeii, 12-25): a prop placed "between the hands" floats while the hands are still at rest (start the shot already holding it); a hand that lets go of a page must swing out sideways, not through it; a flat sea shows inside an open boat (add `deck()`); people on the time machine stand on the pad by raycast, never a guessed height; a crown must be on the head or in the hands, never in the air. View frames every 2-3 within the first second of each shot.
+- **Indoor scenes** (Mona Lisa, 12-25): raw frames came out at a third of the wanted light. Use `ev: 1.35`, one neutral fill from the camera side and one near the ceiling, and calm a red floor (tint it 0.62/0.86/0.92), or the white walls turn brown. Small sprites (dust, spray) are now gaussian wisps with noise; keep them off flat surfaces (`wall` in `spray`), or a disc edge shows where they cut in.
+- Memory: a crowd of dense people needs `SUBMAX` (120k polygons smoothed per shot); without it the Louvre crowd was killed at 14.5 GB.
