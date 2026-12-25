@@ -1,0 +1,39 @@
+// Leonardo (rigged CC-BY model in Renaissance clothes, with a talking face) and Lisa (dark hair, dark green dress)
+import * as THREE from "three";
+import { faceSkin, skinned, std } from "./cast"; import { person } from "./people"; import { faceMorphs, SHAPES, type Marks } from "./face"; import { clamp01, makeHuman, rigFrom, V, type Human, type RigData } from "./human";
+let src: { rd: RigData; parts: { geo: THREE.BufferGeometry; mat: THREE.Material }[] } | null = null;
+const sm = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+/** teeth, tongue and beard swing with the jaw */
+const follow = (geo: THREE.BufferGeometry, mk: Marks, k: (x: number, y: number, z: number) => number) => { const P = geo.attributes.position, n = P.count, d = new Float32Array(n * 3), hy = mk.mouthY + 3.2, hz = mk.lipZ - 9.5; for (let i = 0; i < n; i++) { const y = P.getY(i), z = P.getZ(i), a = 0.3 * k(P.getX(i), y, z), dy = y - hy, dz = z - hz; d[i * 3 + 1] = Math.cos(a) * dy - Math.sin(a) * dz - dy; d[i * 3 + 2] = Math.sin(a) * dy + Math.cos(a) * dz - dz; } const zero = new Float32Array(n * 3); geo.morphAttributes.position = SHAPES.map((s) => { const a = new THREE.Float32BufferAttribute(s === "jaw" ? d : zero, 3); a.name = s; return a; }); geo.morphAttributes.normal = SHAPES.map(() => new THREE.Float32BufferAttribute(zero, 3)); if (!geo.attributes.normal) geo.computeVertexNormals(); geo.morphTargetsRelative = true; geo.userData.morphs = [...SHAPES]; return geo; };
+/** this skeleton has helper nodes between the joints: find each joint's nearest real ancestor */
+const rooted = (rd: RigData, skel: THREE.Skeleton): RigData => { const id = new Map(skel.bones.map((b, i) => [b as THREE.Object3D, i])); rd.parent = skel.bones.map((b) => { let q = b.parent; while (q && !id.has(q)) q = q.parent; return q ? id.get(q)! : -1; }); return rd; };
+export const leonardo = (): Human => {
+  if (!src) {
+    const { parts, skel } = skinned("leonardo"), rd = rooted(rigFrom(skel, 1.8, 184), skel), g = (n: string) => parts.find((p) => p.name === n)!, head = g("Ga_Skin_Head_Pbr").geo, P = head.attributes.position;
+    const my = 164.9; let lz = -99, cy = my - 4; for (let i = 0; i < P.count; i++) if (Math.abs(P.getX(i)) < 1 && Math.abs(P.getY(i) - my) < 1.2) lz = Math.max(lz, P.getZ(i)); const mk: Marks = { eyes: [[3.05, 171.45, 1.58], [-3.26, 171.45, 1.49]], r: 1.42, mouthY: my, chinY: cy, noseY: my + 3, lipZ: lz }; (window as any).leo = mk;
+    faceMorphs(head, mk, "skin"); const out: { geo: THREE.BufferGeometry; mat: THREE.Material }[] = [{ geo: head, mat: faceSkin(g("Ga_Skin_Head_Pbr").mat) }];
+    const DROP = /Head|Cornea|Skin_Body|Skin_Leg|VikingTrouser_none/, front = (_x: number, y: number, z: number) => sm(my + 0.6, my - 1.2, y) * sm(lz - 11, lz - 5, z);
+    for (const p of parts) { const n = p.name; if (DROP.test(n)) continue; if (/Std_Eye/.test(n)) { faceMorphs(p.geo, mk, "eye"); out.push({ geo: p.geo, mat: std(p.mat, { roughness: 0.12, envMapIntensity: 1.3 }) }); continue; }
+      if (/Eyelash/.test(n)) { faceMorphs(p.geo, mk, "lash"); out.push({ geo: p.geo, mat: std(p.mat, { alphaTest: 0.35, side: THREE.DoubleSide }) }); continue; }
+      if (/Tongue|Lower_Teeth/.test(n)) { out.push({ geo: follow(p.geo, mk, () => 1), mat: std(p.mat, { roughness: 0.35 }) }); continue; }
+      if (/Beard/.test(n)) { out.push({ geo: follow(p.geo, mk, front), mat: std(p.mat, { alphaTest: 0.3, roughness: 0.65, side: THREE.DoubleSide }) }); continue; }
+      out.push({ geo: p.geo, mat: /Arm|Nails/.test(n) ? std(p.mat, { roughness: 0.5 }) : std(p.mat, { side: THREE.DoubleSide, ...(/Length_Transparency/.test(n) ? { alphaTest: 0.3, roughness: 0.6 } : { roughness: 0.8 }) }) }); }
+    src = { rd, parts: out };
+  }
+  return makeHuman(src.rd, src.parts);
+};
+/** dyes a garment by where each point of cloth sits on the body; the folds of the old texture stay as light and dark */
+const dyed = new Map<string, THREE.Texture>();
+const painted = (g: THREE.BufferGeometry, old: THREE.Texture, f: (x: number, y: number, z: number) => THREE.Color) => { if (dyed.has(g.uuid)) return dyed.get(g.uuid)!; const N = 1024, cv = document.createElement("canvas"); cv.width = cv.height = N; const x = cv.getContext("2d")!; x.drawImage(old.image as any, 0, 0, N, N); const d = x.getImageData(0, 0, N, N), P = g.attributes.position, U = g.attributes.uv, ix = g.index!, set = new Uint8Array(N * N), out = new Uint8ClampedArray(d.data.length), c = new THREE.Color();
+  for (let k = 0; k < ix.count; k += 3) { const [a, b, e] = [ix.getX(k), ix.getX(k + 1), ix.getX(k + 2)], u = [a, b, e].map((i) => [((U.getX(i) % 1) + 1) % 1 * N, ((U.getY(i) % 1) + 1) % 1 * N]), D = (u[1][1] - u[2][1]) * (u[0][0] - u[2][0]) + (u[2][0] - u[1][0]) * (u[0][1] - u[2][1]); if (Math.abs(D) < 1e-6) continue; const x0 = Math.floor(Math.min(...u.map((v) => v[0]))) - 1, x1 = Math.ceil(Math.max(...u.map((v) => v[0]))) + 1, y0 = Math.floor(Math.min(...u.map((v) => v[1]))) - 1, y1 = Math.ceil(Math.max(...u.map((v) => v[1]))) + 1;
+    for (let yy = Math.max(0, y0); yy <= Math.min(N - 1, y1); yy++) for (let xx = Math.max(0, x0); xx <= Math.min(N - 1, x1); xx++) { const l0 = ((u[1][1] - u[2][1]) * (xx + 0.5 - u[2][0]) + (u[2][0] - u[1][0]) * (yy + 0.5 - u[2][1])) / D, l1 = ((u[2][1] - u[0][1]) * (xx + 0.5 - u[2][0]) + (u[0][0] - u[2][0]) * (yy + 0.5 - u[2][1])) / D, l2 = 1 - l0 - l1, m = Math.min(l0, l1, l2), o = yy * N + xx; if (m < -0.25 || (m < 0 && set[o])) continue; const at = (F: "getX" | "getY" | "getZ") => l0 * P[F](a) + l1 * P[F](b) + l2 * P[F](e); c.copy(f(at("getX"), at("getY"), at("getZ"))).convertLinearToSRGB(); const L = 0.62 + 0.38 * Math.max(0.35, Math.max(d.data[o * 4], d.data[o * 4 + 1], d.data[o * 4 + 2]) / 255); out.set([c.r * 255 * L, c.g * 255 * L, c.b * 255 * L, 255], o * 4); set[o] = m >= 0 ? 1 : set[o]; } }
+  for (let o = 0; o < N * N; o++) if (!out[o * 4 + 3]) out.set([77, 95, 53, 255], o * 4); x.putImageData(new ImageData(out, N, N), 0, 0); const t = new THREE.Texture(cv); t.flipY = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; dyed.set(g.uuid, t); return t; };
+/** Lisa: a dark green bodice over a linen chemise, golden-brown sleeves, a long folded skirt */
+export const lisa = (): Human => {
+  const h = person("maria"); (window as any).lisaParts = h.meshes.map((m) => [(m.material as any).name, m.geometry.attributes.position.count]); for (const m of h.meshes) { const q = m.material as THREE.MeshStandardMaterial; if (/bottom|shoe/i.test(q.name)) { m.visible = false; continue; } if (!/top/i.test(q.name)) continue;
+    const bodice = new THREE.Color("#4d5f35"), sleeve = new THREE.Color("#9c6629"), linen = new THREE.Color("#f3e8cf"), gold = new THREE.Color("#b98a35");
+    m.material = std(q, { map: painted(m.geometry, q.map!, (x, y) => { const e = y - (NECK + 0.05 * x * x), ax = Math.abs(x); return ax > 20.6 ? sleeve : ax > 19.6 ? gold : e > 0.9 ? linen : e > 0 ? gold : bodice; }), color: new THREE.Color("#ffffff"), roughness: 0.55, side: THREE.DoubleSide }); }
+  const j = h.rig.d.bind[h.rig.d.map.hips], pts: THREE.Vector2[] = []; for (let i = 0; i <= 24; i++) { const v = i / 24; pts.push(new THREE.Vector2(15.5 + 30 * v ** 0.8, j.y + 6 - (j.y + 5) * v)); } const L = new THREE.LatheGeometry(pts, 96), Q = L.attributes.position; for (let i = 0; i < Q.count; i++) { const x = Q.getX(i), z = Q.getZ(i), a = Math.atan2(z, x), v = clamp01((j.y + 6 - Q.getY(i)) / j.y), k = 1 + 0.09 * v * Math.sin(a * 17 + Math.sin(a * 5) * 1.4); Q.setXYZ(i, x * k, Q.getY(i), z * k * 0.86); } L.computeVertexNormals(); const S = new THREE.Mesh(L, new THREE.MeshStandardMaterial({ name: "skirt", color: "#33402a", roughness: 0.6, side: THREE.DoubleSide })); S.castShadow = S.receiveShadow = true; h.attach("hips", S); return h;
+};
+const NECK = 131;
+void V;

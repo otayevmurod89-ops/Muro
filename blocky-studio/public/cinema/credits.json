@@ -30,7 +30,7 @@
   "source": "https://sketchfab.com/3d-models/3aaaf5c42dae43a1bd1ca447964f65b8"
  },
  "bicorne": {
-  "title": "LOW Virkahattu – Bicorne hat",
+  "title": "LOW Virkahattu \u2013 Bicorne hat",
   "author": "TrafficMuseumsAssociation",
   "license": "CC-BY-4.0",
   "source": "https://sketchfab.com/3d-models/51a37fd4c1144f20a14cb0a01e27c59d"
@@ -354,7 +354,7 @@
   "source": "https://sketchfab.com/3d-models/2f9546f0aa9e4dbdade316e1b9d59f04"
  },
  "medal": {
-  "title": "Wisława Szymborska's Nobel Prize Medal",
+  "title": "Wis\u0142awa Szymborska's Nobel Prize Medal",
   "author": "WirtualneMuzeaMalopolski",
   "license": "CC0-1.0",
   "source": "https://sketchfab.com/3d-models/3157b62812eb4a21ba721148a3dd8868"
@@ -372,7 +372,7 @@
   "source": "https://sketchfab.com/3d-models/fa435c444771472d97a8bdbd3db6f545"
  },
  "church": {
-  "title": "Santuário do Sameiro",
+  "title": "Santu\u00e1rio do Sameiro",
   "author": "shahriyarshahrabi",
   "license": "CC-BY-4.0",
   "source": "https://sketchfab.com/3d-models/2187212928da4dd59df7822a97f18f7b"
@@ -586,5 +586,41 @@
   "author": "Poly Haven",
   "license": "CC0",
   "source": "https://polyhaven.com/hdris"
+ },
+ "leonardo": {
+  "title": "Leonardo da Vinci",
+  "author": "gb.prof.69",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/a5e73281c04c42dda5fd3d35f313c593"
+ },
+ "atelier": {
+  "title": "Renaissance Florence Interior (Update)",
+  "author": "ibuchanan3d",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/5357ef8cfc0c412ebe0e333821aae7d6"
+ },
+ "monaframe": {
+  "title": "Mona Lisa (PBR hires model)",
+  "author": "SebastianSosnowski",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/666dba7753af4fec802d79ca3a03b2de"
+ },
+ "easel": {
+  "title": "Easel",
+  "author": "zian_0912",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/956b97c11aa94840a1e24ee1558fec73"
+ },
+ "flyer": {
+  "title": "Macchina volante di Leonardo da Vinci",
+  "author": "Kimblyy",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/96ee1c4084904e9dbc672c9d73d31e49"
+ },
+ "duster": {
+  "title": "Feather Duster",
+  "author": "apisit.senluang",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/19d877eb9e3444f7b8f4c67d61d8fee8"
  }
 }

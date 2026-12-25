@@ -1,0 +1,295 @@
+[
+ {
+  "t": 0,
+  "type": "sneeze",
+  "gain": 2
+ },
+ {
+  "t": 0,
+  "type": "whoosh_quick",
+  "gain": 2
+ },
+ {
+  "t": 0.08,
+  "type": "pop",
+  "gain": 3
+ },
+ {
+  "t": 0.14,
+  "type": "pop_b",
+  "gain": 2
+ },
+ {
+  "t": 0.9,
+  "type": "splat",
+  "gain": -4
+ },
+ {
+  "t": 1.367,
+  "type": "whoosh_short",
+  "gain": -1
+ },
+ {
+  "t": 1.667,
+  "type": "power_down",
+  "gain": -5
+ },
+ {
+  "t": 2.167,
+  "type": "fire",
+  "gain": -18,
+  "dur": 14.97
+ },
+ {
+  "t": 2.167,
+  "type": "transition",
+  "gain": 0
+ },
+ {
+  "t": 2.317,
+  "type": "scrub_brush",
+  "gain": -5,
+  "dur": 0.9
+ },
+ {
+  "t": 2.567,
+  "type": "pop_c",
+  "gain": 2
+ },
+ {
+  "t": 3.367,
+  "type": "whoosh_air",
+  "gain": -2
+ },
+ {
+  "t": 3.667,
+  "type": "wood_creak",
+  "gain": -8
+ },
+ {
+  "t": 4.667,
+  "type": "bell_pop",
+  "gain": 2
+ },
+ {
+  "t": 4.767,
+  "type": "scrub_brush",
+  "gain": -7,
+  "dur": 1.2
+ },
+ {
+  "t": 6.133,
+  "type": "whoosh_quick",
+  "gain": 0
+ },
+ {
+  "t": 6.233,
+  "type": "pop_soft",
+  "gain": 3
+ },
+ {
+  "t": 7.067,
+  "type": "hit",
+  "gain": 2
+ },
+ {
+  "t": 7.767,
+  "type": "whoosh_short",
+  "gain": -3
+ },
+ {
+  "t": 8.733,
+  "type": "whoosh_short",
+  "gain": -2
+ },
+ {
+  "t": 8.833,
+  "type": "scrub_brush",
+  "gain": -6,
+  "dur": 0.9
+ },
+ {
+  "t": 9.533,
+  "type": "squeak",
+  "gain": -8
+ },
+ {
+  "t": 10.033,
+  "type": "riser_burst",
+  "gain": -7,
+  "dur": 0.85
+ },
+ {
+  "t": 10.873,
+  "type": "sneeze",
+  "gain": 5
+ },
+ {
+  "t": 10.893,
+  "type": "slip_whoosh",
+  "gain": 2
+ },
+ {
+  "t": 10.913,
+  "type": "hit_low",
+  "gain": 1
+ },
+ {
+  "t": 11.367,
+  "type": "whoosh_quick",
+  "gain": 0
+ },
+ {
+  "t": 11.527,
+  "type": "peel",
+  "gain": 2
+ },
+ {
+  "t": 11.567,
+  "type": "pop",
+  "gain": 3
+ },
+ {
+  "t": 11.627,
+  "type": "pop_c",
+  "gain": 3
+ },
+ {
+  "t": 12.767,
+  "type": "stomp_heavy",
+  "gain": 3
+ },
+ {
+  "t": 12.787,
+  "type": "scream",
+  "gain": -5,
+  "dur": 1.2
+ },
+ {
+  "t": 14.067,
+  "type": "whoosh_air",
+  "gain": -3
+ },
+ {
+  "t": 14.317,
+  "type": "crowd_gasp",
+  "gain": -8
+ },
+ {
+  "t": 15.0,
+  "type": "whoosh_short",
+  "gain": -3
+ },
+ {
+  "t": 15.4,
+  "type": "bell_pop",
+  "gain": 3
+ },
+ {
+  "t": 16.133,
+  "type": "whoosh_quick",
+  "gain": 1
+ },
+ {
+  "t": 16.253,
+  "type": "pop_b",
+  "gain": 1
+ },
+ {
+  "t": 17.133,
+  "type": "transition",
+  "gain": 1
+ },
+ {
+  "t": 18.8,
+  "type": "whoosh_short",
+  "gain": 0
+ },
+ {
+  "t": 19.3,
+  "type": "pop",
+  "gain": 2
+ },
+ {
+  "t": 19.4,
+  "type": "pop_c",
+  "gain": 2
+ },
+ {
+  "t": 20.633,
+  "type": "crowd_murmur",
+  "gain": -12,
+  "dur": 3.5
+ },
+ {
+  "t": 20.633,
+  "type": "whoosh_air",
+  "gain": -2
+ },
+ {
+  "t": 20.783,
+  "type": "camera_shutter",
+  "gain": -4
+ },
+ {
+  "t": 21.133,
+  "type": "camera_shutter",
+  "gain": -4
+ },
+ {
+  "t": 21.383,
+  "type": "camera_shutter",
+  "gain": -4
+ },
+ {
+  "t": 21.633,
+  "type": "camera_shutter",
+  "gain": -4
+ },
+ {
+  "t": 21.933,
+  "type": "camera_shutter",
+  "gain": -4
+ },
+ {
+  "t": 22.033,
+  "type": "whoosh_short",
+  "gain": -2
+ },
+ {
+  "t": 22.583,
+  "type": "notify_low",
+  "gain": -6
+ },
+ {
+  "t": 24.133,
+  "type": "whoosh_quick",
+  "gain": -1
+ },
+ {
+  "t": 24.533,
+  "type": "click",
+  "gain": 4
+ },
+ {
+  "t": 25.433,
+  "type": "whoosh_short",
+  "gain": 0
+ },
+ {
+  "t": 25.483,
+  "type": "notify",
+  "gain": 1
+ },
+ {
+  "t": 25.653,
+  "type": "squeak",
+  "gain": -2
+ },
+ {
+  "t": 25.813,
+  "type": "alarm",
+  "gain": -5,
+  "dur": 0.52
+ }
+]
