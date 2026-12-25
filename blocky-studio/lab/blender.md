@@ -37,3 +37,11 @@
 - Real monuments: cut single pieces out of a photogrammetry scan (drop the ground by height, take connected parts, close the foot, box-map a clean rock texture so the old baked sunlight is gone). The Stonehenge film uses the seven real stones this way (`sarsens.glb`).
 - Rigged models whose joints have helper nodes between them (`*_scaleCompensation`) need `rooted()` from `mona_cast.ts`, or hands stay behind in the air.
 - Check the soles: a model whose shoes start above y = 0 floats (Newton: 4.5 cm).
+
+### Bugs found late (check these on the test board, at full size)
+- Bright MeshBasic colours turn pale: embers need about (1.5, 0.13, 0), not (7, 2.2, 0.5). Small streaks along the flight path, never round dots.
+- A glow sprite becomes a visible disc. Put a point light there instead.
+- Smoke has to start inside the crater, narrow, and widen upwards.
+- Sitting people: straight legs (`footL z` about 0.95 with hips at -0.79), otherwise the knees go under the floor.
+- Look at frame 1 full size before the long render: it is the hook.
+

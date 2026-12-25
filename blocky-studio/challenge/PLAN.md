@@ -63,7 +63,7 @@ vidIQ statistics cost 5 credits a call and the balance is empty; claim the free 
 | - | cancelled | I Gave Napoleon a Smartphone (second copy) | -bZj-Bz7qdQ, private, never publish draft a226a2c7 | uploaded once. OWNER 12-24: it is already on the channel, never post it again. If another copy exists there, cancel this one |
 | 12-24 | 13:00 | I Caught Newton's Apple | https://www.youtube.com/watch?v=TtXFanzLEjs | post 877ca7c2, scheduled, went public at 13:00 (checked) |
 | 12-24 | 20:00 | I Accidentally Won the Trojan War | https://www.youtube.com/watch?v=7FFBp56P0eo | went public at 20:00 (checked) |
-| 12-25 | 13:00 | I Crashed Santa's Sleigh | new version rendering | old version vpV6DsvxV0A (post 71f7b16c) is private and unscheduled, never publish it |
+| 12-25 | 13:00 | I Crashed Santa's Sleigh | https://www.youtube.com/watch?v=jNbJx9TNCUE | public 13:04, Blender version, post 469978b6; old version vpV6DsvxV0A (post 71f7b16c) is private, never publish it |
 | 12-25 | 20:00 | I Told Pompeii It Would Be Sunny | new version rendering | old version lN-C8l3xkt4 (post 63f378ae) is private and unscheduled, never publish it |
 
 ## The user's standing look rules (12-25, "miyyanga quyib ol")
@@ -73,3 +73,5 @@ vidIQ statistics cost 5 credits a call and the balance is empty; claim the free 
 4. Skin and every material smooth, clean and clear.
 5. Mountains and landscapes from real 3D models or real terrain, never procedural lumps.
 6. 4K files, Blender Cycles, Zack D Films as the bar. Every face checked at full size.
+
+12-25 13:05 reading (public counts): 13 newest videos 20,558 views in all; Trojan War 867 in 17 h, Newton 1,025 in 24 h, Pisa 1,834 in 37 h, Napoleon 3,183 in 2 days (best of the week).
