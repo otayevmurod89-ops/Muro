@@ -25,3 +25,8 @@
 - `S.xmas` instead of the raw tree: gold star, no smeary tinsel, no toys under the lowest branches.
 - Two umbrellas, trees or roofs side by side must not cut into each other.
 - Cards at the top must not cover a head at the END of a push-in: test the last frame of the shot too.
+
+## When the machine is slow (measured 2026-12-25)
+- After a container restart the same frames took twice as long (host speed, not our settings). Compare with an earlier log per frame before planning the day.
+- Nearly all the time is path tracing, linear in samples: 900x1600 took 47 s at 10 samples, 16 s at 4. After denoising, 4 and 10 look almost the same (mean difference 1.8 of 255). Use **5 samples** unless there is time to spare.
+- Fewer bounces, other samplers, static BVH, no tiles: no real gain. A cheaper denoiser: 4 s at most.
