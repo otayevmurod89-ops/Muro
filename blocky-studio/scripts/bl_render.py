@@ -200,7 +200,7 @@ class Shot:
         M = bpy.data.materials.new("puff"); M.use_nodes = True; nt = M.node_tree; b = nt.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (*col, 1); b.inputs["Roughness"].default_value = 1; b.inputs["Specular IOR Level"].default_value = 0
         if add: b.inputs["Emission Color"].default_value = (*col, 1); b.inputs["Emission Strength"].default_value = 6
         if soft:
-            N, L = nt.nodes, nt.links; w = N.new("ShaderNodeLayerWeight"); w.inputs[0].default_value = 0.5; mr = N.new("ShaderNodeMapRange"); mr.interpolation_type = "SMOOTHSTEP"; mr.inputs[1].default_value = 0.92; mr.inputs[2].default_value = 0.35; mr.inputs[3].default_value = 0; mr.inputs[4].default_value = 0.92 if not thin else 0.35; L.new(w.outputs[1], mr.inputs[0]); L.new(mr.outputs[0], b.inputs["Alpha"])
+            N, L = nt.nodes, nt.links; w = N.new("ShaderNodeLayerWeight"); w.inputs[0].default_value = 0.5; mr = N.new("ShaderNodeMapRange"); mr.interpolation_type = "SMOOTHSTEP"; mr.inputs[1].default_value = 0.92; mr.inputs[2].default_value = 0.35 if not thin else 0.0; mr.inputs[3].default_value = 0; mr.inputs[4].default_value = 0.92 if not thin else 0.13; L.new(w.outputs[1], mr.inputs[0]); L.new(mr.outputs[0], b.inputs["Alpha"])
             n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 3.2; n.inputs["Detail"].default_value = 8; n.inputs["Roughness"].default_value = 0.65; tc = N.new("ShaderNodeTexCoord"); L.new(tc.outputs["Object"], n.inputs["Vector"]); bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.8; bp.inputs["Distance"].default_value = 0.25; L.new(n.outputs[0], bp.inputs["Height"]); L.new(bp.outputs[0], b.inputs["Normal"])
         s.mat[k] = M; return M
     def sprites(s, d):
@@ -216,7 +216,7 @@ class Shot:
             if p["add"] and W0 < 5: continue # a lamp glow: the light itself is in the scene
             col = p["color"] if p["add"] else [sum(p["color"]) / 3 * 0.65 + x * 0.35 for x in p["color"]]; mt = s.cloudmat(col, p["add"], not p["add"], W0 < 5); live.add(p["id"]); rec = s.puffs.get(p["id"])
             if rec is None: n = len(s.puffs); o = bpy.data.objects.new("p", s.mesh["ball"][n % 5]); (not o.data.materials) and o.data.materials.append(mt); o.material_slots[0].link = "OBJECT"; s.sc.collection.objects.link(o); rec = s.puffs[p["id"]] = (o, n)
-            o, n = rec; o.material_slots[0].material = mt; sz = W0 * (0.1 if p["add"] else 0.56 if W0 > 5 else 0.3) * min(1, p["op"] / 0.55) ** 0.5; o.matrix_world = Matrix.LocRotScale(UP @ M.translation, Matrix.Rotation(p["rot"] + n, 3, (0.4, 0.5, 0.77)).to_quaternion(), Vector((sz, sz, sz))); o.hide_render = False
+            o, n = rec; o.material_slots[0].material = mt; sz = W0 * (0.1 if p["add"] else 0.56 if W0 > 5 else 0.5) * min(1, p["op"] / 0.55) ** 0.5; o.matrix_world = Matrix.LocRotScale(UP @ M.translation, Matrix.Rotation(p["rot"] + n, 3, (0.4, 0.5, 0.77)).to_quaternion(), Vector((sz, sz, sz))); o.hide_render = False
         for k, (o, n) in s.puffs.items():
             if k not in live: o.hide_render = True
     def points(s, d):
