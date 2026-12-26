@@ -724,5 +724,47 @@
   "author": "ikki_3d",
   "license": "CC-BY-4.0",
   "source": "https://sketchfab.com/3d-models/f1de4fc390db4266a509b9739350512a"
+ },
+ "knight": {
+  "title": "Medieval Knight - rigged for UE4/5",
+  "author": "Andywoodhead",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/1c7a83c0832a4ab28d9f1a46d282fcf9"
+ },
+ "drone": {
+  "title": "DJI Mavic 2 Pro",
+  "author": "mattmaksymowicz",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/3e5b8566dbe24f4ba65473179650abd1"
+ },
+ "rooster": {
+  "title": "Stylized Rooster",
+  "author": "Batuhan13",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/c936331a082d4a17899522e6b050bebe"
+ },
+ "cage": {
+  "title": "Cage",
+  "author": "danzl0",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/46459ea37d6244abacd42cd2480bbc69"
+ },
+ "gavel": {
+  "title": "Judge's Gavel",
+  "author": "svyasem",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/8d95b6f773474828ac1ee80de45b2e3d"
+ },
+ "dungeon": {
+  "title": "Castle Dungeon",
+  "author": "lumoize",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/8ebe42e0151a4403aabc429025f5f998"
+ },
+ "trebuchet": {
+  "title": "Trebuchet",
+  "author": "Hansalex",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/05bd47ad4bc64c19bcb32a56a0d3c7f4"
  }
 }

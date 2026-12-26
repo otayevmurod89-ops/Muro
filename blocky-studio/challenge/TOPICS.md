@@ -3,7 +3,7 @@
 12-25 | I Crashed Santa's Sleigh in 1843 | I Sold Umbrellas in Pompeii
 12-26 | I Was Leonardo's Worst Model | I Built Stonehenge Like IKEA
 12-27 | I Gave a Pharaoh a Selfie Stick | I Fixed Big Ben
-12-28 | I Brought a Drone to a Medieval Battle | I Gave Cleopatra an Alarm Clock
+12-28 | My Drone Was Arrested for Witchcraft (Basel 1474: a real rooster was tried for laying an egg; ends on an egg nobody owns, card WHOSE EGG?) | I Gave Cleopatra an Alarm Clock
 12-29 | I Was the Referee at the First Olympics | I Gave Columbus Google Maps
 12-30 | I Taught a Samurai to Use a Vending Machine | I Delivered Pizza to the Great Wall
 12-31 | I Gave Julius Caesar a Calendar App | I Started New Year's Eve 100 Years Early
