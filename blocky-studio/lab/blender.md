@@ -51,3 +51,5 @@
 - Cut-out leaves and grass (alphaTest) get no haze on their transparent holes: it piled up layer by layer and far trees looked snowy. A flash or glow drawn in 2D must be projected from the 3D prop (phone), never placed by eye.
 - A fist round a handle needs thumb 1.9: at 1.2 one finger hangs loose under the stick (seen on the banner, at full size only).
 - Hanging or swinging things need clearance at BOTH ends of the swing: a robe swung into the stone and left a red scrap on its face (Stonehenge, 12-26). Look at 6 frames across the swing, not one.
+- Denoiser prefilter ACCURATE (12-26): clean outlines and sharper texture for 10 % more time; FAST left speckle on far stone and thin sticks.
+- Fuse heads without a separate lash mesh hide lash cards in the body mesh: cut them out with alphaTest (people.ts), or every such face wears black plates round the eyes. For a still with shut eyes use shutEyes() + blink 1.2.

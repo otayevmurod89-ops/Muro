@@ -14,7 +14,7 @@ class Shot:
     def __init__(s, d):
         bpy.ops.wm.read_factory_settings(use_empty=True); s.sc = bpy.context.scene; s.d = d; s.img = {}; s.geo = {}; s.mesh = {}; s.mat = {}; s.obj = {}; s.lights = []; s.puffs = {}; s.smooth = 0; s.flakes = None; s.sundir = None; s.setup(d)
     def setup(s, d):
-        c = s.sc; c.render.engine = "CYCLES"; y = c.cycles; y.device = "CPU"; y.samples = SPP; y.use_adaptive_sampling = True; y.adaptive_threshold = 0.04; y.use_denoising = True; y.denoiser = "OPENIMAGEDENOISE"; y.denoising_input_passes = "RGB_ALBEDO_NORMAL"; y.denoising_prefilter = "FAST"; y.max_bounces = 5; y.diffuse_bounces = 2; y.glossy_bounces = 2; y.transmission_bounces = 3; y.transparent_max_bounces = 48; y.volume_bounces = 0; y.caustics_reflective = y.caustics_refractive = False; y.sample_clamp_indirect = 4; y.sample_clamp_direct = 12; y.blur_glossy = 1; y.use_light_tree = False
+        c = s.sc; c.render.engine = "CYCLES"; y = c.cycles; y.device = "CPU"; y.samples = SPP; y.use_adaptive_sampling = True; y.adaptive_threshold = 0.04; y.use_denoising = True; y.denoiser = "OPENIMAGEDENOISE"; y.denoising_input_passes = "RGB_ALBEDO_NORMAL"; y.denoising_prefilter = os.environ.get("DENO", "ACCURATE"); y.max_bounces = 5; y.diffuse_bounces = 2; y.glossy_bounces = 2; y.transmission_bounces = 3; y.transparent_max_bounces = 48; y.volume_bounces = 0; y.caustics_reflective = y.caustics_refractive = False; y.sample_clamp_indirect = 4; y.sample_clamp_direct = 12; y.blur_glossy = 1; y.use_light_tree = False
         c.render.use_persistent_data = True; c.render.threads_mode = "FIXED"; c.render.threads = TH; c.render.resolution_x, c.render.resolution_y = W, H; c.render.resolution_percentage = 100; c.render.image_settings.file_format = "PNG"; c.render.image_settings.compression = 15; c.render.film_transparent = False; c.render.filter_size = 1.2
         c.view_settings.view_transform = "AgX"; c.view_settings.look = "AgX - Punchy"; c.view_settings.exposure = float(os.environ.get("EXPO", 1.0)) + float((d["look"] or {}).get("ev") or 0)
         cam = bpy.data.cameras.new("cam"); s.cam = bpy.data.objects.new("cam", cam); c.collection.objects.link(s.cam); c.camera = s.cam; cam.sensor_fit = "VERTICAL"; cam.sensor_height = 24
@@ -99,9 +99,14 @@ class Shot:
             ge = N.new("ShaderNodeNewGeometry"); n = N.new("ShaderNodeTexNoise"); n.inputs["Detail"].default_value = 12; n.inputs["Roughness"].default_value = 0.7; bp = N.new("ShaderNodeBump")
             if m["name"] == "dune":
                 n.inputs["Scale"].default_value = 9; wv = N.new("ShaderNodeTexWave"); wv.inputs["Scale"].default_value = 1.9; wv.inputs["Distortion"].default_value = 5.5; wv.inputs["Detail"].default_value = 3; wv.inputs["Detail Scale"].default_value = 0.6; mp = N.new("ShaderNodeMapping"); mp.inputs["Rotation"].default_value = (0, 0, 0.6); L.new(ge.outputs["Position"], mp.inputs[0]); L.new(mp.outputs[0], wv.inputs["Vector"]); ad = N.new("ShaderNodeMath"); ad.operation = "MULTIPLY_ADD"; ad.inputs[1].default_value = 0.35; L.new(n.outputs[0], ad.inputs[0]); L.new(wv.outputs["Fac"], ad.inputs[2]); L.new(ad.outputs[0], bp.inputs["Height"]); bp.inputs["Strength"].default_value = 0.75; bp.inputs["Distance"].default_value = 0.022
-            else: n.inputs["Scale"].default_value = 3.2; L.new(n.outputs[0], bp.inputs["Height"]); bp.inputs["Strength"].default_value = 0.6; bp.inputs["Distance"].default_value = 0.07
+            else: n.inputs["Scale"].default_value = 3.2; L.new(n.outputs[0], bp.inputs["Height"]); n.inputs["Roughness"].default_value = 0.55; n.inputs["Detail"].default_value = 6; bp.inputs["Strength"].default_value = 0.3; bp.inputs["Distance"].default_value = 0.04
             L.new(ge.outputs["Position"], n.inputs["Vector"])
-            if b.inputs["Normal"].links: L.new(b.inputs["Normal"].links[0].from_socket, bp.inputs["Normal"])
+            # far away the fine relief is smaller than a pixel and only makes noise: fade it out with distance
+            cd = N.new("ShaderNodeCameraData"); fa = N.new("ShaderNodeMapRange"); fa.inputs[1].default_value = 7; fa.inputs[2].default_value = 34; fa.inputs[3].default_value = bp.inputs["Strength"].default_value; fa.inputs[4].default_value = 0.02; L.new(cd.outputs["View Distance"], fa.inputs[0]); L.new(fa.outputs[0], bp.inputs["Strength"])
+            if b.inputs["Normal"].links:
+                nm = b.inputs["Normal"].links[0].from_node
+                if nm.type == "NORMAL_MAP": fb = N.new("ShaderNodeMapRange"); fb.inputs[1].default_value = 7; fb.inputs[2].default_value = 34; fb.inputs[3].default_value = nm.inputs[0].default_value; fb.inputs[4].default_value = 0.08; L.new(cd.outputs["View Distance"], fb.inputs[0]); L.new(fb.outputs[0], nm.inputs[0])
+                L.new(b.inputs["Normal"].links[0].from_socket, bp.inputs["Normal"])
             L.new(bp.outputs[0], b.inputs["Normal"])
         if m["sheen"] > 0:
             hs = N.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = 1.1; hs.inputs["Value"].default_value = 0.92
