@@ -34,8 +34,9 @@
  },
  {
   "t": 1.467,
-  "type": "ratchet",
-  "gain": -4
+  "type": "metal_creak",
+  "gain": -8,
+  "dur": 0.6
  },
  {
   "t": 2.067,
@@ -226,9 +227,9 @@
  },
  {
   "t": 19.1,
-  "type": "church_bell",
+  "type": "bell_cracked",
   "gain": -5,
-  "dur": 1.0
+  "dur": 1.1
  },
  {
   "t": 19.4,
@@ -243,9 +244,9 @@
  },
  {
   "t": 21.48,
-  "type": "church_bell",
-  "gain": 2,
-  "dur": 1.0
+  "type": "bell_cracked",
+  "gain": 3,
+  "dur": 1.6
  },
  {
   "t": 21.5,

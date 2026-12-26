@@ -47,3 +47,5 @@ How to place them:
 | `crowd_panic` | 11.73 s | background layer (give it `dur`) | Crowd Screaming |
 | `crowd_cheer` | 5.13 s | background layer (give it `dur`) | Short Crowd Cheer 2.flac |
 | `hiss` | 3.0 s | single event | Steam.wav |
+
+- `church_bell`, `bell_cracked`: synthesised tower bell, whole and cracked (own work, no licence needed).
