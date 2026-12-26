@@ -49,3 +49,4 @@ How to place them:
 | `hiss` | 3.0 s | single event | Steam.wav |
 
 - `church_bell`, `bell_cracked`: synthesised tower bell, whole and cracked (own work, no licence needed).
+- `drone_buzz`: synthesised quadcopter hum (own work).
