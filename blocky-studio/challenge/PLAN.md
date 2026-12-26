@@ -65,7 +65,8 @@ vidIQ statistics cost 5 credits a call and the balance is empty; claim the free 
 | 12-24 | 20:00 | I Accidentally Won the Trojan War | https://www.youtube.com/watch?v=7FFBp56P0eo | went public at 20:00 (checked) |
 | 12-25 | 13:00 | I Crashed Santa's Sleigh | https://www.youtube.com/watch?v=jNbJx9TNCUE | public 13:04, Blender version, post 469978b6; old version vpV6DsvxV0A (post 71f7b16c) is private, never publish it |
 | 12-25 | 20:00 | I Told Pompeii It Would Be Sunny | [IGMjtbdVQXY](https://www.youtube.com/watch?v=IGMjtbdVQXY) (went out 20:32, publish call was cut off at 19:10) | old version lN-C8l3xkt4 (post 63f378ae) is private and unscheduled, never publish it |
-| 12-26 | 13:00 | I Deleted the Mona Lisa's Eyebrows | [_Rpcm_-aQXA](https://www.youtube.com/watch?v=_Rpcm_-aQXA) | post 2517f170, scheduled |
+| 12-26 | 13:00 | I Deleted the Mona Lisa's Eyebrows | [_Rpcm_-aQXA](https://www.youtube.com/watch?v=_Rpcm_-aQXA) | post 2517f170, public at 13:00 (checked) |
+| 12-26 | 20:00 | I Built Stonehenge Wrong | [E0vJbVDT4Hs](https://www.youtube.com/watch?v=E0vJbVDT4Hs) | post 73fc3344, scheduled; first film with the hidden duck |
 
 ## The user's standing look rules (12-25, "miyyanga quyib ol")
 1. The sun must look and light like the real one: a real glaring disc in a real sky, never a drawn icon; one hard sun, blue sky light in the shade.
