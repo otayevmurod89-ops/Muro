@@ -83,23 +83,23 @@
  },
  {
   "t": 4.517,
-  "type": "metal_crash",
-  "gain": -11
+  "type": "sword_clash",
+  "gain": -4
  },
  {
   "t": 4.817,
-  "type": "metal_crash",
-  "gain": -11
+  "type": "sword_clash",
+  "gain": -4
  },
  {
   "t": 5.117,
-  "type": "metal_crash",
-  "gain": -11
+  "type": "sword_clash",
+  "gain": -4
  },
  {
   "t": 5.417,
-  "type": "metal_crash",
-  "gain": -11
+  "type": "sword_clash",
+  "gain": -4
  },
  {
   "t": 5.467,
@@ -108,8 +108,8 @@
  },
  {
   "t": 5.717,
-  "type": "metal_crash",
-  "gain": -11
+  "type": "sword_clash",
+  "gain": -4
  },
  {
   "t": 6.233,
@@ -322,9 +322,8 @@
  },
  {
   "t": 20.167,
-  "type": "metal_creak",
-  "gain": -2,
-  "dur": 0.5
+  "type": "chain_rattle",
+  "gain": -1
  },
  {
   "t": 20.567,
