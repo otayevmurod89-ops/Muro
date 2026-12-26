@@ -214,7 +214,7 @@ class Shot:
             q = L.data; q.color = [1 + (x - 1) * 0.6 for x in l["color"]]; p = Vector((l["pos"][0], -l["pos"][2], l["pos"][1])); L.location = p
             if kind == "SUN": t = l["to"] or [0, 0, 0]; v = Vector((t[0], -t[2], t[1])) - p; L.rotation_euler = v.to_track_quat("-Z", "Y").to_euler(); q.energy = l["I"] * (1.0 if l["cast"] else 0.3); q.angle = math.radians(2.2 if l["cast"] else 40)
             if kind == "SUN" and s.sundir: L.rotation_euler = (-s.sundir).to_track_quat("-Z", "Y").to_euler(); q.angle = math.radians(0.6); q.energy = SUNE; q.color = (1, 0.93, 0.82)
-            if kind != "SUN": q.energy = l["I"] * 4 * math.pi * (0.6 if kind == "POINT" else 1); q.shadow_soft_size = 0.12
+            if kind != "SUN": q.energy = l["I"] * 4 * math.pi * (0.6 if kind == "POINT" else 1); q.shadow_soft_size = 1.1 if l["I"] >= 20 else 0.12
     def cloudmat(s, col, add, soft=False, thin=False):
         k = ("puff", tuple(round(x, 2) for x in col), add, soft, thin)
         if k in s.mat: return s.mat[k]
