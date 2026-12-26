@@ -96,3 +96,4 @@ vidIQ statistics cost 5 credits a call and the balance is empty; claim the free 
 - About half swipe away in the first moment: the first frame must already show the disaster, large, with the culprit in it.
 - Four comments in 21,000 views: nothing asks for one. From now on **a rubber duck is hidden in every film** (`duck.ts`, one shot, small, never pointed at) and the end card asks "Did you spot the duck? COMMENT + SUBSCRIBE". The description asks for the second it appears.
 - The pinned question must be answerable in one word and slightly wrong or silly ("jazz or noise?").
+- 12-26 10:25: 22,880 public views on 15 films (+2,300 since yesterday noon). Pompeii 1,107 in 14 h and 11 likes, Santa 1,021 in 21 h, Pisa 1,854, Napoleon 3,332. Comments still about none: the duck starts with Stonehenge.
