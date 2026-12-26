@@ -838,5 +838,17 @@
   "author": "TiimB",
   "license": "CC-BY-4.0",
   "source": "https://sketchfab.com/3d-models/3e953bfa5f52463197a6c9cdbaab97fe"
+ },
+ "caravel": {
+  "title": "Caravel Ship",
+  "author": "Ginny Sutton",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/c9819a0e8a57429f888b74978219fb7a"
+ },
+ "shark": {
+  "title": "Shark",
+  "author": "AndrejKrebs",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/5d5fc65b6b514e2cb8c3fbc04791a89a"
  }
 }
