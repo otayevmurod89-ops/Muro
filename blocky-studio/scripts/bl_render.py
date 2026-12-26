@@ -87,6 +87,8 @@ class Shot:
         if "needle" in (m["name"] or "").lower() and cur: cur = mul(cur, (1.7, 3.4, 1.6))
         if cur: L.new(cur, b.inputs["Base Color"])
         else: b.inputs["Base Color"].default_value = (*c, 1)
+        if (m["name"] or "").lower() == "soil": # crumbly earth: fine bumps and darker, damper patches
+            tc = N.new("ShaderNodeTexCoord"); n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 5; n.inputs["Detail"].default_value = 12; n.inputs["Roughness"].default_value = 0.75; L.new(tc.outputs["Object"], n.inputs["Vector"]); bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 1; bp.inputs["Distance"].default_value = 0.012; L.new(n.outputs[0], bp.inputs["Height"]); L.new(bp.outputs[0], b.inputs["Normal"]); rp = N.new("ShaderNodeMapRange"); rp.inputs[1].default_value = 0.3; rp.inputs[2].default_value = 0.7; rp.inputs[3].default_value = 0.45; rp.inputs[4].default_value = 1.5; L.new(n.outputs[0], rp.inputs[0]); cc = N.new("ShaderNodeCombineColor"); [L.new(rp.outputs[0], cc.inputs[i]) for i in range(3)]; rgb = N.new("ShaderNodeRGB"); rgb.outputs[0].default_value = (*c, 1); L.new(mul(rgb.outputs[0], cc.outputs[0]), b.inputs["Base Color"]); b.inputs["Specular IOR Level"].default_value = 0.15
         b.inputs["Roughness"].default_value = max(0.12, m["rough"]); b.inputs["Metallic"].default_value = m["metal"]
         for key, inp, ch in (("roughMap", "Roughness", 1), ("metalMap", "Metallic", 2)):
             if m[key]: n = tex(m[key], True); q = N.new("ShaderNodeSeparateColor"); L.new(n.outputs[0], q.inputs[0]); mm = N.new("ShaderNodeMath"); mm.operation = "MULTIPLY"; mm.inputs[1].default_value = m["rough" if key == "roughMap" else "metal"]; L.new(q.outputs[ch], mm.inputs[0]); L.new(mm.outputs[0], b.inputs[inp])
@@ -120,7 +122,10 @@ class Shot:
             tl = N.new("ShaderNodeBsdfTranslucent"); L.new(cur, tl.inputs[0]); mx = N.new("ShaderNodeMixShader"); mx.inputs[0].default_value = 0.4; tp = N.new("ShaderNodeBsdfTransparent"); m2 = N.new("ShaderNodeMixShader"); L.new(b.outputs[0], mx.inputs[1]); L.new(tl.outputs[0], mx.inputs[2]); al = b.inputs["Alpha"].links[0].from_socket if b.inputs["Alpha"].links else None
             if al: L.new(al, m2.inputs[0]); L.new(tp.outputs[0], m2.inputs[1]); L.new(mx.outputs[0], m2.inputs[2]); L.remove(b.inputs["Alpha"].links[0]); sh = m2.outputs[0]
             else: sh = mx.outputs[0]
-        s.fog(nt, sh, outn); return M
+        s.fog(nt, sh, outn)
+        if a is not None and m["alphaTest"] > 0 and s.d["fog"] and s.d["fog"]["d"] > 0: # cut-out leaves and grass: no haze on the holes, or it piles up layer by layer and trees turn white
+            hz = outn.inputs[0].links[0].from_socket; t0 = N.new("ShaderNodeBsdfTransparent"); m0 = N.new("ShaderNodeMixShader"); L.new(a, m0.inputs[0]); L.new(t0.outputs[0], m0.inputs[1]); L.new(hz, m0.inputs[2]); L.new(m0.outputs[0], outn.inputs[0])
+        return M
     def beam(s, k, bl):
         """a column of light: adds to what is behind it, brightest at its foot, with running rings"""
         M = s.mat.get(k)
