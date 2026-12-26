@@ -688,5 +688,35 @@
   "author": "Poly Haven",
   "license": "CC0-1.0",
   "source": "https://polyhaven.com"
+ },
+ "bigben": {
+  "title": "Clock Tower (Big Ben)",
+  "author": "noears6",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/9a1c691fac774bcca4e2ba565c4c9d9b"
+ },
+ "gears": {
+  "title": "GEAR ASSET",
+  "author": "ret.ouchs",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/9e9267c2b0b241fdb95044527a6d02ab"
+ },
+ "sledge": {
+  "title": "Sledge Hammer",
+  "author": "adjective.george",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/acf95762a6064791b95452c468b7fb3e"
+ },
+ "crown": {
+  "title": "A royal crown – a prop",
+  "author": "WirtualneMuzeaMalopolski",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/fcd365eacab747d58b8a54ccd178bcb4"
+ },
+ "tophat": {
+  "title": "Top hat",
+  "author": "filip.hans.nyberg",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/acc9845b7c48479c9b23d93d3643612f"
  }
 }

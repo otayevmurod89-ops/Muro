@@ -1,0 +1,285 @@
+[
+ {
+  "t": 0.08,
+  "type": "church_bell",
+  "gain": 1,
+  "dur": 1.1
+ },
+ {
+  "t": 0.08,
+  "type": "hit_low",
+  "gain": 4
+ },
+ {
+  "t": 0.2,
+  "type": "stone_creak",
+  "gain": -1,
+  "dur": 0.5
+ },
+ {
+  "t": 0.3,
+  "type": "wood_snap",
+  "gain": 0
+ },
+ {
+  "t": 1.167,
+  "type": "transition",
+  "gain": 0
+ },
+ {
+  "t": 1.217,
+  "type": "clock_tick",
+  "gain": 1,
+  "dur": 0.85
+ },
+ {
+  "t": 1.467,
+  "type": "ratchet",
+  "gain": -4
+ },
+ {
+  "t": 2.067,
+  "type": "wind",
+  "gain": -20,
+  "dur": 24.53
+ },
+ {
+  "t": 2.067,
+  "type": "whoosh_air",
+  "gain": -2
+ },
+ {
+  "t": 2.267,
+  "type": "bell_pop",
+  "gain": 2
+ },
+ {
+  "t": 2.467,
+  "type": "crowd_murmur",
+  "gain": -12,
+  "dur": 1.2
+ },
+ {
+  "t": 3.7,
+  "type": "whoosh_short",
+  "gain": 0
+ },
+ {
+  "t": 3.9,
+  "type": "fanfare",
+  "gain": -11,
+  "dur": 1.0
+ },
+ {
+  "t": 4.25,
+  "type": "pop_b",
+  "gain": 3
+ },
+ {
+  "t": 5.333,
+  "type": "whoosh_quick",
+  "gain": 0
+ },
+ {
+  "t": 5.833,
+  "type": "click",
+  "gain": 2
+ },
+ {
+  "t": 6.183,
+  "type": "pop",
+  "gain": 2
+ },
+ {
+  "t": 6.8,
+  "type": "pop_c",
+  "gain": 1
+ },
+ {
+  "t": 7.15,
+  "type": "slip_whoosh",
+  "gain": -2
+ },
+ {
+  "t": 7.92,
+  "type": "whoosh_quick",
+  "gain": 2
+ },
+ {
+  "t": 8.12,
+  "type": "church_bell",
+  "gain": 6,
+  "dur": 2.4
+ },
+ {
+  "t": 8.12,
+  "type": "hit_low",
+  "gain": 6
+ },
+ {
+  "t": 8.14,
+  "type": "rumble",
+  "gain": -3,
+  "dur": 1.0
+ },
+ {
+  "t": 9.067,
+  "type": "whoosh_air",
+  "gain": -2
+ },
+ {
+  "t": 9.117,
+  "type": "crowd_gasp",
+  "gain": -4
+ },
+ {
+  "t": 9.367,
+  "type": "scream",
+  "gain": -12,
+  "dur": 0.8
+ },
+ {
+  "t": 10.567,
+  "type": "whoosh_short",
+  "gain": -2
+ },
+ {
+  "t": 11.017,
+  "type": "stone_creak",
+  "gain": 3,
+  "dur": 0.6
+ },
+ {
+  "t": 11.317,
+  "type": "wood_snap",
+  "gain": 3
+ },
+ {
+  "t": 11.567,
+  "type": "wood_snap",
+  "gain": 0
+ },
+ {
+  "t": 11.933,
+  "type": "whoosh_quick",
+  "gain": -1
+ },
+ {
+  "t": 12.083,
+  "type": "mud_squelch",
+  "gain": -5
+ },
+ {
+  "t": 12.75,
+  "type": "mud_squelch",
+  "gain": 3
+ },
+ {
+  "t": 13.0,
+  "type": "bell_pop",
+  "gain": 2
+ },
+ {
+  "t": 13.5,
+  "type": "bell_pop",
+  "gain": 2
+ },
+ {
+  "t": 13.6,
+  "type": "whoosh_air",
+  "gain": -4
+ },
+ {
+  "t": 15.1,
+  "type": "whoosh_short",
+  "gain": -1
+ },
+ {
+  "t": 15.3,
+  "type": "pop",
+  "gain": 2
+ },
+ {
+  "t": 17.167,
+  "type": "pop_c",
+  "gain": 1
+ },
+ {
+  "t": 17.617,
+  "type": "pop_b",
+  "gain": 2
+ },
+ {
+  "t": 17.867,
+  "type": "wood_creak",
+  "gain": 0
+ },
+ {
+  "t": 18.6,
+  "type": "transition",
+  "gain": -1
+ },
+ {
+  "t": 18.7,
+  "type": "pop_soft",
+  "gain": 1
+ },
+ {
+  "t": 19.1,
+  "type": "church_bell",
+  "gain": -5,
+  "dur": 1.0
+ },
+ {
+  "t": 19.4,
+  "type": "camera_shutter",
+  "gain": -1
+ },
+ {
+  "t": 20.2,
+  "type": "fanfare",
+  "gain": -7,
+  "dur": 0.9
+ },
+ {
+  "t": 21.48,
+  "type": "church_bell",
+  "gain": 2,
+  "dur": 1.0
+ },
+ {
+  "t": 21.5,
+  "type": "power_down",
+  "gain": 1
+ },
+ {
+  "t": 22.167,
+  "type": "whoosh_quick",
+  "gain": -2
+ },
+ {
+  "t": 23.367,
+  "type": "pop_soft",
+  "gain": 1
+ },
+ {
+  "t": 23.933,
+  "type": "whoosh_quick",
+  "gain": -2
+ },
+ {
+  "t": 24.883,
+  "type": "click",
+  "gain": 4
+ },
+ {
+  "t": 24.983,
+  "type": "bell_pop",
+  "gain": 3
+ },
+ {
+  "t": 25.65,
+  "type": "notify",
+  "gain": 1
+ }
+]
