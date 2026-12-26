@@ -54,3 +54,4 @@
 - Denoiser prefilter ACCURATE (12-26): clean outlines and sharper texture for 10 % more time; FAST left speckle on far stone and thin sticks.
 - Fuse heads without a separate lash mesh hide lash cards in the body mesh: cut them out with alphaTest (people.ts), or every such face wears black plates round the eyes. For a still with shut eyes use shutEyes() + blink 1.2.
 - A mesh whose points move by hand every frame (a turning neck, water ripples) needs `userData.dyn = true`, or Blender keeps its first shape for the whole shot. Compare two frames of the same shot, not only one.
+- Full renders: `night.sh <lab> <name> <expo> 1440 2560 5`. 900x1600 looks soft after enlarging: the owner saw it at once.

@@ -202,7 +202,7 @@ class Shot:
             if k not in seen: b.hide_render = True
         s.light(d); s.sprites(d); s.points(d); c = d["cam"]; cd = s.cam.data; s.cam.matrix_world = UP @ M4(c["m"]); cd.lens = 12 / math.tan(math.radians(c["fov"]) / 2); cd.clip_start = 0.03; cd.clip_end = 2500; df = (d["look"] or {}).get("dof")
         cd.dof.use_dof = bool(df)
-        if df: fm = cd.lens / 1000; dia = 2 * df["max"] / 720 * 0.024 * W / H * 0.75; cd.dof.focus_distance = df["focus"]; cd.dof.aperture_fstop = max(0.3, fm * fm / (df["focus"] * dia))
+        if df: fm = cd.lens / 1000; dia = float(os.environ.get("DOF", 0.25)) * 2 * df["max"] / 720 * 0.024 * W / H * 0.75; cd.dof.focus_distance = df["focus"]; cd.dof.aperture_fstop = max(0.3, fm * fm / (df["focus"] * dia))
         sc.render.filepath = os.path.abspath(f"{O}/f{f:05d}.png"); sc.cycles.seed = f; bpy.ops.render.render(write_still=True)
     def light(s, d):
         for i, l in enumerate(d["lights"]):
