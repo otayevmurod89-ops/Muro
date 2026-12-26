@@ -1,0 +1,2 @@
+import { film } from "./film"; import { SHOTS } from "./banner_shots";
+film(SHOTS, ["andrew", "gordon", "mason1", "mason2", "maria", "leonardo", "phone", "ghelmet", "sphinx", "pyramid", "regalia", "camel", "duck", "mummy", "palm", "bigben", "crown", "tophat", "gears", "sledge", "stall", "scaffold", "sarsens", "monaframe", "mayor"], ["lime", "lime_n", "sand", "sand_n", "lblock", "lblock_n", "sarsen", "sarsen_n", "mummy", "mummy_n", "mona", "grass"]);

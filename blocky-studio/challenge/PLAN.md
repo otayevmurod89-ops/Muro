@@ -76,3 +76,23 @@ vidIQ statistics cost 5 credits a call and the balance is empty; claim the free 
 6. 4K files, Blender Cycles, Zack D Films as the bar. Every face checked at full size.
 
 12-25 13:05 reading (public counts): 13 newest videos 20,558 views in all; Trojan War 867 in 17 h, Newton 1,025 in 24 h, Pisa 1,834 in 37 h, Napoleon 3,183 in 2 days (best of the week).
+
+## Rules from the owner, 12-26 ("har bir videodan xulosa chiqar")
+1. Never ask permission; keep going for the whole month.
+2. Every video gets a written lesson below, and the next film must use it. No mistake twice.
+3. Strong hook; funny all the way; never boring; every film better than the last.
+4. A joke or a trap that makes people comment.
+
+### Reading 12-26 (vidIQ)
+| Film | Views | Stayed (engaged/views) | Watched on average | Subs | Comments |
+|---|---|---|---|---|---|
+| Pisa (34 s) | 1,349 | 51 % | **79 %** | 1 | 0 |
+| Newton (30 s) | first hours | - | 70 % | - | 0 |
+| Napoleon (owner's copy) | 1,937 | 38 % | 65 % | 1 | 0 |
+| Pirate swim school | 1,255 | 53 % | 65 % | 1 | 0 |
+| Roman pizza | 1,921 | **57 %** | 56 % | **5** | 1 |
+| Car wash, Vikings, others | 600-2,100 | 41-55 % | 33-49 % | 1-3 | 0-1 |
+- The films with real models hold far better (65-79 %) than the block ones (33-56 %). Keep 24-34 s.
+- About half swipe away in the first moment: the first frame must already show the disaster, large, with the culprit in it.
+- Four comments in 21,000 views: nothing asks for one. From now on **a rubber duck is hidden in every film** (`duck.ts`, one shot, small, never pointed at) and the end card asks "Did you spot the duck? COMMENT + SUBSCRIBE". The description asks for the second it appears.
+- The pinned question must be answerable in one word and slightly wrong or silly ("jazz or noise?").

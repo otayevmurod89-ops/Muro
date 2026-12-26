@@ -49,3 +49,4 @@
 - **Indoor scenes** (Mona Lisa, 12-25): raw frames came out at a third of the wanted light. Use `ev: 1.35`, one neutral fill from the camera side and one near the ceiling, and calm a red floor (tint it 0.62/0.86/0.92), or the white walls turn brown. Small sprites (dust, spray) are now gaussian wisps with noise; keep them off flat surfaces (`wall` in `spray`), or a disc edge shows where they cut in.
 - Memory: a crowd of dense people needs `SUBMAX` (120k polygons smoothed per shot); without it the Louvre crowd was killed at 14.5 GB.
 - Cut-out leaves and grass (alphaTest) get no haze on their transparent holes: it piled up layer by layer and far trees looked snowy. A flash or glow drawn in 2D must be projected from the 3D prop (phone), never placed by eye.
+- A fist round a handle needs thumb 1.9: at 1.2 one finger hangs loose under the stick (seen on the banner, at full size only).
