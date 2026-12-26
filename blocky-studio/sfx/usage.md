@@ -50,3 +50,4 @@ How to place them:
 
 - `church_bell`, `bell_cracked`: synthesised tower bell, whole and cracked (own work, no licence needed).
 - `drone_buzz`: synthesised quadcopter hum (own work).
+- `clock_ring`: synthesised twin-bell alarm clock (own work). `cat_yowl`: see credits.

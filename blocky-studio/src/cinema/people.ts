@@ -17,7 +17,7 @@ const eyesOf = (g: THREE.BufferGeometry) => { // eyeballs that are part of the b
 type Src = { rd: RigData; parts: { geo: THREE.BufferGeometry; mat: THREE.Material }[] };
 const cache = new Map<string, Src>();
 /** "mason1:red" is mason1 with his tunic dyed red */
-export const DYE: Record<string, string> = { red: "#c8372a", blue: "#3f6fc4", sand: "#d9b98a", santa: "#8f1019", linen: "#efe2c4", wine: "#8e2f3f", olive: "#8a8f4a", sky: "#7fa8c9", purple: "#5d2a80" };
+export const DYE: Record<string, string> = { red: "#c8372a", blue: "#3f6fc4", sand: "#d9b98a", santa: "#8f1019", linen: "#efe2c4", wine: "#8e2f3f", olive: "#8a8f4a", sky: "#7fa8c9", purple: "#5d2a80", caesar: "#a01c24" };
 /** dyes worn with a helmet hide the hair */
 const HELMED = new Set(["red", "blue", "sand"]);
 const TINT: Record<string, Record<string, string>> = { duke: { Topmat: "#ff6f61" }, jamal: { Topmat: "#ffe06a" }, kelly: { Topmat: "#7fe0d0" }, veronica: { Topmat: "#bfe2ff" }, nora: { Topmat: "#ff9ac0" }, clare: { Bottommat: "#9fd0ff" }, daren: { Topmat: "#ffffff" } };
@@ -40,7 +40,7 @@ const build = (name: string): Src => {
   out.push({ geo: skinGeo, mat: faceSkin(big.mat) });
   if (eye) { faceMorphs(eye.geo, mk, "eye"); out.push({ geo: eye.geo, mat: std(eye.mat, { roughness: 0.12, envMapIntensity: 1.3 }) }); }
   if (lash) { faceMorphs(lash.geo, mk, "lash"); out.push({ geo: lash.geo, mat: std(lash.mat, { alphaTest: 0.35, side: THREE.DoubleSide }) }); }
-  for (const [k, l] of by) { if (k === bodyKey || (dye && HELMED.has(dye) && /^hair/i.test(k))) continue; const hairy = /hair|beard|moustache/i.test(k), seen: number[] = []; // keep the finest level of detail only (each level is far lighter than the one before)
+  for (const [k, l] of by) { if (k === bodyKey || (dye && HELMED.has(dye) && /^hair/i.test(k)) || (dye === "caesar" && /^(beard|moustache)/i.test(k))) continue; const hairy = /hair|beard|moustache/i.test(k), seen: number[] = []; // keep the finest level of detail only (each level is far lighter than the one before)
     if (dye === "santa" && /^beard/i.test(k)) for (const p of l) { const P = p.geo.attributes.position; for (let i = 0; i < P.count; i++) { const d = lip.y - 0.5 - P.getY(i); if (d > 0) P.setXYZ(i, P.getX(i) * (1 + 0.05 * d), P.getY(i) - d * 1.5, P.getZ(i) + 0.42 * d); else P.setXYZ(i, P.getX(i) * 1.05, P.getY(i), P.getZ(i) + 0.5); } P.needsUpdate = true; } const best = l.reduce((a, b) => (count(b.geo) > count(a.geo) ? b : a)); for (const p of k === "Beard" ? l : [best]) { if (seen.includes(count(p.geo))) continue; if (dye === "santa" && /^beard/i.test(k)) { p.geo.computeBoundingBox(); if (p.geo.boundingBox!.min.y < lip.y - 4) continue; } /* his full beard is modelled in santa() */ seen.push(count(p.geo)); out.push({ geo: dye === "santa" && k === "material" ? noTails(p.geo) : p.geo, mat: std(p.mat, { roughness: hairy ? 0.6 : /shoe|eyewear/i.test(k) ? 0.4 : 0.85, side: THREE.DoubleSide, ...(hairy ? { alphaTest: 0.4 } : {}), ...(TINT[base]?.[k] ? { color: new THREE.Color(TINT[base][k]) } : {}), ...(dye === "santa" && /^(beard|hair)/i.test(k) && p.mat.map ? { map: undyed(p.mat.map, 6), color: new THREE.Color("#ffffff") } : {}), ...(dye && (/^(material|Top)/.test(k) || (dye === "santa" && /^Bottom/.test(k))) && p.mat.map ? { map: undyed(p.mat.map, 3.4), color: new THREE.Color(DYE[dye]) } : {}) }) }); } }
   const s = { rd, parts: out }; cache.set(name, s); return s;
 };
