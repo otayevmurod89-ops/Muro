@@ -95,6 +95,14 @@ class Shot:
         for key, inp, ch in (("roughMap", "Roughness", 1), ("metalMap", "Metallic", 2)):
             if m[key]: n = tex(m[key], True); q = N.new("ShaderNodeSeparateColor"); L.new(n.outputs[0], q.inputs[0]); mm = N.new("ShaderNodeMath"); mm.operation = "MULTIPLY"; mm.inputs[1].default_value = m["rough" if key == "roughMap" else "metal"]; L.new(q.outputs[ch], mm.inputs[0]); L.new(mm.outputs[0], b.inputs[inp])
         if m["normal"]: n = tex(m["normal"], True); q = N.new("ShaderNodeNormalMap"); q.uv_map = "uv1" if m["normal"]["uv"] == 1 else "uv"; q.inputs[0].default_value = (m["nscale"] or [1, 1])[0]; L.new(n.outputs[0], q.inputs[1]); L.new(q.outputs[0], b.inputs["Normal"])
+        if (m["name"] or "") in ("dune", "limestone"): # wind ripples and grain on sand; fine pitted grain on limestone
+            ge = N.new("ShaderNodeNewGeometry"); n = N.new("ShaderNodeTexNoise"); n.inputs["Detail"].default_value = 12; n.inputs["Roughness"].default_value = 0.7; bp = N.new("ShaderNodeBump")
+            if m["name"] == "dune":
+                n.inputs["Scale"].default_value = 9; wv = N.new("ShaderNodeTexWave"); wv.inputs["Scale"].default_value = 1.9; wv.inputs["Distortion"].default_value = 5.5; wv.inputs["Detail"].default_value = 3; wv.inputs["Detail Scale"].default_value = 0.6; mp = N.new("ShaderNodeMapping"); mp.inputs["Rotation"].default_value = (0, 0, 0.6); L.new(ge.outputs["Position"], mp.inputs[0]); L.new(mp.outputs[0], wv.inputs["Vector"]); ad = N.new("ShaderNodeMath"); ad.operation = "MULTIPLY_ADD"; ad.inputs[1].default_value = 0.35; L.new(n.outputs[0], ad.inputs[0]); L.new(wv.outputs["Fac"], ad.inputs[2]); L.new(ad.outputs[0], bp.inputs["Height"]); bp.inputs["Strength"].default_value = 0.75; bp.inputs["Distance"].default_value = 0.022
+            else: n.inputs["Scale"].default_value = 3.2; L.new(n.outputs[0], bp.inputs["Height"]); bp.inputs["Strength"].default_value = 0.6; bp.inputs["Distance"].default_value = 0.07
+            L.new(ge.outputs["Position"], n.inputs["Vector"])
+            if b.inputs["Normal"].links: L.new(b.inputs["Normal"].links[0].from_socket, bp.inputs["Normal"])
+            L.new(bp.outputs[0], b.inputs["Normal"])
         if m["sheen"] > 0:
             hs = N.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = 1.1; hs.inputs["Value"].default_value = 0.92
             if cur: L.new(cur, hs.inputs["Color"]); L.new(hs.outputs[0], b.inputs["Base Color"])

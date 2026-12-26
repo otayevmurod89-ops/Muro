@@ -12,7 +12,8 @@ const count = (g: THREE.BufferGeometry) => g.attributes.position.count;
 const near = (g: THREE.BufferGeometry, uv: [number, number]) => { const U = g.attributes.uv, P = g.attributes.position; let b = 0, d = 1e9; for (let i = 0; i < U.count; i++) { const q = (U.getX(i) - uv[0]) ** 2 + (U.getY(i) - uv[1]) ** 2; if (q < d) { d = q; b = i; } } return V(P.getX(b), P.getY(b), P.getZ(b)); };
 const eyesOf = (g: THREE.BufferGeometry) => { // eyeballs that are part of the body mesh, found by their patch of texture
   const U = g.attributes.uv, P = g.attributes.position, a: number[] = []; for (let i = 0; i < U.count; i++) if (U.getX(i) > 0.5 && U.getX(i) < 0.61 && U.getY(i) > 0.69 && Math.abs(P.getX(i)) > 0.8 && P.getZ(i) > 4) a.push(P.getX(i), P.getY(i), P.getZ(i));
-  const e = new THREE.BufferGeometry(); e.setAttribute("position", new THREE.Float32BufferAttribute(a, 3)); return e; };
+  const ys = a.filter((_, i) => i % 3 === 1).sort((x, y) => x - y), med = ys[ys.length >> 1], b: number[] = []; for (let i = 0; i < a.length; i += 3) if (Math.abs(a[i + 1] - med) < 2.4) b.push(a[i], a[i + 1], a[i + 2]); /* a patch of cheek shares the texture on some heads: it used to drag one eye down */
+  const e = new THREE.BufferGeometry(); e.setAttribute("position", new THREE.Float32BufferAttribute(b, 3)); return e; };
 type Src = { rd: RigData; parts: { geo: THREE.BufferGeometry; mat: THREE.Material }[] };
 const cache = new Map<string, Src>();
 /** "mason1:red" is mason1 with his tunic dyed red */

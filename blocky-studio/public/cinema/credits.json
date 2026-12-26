@@ -30,7 +30,7 @@
   "source": "https://sketchfab.com/3d-models/3aaaf5c42dae43a1bd1ca447964f65b8"
  },
  "bicorne": {
-  "title": "LOW Virkahattu \u2013 Bicorne hat",
+  "title": "LOW Virkahattu – Bicorne hat",
   "author": "TrafficMuseumsAssociation",
   "license": "CC-BY-4.0",
   "source": "https://sketchfab.com/3d-models/51a37fd4c1144f20a14cb0a01e27c59d"
@@ -354,7 +354,7 @@
   "source": "https://sketchfab.com/3d-models/2f9546f0aa9e4dbdade316e1b9d59f04"
  },
  "medal": {
-  "title": "Wis\u0142awa Szymborska's Nobel Prize Medal",
+  "title": "Wisława Szymborska's Nobel Prize Medal",
   "author": "WirtualneMuzeaMalopolski",
   "license": "CC0-1.0",
   "source": "https://sketchfab.com/3d-models/3157b62812eb4a21ba721148a3dd8868"
@@ -372,7 +372,7 @@
   "source": "https://sketchfab.com/3d-models/fa435c444771472d97a8bdbd3db6f545"
  },
  "church": {
-  "title": "Santu\u00e1rio do Sameiro",
+  "title": "Santuário do Sameiro",
   "author": "shahriyarshahrabi",
   "license": "CC-BY-4.0",
   "source": "https://sketchfab.com/3d-models/2187212928da4dd59df7822a97f18f7b"
@@ -646,5 +646,47 @@
   "author": "tediuminteractive",
   "license": "CC-BY-4.0",
   "source": "https://sketchfab.com/3d-models/7cf472435d454bbcad276fa4fc7ca832"
+ },
+ "sphinx": {
+  "title": "Sphinx",
+  "author": "hobamohahebo",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/2026a8eeff6e4486a314abf7cc3da824"
+ },
+ "pyramid": {
+  "title": "Giza Main",
+  "author": "mangottv",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/43821168322c47be8282357935d69ca1"
+ },
+ "regalia": {
+  "title": "Golden Pharaoh",
+  "author": "vKrieger",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/f7a00bcea5c0408a93a6dbc886405e44"
+ },
+ "camel": {
+  "title": "camel",
+  "author": "omarme37",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/44ef2ea4b50a49e395e5e3ebbdc99f98"
+ },
+ "mummy": {
+  "title": "Mummy set RIG",
+  "author": "levin.gaming",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/587845719b4f4d35acd0267e34ebb5c2"
+ },
+ "palm": {
+  "title": "Realistic Palm Tree Model vol.1",
+  "author": "aliyeredon",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/24bc514ac5e04e56a97fcb9b555aa67d"
+ },
+ "tex/lime, tex/sand": {
+  "title": "Sandstone Cracks, Sand 03",
+  "author": "Poly Haven",
+  "license": "CC0-1.0",
+  "source": "https://polyhaven.com"
  }
 }
