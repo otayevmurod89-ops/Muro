@@ -108,3 +108,5 @@ vidIQ statistics cost 5 credits a call and the balance is empty; claim the free 
 - Both of today's films are uploaded: Pharaoh 13:00; Big Ben 20:00 (to be replaced by the sharp version after 13:00).
 - Sharp Big Ben is ready (798 frames, checked at 1:1), draft 9d7bf103 rev fc6bee3c for 12-27 20:00; publish after 08:00 UTC, then unschedule the blurry one (post a2d358d5, OAKsjwU2yuc). Drone draft 08be3ab9 still holds the blurry video: replace it with the sharp render before publishing.
 - 12-27 13:25: sharp Big Ben is on YouTube (Yk-arolTg70, post 9d7bf103) for 20:00; the blurry one (OAKsjwU2yuc) taken off the schedule, stays private: **never publish draft a2d358d5**. YouTube answered rateLimitExceeded at first; vidIQ tried again by itself and it passed in 15 minutes.
+- 12-27 19:10: sharp drone film on YouTube (kX3ITWOPnQA, post 08be3ab9) for 12-28 13:00. Changing the video of a vidIQ draft clears its publish time: always send publishAt again and read scheduledFor before publishing.
+- Pharaoh 964 views in 5 h, Mona Lisa 2,399.
