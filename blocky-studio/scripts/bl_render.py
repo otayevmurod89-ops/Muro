@@ -16,6 +16,8 @@ class Shot:
     def setup(s, d):
         c = s.sc; c.render.engine = "CYCLES"; y = c.cycles; y.device = "CPU"; y.samples = SPP; y.use_adaptive_sampling = True; y.adaptive_threshold = 0.04; y.use_denoising = True; y.denoiser = "OPENIMAGEDENOISE"; y.denoising_input_passes = "RGB_ALBEDO_NORMAL"; y.denoising_prefilter = os.environ.get("DENO", "ACCURATE"); y.max_bounces = 5; y.diffuse_bounces = 2; y.glossy_bounces = 2; y.transmission_bounces = 3; y.transparent_max_bounces = 48; y.volume_bounces = 0; y.caustics_reflective = y.caustics_refractive = False; y.sample_clamp_indirect = 4; y.sample_clamp_direct = 12; y.blur_glossy = 1; y.use_light_tree = False
         c.render.use_persistent_data = True; c.render.threads_mode = "FIXED"; c.render.threads = TH; c.render.resolution_x, c.render.resolution_y = W, H; c.render.resolution_percentage = 100; c.render.image_settings.file_format = "PNG"; c.render.image_settings.compression = 15; c.render.film_transparent = False; c.render.filter_size = 1.2
+        tl = os.environ.get("TEXLIM", "0")
+        if tl != "0": c.render.use_simplify = True; y.texture_limit_render = tl
         c.view_settings.view_transform = "AgX"; c.view_settings.look = "AgX - Punchy"; c.view_settings.exposure = float(os.environ.get("EXPO", 1.0)) + float((d["look"] or {}).get("ev") or 0)
         cam = bpy.data.cameras.new("cam"); s.cam = bpy.data.objects.new("cam", cam); c.collection.objects.link(s.cam); c.camera = s.cam; cam.sensor_fit = "VERTICAL"; cam.sensor_height = 24
         w = bpy.data.worlds.new("w"); c.world = w; w.use_nodes = True; nt = w.node_tree; bg = nt.nodes["Background"]

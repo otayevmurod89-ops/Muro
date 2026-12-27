@@ -55,3 +55,4 @@
 - Fuse heads without a separate lash mesh hide lash cards in the body mesh: cut them out with alphaTest (people.ts), or every such face wears black plates round the eyes. For a still with shut eyes use shutEyes() + blink 1.2.
 - A mesh whose points move by hand every frame (a turning neck, water ripples) needs `userData.dyn = true`, or Blender keeps its first shape for the whole shot. Compare two frames of the same shot, not only one.
 - Full renders: `night.sh <lab> <name> <expo> 1440 2560 5`. 900x1600 looks soft after enlarging: the owner saw it at once.
+- Memory: at 1440x2560 a shot with SUBMAX 120000 needs 14 GB and is killed. 40000 to 60000 takes 6 GB and looks the same. night.sh tries smaller values by itself.
