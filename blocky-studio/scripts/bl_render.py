@@ -108,6 +108,8 @@ class Shot:
                 if nm.type == "NORMAL_MAP": fb = N.new("ShaderNodeMapRange"); fb.inputs[1].default_value = 7; fb.inputs[2].default_value = 34; fb.inputs[3].default_value = nm.inputs[0].default_value; fb.inputs[4].default_value = 0.08; L.new(cd.outputs["View Distance"], fb.inputs[0]); L.new(fb.outputs[0], nm.inputs[0])
                 L.new(b.inputs["Normal"].links[0].from_socket, bp.inputs["Normal"])
             L.new(bp.outputs[0], b.inputs["Normal"])
+        if (m["name"] or "") == "ocean": # small wind waves on top of the swell, fading towards the horizon
+            ge = N.new("ShaderNodeNewGeometry"); n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 1.6; n.inputs["Detail"].default_value = 7; n.inputs["Roughness"].default_value = 0.62; mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1, 1.9, 1); L.new(ge.outputs["Position"], mp.inputs[0]); L.new(mp.outputs[0], n.inputs["Vector"]); bp = N.new("ShaderNodeBump"); bp.inputs["Distance"].default_value = 0.22; L.new(n.outputs[0], bp.inputs["Height"]); cd = N.new("ShaderNodeCameraData"); fa = N.new("ShaderNodeMapRange"); fa.inputs[1].default_value = 8; fa.inputs[2].default_value = 220; fa.inputs[3].default_value = 0.85; fa.inputs[4].default_value = 0.12; L.new(cd.outputs["View Distance"], fa.inputs[0]); L.new(fa.outputs[0], bp.inputs["Strength"]); L.new(bp.outputs[0], b.inputs["Normal"]); b.inputs["IOR"].default_value = 1.33; b.inputs["Roughness"].default_value = 0.07
         if m["sheen"] > 0:
             hs = N.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = 1.1; hs.inputs["Value"].default_value = 0.92
             if cur: L.new(cur, hs.inputs["Color"]); L.new(hs.outputs[0], b.inputs["Base Color"])
