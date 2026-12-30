@@ -26,7 +26,7 @@ const cut = (g: THREE.BufferGeometry, keep: (y: number, i: number) => boolean) =
   c.setIndex(out); return c;
 };
 export const std = (m: THREE.MeshStandardMaterial, o: Partial<THREE.MeshStandardMaterialParameters>) => { const c = m.clone(); c.setValues({ transparent: false, depthWrite: true, side: THREE.FrontSide, ...o } as any); return c; };
-const skin = (m: THREE.MeshStandardMaterial, o: any = {}) => new THREE.MeshPhysicalMaterial({ map: m.map, normalMap: m.normalMap, roughness: 0.52, metalness: 0, specularIntensity: 0.55, sheen: 0.35, sheenRoughness: 0.5, sheenColor: new THREE.Color("#ff9a80"), ...o });
+export const skin = (m: THREE.MeshStandardMaterial, o: any = {}) => new THREE.MeshPhysicalMaterial({ map: m.map, normalMap: m.normalMap, roughness: 0.52, metalness: 0, specularIntensity: 0.55, sheen: 0.35, sheenRoughness: 0.5, sheenColor: new THREE.Color("#ff9a80"), ...o });
 const marks = (eye: THREE.BufferGeometry, mouthBelowEye: number, lipZ: number): Marks => { const e = eyeMarks(eye), y = e.c[0][1]; return { eyes: e.c, r: e.r, mouthY: y - mouthBelowEye, chinY: y - mouthBelowEye - 4, noseY: y - mouthBelowEye + 3, lipZ }; };
 
 /** face skin: also darkened by the cavity attribute from face.ts */
