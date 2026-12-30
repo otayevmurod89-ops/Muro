@@ -4,12 +4,16 @@ import numpy as np, bpy
 from mathutils import Matrix, Vector
 D, O, SPEC = sys.argv[1:4]; W, H, SPP, TH = (list(map(int, sys.argv[4:8])) + [1080, 1920, 24, 4][len(sys.argv[4:8]):]); os.makedirs(O, exist_ok=True)
 SUBMAX = int(os.environ.get("SUBMAX", 120000)) # polygons that may be smoothed once more in one shot: a crowd of dense models does not fit in memory
-SKYL, SKYV, SUNE = float(os.environ.get("SKYL", 0.5)), float(os.environ.get("SKYV", 1.1)), float(os.environ.get("SUNE", 5.2))
+SKYL, SKYV, SUNE = float(os.environ.get("SKYL", 0.4)), float(os.environ.get("SKYV", 1.1)), float(os.environ.get("SUNE", 5.2))
 fl = lambda s, n: np.frombuffer(base64.b64decode(s), np.float32).reshape(-1, n)
 frames = list(range(*(lambda a, b: (a, b + 1))(*map(int, SPEC.split("-"))))) if "-" in SPEC else [int(x) for x in SPEC.split(",")]
 info = json.load(open(D + "/info.json")); shot = lambda f: next(i for i, s in enumerate(info) if s["start"] <= f < s["end"])
 UP = Matrix.Rotation(math.pi / 2, 4, "X"); M4 = lambda a: Matrix(np.array(a, float).reshape(4, 4).T.tolist()); up3 = lambda p: np.stack([p[:, 0], -p[:, 2], p[:, 1]], 1)
 tmp = tempfile.mkdtemp()
+EARTH = {"dune": (0.86, 0.82, 0.57), "limestone": (0.78, 0.75, 0.5), "ashlar": (0.9, 0.87, 0.72)} # sand and stone are yellow-grey, never pink
+def natural(c):
+    """paint and cloth of the real world: nothing reflects more than about 85 %, no colour is pure"""
+    import colorsys; h, q, v = colorsys.rgb_to_hsv(*[max(0, x) for x in c]); return list(colorsys.hsv_to_rgb(h, min(0.86, q * 0.93), v / math.sqrt(1 + v * v)))
 class Shot:
     def __init__(s, d):
         bpy.ops.wm.read_factory_settings(use_empty=True); s.sc = bpy.context.scene; s.d = d; s.img = {}; s.geo = {}; s.mesh = {}; s.mat = {}; s.obj = {}; s.lights = []; s.puffs = {}; s.smooth = 0; s.flakes = None; s.sundir = None; s.setup(d)
@@ -89,6 +93,10 @@ class Shot:
         if "needle" in (m["name"] or "").lower() and cur: cur = mul(cur, (1.7, 3.4, 1.6))
         if (m["name"] or "") == "oldstone" and cur: # a coarse scan seen from afar: lichen patches, pits and grain on top of its own colours
             ge = N.new("ShaderNodeNewGeometry"); n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 2.6; n.inputs["Detail"].default_value = 14; n.inputs["Roughness"].default_value = 0.72; L.new(ge.outputs["Position"], n.inputs["Vector"]); rp = N.new("ShaderNodeMapRange"); rp.inputs[1].default_value = 0.34; rp.inputs[2].default_value = 0.66; rp.inputs[3].default_value = 0.42; rp.inputs[4].default_value = 1.12; L.new(n.outputs[0], rp.inputs[0]); cc = N.new("ShaderNodeCombineColor"); [L.new(rp.outputs[0], cc.inputs[i]) for i in range(3)]; hs = N.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = 0.5; L.new(mul(cur, cc.outputs[0]), hs.inputs["Color"]); cur = hs.outputs[0]; bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.9; bp.inputs["Distance"].default_value = 0.12; L.new(n.outputs[0], bp.inputs["Height"]); L.new(bp.outputs[0], b.inputs["Normal"])
+        if m["type"] != "MeshBasicMaterial" and not m["sheen"] > 0:
+            earth = EARTH.get((m["name"] or "").lower())
+            if cur: cur = s.natural(N, L, mul(cur, earth) if earth else cur)
+            else: c = natural(c)
         if cur: L.new(cur, b.inputs["Base Color"])
         else: b.inputs["Base Color"].default_value = (*c, 1)
         if (m["name"] or "").lower() == "soil": # crumbly earth: fine bumps and darker, damper patches
@@ -165,6 +173,10 @@ class Shot:
         ns = N.new("ShaderNodeSeparateXYZ"); L.new(g.outputs["Normal"], ns.inputs[0]); st = N.new("ShaderNodeMath"); st.operation = "MULTIPLY_ADD"; st.inputs[1].default_value = -0.45; st.inputs[2].default_value = 0.33; L.new(ns.outputs[2], st.inputs[0]); q2 = N.new("ShaderNodeMath"); q2.operation = "ADD"; L.new(q.outputs[0], q2.inputs[0]); L.new(st.outputs[0], q2.inputs[1])
         cr = N.new("ShaderNodeValToRGB"); e = cr.color_ramp.elements; e[0].position = 0.22; e[0].color = (0.045, 0.10, 0.018, 1); e[1].position = 0.86; e[1].color = (0.30, 0.20, 0.15, 1); x = e.new(0.40); x.color = (0.11, 0.16, 0.035, 1); x = e.new(0.52); x.color = (0.14, 0.09, 0.055, 1); L.new(q2.outputs[0], cr.inputs[0])
         n2 = N.new("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value = 0.9; n2.inputs["Detail"].default_value = 14; n2.inputs["Roughness"].default_value = 0.7; L.new(g.outputs["Position"], n2.inputs["Vector"]); bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.9; bp.inputs["Distance"].default_value = 1.6; L.new(n2.outputs[0], bp.inputs["Height"]); L.new(bp.outputs[0], b.inputs["Normal"]); return cr.outputs[0]
+    def natural(s, N, L, x):
+        a = N.new("ShaderNodeSeparateColor"); a.mode = "HSV"; L.new(x, a.inputs[0]); c = N.new("ShaderNodeCombineColor"); c.mode = "HSV"; L.new(a.outputs[0], c.inputs[0])
+        def m(op, x, y): n = N.new("ShaderNodeMath"); n.operation = op; [L.new(v, n.inputs[i]) if hasattr(v, "node") else setattr(n.inputs[i], "default_value", v) for i, v in enumerate((x, y))]; return n.outputs[0]
+        L.new(m("MINIMUM", m("MULTIPLY", a.outputs[1], 0.93), 0.86), c.inputs[1]); v = a.outputs[2]; L.new(m("DIVIDE", v, m("POWER", m("ADD", m("MULTIPLY", v, v), 1), 0.5)), c.inputs[2]); return c.outputs[0]
     def noise(s, N, L, scale, detail=6, rough=0.6, stretch=None):
         """noise fixed to the texture of a moving body"""
         u = N.new("ShaderNodeUVMap"); u.uv_map = "uv"; n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = scale; n.inputs["Detail"].default_value = detail; n.inputs["Roughness"].default_value = rough
@@ -179,7 +191,7 @@ class Shot:
         L.new(bp.outputs[0], b.inputs["Normal"])
     def skin(s, N, L, b, hs):
         """pores, fine creases, uneven colour and uneven shine: bare skin is never one smooth coat of paint"""
-        L.new(s.rng(N, L, s.noise(N, L, 38, 5), 0.9, 1.15), hs.inputs["Saturation"]); L.new(s.rng(N, L, s.noise(N, L, 90, 6, 0.7), 0.76, 0.92), hs.inputs["Value"])
+        L.new(s.rng(N, L, s.noise(N, L, 38, 5), 0.86, 1.06), hs.inputs["Saturation"]); L.new(s.rng(N, L, s.noise(N, L, 90, 6, 0.7), 0.7, 0.85), hs.inputs["Value"])
         L.new(s.rng(N, L, s.noise(N, L, 60, 4), 0.42, 0.62), b.inputs["Roughness"])
         v = N.new("ShaderNodeTexVoronoi"); v.inputs["Scale"].default_value = 620; u = N.new("ShaderNodeUVMap"); u.uv_map = "uv"; L.new(u.outputs[0], v.inputs["Vector"]); s.bump(N, L, b, v.outputs["Distance"], 0.22, 0.0009); s.bump(N, L, b, s.noise(N, L, 170, 7, 0.65), 0.3, 0.0016)
     def hair(s, N, L, b):
