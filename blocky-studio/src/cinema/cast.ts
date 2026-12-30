@@ -31,7 +31,9 @@ const marks = (eye: THREE.BufferGeometry, mouthBelowEye: number, lipZ: number): 
 
 /** face skin: also darkened by the cavity attribute from face.ts */
 export const faceSkin = (m: THREE.MeshStandardMaterial, o: any = {}) => { const q = skin(m, o); q.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute float cav;varying float vCav;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvCav=cav;"); s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vCav;").replace("#include <opaque_fragment>", "outgoingLight*=vCav*vCav;\n#include <opaque_fragment>"); }; q.customProgramCacheKey = () => "cav"; return q; };
-/** the narrator: a modern man in a bright shirt */
+/** the narrator: a modern man in a bright shirt. Every film dresses him in its own colours: call wear() in the film's entry file, before film() */
+const OUTFIT = { top: "#ff8a3c", bottom: "#8fa4c8" };
+export const wear = (top: string, bottom = OUTFIT.bottom) => { OUTFIT.top = top; OUTFIT.bottom = bottom; };
 let andrewSrc: { rd: RigData; parts: { geo: THREE.BufferGeometry; mat: THREE.Material }[] } | null = null;
 export const narrator = (): Human => {
   if (!andrewSrc) {
@@ -41,7 +43,7 @@ export const narrator = (): Human => {
     const g = (n: string) => parts.find((p) => p.name === n)!;
     andrewSrc = { rd, parts: [
       { geo: cut(body[0].geo, (y, i) => { const x = Math.abs(body[0].geo.attributes.position.getX(i)); return !(x < 24 && y > 10 && y < 138); }) /* no body under the clothes: it poked through the hem */, mat: faceSkin(body[0].mat) }, { geo: body[1].geo, mat: std(body[1].mat, { roughness: 0.12, envMapIntensity: 1.3 }) }, { geo: body[2].geo, mat: std(body[2].mat, { alphaTest: 0.35, side: THREE.DoubleSide }) },
-      { geo: g("Topmat").geo, mat: std(g("Topmat").mat, { roughness: 0.85, color: new THREE.Color("#ff8a3c") }) }, { geo: g("Bottommat").geo, mat: std(g("Bottommat").mat, { roughness: 0.9, color: new THREE.Color("#8fa4c8") }) },
+      { geo: g("Topmat").geo, mat: std(g("Topmat").mat, { roughness: 0.85, color: new THREE.Color(OUTFIT.top) }) }, { geo: g("Bottommat").geo, mat: std(g("Bottommat").mat, { roughness: 0.9, color: new THREE.Color(OUTFIT.bottom) }) },
       { geo: g("Hairmat").geo, mat: std(g("Hairmat").mat, { roughness: 0.6, side: THREE.DoubleSide, color: new THREE.Color("#a8794a") }) }, { geo: g("Shoesmat").geo, mat: std(g("Shoesmat").mat, { roughness: 0.6 }) }] };
   }
   return makeHuman(andrewSrc.rd, andrewSrc.parts);
