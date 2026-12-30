@@ -13,5 +13,6 @@ a("no", 0, "notify_low", 3); a("no", .02, "hit_low", 4); a("fact", 0, "bell_pop"
 a("star", 0, "whoosh_short", -2)
 for k in range(8): a("star", .9 + k * .11, "click", -3)
 a("star", max(.6, D("star") - .85), "pop", 4); a("throw", .1, "growl", -8, .5); a("throw", .5, "whoosh_air", 3); a("throw", .6, "crowd_gasp", -5); a("throw", D("throw") - .12, "splash", 2)
+a("deep", 0, "bubble_gurgle", -1, D("deep")); a("deep", 0, "rumble", -10, D("deep")); a("deep", 0, "notify", 0); a("deep", 1.2, "notify", 0); a("deep", 1.2, "whoosh_air", -4); a("deep", 2.3, "notify_low", 3); a("deep", 2.3, "hit_low", 3)
 a("arrived", 0, "bubble_gurgle", 0, D("arrived")); a("arrived", .5, "hit_low", 1); a("arrived", .15, "bell_pop", 1); a("arrived", 1.0, "riser_fear", -10, 1.0); a("arrived", D("arrived") - 1.25, "notify", 1)
 L.sort(key=lambda e: e["t"]); json.dump(L, open(here + "/sounds.json", "w"), indent=1); print(len(L), "sounds", [x["type"] for x in L if not os.path.exists(here + "/../../sfx/" + x["type"] + ".wav")])
