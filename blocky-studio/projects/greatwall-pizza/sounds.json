@@ -1,0 +1,333 @@
+[
+ {
+  "t": 0,
+  "type": "wind",
+  "gain": -17,
+  "dur": 10.75
+ },
+ {
+  "t": 0,
+  "type": "whoosh_quick",
+  "gain": 1
+ },
+ {
+  "t": 0.1,
+  "type": "pop",
+  "gain": 3
+ },
+ {
+  "t": 0.15,
+  "type": "bell_pop",
+  "gain": 0
+ },
+ {
+  "t": 1.0,
+  "type": "whoosh_air",
+  "gain": -4
+ },
+ {
+  "t": 2.583,
+  "type": "notify",
+  "gain": 3
+ },
+ {
+  "t": 2.733,
+  "type": "loading_soft",
+  "gain": -8,
+  "dur": 1.0
+ },
+ {
+  "t": 3.683,
+  "type": "pop_b",
+  "gain": 3
+ },
+ {
+  "t": 3.733,
+  "type": "hit_low",
+  "gain": 0
+ },
+ {
+  "t": 4.667,
+  "type": "transition",
+  "gain": 0
+ },
+ {
+  "t": 4.767,
+  "type": "bell_cracked",
+  "gain": -7,
+  "dur": 1.2
+ },
+ {
+  "t": 6.083,
+  "type": "stomp_heavy",
+  "gain": -8
+ },
+ {
+  "t": 6.203,
+  "type": "stomp_heavy",
+  "gain": -10
+ },
+ {
+  "t": 6.7,
+  "type": "pop",
+  "gain": 2
+ },
+ {
+  "t": 7.05,
+  "type": "notify_low",
+  "gain": 1
+ },
+ {
+  "t": 7.4,
+  "type": "hit_low",
+  "gain": 3
+ },
+ {
+  "t": 7.4,
+  "type": "whoosh_air",
+  "gain": -2
+ },
+ {
+  "t": 8.208,
+  "type": "whoosh_quick",
+  "gain": 1
+ },
+ {
+  "t": 8.208,
+  "type": "snow_steps",
+  "gain": -6,
+  "dur": 1.67
+ },
+ {
+  "t": 9.36,
+  "type": "pop",
+  "gain": 3
+ },
+ {
+  "t": 9.82,
+  "type": "transition",
+  "gain": -2
+ },
+ {
+  "t": 9.86,
+  "type": "notify_low",
+  "gain": 3
+ },
+ {
+  "t": 9.98,
+  "type": "stone_scrape",
+  "gain": -10,
+  "dur": 0.6
+ },
+ {
+  "t": 10.75,
+  "type": "whoosh_short",
+  "gain": 1
+ },
+ {
+  "t": 11.15,
+  "type": "squeeze",
+  "gain": -2,
+  "dur": 0.4
+ },
+ {
+  "t": 11.5,
+  "type": "pop_b",
+  "gain": 3
+ },
+ {
+  "t": 11.55,
+  "type": "crowd_gasp",
+  "gain": -6
+ },
+ {
+  "t": 12.167,
+  "type": "jungle_birds",
+  "gain": -20,
+  "dur": 3.83
+ },
+ {
+  "t": 12.167,
+  "type": "bell_pop",
+  "gain": 3
+ },
+ {
+  "t": 12.167,
+  "type": "transition",
+  "gain": -3
+ },
+ {
+  "t": 13.617,
+  "type": "mud_squelch",
+  "gain": -3
+ },
+ {
+  "t": 13.667,
+  "type": "stone_scrape",
+  "gain": -8,
+  "dur": 0.4
+ },
+ {
+  "t": 14.08,
+  "type": "pop_c",
+  "gain": 3
+ },
+ {
+  "t": 16.0,
+  "type": "whoosh_short",
+  "gain": 0
+ },
+ {
+  "t": 16.48,
+  "type": "splat",
+  "gain": 3
+ },
+ {
+  "t": 16.5,
+  "type": "hit_low",
+  "gain": -1
+ },
+ {
+  "t": 16.8,
+  "type": "drip",
+  "gain": -4
+ },
+ {
+  "t": 17.7,
+  "type": "fanfare",
+  "gain": -6,
+  "dur": 0.9
+ },
+ {
+  "t": 17.7,
+  "type": "pop",
+  "gain": 3
+ },
+ {
+  "t": 18.458,
+  "type": "wind",
+  "gain": -19,
+  "dur": 11.04
+ },
+ {
+  "t": 18.458,
+  "type": "transition",
+  "gain": -2
+ },
+ {
+  "t": 18.608,
+  "type": "pop",
+  "gain": 2
+ },
+ {
+  "t": 18.758,
+  "type": "growl",
+  "gain": -8,
+  "dur": 0.7
+ },
+ {
+  "t": 19.158,
+  "type": "whoosh_short",
+  "gain": -3
+ },
+ {
+  "t": 19.858,
+  "type": "bell_pop",
+  "gain": 2
+ },
+ {
+  "t": 20.625,
+  "type": "wood_creak",
+  "gain": -8,
+  "dur": 0.4
+ },
+ {
+  "t": 21.22,
+  "type": "whoosh_quick",
+  "gain": 1
+ },
+ {
+  "t": 21.32,
+  "type": "hit_low",
+  "gain": 2
+ },
+ {
+  "t": 22.458,
+  "type": "whoosh_short",
+  "gain": 0
+ },
+ {
+  "t": 22.508,
+  "type": "teeth_chatter",
+  "gain": -5,
+  "dur": 1.0
+ },
+ {
+  "t": 22.9,
+  "type": "pop",
+  "gain": 2
+ },
+ {
+  "t": 24.125,
+  "type": "whoosh_short",
+  "gain": 0
+ },
+ {
+  "t": 24.74,
+  "type": "hit_low",
+  "gain": 3
+ },
+ {
+  "t": 24.8,
+  "type": "notify_low",
+  "gain": 2
+ },
+ {
+  "t": 24.9,
+  "type": "crowd_gasp",
+  "gain": -7
+ },
+ {
+  "t": 25.583,
+  "type": "whoosh_short",
+  "gain": 0
+ },
+ {
+  "t": 25.94,
+  "type": "pop",
+  "gain": 2
+ },
+ {
+  "t": 27.11,
+  "type": "clock_tick",
+  "gain": -2,
+  "dur": 0.5
+ },
+ {
+  "t": 27.667,
+  "type": "whoosh_quick",
+  "gain": 1
+ },
+ {
+  "t": 27.967,
+  "type": "paper",
+  "gain": -2,
+  "dur": 0.4
+ },
+ {
+  "t": 28.217,
+  "type": "pop_b",
+  "gain": 2
+ },
+ {
+  "t": 28.567,
+  "type": "bell_pop",
+  "gain": 1
+ },
+ {
+  "t": 28.6,
+  "type": "crowd_laugh",
+  "gain": -8,
+  "dur": 0.9
+ }
+]
