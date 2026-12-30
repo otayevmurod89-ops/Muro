@@ -41,8 +41,10 @@ export const narrator = (): Human => {
     const mk = marks(body[1].geo, 6.65, 8.6), rd = rigFrom(skel, 1.78, 187);
     faceMorphs(body[0].geo, mk, "skin"); faceMorphs(body[1].geo, mk, "eye"); faceMorphs(body[2].geo, mk, "lash");
     const g = (n: string) => parts.find((p) => p.name === n)!;
+    { const P = body[0].geo.attributes.position as THREE.BufferAttribute; for (const sg of [-1, 1]) { let y = 0, z = 0, n = 0; for (let i = 0; i < P.count; i++) { const x = P.getX(i) * sg; if (x > 65 && x < 71) { y += P.getY(i); z += P.getZ(i); n++; } } y /= n; z /= n; // slimmer wrists inside the cuffs
+      for (let i = 0; i < P.count; i++) { const x = P.getX(i) * sg; if (x > 55 && x < 74.5) { const u = Math.min(1, Math.max(0, (x - 69.5) / 5)), k = 0.78 + 0.22 * u * u * (3 - 2 * u); P.setY(i, y + (P.getY(i) - y) * k); P.setZ(i, z + (P.getZ(i) - z) * k); } } } P.needsUpdate = true; }
     andrewSrc = { rd, parts: [
-      { geo: cut(body[0].geo, (y, i) => { const x = Math.abs(body[0].geo.attributes.position.getX(i)); return !(x < 24 && y > 10 && y < 138); }) /* no body under the clothes: it poked through the hem */, mat: faceSkin(body[0].mat) }, { geo: body[1].geo, mat: std(body[1].mat, { roughness: 0.12, envMapIntensity: 1.3 }) }, { geo: body[2].geo, mat: std(body[2].mat, { alphaTest: 0.35, side: THREE.DoubleSide }) },
+      { geo: cut(body[0].geo, (y, i) => { const x = Math.abs(body[0].geo.attributes.position.getX(i)); return !((x < 24 && y > 10 && y < 138) || (x > 14 && x < 66.5 && y > 125)); }) /* no body under the clothes: it poked through the hem and the cuffs */, mat: faceSkin(body[0].mat) }, { geo: body[1].geo, mat: std(body[1].mat, { roughness: 0.12, envMapIntensity: 1.3 }) }, { geo: body[2].geo, mat: std(body[2].mat, { alphaTest: 0.35, side: THREE.DoubleSide }) },
       { geo: g("Topmat").geo, mat: std(g("Topmat").mat, { roughness: 0.85, color: new THREE.Color(OUTFIT.top) }) }, { geo: g("Bottommat").geo, mat: std(g("Bottommat").mat, { roughness: 0.9, color: new THREE.Color(OUTFIT.bottom) }) },
       { geo: g("Hairmat").geo, mat: std(g("Hairmat").mat, { roughness: 0.6, side: THREE.DoubleSide, color: new THREE.Color("#a8794a") }) }, { geo: g("Shoesmat").geo, mat: std(g("Shoesmat").mat, { roughness: 0.6 }) }] };
   }
