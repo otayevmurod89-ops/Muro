@@ -133,7 +133,7 @@ export const makeHuman = (rd: RigData, parts: { geo: THREE.BufferGeometry; mat: 
   const pose = (P: Pose) => {
     rig.pose(P); bones.forEach((b, i) => { b.matrix.copy(rig.D[i]); b.matrixWorldNeedsUpdate = true; });
     for (const a of att) { a.g.matrix.copy(rig.D[a.j]); a.g.matrixWorldNeedsUpdate = true; }
-    for (const s of meshes) if (s.morphTargetInfluences && s.geometry.userData.morphs) { const n = s.geometry.userData.morphs as string[]; n.forEach((x, i) => { s.morphTargetInfluences![i] = (P.face as any)?.[x] ?? 0; }); }
+    for (const s of meshes) if (s.morphTargetInfluences && s.geometry.userData.morphs) { const n = s.geometry.userData.morphs as string[]; n.forEach((x, i) => { const f = P.face as any; s.morphTargetInfluences![i] = (f?.[x] ?? 0) + (x === "wide" ? 0.55 * (1 - Math.min(1, f?.blink ?? 0)) : 0); }); }
   };
   /** children are placed in bind-space centimetres and follow the joint */
   const attach = (joint: string, o: THREE.Object3D) => { const g = new THREE.Group(); g.matrixAutoUpdate = false; g.add(o); body.add(g); att.push({ j: rd.map[joint], g }); return g; };

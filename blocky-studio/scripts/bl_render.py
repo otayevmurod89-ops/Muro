@@ -14,11 +14,11 @@ class Shot:
     def __init__(s, d):
         bpy.ops.wm.read_factory_settings(use_empty=True); s.sc = bpy.context.scene; s.d = d; s.img = {}; s.geo = {}; s.mesh = {}; s.mat = {}; s.obj = {}; s.lights = []; s.puffs = {}; s.smooth = 0; s.flakes = None; s.sundir = None; s.setup(d)
     def setup(s, d):
-        c = s.sc; c.render.engine = "CYCLES"; y = c.cycles; y.device = "CPU"; y.samples = SPP; y.use_adaptive_sampling = True; y.adaptive_threshold = 0.04; y.use_denoising = True; y.denoiser = "OPENIMAGEDENOISE"; y.denoising_input_passes = "RGB_ALBEDO_NORMAL"; y.denoising_prefilter = os.environ.get("DENO", "ACCURATE"); y.max_bounces = 5; y.diffuse_bounces = 2; y.glossy_bounces = 2; y.transmission_bounces = 3; y.transparent_max_bounces = 48; y.volume_bounces = 0; y.caustics_reflective = y.caustics_refractive = False; y.sample_clamp_indirect = 4; y.sample_clamp_direct = 12; y.blur_glossy = 1; y.use_light_tree = False
+        c = s.sc; c.render.engine = "CYCLES"; y = c.cycles; y.device = "CPU"; y.samples = SPP; y.use_adaptive_sampling = True; y.adaptive_threshold = 0.04; y.use_denoising = True; y.denoiser = "OPENIMAGEDENOISE"; y.denoising_input_passes = "RGB_ALBEDO_NORMAL"; y.denoising_prefilter = os.environ.get("DENO", "ACCURATE"); y.max_bounces = 5; y.diffuse_bounces = 2; y.glossy_bounces = 2; y.transmission_bounces = 3; y.transparent_max_bounces = 20; y.volume_bounces = 0; y.caustics_reflective = y.caustics_refractive = False; y.sample_clamp_indirect = 4; y.sample_clamp_direct = 12; y.blur_glossy = 1; y.use_light_tree = False
         c.render.use_persistent_data = True; c.render.threads_mode = "FIXED"; c.render.threads = TH; c.render.resolution_x, c.render.resolution_y = W, H; c.render.resolution_percentage = 100; c.render.image_settings.file_format = "PNG"; c.render.image_settings.compression = 15; c.render.film_transparent = False; c.render.filter_size = 1.2
         tl = os.environ.get("TEXLIM", "0")
         if tl != "0": c.render.use_simplify = True; y.texture_limit_render = tl
-        c.view_settings.view_transform = "AgX"; c.view_settings.look = "AgX - Punchy"; c.view_settings.exposure = float(os.environ.get("EXPO", 1.0)) + float((d["look"] or {}).get("ev") or 0)
+        c.view_settings.view_transform = "AgX"; c.view_settings.look = os.environ.get("LOOK", "AgX - Medium High Contrast"); c.view_settings.exposure = float(os.environ.get("EXPO", 1.0)) + float((d["look"] or {}).get("ev") or 0)
         cam = bpy.data.cameras.new("cam"); s.cam = bpy.data.objects.new("cam", cam); c.collection.objects.link(s.cam); c.camera = s.cam; cam.sensor_fit = "VERTICAL"; cam.sensor_height = 24
         w = bpy.data.worlds.new("w"); c.world = w; w.use_nodes = True; nt = w.node_tree; bg = nt.nodes["Background"]
         if (d["look"] or {}).get("sky") and d["sky"]: s.realsky(nt, bg, d)
@@ -113,14 +113,17 @@ class Shot:
         if (m["name"] or "") == "ocean": # small wind waves on top of the swell, fading towards the horizon
             ge = N.new("ShaderNodeNewGeometry"); n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 1.6; n.inputs["Detail"].default_value = 7; n.inputs["Roughness"].default_value = 0.62; mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1, 1.9, 1); L.new(ge.outputs["Position"], mp.inputs[0]); L.new(mp.outputs[0], n.inputs["Vector"]); bp = N.new("ShaderNodeBump"); bp.inputs["Distance"].default_value = 0.22; L.new(n.outputs[0], bp.inputs["Height"]); cd = N.new("ShaderNodeCameraData"); fa = N.new("ShaderNodeMapRange"); fa.inputs[1].default_value = 8; fa.inputs[2].default_value = 220; fa.inputs[3].default_value = 0.85; fa.inputs[4].default_value = 0.12; L.new(cd.outputs["View Distance"], fa.inputs[0]); L.new(fa.outputs[0], bp.inputs["Strength"]); L.new(bp.outputs[0], b.inputs["Normal"]); b.inputs["IOR"].default_value = 1.33; b.inputs["Roughness"].default_value = 0.07
         if m["sheen"] > 0:
-            hs = N.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = 1.1; hs.inputs["Value"].default_value = 0.92
+            hs = N.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = 0.95; hs.inputs["Value"].default_value = 0.88
             if cur: L.new(cur, hs.inputs["Color"]); L.new(hs.outputs[0], b.inputs["Base Color"])
-            b.inputs["Subsurface Weight"].default_value = 0.22; b.inputs["Subsurface Radius"].default_value = (1, 0.35, 0.2); b.inputs["Subsurface Scale"].default_value = 0.012; b.inputs["Roughness"].default_value = 0.44; b.inputs["Specular IOR Level"].default_value = 0.36; b.inputs["Coat Weight"].default_value = 0.05; b.inputs["Coat Roughness"].default_value = 0.22; [setattr(nn.inputs[0], "default_value", 0.55) for nn in N if nn.type == "NORMAL_MAP"]
+            s.skin(N, L, b, hs)
+            b.inputs["Subsurface Weight"].default_value = 0.16; b.inputs["Subsurface Radius"].default_value = (1, 0.35, 0.2); b.inputs["Subsurface Scale"].default_value = 0.012; b.inputs["Specular IOR Level"].default_value = 0.4; [setattr(nn.inputs[0], "default_value", 0.9) for nn in N if nn.type == "NORMAL_MAP"]
+        elif skinned and any(w in (m["name"] or "").lower() for w in ("hair", "beard", "moustache")): s.hair(N, L, b)
+        elif skinned and any(w in (m["name"] or "").lower() for w in ("topmat", "bottommat", "material", "cloth", "linen", "dress", "bottom", "top")): s.cloth(N, L, b)
         elif skinned and not m["roughMap"]: b.inputs["Sheen Weight"].default_value = 0.12; b.inputs["Specular IOR Level"].default_value = 0.3
         if m["sheen"] > 0: # the inside of the mouth, nostrils and lids is dark
             cv = N.new("ShaderNodeAttribute"); cv.attribute_name = "cav"; src = b.inputs["Base Color"].links[0].from_socket if b.inputs["Base Color"].links else None
             if src: q2 = N.new("ShaderNodeMath"); q2.operation = "POWER"; q2.inputs[1].default_value = 1.2; L.new(cv.outputs["Fac"], q2.inputs[0]); cc = N.new("ShaderNodeCombineColor"); [L.new(q2.outputs[0], cc.inputs[i]) for i in range(3)]; L.new(mul(src, cc.outputs[0]), b.inputs["Base Color"])
-        if any(w in (m["name"] or "").lower() for w in ("hair", "beard", "moustache", "brow")): b.inputs["Specular IOR Level"].default_value = 0.12; b.inputs["Roughness"].default_value = 0.75; b.inputs["Sheen Weight"].default_value = 0
+        if any(w in (m["name"] or "").lower() for w in ("hair", "beard", "moustache", "brow")): b.inputs["Specular IOR Level"].default_value = 0.3; b.inputs["Roughness"].default_value = 0.5; b.inputs["Sheen Weight"].default_value = 0
         if m["trans"] > 0: b.inputs["Transmission Weight"].default_value = m["trans"]
         em = m["emissive"] or [0, 0, 0]
         if m["type"] == "MeshBasicMaterial" or (m["emit"] and max(em) > 0):
@@ -162,6 +165,28 @@ class Shot:
         ns = N.new("ShaderNodeSeparateXYZ"); L.new(g.outputs["Normal"], ns.inputs[0]); st = N.new("ShaderNodeMath"); st.operation = "MULTIPLY_ADD"; st.inputs[1].default_value = -0.45; st.inputs[2].default_value = 0.33; L.new(ns.outputs[2], st.inputs[0]); q2 = N.new("ShaderNodeMath"); q2.operation = "ADD"; L.new(q.outputs[0], q2.inputs[0]); L.new(st.outputs[0], q2.inputs[1])
         cr = N.new("ShaderNodeValToRGB"); e = cr.color_ramp.elements; e[0].position = 0.22; e[0].color = (0.045, 0.10, 0.018, 1); e[1].position = 0.86; e[1].color = (0.30, 0.20, 0.15, 1); x = e.new(0.40); x.color = (0.11, 0.16, 0.035, 1); x = e.new(0.52); x.color = (0.14, 0.09, 0.055, 1); L.new(q2.outputs[0], cr.inputs[0])
         n2 = N.new("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value = 0.9; n2.inputs["Detail"].default_value = 14; n2.inputs["Roughness"].default_value = 0.7; L.new(g.outputs["Position"], n2.inputs["Vector"]); bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.9; bp.inputs["Distance"].default_value = 1.6; L.new(n2.outputs[0], bp.inputs["Height"]); L.new(bp.outputs[0], b.inputs["Normal"]); return cr.outputs[0]
+    def noise(s, N, L, scale, detail=6, rough=0.6, stretch=None):
+        """noise fixed to the texture of a moving body"""
+        u = N.new("ShaderNodeUVMap"); u.uv_map = "uv"; n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = scale; n.inputs["Detail"].default_value = detail; n.inputs["Roughness"].default_value = rough
+        if stretch: mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (*stretch, 1); L.new(u.outputs[0], mp.inputs[0]); L.new(mp.outputs[0], n.inputs["Vector"])
+        else: L.new(u.outputs[0], n.inputs["Vector"])
+        return n.outputs[0]
+    def rng(s, N, L, x, a, b, lo=0.3, hi=0.7):
+        r = N.new("ShaderNodeMapRange"); [setattr(r.inputs[i + 1], "default_value", v) for i, v in enumerate((lo, hi, a, b))]; L.new(x, r.inputs[0]); return r.outputs[0]
+    def bump(s, N, L, b, h, strength, dist):
+        bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = strength; bp.inputs["Distance"].default_value = dist; L.new(h, bp.inputs["Height"])
+        if b.inputs["Normal"].links: L.new(b.inputs["Normal"].links[0].from_socket, bp.inputs["Normal"])
+        L.new(bp.outputs[0], b.inputs["Normal"])
+    def skin(s, N, L, b, hs):
+        """pores, fine creases, uneven colour and uneven shine: bare skin is never one smooth coat of paint"""
+        L.new(s.rng(N, L, s.noise(N, L, 38, 5), 0.9, 1.15), hs.inputs["Saturation"]); L.new(s.rng(N, L, s.noise(N, L, 90, 6, 0.7), 0.76, 0.92), hs.inputs["Value"])
+        L.new(s.rng(N, L, s.noise(N, L, 60, 4), 0.42, 0.62), b.inputs["Roughness"])
+        v = N.new("ShaderNodeTexVoronoi"); v.inputs["Scale"].default_value = 620; u = N.new("ShaderNodeUVMap"); u.uv_map = "uv"; L.new(u.outputs[0], v.inputs["Vector"]); s.bump(N, L, b, v.outputs["Distance"], 0.22, 0.0009); s.bump(N, L, b, s.noise(N, L, 170, 7, 0.65), 0.3, 0.0016)
+    def hair(s, N, L, b):
+        s.bump(N, L, b, s.noise(N, L, 60, 5, 0.6, (9, 0.6)), 0.6, 0.004)
+    def cloth(s, N, L, b):
+        """soft creases and the grain of woven thread"""
+        s.bump(N, L, b, s.noise(N, L, 9, 4, 0.5), 0.35, 0.012); s.bump(N, L, b, s.noise(N, L, 420, 2, 0.5), 0.35, 0.0012); b.inputs["Sheen Weight"].default_value = 0.18; b.inputs["Specular IOR Level"].default_value = 0.22
     def build(s, id, g, weld):
         """a mesh; welded ones (people) keep one vertex per place so they can be smoothed"""
         p = up3(fl(g["pos"], 3)); n = len(p); idx = np.frombuffer(base64.b64decode(g["idx"]), np.uint32).astype(np.int64) if g["idx"] else np.arange(n); a, k = g["range"]; idx = idx[a:a + k] if k >= 0 else idx[a:]; idx = idx[: len(idx) // 3 * 3]; tri = idx.reshape(-1, 3); mi = np.zeros(len(tri), np.int32)
