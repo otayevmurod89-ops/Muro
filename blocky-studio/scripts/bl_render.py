@@ -12,8 +12,8 @@ UP = Matrix.Rotation(math.pi / 2, 4, "X"); M4 = lambda a: Matrix(np.array(a, flo
 tmp = tempfile.mkdtemp()
 EARTH = {"dune": (0.86, 0.82, 0.57), "limestone": (0.78, 0.75, 0.5), "ashlar": (0.9, 0.87, 0.72)} # sand and stone are yellow-grey, never pink
 def natural(c):
-    """paint and cloth of the real world: nothing reflects more than about 85 %, no colour is pure"""
-    import colorsys; h, q, v = colorsys.rgb_to_hsv(*[max(0, x) for x in c]); return list(colorsys.hsv_to_rgb(h, min(0.86, q * 0.93), v / math.sqrt(1 + v * v)))
+    """paint and cloth of the real world: nothing reflects more than about 85 %, and the purer a colour, the darker it is (a pale pure red turns pink)"""
+    import colorsys; h, q, v = colorsys.rgb_to_hsv(*[max(0, x) for x in c]); return list(colorsys.hsv_to_rgb(h, min(0.965, q), v / math.sqrt(1 + v * v) * (1 - 0.42 * q ** 3)))
 class Shot:
     def __init__(s, d):
         bpy.ops.wm.read_factory_settings(use_empty=True); s.sc = bpy.context.scene; s.d = d; s.img = {}; s.geo = {}; s.mesh = {}; s.mat = {}; s.obj = {}; s.lights = []; s.puffs = {}; s.smooth = 0; s.flakes = None; s.sundir = None; s.setup(d)
@@ -97,6 +97,7 @@ class Shot:
             earth = EARTH.get((m["name"] or "").lower())
             if cur: cur = s.natural(N, L, mul(cur, earth) if earth else cur)
             else: c = natural(c)
+            if m["name"] == "ocean": c = [c[0] * 0.35, c[1] * 0.5, c[2] * 0.55] # deep water: most of what one sees is the reflected sky
         if cur: L.new(cur, b.inputs["Base Color"])
         else: b.inputs["Base Color"].default_value = (*c, 1)
         if (m["name"] or "").lower() == "soil": # crumbly earth: fine bumps and darker, damper patches
@@ -176,7 +177,7 @@ class Shot:
     def natural(s, N, L, x):
         a = N.new("ShaderNodeSeparateColor"); a.mode = "HSV"; L.new(x, a.inputs[0]); c = N.new("ShaderNodeCombineColor"); c.mode = "HSV"; L.new(a.outputs[0], c.inputs[0])
         def m(op, x, y): n = N.new("ShaderNodeMath"); n.operation = op; [L.new(v, n.inputs[i]) if hasattr(v, "node") else setattr(n.inputs[i], "default_value", v) for i, v in enumerate((x, y))]; return n.outputs[0]
-        L.new(m("MINIMUM", m("MULTIPLY", a.outputs[1], 0.93), 0.86), c.inputs[1]); v = a.outputs[2]; L.new(m("DIVIDE", v, m("POWER", m("ADD", m("MULTIPLY", v, v), 1), 0.5)), c.inputs[2]); return c.outputs[0]
+        q = a.outputs[1]; L.new(m("MINIMUM", q, 0.965), c.inputs[1]); v = a.outputs[2]; L.new(m("MULTIPLY", m("DIVIDE", v, m("POWER", m("ADD", m("MULTIPLY", v, v), 1), 0.5)), m("SUBTRACT", 1, m("MULTIPLY", m("POWER", q, 3), 0.42))), c.inputs[2]); return c.outputs[0]
     def noise(s, N, L, scale, detail=6, rough=0.6, stretch=None):
         """noise fixed to the texture of a moving body"""
         u = N.new("ShaderNodeUVMap"); u.uv_map = "uv"; n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = scale; n.inputs["Detail"].default_value = detail; n.inputs["Roughness"].default_value = rough
