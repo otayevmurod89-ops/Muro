@@ -199,7 +199,7 @@ class Shot:
         s.bump(N, L, b, s.noise(N, L, 60, 5, 0.6, (9, 0.6)), 0.6, 0.004)
     def cloth(s, N, L, b):
         """soft creases and the grain of woven thread"""
-        s.bump(N, L, b, s.noise(N, L, 9, 4, 0.5), 0.35, 0.012); s.bump(N, L, b, s.noise(N, L, 420, 2, 0.5), 0.35, 0.0012); b.inputs["Sheen Weight"].default_value = 0.18; b.inputs["Specular IOR Level"].default_value = 0.22
+        s.bump(N, L, b, s.noise(N, L, 9, 4, 0.5), 0.35, 0.012); s.bump(N, L, b, s.noise(N, L, 420, 2, 0.5), 0.35, 0.0012); b.inputs["Sheen Weight"].default_value = 0.07; b.inputs["Specular IOR Level"].default_value = 0.1; b.inputs["Roughness"].default_value = max(0.88, b.inputs["Roughness"].default_value)
     def build(s, id, g, weld):
         """a mesh; welded ones (people) keep one vertex per place so they can be smoothed"""
         p = up3(fl(g["pos"], 3)); n = len(p); idx = np.frombuffer(base64.b64decode(g["idx"]), np.uint32).astype(np.int64) if g["idx"] else np.arange(n); a, k = g["range"]; idx = idx[a:a + k] if k >= 0 else idx[a:]; idx = idx[: len(idx) // 3 * 3]; tri = idx.reshape(-1, 3); mi = np.zeros(len(tri), np.int32)
