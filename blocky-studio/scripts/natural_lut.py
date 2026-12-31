@@ -2,7 +2,7 @@
 import sys, colorsys
 N = 33; K = 0.18                       # chroma up to K is untouched
 def soft(h):                           # how much of the chroma above K is kept, by hue in degrees
-    pts = [(0, .5), (10, .55), (20, .95), (60, .95), (90, .55), (145, .4), (185, .4), (207, .88), (260, .88), (300, .55), (350, .5), (360, .5)]
+    pts = [(0, .5), (10, .55), (20, .95), (60, .95), (90, .55), (145, .4), (185, .4), (207, .88), (230, .88), (250, .38), (300, .42), (350, .5), (360, .5)]
     for (a, u), (b, v) in zip(pts, pts[1:]):
         if h <= b: return u + (v - u) * (h - a) / (b - a)
 with open(sys.argv[1], "w") as f:
