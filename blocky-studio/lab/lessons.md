@@ -236,3 +236,9 @@ Earlier:
 ## columbus-gps
 - After a camera or colour change delete every old frame of that shot, the test frames too: three old frames at the start of the hook made a visible jump. The jump scan found it; run it before sending.
 - Limit the sound at 192 kHz: at 48 kHz splashes went past the limiter up to 0 dBFS.
+
+## samurai-vending
+- A prop held in the fingers belongs at the rig's fingertips (`rig.point`), never at a guessed place: a coin hung in the air beside the hand.
+- A hand target close to the shoulder with the fingers turned away bends the arm like rubber. Raise the hand in front of the chest, fingers up, and look at every arm at full size.
+- Plain boxes must not be subdivided (they turn into octagons): `bl_render.py` leaves meshes of 12 triangles or fewer alone.
+- Indoor scenes need their own light test in Blender; a ceiling in front of the doorway shuts the sun out.

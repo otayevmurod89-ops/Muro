@@ -26,42 +26,42 @@
   "gain": 0
  },
  {
-  "t": 1.933,
+  "t": 1.958,
   "type": "notify",
   "gain": 3
  },
  {
-  "t": 2.233,
+  "t": 2.258,
   "type": "click",
   "gain": -2
  },
  {
-  "t": 2.683,
+  "t": 2.708,
   "type": "click",
   "gain": -2
  },
  {
-  "t": 3.267,
+  "t": 3.292,
   "type": "whoosh_short",
   "gain": 1
  },
  {
-  "t": 3.317,
+  "t": 3.342,
   "type": "hit_low",
   "gain": 2
  },
  {
-  "t": 3.367,
+  "t": 3.392,
   "type": "sword_draw",
   "gain": -4
  },
  {
-  "t": 3.567,
+  "t": 3.592,
   "type": "whoosh_short",
   "gain": -5
  },
  {
-  "t": 3.867,
+  "t": 3.892,
   "type": "whoosh_short",
   "gain": -6
  },
@@ -82,29 +82,29 @@
   "gain": 1
  },
  {
-  "t": 5.867,
+  "t": 5.875,
   "type": "whoosh_short",
   "gain": -3
  },
  {
-  "t": 6.017,
+  "t": 6.025,
   "type": "wood_creak",
   "gain": -10,
   "dur": 0.5
  },
  {
-  "t": 6.167,
+  "t": 6.175,
   "type": "pop",
   "gain": 1
  },
  {
-  "t": 7.067,
+  "t": 7.075,
   "type": "clock_tick",
   "gain": 0,
   "dur": 0.6
  },
  {
-  "t": 7.667,
+  "t": 7.675,
   "type": "notify_low",
   "gain": 3
  },
@@ -112,7 +112,7 @@
   "t": 8.167,
   "type": "wind",
   "gain": -8,
-  "dur": 1.7
+  "dur": 1.71
  },
  {
   "t": 8.167,
@@ -123,7 +123,7 @@
   "t": 8.367,
   "type": "riser_fear",
   "gain": -6,
-  "dur": 1.5
+  "dur": 1.51
  },
  {
   "t": 8.467,
@@ -131,66 +131,66 @@
   "gain": 2
  },
  {
-  "t": 9.217,
+  "t": 9.225,
   "type": "hit_low",
   "gain": 3
  },
  {
-  "t": 10.087,
+  "t": 10.095,
   "type": "whoosh_quick",
   "gain": 4
  },
  {
-  "t": 10.207,
+  "t": 10.215,
   "type": "sword_clash",
   "gain": 4
  },
  {
-  "t": 10.207,
+  "t": 10.215,
   "type": "metal_crash",
   "gain": -3
  },
  {
-  "t": 10.267,
+  "t": 10.275,
   "type": "zap",
   "gain": -6,
   "dur": 0.4
  },
  {
-  "t": 10.587,
+  "t": 10.595,
   "type": "metal_creak",
   "gain": -8,
   "dur": 0.3
  },
  {
-  "t": 10.967,
+  "t": 10.975,
   "type": "pop_b",
   "gain": 2
  },
  {
-  "t": 10.987,
+  "t": 10.995,
   "type": "hit_low",
   "gain": -2
  },
  {
-  "t": 11.633,
+  "t": 11.625,
   "type": "whoosh_quick",
   "gain": 0
  },
  {
-  "t": 11.733,
+  "t": 11.725,
   "type": "fanfare",
   "gain": -5,
-  "dur": 1.1
+  "dur": 1.11
  },
  {
-  "t": 11.833,
+  "t": 11.825,
   "type": "crowd_cheer",
   "gain": -12,
   "dur": 0.9
  },
  {
-  "t": 11.983,
+  "t": 11.975,
   "type": "pop",
   "gain": 3
  },
@@ -198,7 +198,7 @@
   "t": 12.833,
   "type": "fire",
   "gain": -20,
-  "dur": 6.43
+  "dur": 6.42
  },
  {
   "t": 12.833,
@@ -216,72 +216,72 @@
   "gain": 3
  },
  {
-  "t": 16.95,
+  "t": 16.967,
   "type": "pop",
   "gain": 2
  },
  {
-  "t": 17.45,
+  "t": 17.467,
   "type": "money",
   "gain": 1
  },
  {
-  "t": 17.7,
+  "t": 17.717,
   "type": "pour",
   "gain": 0,
   "dur": 1.5
  },
  {
-  "t": 18.4,
+  "t": 18.417,
   "type": "bell_pop",
   "gain": 2
  },
  {
-  "t": 19.267,
+  "t": 19.25,
   "type": "jungle_birds",
   "gain": -20,
-  "dur": 4.13
+  "dur": 4.17
  },
  {
-  "t": 19.267,
+  "t": 19.25,
   "type": "whoosh_short",
   "gain": -3
  },
  {
-  "t": 20.167,
+  "t": 20.15,
   "type": "hiss",
   "gain": 1,
   "dur": 0.3
  },
  {
-  "t": 20.187,
+  "t": 20.17,
   "type": "click",
   "gain": 4
  },
  {
-  "t": 20.4,
+  "t": 20.417,
   "type": "hose_spray",
   "gain": 0,
-  "dur": 1.27
+  "dur": 1.25
  },
  {
-  "t": 20.4,
+  "t": 20.417,
   "type": "fizzle",
   "gain": 0,
-  "dur": 1.27
+  "dur": 1.25
  },
  {
-  "t": 20.4,
+  "t": 20.417,
   "type": "splash",
   "gain": 0
  },
  {
-  "t": 20.5,
+  "t": 20.517,
   "type": "crowd_gasp",
   "gain": -6
  },
  {
-  "t": 20.55,
+  "t": 20.567,
   "type": "pop",
   "gain": 2
  },
@@ -307,75 +307,75 @@
   "gain": 1
  },
  {
-  "t": 23.4,
+  "t": 23.417,
   "type": "transition",
   "gain": -2
  },
  {
-  "t": 23.5,
+  "t": 23.517,
   "type": "wood_creak",
   "gain": -4,
   "dur": 0.8
  },
  {
-  "t": 25.05,
+  "t": 25.067,
   "type": "hit_low",
   "gain": 0
  },
  {
-  "t": 25.05,
+  "t": 25.067,
   "type": "wood_creak",
   "gain": -3,
   "dur": 0.5
  },
  {
-  "t": 25.45,
+  "t": 25.467,
   "type": "hit_low",
   "gain": 1
  },
  {
-  "t": 26.2,
+  "t": 26.217,
   "type": "hit_low",
   "gain": 2
  },
  {
-  "t": 26.25,
+  "t": 26.267,
   "type": "wood_snap",
   "gain": -8
  },
  {
-  "t": 26.3,
+  "t": 26.317,
   "type": "crowd_gasp",
   "gain": -6
  },
  {
-  "t": 27.433,
+  "t": 27.417,
   "type": "whoosh_quick",
   "gain": 1
  },
  {
-  "t": 27.483,
+  "t": 27.467,
   "type": "squeak",
   "gain": -4,
   "dur": 0.5
  },
  {
-  "t": 28.083,
+  "t": 28.067,
   "type": "notify_low",
   "gain": 3
  },
  {
-  "t": 28.233,
+  "t": 28.217,
   "type": "pop",
   "gain": 1
  },
  {
-  "t": 28.533,
+  "t": 28.55,
   "type": "bell_pop",
   "gain": 1
  },
  {
-  "t": 28.633,
+  "t": 28.65,
   "type": "crowd_laugh",
   "gain": -9,
   "dur": 1.1
