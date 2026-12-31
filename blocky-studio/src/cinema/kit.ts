@@ -4,7 +4,7 @@ import * as C from "./cast"; import * as S from "./sets"; import { V, clamp01, s
 export type V3 = [number, number, number];
 export type Ctx = { scene: THREE.Scene; cam: THREE.PerspectiveCamera; dur: number; env: (k: string, i?: number) => void; talk: (t: number) => number; word: (i: number) => number; H: number; look: Look };
 export type Update = (t: number, u: number, f: number) => void | ((g: CanvasRenderingContext2D, w: number, h: number) => void);
-export type Shot = { id: string; cue: number; make: (c: Ctx) => Update };
+export type Shot = { id: string; cue: number; /** height of the word caption, of 960 (682 when left out): lower it when a face is that low */ cap?: number; make: (c: Ctx) => Update };
 export const mix = (a: V3, b: V3, k: number): V3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
 export const io = (u: number) => u * u * (3 - 2 * u);
 export const out = (u: number) => 1 - (1 - u) ** 3;
