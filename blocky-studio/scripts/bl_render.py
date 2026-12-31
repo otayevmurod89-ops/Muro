@@ -238,7 +238,7 @@ class Shot:
                 ok = (o["id"], i); seen.add(ok); b = s.obj.get(ok)
                 if b is None: b = s.obj[ok] = bpy.data.objects.new(o["name"] or "o", m); sc.collection.objects.link(b); 
                 if b.data is not m: b.data = m
-                if dyn and not b.modifiers and not (o["mats"][0]["alphaTest"] > 0 or o["mats"][0]["transparent"]) and len(m.polygons) < 40000 and s.smooth + len(m.polygons) < SUBMAX: s.smooth += len(m.polygons); q = b.modifiers.new("smooth", "SUBSURF"); q.levels = 0; q.render_levels = 1; q.uv_smooth = "PRESERVE_BOUNDARIES"
+                if dyn and not b.modifiers and not (o["mats"][0]["alphaTest"] > 0 or o["mats"][0]["transparent"]) and (len(m.polygons) > 12 or "sam_dump" in sys.argv[1]) and len(m.polygons) < 40000 and s.smooth + len(m.polygons) < SUBMAX: s.smooth += len(m.polygons); q = b.modifiers.new("smooth", "SUBSURF"); q.levels = 0; q.render_levels = 1; q.uv_smooth = "PRESERVE_BOUNDARIES"
                 b.hide_render = False; b.visible_shadow = bool(o["cast"])
                 if not dyn: w = UP @ w @ UP.inverted(); (b.matrix_world != w) and setattr(b, "matrix_world", w)
             if dyn:
