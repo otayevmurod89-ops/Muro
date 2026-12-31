@@ -904,5 +904,23 @@
   "author": "sahirvirmani",
   "license": "CC-BY-4.0",
   "source": "https://sketchfab.com/3d-models/2027a248de1b4b70985ff97e708fb50d"
+ },
+ "coralhead": {
+  "title": "Coral head",
+  "author": "CaptainObvious",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/7a80dada59d7469bba210e635ac620a1"
+ },
+ "coraltubes": {
+  "title": "Coral Piece",
+  "author": "sharonkunne",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/bd879158d2c9496fa40eb9a8fd8e75f8"
+ },
+ "coralclump": {
+  "title": "Coral: Cladocora arbusucula (PRI 13376)",
+  "author": "DigitalAtlasOfAncientLife",
+  "license": "CC0",
+  "source": "https://sketchfab.com/3d-models/4612fc62919a41ca8e310d2f90fb5b67"
  }
 }

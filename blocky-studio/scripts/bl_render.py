@@ -200,6 +200,9 @@ class Shot:
     def cloth(s, N, L, b):
         """soft creases and the grain of woven thread"""
         s.bump(N, L, b, s.noise(N, L, 9, 4, 0.5), 0.35, 0.012); s.bump(N, L, b, s.noise(N, L, 420, 2, 0.5), 0.35, 0.0012); b.inputs["Sheen Weight"].default_value = 0.07; b.inputs["Specular IOR Level"].default_value = 0.1; b.inputs["Roughness"].default_value = max(0.88, b.inputs["Roughness"].default_value)
+        # maps would undo the values above: keep cloth matte, and only real metal (buckles, studs) metallic
+        for inp, lo, hi, to in (("Roughness", 0, 1, (0.8, 1)), ("Metallic", 0.6, 0.9, (0, 1))):
+            if b.inputs[inp].links: r = N.new("ShaderNodeMapRange"); r.inputs[1].default_value = lo; r.inputs[2].default_value = hi; r.inputs[3].default_value, r.inputs[4].default_value = to; L.new(b.inputs[inp].links[0].from_socket, r.inputs[0]); L.new(r.outputs[0], b.inputs[inp])
     def build(s, id, g, weld):
         """a mesh; welded ones (people) keep one vertex per place so they can be smoothed"""
         p = up3(fl(g["pos"], 3)); n = len(p); idx = np.frombuffer(base64.b64decode(g["idx"]), np.uint32).astype(np.int64) if g["idx"] else np.arange(n); a, k = g["range"]; idx = idx[a:a + k] if k >= 0 else idx[a:]; idx = idx[: len(idx) // 3 * 3]; tri = idx.reshape(-1, 3); mi = np.zeros(len(tri), np.int32)
