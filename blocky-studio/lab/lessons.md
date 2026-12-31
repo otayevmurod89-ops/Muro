@@ -232,3 +232,7 @@ Earlier:
 - Characters without animation can still gallop: turn the named leg bones about the world side axis (`reindeer().run`).
 - Snow on models: use the true surface slope from screen derivatives (`capped`), not the normal map, or roofs look like salt and pepper.
 - The word check caught the last joke buried under sounds (5 of 85 words lost). No low rumble or big hit under a punchline: check that the final mix gives 0 interpolated words.
+
+## columbus-gps
+- After a camera or colour change delete every old frame of that shot, the test frames too: three old frames at the start of the hook made a visible jump. The jump scan found it; run it before sending.
+- Limit the sound at 192 kHz: at 48 kHz splashes went past the limiter up to 0 dBFS.
