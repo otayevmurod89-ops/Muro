@@ -8,7 +8,7 @@
 12-30 | I Taught a Samurai to Use a Vending Machine | I Delivered Pizza to the Great Wall  (pizza: film ready in projects/greatwall-pizza)
 12-31 | I Gave Julius Caesar a Calendar App | I Started New Year's Eve 100 Years Early
 01-01 | I Slept Through 1,000 New Years | I Sold Gym Memberships to Spartans (film ready in projects/spartan-gym; cream shirt)
-01-02 | I Brought a Vacuum Cleaner to the Moon (film ready in projects/moon-vacuum; brick red shirt) | I Parked at the Colosseum
+01-02 | I Brought a Vacuum Cleaner to the Moon (film ready in projects/moon-vacuum; brick red shirt) | I Parked at the Colosseum (film ready in projects/colosseum-parking; dusty pink shirt)
 01-03 | I Gave Shakespeare Autocorrect | I Was a Lifeguard on Noah's Ark
 01-04 | I Taught Vikings Online Reviews | I Gave Beethoven Headphones
 01-05 | I Sold Sunscreen to Dracula | I Gave Mozart a Drum Machine

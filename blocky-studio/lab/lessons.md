@@ -255,3 +255,10 @@ Earlier:
 - A fine patch (footprint) on a coarse ground: flatten the ground noise there and sink a hole under the patch, or its square edge shows.
 - `astronaut()` puts the Sketchfab astronaut on our own rig by renaming the joints; any T-pose model in centimetres can be used this way.
 - A test frame reuses an old PNG in `out/t_n6/r_*`: delete it before every new test.
+
+## colosseum-parking
+- A building the camera stands close to is worth building from real geometry (`colosseum` in `parking_shots.ts`: one bay with a true arch, repeated on the oval). A downloaded building is only good from afar.
+- Parts of neighbouring pieces that overlap in the same plane turn black in Blender: give every second piece a slightly different height (1.0025).
+- The `lblock` stone texture is orange by itself: `pale()` makes it travertine. Dark rooms need a faint glow of their own, or they are pure black.
+- `tiger` has real clips (Walk, Idle_Lie Prone, Howl, Attack, Eat, Run); `car(c, true)` is a small car with an open roof that people and animals can look out of.
+- A held shaft: wrist plus 8 cm along the fingers and 5.6 cm out of the palm, palm facing the shaft sideways.

@@ -1,0 +1,363 @@
+[
+ {
+  "t": 0,
+  "type": "crowd_murmur",
+  "gain": -17,
+  "dur": 14.83
+ },
+ {
+  "t": 0,
+  "type": "engine_idle",
+  "gain": -6,
+  "dur": 1.6
+ },
+ {
+  "t": 0,
+  "type": "whoosh_air",
+  "gain": 2,
+  "dur": 0.5
+ },
+ {
+  "t": 0.32,
+  "type": "squeak",
+  "gain": 0,
+  "dur": 0.35
+ },
+ {
+  "t": 0.42,
+  "type": "hit_low",
+  "gain": 3
+ },
+ {
+  "t": 0.5,
+  "type": "crowd_gasp",
+  "gain": -4,
+  "dur": 0.8
+ },
+ {
+  "t": 0.76,
+  "type": "pop",
+  "gain": 2
+ },
+ {
+  "t": 1.2,
+  "type": "horn",
+  "gain": -8,
+  "dur": 0.4
+ },
+ {
+  "t": 1.875,
+  "type": "whoosh_quick",
+  "gain": 2
+ },
+ {
+  "t": 1.925,
+  "type": "stomp_heavy",
+  "gain": 3
+ },
+ {
+  "t": 1.955,
+  "type": "pop_c",
+  "gain": 3
+ },
+ {
+  "t": 1.975,
+  "type": "hit_low",
+  "gain": 2
+ },
+ {
+  "t": 3.5,
+  "type": "whoosh_short",
+  "gain": 0
+ },
+ {
+  "t": 3.6,
+  "type": "pop_soft",
+  "gain": 2
+ },
+ {
+  "t": 4.417,
+  "type": "whoosh_short",
+  "gain": 0
+ },
+ {
+  "t": 4.917,
+  "type": "pop_b",
+  "gain": 3
+ },
+ {
+  "t": 4.967,
+  "type": "growl",
+  "gain": -3,
+  "dur": 0.9
+ },
+ {
+  "t": 5.833,
+  "type": "chain_rattle",
+  "gain": -2,
+  "dur": 0.5
+ },
+ {
+  "t": 5.853,
+  "type": "stone_scrape",
+  "gain": -4,
+  "dur": 0.5
+ },
+ {
+  "t": 5.933,
+  "type": "riser_fear",
+  "gain": -10,
+  "dur": 0.7
+ },
+ {
+  "t": 6.233,
+  "type": "hit_low",
+  "gain": 4
+ },
+ {
+  "t": 6.583,
+  "type": "roar",
+  "gain": 1,
+  "dur": 0.9
+ },
+ {
+  "t": 7.375,
+  "type": "stomp_heavy",
+  "gain": 3
+ },
+ {
+  "t": 7.375,
+  "type": "metal_creak",
+  "gain": -4,
+  "dur": 0.6
+ },
+ {
+  "t": 7.855,
+  "type": "pop",
+  "gain": 3
+ },
+ {
+  "t": 8.325,
+  "type": "growl",
+  "gain": -8,
+  "dur": 0.6
+ },
+ {
+  "t": 8.958,
+  "type": "whoosh_short",
+  "gain": 0
+ },
+ {
+  "t": 9.258,
+  "type": "pop_b",
+  "gain": 2
+ },
+ {
+  "t": 10.458,
+  "type": "whoosh_quick",
+  "gain": 0
+ },
+ {
+  "t": 10.578,
+  "type": "stomp_heavy",
+  "gain": 5
+ },
+ {
+  "t": 10.578,
+  "type": "rocks_drop",
+  "gain": -3,
+  "dur": 0.7
+ },
+ {
+  "t": 10.598,
+  "type": "hit_low",
+  "gain": 4
+ },
+ {
+  "t": 10.858,
+  "type": "crowd_laugh",
+  "gain": -9,
+  "dur": 0.7
+ },
+ {
+  "t": 11.458,
+  "type": "bell_pop",
+  "gain": 3
+ },
+ {
+  "t": 11.458,
+  "type": "transition",
+  "gain": -2
+ },
+ {
+  "t": 12.708,
+  "type": "whoosh_short",
+  "gain": 0
+ },
+ {
+  "t": 12.758,
+  "type": "cart",
+  "gain": -7,
+  "dur": 0.8
+ },
+ {
+  "t": 12.868,
+  "type": "pop_c",
+  "gain": 3
+ },
+ {
+  "t": 13.808,
+  "type": "wood_creak",
+  "gain": -5,
+  "dur": 0.6
+ },
+ {
+  "t": 14.208,
+  "type": "crowd_gasp",
+  "gain": -12,
+  "dur": 0.5
+ },
+ {
+  "t": 14.833,
+  "type": "fire",
+  "gain": -16,
+  "dur": 11.12
+ },
+ {
+  "t": 14.833,
+  "type": "transition",
+  "gain": -2
+ },
+ {
+  "t": 14.933,
+  "type": "pop_soft",
+  "gain": 2
+ },
+ {
+  "t": 15.133,
+  "type": "snow_steps",
+  "gain": -12,
+  "dur": 0.4
+ },
+ {
+  "t": 15.733,
+  "type": "snow_steps",
+  "gain": -12,
+  "dur": 0.4
+ },
+ {
+  "t": 16.333,
+  "type": "snow_steps",
+  "gain": -12,
+  "dur": 0.4
+ },
+ {
+  "t": 16.933,
+  "type": "snow_steps",
+  "gain": -12,
+  "dur": 0.4
+ },
+ {
+  "t": 17.667,
+  "type": "whoosh_short",
+  "gain": -3
+ },
+ {
+  "t": 18.167,
+  "type": "hit_low",
+  "gain": -3
+ },
+ {
+  "t": 18.367,
+  "type": "pop",
+  "gain": 2
+ },
+ {
+  "t": 19.167,
+  "type": "whoosh_short",
+  "gain": -3
+ },
+ {
+  "t": 19.667,
+  "type": "squeak",
+  "gain": -7,
+  "dur": 0.3
+ },
+ {
+  "t": 20.187,
+  "type": "pop_b",
+  "gain": 3
+ },
+ {
+  "t": 20.517,
+  "type": "squeeze",
+  "gain": -6,
+  "dur": 0.4
+ },
+ {
+  "t": 21.0,
+  "type": "metal_crash",
+  "gain": -7,
+  "dur": 0.5
+ },
+ {
+  "t": 21.02,
+  "type": "hit_low",
+  "gain": 3
+ },
+ {
+  "t": 21.05,
+  "type": "pop_c",
+  "gain": 2
+ },
+ {
+  "t": 21.64,
+  "type": "pop_b",
+  "gain": 2
+ },
+ {
+  "t": 22.65,
+  "type": "slap",
+  "gain": -6,
+  "dur": 0.2
+ },
+ {
+  "t": 23.0,
+  "type": "whoosh_quick",
+  "gain": 2
+ },
+ {
+  "t": 23.05,
+  "type": "bell_pop",
+  "gain": 3
+ },
+ {
+  "t": 23.1,
+  "type": "engine_idle",
+  "gain": -9,
+  "dur": 2.76
+ },
+ {
+  "t": 23.5,
+  "type": "squeak",
+  "gain": -10,
+  "dur": 0.25
+ },
+ {
+  "t": 24.25,
+  "type": "horn",
+  "gain": -11,
+  "dur": 0.35
+ },
+ {
+  "t": 24.6,
+  "type": "crowd_laugh",
+  "gain": -8,
+  "dur": 0.9
+ },
+ {
+  "t": 24.708,
+  "type": "pop_c",
+  "gain": 1
+ }
+]
