@@ -46,8 +46,8 @@ const sand = (c: Ctx) => { c.scene.add(S.ground(150, 220, (x, z) => 1.55 + 0.62 
 const HOLD: Hand = { at: [-0.3, 1.24, 0.4], fingers: [0.75, 0.25, 0.45], palm: [0.55, 0, -0.5], curl: 0.55, thumb: 0.9, pole: [-1, -0.7, 0] };
 /** puts a tube in his right hand */
 const inHand = (h: Human, o: THREE.Object3D, H: number, yaw: number) => { h.object.updateMatrixWorld(true); const p = hands(h, "R"), f = V(0.055, 0, 0.1).applyAxisAngle(V(0, 1, 0), h.object.rotation.y); o.position.copy(p).add(f).add(V(0, -0.42 * H, 0)); o.rotation.set(0, yaw, 0); };
-const LISTEN = (q = 0): Pose => ({ L: { at: [0.34, 1.32, 0.18], fingers: [-0.1, 1, 0], palm: [-1, 0, 0.1], curl: 0.2, pole: [1, -0.6, 0] }, R: { at: [-0.13, 1.63, 0.05], fingers: [0.2, 0.9, -0.2], palm: [0.9, 0, 0.3], curl: 0.4, pole: [-1, 0, 0.2] }, spine: [10, 0, 0], head: [2, 32 * q, -8] });
-const COVER: Hand = { at: [0.03, 1.52, 0.2], fingers: [-0.8, 0.5, 0], palm: [-0.1, 0, -1], curl: 0.25, pole: [1, -0.6, 0] };
+export const LISTEN = (q = 0): Pose => ({ L: { at: [0.34, 1.32, 0.18], fingers: [-0.1, 1, 0], palm: [-1, 0, 0.1], curl: 0.2, pole: [1, -0.6, 0] }, R: { at: [-0.13, 1.63, 0.05], fingers: [0.2, 0.9, -0.2], palm: [0.9, 0, 0.3], curl: 0.4, pole: [-1, 0, 0.2] }, spine: [10, 0, 0], head: [2, 32 * q, -8] });
+export const COVER: Hand = { at: [0.03, 1.52, 0.2], fingers: [-0.8, 0.5, 0], palm: [-0.1, 0, -1], curl: 0.25, pole: [1, -0.6, 0] };
 /** the passage outside his bedroom at night */
 const passage = (c: Ctx, z = -0.55) => { hall(c, { night: true, door: true, back: z }); sun(c, "#a9c2f5", 1.25, [-0.5, 0.8, 0.75], 6, [0, 1, 0]); fill(c, [["#ffd9b0", 30, [-0.7, 2.4, 3.4]]]); return candles(c, [[-1.25, 1.95, z + 0.24], [1.3, 1.95, z + 0.24]], 7); };
 const smoke = (c: Ctx, n: number, col: string) => Array.from({ length: n }, () => { const s = S.puff(1, 0, col); c.scene.add(s); return s; });

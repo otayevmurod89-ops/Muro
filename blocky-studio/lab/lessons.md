@@ -275,3 +275,12 @@ Earlier:
 - Outdoors Blender keeps only the shadow-casting sun. A wall facing away from it is black: turn the sun, a second light does nothing.
 - `longship`: 24 m, deck 1.56 m above the keel; `ship(c, oars, sail, bare)` hides oars, sail and rigging.
 - (Sparta) Hands that hold a board: look at the board's edge at full size. A fingertip came through it and was only found in the finished film; keep the wrists 2 cm behind the board.
+
+## New style from 2027-01-02 (the viewer's own words: "it talks like a robot, is hard to follow, starts in the middle of the story, looks unprofessional")
+- Voice: ElevenLabs `eleven_v4` with audio tags, one take per speaker, cut together with `toolbox/voice_cut.py` (rows in `projects/<p>/voice/cut.json`, tempo about 1.09). Narrator Liam, others by role. A film costs about 1,100 credits; check the balance first, never repeat a take.
+- Story before jokes: who is this and what is the problem, what do I bring, what goes wrong, how does it grow, how does it end. Every sentence follows from the one before ("so", "but", "and of course"). No fun fact in the middle: it goes into the caption.
+- Full sentences with time to understand them, about 125 words in 48 seconds. The last words ask the viewer directly.
+- Every voice has one face, and the listener knows who it is before the double meaning starts.
+
+## knight-bubblewrap
+- `wrap(f, lu, lv, pitch)` in `bubble_shots.ts` lays bubbles over any surface; `tent`, `SWING`, `pops` (comic words), `HOLD2` with `inHands` (a sheet under both hands) can be used again.
