@@ -1,0 +1,19 @@
+  0.00  narrator   3.47 s  Dracula had one big problem... the sun!
+  3.52  narrator   3.05 s  One tiny sunbeam, and he cried like a baby!
+  6.67  dracula    2.42 s  It burns! It burns!
+  9.24  narrator   2.92 s  So I brought him a gift from the future... sunscreen!
+ 12.26  narrator   1.36 s  Factor five thousand!
+ 13.82  dracula    2.51 s  Cream? For... a vampire?!
+ 16.58  narrator   1.52 s  He used the whole bottle.
+ 18.25  narrator   3.19 s  Then he opened the door... and walked outside!
+ 21.64  dracula    3.38 s  Wait... I'm not burning! I love the sun!
+ 25.31  narrator   3.44 s  Now he had only one dream... a holiday at the beach!
+ 28.95  dracula    1.58 s  One tomato juice, please!
+ 30.93  narrator   4.42 s  But the night before his trip, I walked past his bedroom... and I heard this.
+ 35.55  servant    3.08 s  Master, it's too big! It won't fit!
+ 38.76  dracula    3.62 s  Push harder! Slowly... don't let it burst!
+ 42.50  servant    2.13 s  Almost... almost...
+ 44.68  dracula    1.91 s  Yes! It's finally in!
+ 46.89  narrator   2.29 s  Relax! They were just packing his flamingo.
+ 49.28  narrator   2.12 s  Be honest... what did you think it was?
+51.40 s, 123 words

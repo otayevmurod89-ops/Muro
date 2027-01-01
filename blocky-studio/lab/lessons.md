@@ -284,3 +284,8 @@ Earlier:
 
 ## knight-bubblewrap
 - `wrap(f, lu, lv, pitch)` in `bubble_shots.ts` lays bubbles over any surface; `tent`, `SWING`, `pops` (comic words), `HOLD2` with `inHands` (a sheet under both hands) can be used again.
+
+## viking-reviews and dracula-sunscreen, second version
+- The hook shows the problem in motion: somebody runs towards the camera with the trouble behind him.
+- `toolbox/take_times.py` writes exact word times from the voice service's own times (`voice/times.json`, `voice/report.txt`); the aligner was up to 0.6 s early at the start of a line.
+- `post` (a board on a post), `fan` (a villager with a sign), `sack` and `village` in `viking_shots.ts` can be used again.
