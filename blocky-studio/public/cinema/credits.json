@@ -952,5 +952,23 @@
   "author": "cjmitchell",
   "license": "CC-BY-4.0",
   "source": "https://sketchfab.com/3d-models/a6cbb36f32284d008e1174952be827fc"
+ },
+ "picklejar": {
+  "title": "pickles",
+  "author": "Etman",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/4b8c7e8412fb409285528e79b70d1891"
+ },
+ "treadmill": {
+  "title": "treadmill ProForm",
+  "author": "EmanuelRestrepoVelez",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/03e4ff99ecc24e5f8ea49d4e8df876e8"
+ },
+ "spartanshield": {
+  "title": "Spartan shield Cycles PBR test",
+  "author": "mariamorain",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/9d602ea6605b4929ba5cdcf1e2353576"
  }
 }
