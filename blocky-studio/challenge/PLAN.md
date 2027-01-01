@@ -132,3 +132,4 @@ vidIQ statistics cost 5 credits a call and the balance is empty; claim the free 
 - 01-01: Samuray yuborildi. "I Gave Shakespeare Autocorrect" yozildi (679 kadr, to'q qizil ko'ylak, `src/cinema/shakespeare*.ts`, lab `.lab_sha`): olti imzo saqlangan, hech biri "Shakespeare" emas. Oxiri: eshik ortida "Pull it out!" "It squirts!" = siyoh shishasi. Blenderda sinaldi, navbatda Sezardan keyin. Keyingi filmda boshqa ko'ylak rangi.
 
 - 01-01 (kechqurun): Shekspir yuborildi (28.29 s, -14.1 LUFS, 72/73 so'z). Sparta chizilmoqda, keyin Oy, Kolizey, Vikinglar. "I Gave the Vikings Online Reviews" yozildi (676 kadr, havorang ko'ylak, `src/cinema/viking*.ts`, lab `.lab_vik`): fakt = shanba cho'milishi (Jon Uollingfordga nisbat berilgan yilnoma). Oxiri: kema yonida "Use both hands! Faster! Deeper!" = eshkak darsi.
+- 01-01 20:58 UTC+5: Sparta yuborildi (31.4 s, -14.0 LUFS, -1.8 dB, 84/86 so'z, qotgan kadr yo'q). "IF." taxtasidan chiqib turgan barmoq 56 kadrda olib tashlandi.

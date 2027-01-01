@@ -269,3 +269,4 @@ Earlier:
 - The cast's tunics are wider than the bind-pose joints suggest: a collar needs 29 cm at the shoulders for `mason1`.
 - Outdoors Blender keeps only the shadow-casting sun. A wall facing away from it is black: turn the sun, a second light does nothing.
 - `longship`: 24 m, deck 1.56 m above the keel; `ship(c, oars, sail, bare)` hides oars, sail and rigging.
+- (Sparta) Hands that hold a board: look at the board's edge at full size. A fingertip came through it and was only found in the finished film; keep the wrists 2 cm behind the board.
