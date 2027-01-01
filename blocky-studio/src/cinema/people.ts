@@ -17,7 +17,7 @@ const eyesOf = (g: THREE.BufferGeometry) => { // eyeballs that are part of the b
 type Src = { rd: RigData; parts: { geo: THREE.BufferGeometry; mat: THREE.Material }[] };
 const cache = new Map<string, Src>();
 /** "mason1:red" is mason1 with his tunic dyed red */
-export const DYE: Record<string, string> = { red: "#c8372a", brick: "#8c342a", madder: "#74281f", blue: "#3f6fc4", sand: "#d9b98a", santa: "#8f1019", linen: "#efe2c4", wine: "#8e2f3f", olive: "#8a8f4a", sky: "#7fa8c9", purple: "#5d2a80", caesar: "#a01c24" };
+export const DYE: Record<string, string> = { red: "#c8372a", brick: "#8c342a", madder: "#74281f", blue: "#3f6fc4", sand: "#d9b98a", santa: "#8f1019", linen: "#efe2c4", wine: "#8e2f3f", olive: "#8a8f4a", noir: "#33303a", sky: "#7fa8c9", purple: "#5d2a80", caesar: "#a01c24" };
 /** dyes worn with a helmet hide the hair */
 const HELMED = new Set(["red", "blue", "sand", "brick"]);
 const TINT: Record<string, Record<string, string>> = { duke: { Topmat: "#ff6f61" }, jamal: { Topmat: "#ffe06a" }, kelly: { Topmat: "#7fe0d0" }, veronica: { Topmat: "#bfe2ff" }, nora: { Topmat: "#ff9ac0" }, clare: { Bottommat: "#9fd0ff" }, daren: { Topmat: "#ffffff" } };

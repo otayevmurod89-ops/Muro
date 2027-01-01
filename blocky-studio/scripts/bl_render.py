@@ -16,7 +16,7 @@ def natural(c):
     import colorsys; h, q, v = colorsys.rgb_to_hsv(*[max(0, x) for x in c]); return list(colorsys.hsv_to_rgb(h, min(0.965, q), v / math.sqrt(1 + v * v) * (1 - 0.42 * q ** 3)))
 class Shot:
     def __init__(s, d):
-        bpy.ops.wm.read_factory_settings(use_empty=True); s.sc = bpy.context.scene; s.d = d; s.img = {}; s.geo = {}; s.mesh = {}; s.mat = {}; s.obj = {}; s.lights = []; s.puffs = {}; s.smooth = 0; s.flakes = None; s.sundir = None; s.setup(d)
+        bpy.ops.wm.read_factory_settings(use_empty=True); s.sc = bpy.context.scene; s.d = d; s.img = {}; s.geo = {}; s.mesh = {}; s.mat = {}; s.obj = {}; s.lights = []; s.puffs = {}; s.still = {}; s.count = {}; s.smooth = 0; s.flakes = None; s.sundir = None; s.setup(d)
     def setup(s, d):
         c = s.sc; c.render.engine = "CYCLES"; y = c.cycles; y.device = "CPU"; y.samples = SPP; y.use_adaptive_sampling = True; y.adaptive_threshold = 0.04; y.use_denoising = True; y.denoiser = "OPENIMAGEDENOISE"; y.denoising_input_passes = "RGB_ALBEDO_NORMAL"; y.denoising_prefilter = os.environ.get("DENO", "ACCURATE"); y.max_bounces = 5; y.diffuse_bounces = 2; y.glossy_bounces = 2; y.transmission_bounces = 3; y.transparent_max_bounces = 20; y.volume_bounces = 0; y.caustics_reflective = y.caustics_refractive = False; y.sample_clamp_indirect = 4; y.sample_clamp_direct = 12; y.blur_glossy = 1; y.use_light_tree = False
         c.render.use_persistent_data = True; c.render.threads_mode = "FIXED"; c.render.threads = TH; c.render.resolution_x, c.render.resolution_y = W, H; c.render.resolution_percentage = 100; c.render.image_settings.file_format = "PNG"; c.render.image_settings.compression = 15; c.render.film_transparent = False; c.render.filter_size = 1.2
@@ -233,7 +233,11 @@ class Shot:
                 m, first = s.build(o["geo"], s.geo[o["geo"]], dyn or ("inst" in o and o["mats"][0]["vc"]))
                 for q in o["mats"]: m.materials.append(s.material(q, dyn))
                 s.mesh[key] = (m, first)
-            m, first = s.mesh[key]; ms = [M4(o["m"])] if "inst" not in o else [M4(x) for x in fl(o["inst"], 16)]
+            m, first = s.mesh[key]
+            if not dyn and s.still.get(o["id"]) == (o.get("inst") or str(o["m"]), key, o["cast"]): seen.update((o["id"], i) for i in range(s.count[o["id"]])); continue # nothing moved: thousands of trees and stones are not touched again
+            if not dyn: s.still[o["id"]] = (o.get("inst") or str(o["m"]), key, o["cast"])
+            ms = [M4(o["m"])] if "inst" not in o else [M4(x) for x in fl(o["inst"], 16)]
+            s.count[o["id"]] = len(ms)
             for i, w in enumerate(ms):
                 ok = (o["id"], i); seen.add(ok); b = s.obj.get(ok)
                 if b is None: b = s.obj[ok] = bpy.data.objects.new(o["name"] or "o", m); sc.collection.objects.link(b); 
@@ -244,7 +248,7 @@ class Shot:
             if dyn:
                 m.vertices.foreach_set("co", up3(fl(o["def"]["pos"], 3))[first].ravel()); m.update()
         for k, b in s.obj.items():
-            if k not in seen: b.hide_render = True
+            if k not in seen: s.still.pop(k[0], None); b.hide_render = True
         s.light(d); s.sprites(d); s.points(d); c = d["cam"]; cd = s.cam.data; s.cam.matrix_world = UP @ M4(c["m"]); cd.lens = 12 / math.tan(math.radians(c["fov"]) / 2); cd.clip_start = 0.03; cd.clip_end = 2500; df = (d["look"] or {}).get("dof")
         cd.dof.use_dof = bool(df)
         if df: fm = cd.lens / 1000; dia = float(os.environ.get("DOF", 0.25)) * 2 * df["max"] / 720 * 0.024 * W / H * 0.75; cd.dof.focus_distance = df["focus"]; cd.dof.aperture_fstop = max(0.3, fm * fm / (df["focus"] * dia))

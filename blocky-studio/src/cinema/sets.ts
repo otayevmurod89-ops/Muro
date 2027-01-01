@@ -1,5 +1,5 @@
 // The places: an Empire salon in Paris, the summer road east, a lake, and Moscow in a blizzard. Metres. Dressed with real models.
-import * as THREE from "three";
+import * as THREE from "three"; import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { gltf, tex, bakeSoldier } from "./cast";
 import { walk, V } from "./human";
 
@@ -29,7 +29,10 @@ const cutout = (m: any) => { if (m.material.transparent || m.material.alphaTest 
 /** many copies of a model as instanced meshes */
 export const scatter = (name: string, h: number, at: { x: number; y?: number; z: number; s?: number; r?: number }[], tweak?: (m: THREE.MeshStandardMaterial) => void, cast = true) => {
   const src = put(name, h, 0, 0, 0); src.updateMatrixWorld(true); const g = new THREE.Group(), mats = at.map((a) => new THREE.Matrix4().compose(V(a.x, a.y ?? 0, a.z), new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), a.r ?? 0), V(1, 1, 1).multiplyScalar(a.s ?? 1)));
-  src.traverse((m: any) => { if (!m.isMesh) return; const mt = m.material.clone(); m.material = mt; cutout(m); tweak?.(mt); const i = new THREE.InstancedMesh(m.geometry, mt, at.length); mats.forEach((a, k) => i.setMatrixAt(k, a.clone().multiply(m.matrixWorld))); i.castShadow = cast; i.receiveShadow = true; i.frustumCulled = false; g.add(i); }); return g;
+  // a tree of 200 loose leaf cards becomes one mesh for each material: Blender has to keep track of every single object
+  const by = new Map<string, any[]>(), list: { geometry: THREE.BufferGeometry; material: any; matrixWorld: THREE.Matrix4 }[] = []; src.traverse((m: any) => { if (!m.isMesh) return; const k = m.material.uuid + !!m.geometry.index + Object.keys(m.geometry.attributes).sort().map((n) => n + m.geometry.attributes[n].itemSize + m.geometry.attributes[n].array.constructor.name + m.geometry.attributes[n].normalized).join(); by.set(k, [...(by.get(k) ?? []), m]); });
+  for (const l of by.values()) { const geo = l.length > 3 && !l.some((m) => Array.isArray(m.material) || m.geometry.groups.length || m.matrixWorld.determinant() <= 0) ? mergeGeometries(l.map((m) => { const q = m.geometry.clone(); q.morphAttributes = {}; return q.applyMatrix4(m.matrixWorld); })) : null; if (geo) list.push({ geometry: geo, material: l[0].material, matrixWorld: new THREE.Matrix4() }); else list.push(...l); }
+  list.forEach((m: any) => { const mt = m.material.clone(); m.material = mt; cutout(m); tweak?.(mt); const i = new THREE.InstancedMesh(m.geometry, mt, at.length); mats.forEach((a, k) => i.setMatrixAt(k, a.clone().multiply(m.matrixWorld))); i.castShadow = cast; i.receiveShadow = true; i.frustumCulled = false; g.add(i); }); return g;
 };
 /** settles snow on everything that faces up */
 export const snowy = (m: any, amt = 0.8, lo = 0.35) => { m.userData.bl = { kind: "snow", amt, lo }; m.onBeforeCompile = (s: any) => { s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vWpS;").replace("#include <project_vertex>", "#include <project_vertex>\nvec4 wpS=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nwpS=instanceMatrix*wpS;\n#endif\nvWpS=(modelMatrix*wpS).xyz;");
