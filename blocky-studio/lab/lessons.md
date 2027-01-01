@@ -262,3 +262,10 @@ Earlier:
 - The `lblock` stone texture is orange by itself: `pale()` makes it travertine. Dark rooms need a faint glow of their own, or they are pure black.
 - `tiger` has real clips (Walk, Idle_Lie Prone, Howl, Attack, Eat, Run); `car(c, true)` is a small car with an open roof that people and animals can look out of.
 - A held shaft: wrist plus 8 cm along the fingers and 5.6 cm out of the palm, palm facing the shaft sideways.
+
+## viking-reviews
+- Fire from plain layered shapes looks like paper lanterns in Blender. Use `fires` in `viking_shots.ts`: 16 noise pictures of one flame that loop, on upright planes; colour (1.3, 1.15, 0.3), otherwise it turns pink.
+- A skinned prop (the helmet) cannot be cloned with `clone(true)`: take its geometry into a plain mesh.
+- The cast's tunics are wider than the bind-pose joints suggest: a collar needs 29 cm at the shoulders for `mason1`.
+- Outdoors Blender keeps only the shadow-casting sun. A wall facing away from it is black: turn the sun, a second light does nothing.
+- `longship`: 24 m, deck 1.56 m above the keel; `ship(c, oars, sail, bare)` hides oars, sail and rigging.

@@ -30,7 +30,7 @@
   "source": "https://sketchfab.com/3d-models/3aaaf5c42dae43a1bd1ca447964f65b8"
  },
  "bicorne": {
-  "title": "LOW Virkahattu \u2013 Bicorne hat",
+  "title": "LOW Virkahattu – Bicorne hat",
   "author": "TrafficMuseumsAssociation",
   "license": "CC-BY-4.0",
   "source": "https://sketchfab.com/3d-models/51a37fd4c1144f20a14cb0a01e27c59d"
@@ -354,7 +354,7 @@
   "source": "https://sketchfab.com/3d-models/2f9546f0aa9e4dbdade316e1b9d59f04"
  },
  "medal": {
-  "title": "Wis\u0142awa Szymborska's Nobel Prize Medal",
+  "title": "Wisława Szymborska's Nobel Prize Medal",
   "author": "WirtualneMuzeaMalopolski",
   "license": "CC0-1.0",
   "source": "https://sketchfab.com/3d-models/3157b62812eb4a21ba721148a3dd8868"
@@ -372,7 +372,7 @@
   "source": "https://sketchfab.com/3d-models/fa435c444771472d97a8bdbd3db6f545"
  },
  "church": {
-  "title": "Santu\u00e1rio do Sameiro",
+  "title": "Santuário do Sameiro",
   "author": "shahriyarshahrabi",
   "license": "CC-BY-4.0",
   "source": "https://sketchfab.com/3d-models/2187212928da4dd59df7822a97f18f7b"
@@ -708,7 +708,7 @@
   "source": "https://sketchfab.com/3d-models/acf95762a6064791b95452c468b7fb3e"
  },
  "crown": {
-  "title": "A royal crown \u2013 a prop",
+  "title": "A royal crown – a prop",
   "author": "WirtualneMuzeaMalopolski",
   "license": "CC-BY-4.0",
   "source": "https://sketchfab.com/3d-models/fcd365eacab747d58b8a54ccd178bcb4"
@@ -1000,5 +1000,35 @@
   "author": "shahabahmed",
   "license": "CC-BY-4.0",
   "source": "https://sketchfab.com/3d-models/0233b8f7235643d6ba0c1b911bc0325d"
+ },
+ "longship": {
+  "title": "Viking longship",
+  "author": "massive-graphisme",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/3d649f8373514860b69ff6f874c0efb5"
+ },
+ "vshields": {
+  "title": "Viking Shield Set",
+  "author": "nofaced3d",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/29583fd8c95e40658ef90117158bf0e6"
+ },
+ "vhelmet": {
+  "title": "Viking Berserk Helmet free model",
+  "author": "zeroartproject",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/8616da4916484ce391ea5758f4a4ecd9"
+ },
+ "vaxe": {
+  "title": "Axe",
+  "author": "r.taylor",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/ae71823d5dc8451c96c7ca0f56d83a07"
+ },
+ "thatched": {
+  "title": "Thatched rural houses",
+  "author": "massive-graphisme",
+  "license": "CC-BY-4.0",
+  "source": "https://sketchfab.com/3d-models/2c860d668b0f44689fe4de0cb4dd4af4"
  }
 }
