@@ -11,7 +11,7 @@
 01-02 | I Brought a Vacuum Cleaner to the Moon (film ready in projects/moon-vacuum; brick red shirt) | I Parked at the Colosseum (film ready in projects/colosseum-parking; dusty pink shirt)
 01-03 | I Gave Shakespeare Autocorrect | I Was a Lifeguard on Noah's Ark
 01-04 | I Taught Vikings Online Reviews (film ready in projects/viking-reviews; sky blue shirt) | I Gave Beethoven Headphones
-01-05 | I Sold Sunscreen to Dracula | I Gave Mozart a Drum Machine
+01-05 | I Sold Sunscreen to Dracula (film ready in projects/dracula-sunscreen; mint shirt) | I Gave Mozart a Drum Machine
 01-06 | I Brought Bubble Wrap to a Knight | I Lost the Pharaoh's Cat
 01-07 | I Gave a Caveman a Lighter | I Was King Arthur's IT Support
 01-08 | I Raced a Chariot on an E-Scooter | I Gave Einstein a Hairbrush

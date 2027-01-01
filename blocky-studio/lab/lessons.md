@@ -7,6 +7,11 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From "dracula-sunscreen" (2027-01-01):
+- **See-through sheets (sunbeams):** Blender ignores `opacity`; put the faintness in the alpha of the picture and keep the picture pure white (a tint at low alpha turns green), colour it with `color`.
+- **Black-and-white shots:** write "first-last" frame numbers to `out/<name>_dump.bw`; `look.sat = 0` only works in the browser preview.
+- **A model's clip can carry it away** (the bat): hold the moving root node (`hold()` in dracula_shots.ts). Skin through jacket cuffs: slim the wrists (`drac()`).
+
 From building the stone-age pieces (2026-12-13):
 - **`lookOverrides.post` replaces the whole post group**, so a bloom-only override crashes the render (`post.grade` is undefined).
   To change bloom, copy the look's full `post` from `src/engine/looks/index.ts` and edit `bloom` inside it.
