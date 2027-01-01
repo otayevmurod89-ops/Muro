@@ -242,3 +242,4 @@ Earlier:
 - A hand target close to the shoulder with the fingers turned away bends the arm like rubber. Raise the hand in front of the chest, fingers up, and look at every arm at full size.
 - Plain boxes must not be subdivided (they turn into octagons): `bl_render.py` leaves meshes of 12 triangles or fewer alone.
 - Indoor scenes need their own light test in Blender; a ceiling in front of the doorway shuts the sun out.
+- Render time is also bookkeeping: 70,000 loose tree parts cost 230 s a frame. `scatter` now joins a model's parts by material and `bl_render.py` leaves unmoved objects alone (266 s -> 33 s, same picture). Look at the first FRAME times of every new film.
