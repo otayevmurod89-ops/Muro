@@ -249,3 +249,9 @@ Earlier:
 - A kick, a throw or a fall needs a three-quarter camera: from the front the prop hid the leg.
 - Fists with fingers curled past 1.2 look like rings in close-up; an open hand reads better.
 - Glass over pickles or ink: opacity 0.07, otherwise it turns to milk.
+## moon-vacuum
+- Hands on a shaft: use `grab`/`sweep` in `vacuum_shots.ts`. They compute the wrist from a point on the shaft, so the fingers close on it. Hand-typed wrists always missed the broom.
+- A small soil texture repeats as a grid on far hills: give the distance its own ground with a 17 m grain.
+- A fine patch (footprint) on a coarse ground: flatten the ground noise there and sink a hole under the patch, or its square edge shows.
+- `astronaut()` puts the Sketchfab astronaut on our own rig by renaming the joints; any T-pose model in centimetres can be used this way.
+- A test frame reuses an old PNG in `out/t_n6/r_*`: delete it before every new test.
