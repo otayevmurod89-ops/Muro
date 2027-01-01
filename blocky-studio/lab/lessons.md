@@ -243,3 +243,9 @@ Earlier:
 - Plain boxes must not be subdivided (they turn into octagons): `bl_render.py` leaves meshes of 12 triangles or fewer alone.
 - Indoor scenes need their own light test in Blender; a ceiling in front of the doorway shuts the sun out.
 - Render time is also bookkeeping: 70,000 loose tree parts cost 230 s a frame. `scatter` now joins a model's parts by material and `bl_render.py` leaves unmoved objects alone (266 s -> 33 s, same picture). Look at the first FRAME times of every new film.
+
+## spartan-gym
+- Blender rounds a plain short cylinder into a ball (a jar lid became a sphere). Build cylinders with `cyl` in `spartan_shots.ts`: tight edge loops keep the rim.
+- A kick, a throw or a fall needs a three-quarter camera: from the front the prop hid the leg.
+- Fists with fingers curled past 1.2 look like rings in close-up; an open hand reads better.
+- Glass over pickles or ink: opacity 0.07, otherwise it turns to milk.

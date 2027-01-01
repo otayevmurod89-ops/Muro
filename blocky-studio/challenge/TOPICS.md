@@ -7,7 +7,7 @@
 12-29 | I Gave Emperor Nero a Red Card (Olympics AD 67: he fell out of a ten-horse chariot, never finished and still won; models horserun, chariot, whistle ready, voice ready) | I Gave Columbus a GPS (voices ready: a second, female GPS voice; models caravel, shark, palm; ends on "You have arrived" at the sea floor)
 12-30 | I Taught a Samurai to Use a Vending Machine | I Delivered Pizza to the Great Wall  (pizza: film ready in projects/greatwall-pizza)
 12-31 | I Gave Julius Caesar a Calendar App | I Started New Year's Eve 100 Years Early
-01-01 | I Slept Through 1,000 New Years | I Sold Gym Memberships to Spartans
+01-01 | I Slept Through 1,000 New Years | I Sold Gym Memberships to Spartans (film ready in projects/spartan-gym; cream shirt)
 01-02 | I Brought a Vacuum Cleaner to the Moon | I Parked at the Colosseum
 01-03 | I Gave Shakespeare Autocorrect | I Was a Lifeguard on Noah's Ark
 01-04 | I Taught Vikings Online Reviews | I Gave Beethoven Headphones
