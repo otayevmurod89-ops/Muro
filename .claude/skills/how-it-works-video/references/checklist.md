@@ -19,3 +19,4 @@
 - Something moves before its partner is out of the way: chain the times (`word(9) + 0.6` after `word(9)`..`+ 0.55`).
 - Thin coloured guide lines disappear under the ink line: make them at least 0.07 thick.
 - A falling part sinks into the table for a moment: `settle` swings past 1. Use `Math.abs(1 - settle(x))` when it lands on something.
+- Tiny dark slit where a guide line will appear: a thing scaled to almost nothing still gets an ink line. Hide it (`visible = false`) until it starts.
