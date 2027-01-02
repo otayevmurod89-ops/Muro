@@ -139,3 +139,4 @@ vidIQ statistics cost 5 credits a call and the balance is empty; claim the free 
 - 02-01 10:10 UTC+5: Ritsar yuborildi (48.6 s, -13.9 LUFS, 126/126 so`z, qotgan kadr yo`q). "Relax" sahnasida hikoyachi o`ng chetda kesilgan edi: kamera uzoqlashtirildi, 73 kadr qayta chizildi. Vikinglar chizilmoqda.
 - 02-01 15:40 UTC+5: "How does a vacuum cleaner work?" yuborildi (46.1 s, 3D chizma uslubi, -14.0 LUFS, -1.9 dB, 133/133 so`z, yetishmagan yoki qotgan kadr yo`q). Kadr ~5.4 s (Blender bilan yonma-yon).
 - 02-01 18:50 UTC+5: Vikinglar yuborildi (53.8 s, -13.9 LUFS, -1.9 dB, 139/140 so`z, qotgan kadr yo`q). Eshik tepasidagi ikki devor ustma-ust tushib miltillagan edi: tuzatildi, 80 kadr qayta chizildi. Drakula chizilmoqda. Chang yutgichning o`zbekcha nusxasi ham chizilmoqda.
+- 02-01 19:30 UTC+5: chang yutgich videosi o`zbekcha yuborildi (46.8 s, -14.0 LUFS, -1.9 dB, ovoz "Akmal"). "Mtech Explainer" profil rasmi va inglizcha banner yuborildi (`projects/mtech-brand`).
