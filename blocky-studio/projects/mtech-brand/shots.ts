@@ -1,0 +1,13 @@
+// appended to the parts of src/toon/vacuum.ts by build.sh: 0 = profile picture (square), 1 = wide banner
+const word2 = (g: CanvasRenderingContext2D, s: string, x: number, y: number, z: number, col: string, lw = 0.24) => { g.font = `${z}px TB`; g.textAlign = "center"; g.lineJoin = "round"; g.lineWidth = z * lw; g.strokeStyle = PAL.ink; g.strokeText(s, x, y); g.fillStyle = col; g.fillText(s, x, y); };
+const bolt = (m: THREE.Material, x: number, y: number, z: number) => { const o = cyl(0.13, 0.12, m, [x, y, z], "z"); return o; };
+const emblem = () => { const g = new THREE.Group(); g.add(gear(12, 2.3, 0.6, plastic(ORANGE), 0.3, [0, 0, -0.3]), cyl(1.86, 0.3, plastic(PAL.ink), [0, 0, 0.3], "z"), cyl(1.76, 0.34, mat("#fff3d8"), [0, 0, 0.34], "z"));
+  const a = 1.08, b = 0.92, w = 0.46; g.add(plate([[-a, -b], [-a + w, -b], [-a + w, 0.16], [0, -0.62], [a - w, 0.16], [a - w, -b], [a, -b], [a, b], [a - w * 0.96, b], [0, 0.02], [-a + w * 0.96, b], [-a, b]], [], 0.42, plastic(TEAL), [0, 0, 0.52], 0.05)); for (let i = 0; i < 2; i++) { const q = (i + 0.5) / 2 * TAU; g.add(bolt(metal(PAL.steel), 1.5 * Math.cos(q), 1.5 * Math.sin(q), 0.52)); } return g; };
+film([
+  { id: "logo", cue: 0, make: (c) => { c.scene.background = new THREE.Color("#2b9c91"); const g = emblem(); g.rotation.set(-0.1, -0.3, 0); c.scene.add(g); return () => { c.orbit([0, 0, 0], 11.2, 0, 2, 30); }; } },
+  { id: "banner", cue: 1, make: (c) => { living(c.scene); rug(c.scene, 15, 8, 0.17);
+    const m = new THREE.Group(), cc = { ...c, scene: m } as any, k = vac(cc); if (!k.g.parent) m.add(k.g); m.position.set(6.6, 0, 0); m.rotation.y = -0.45; m.scale.setScalar(0.66); c.scene.add(m); const o = stream(k.g, 50, (p, i) => { const a = hash(i) * TAU + p * 3, rr = (0.25 + 0.75 * hash(i, 6)) * (1 + 0.9 * p); return V(rr * Math.cos(a), YB + lerp(MY + 0.9, MY + 3.4, p), rr * Math.sin(a)); }, { r: 0.035 }); const hp = heap(k.col), sp = stream(k.col, 50, airIn, { r: 0.026, len: 0.34 }), dd = bits(k.col, 40, dirtIn, DIRT, 0.9); hp(0.8);
+    const e = emblem(); e.scale.setScalar(0.86); e.position.set(-6.3, 2.95, 0.3); e.rotation.y = 0.35; c.scene.add(e, box(2.6, 0.75, 1.6, mat(woodTex(PAL.wood, 71)), [-6.3, 0.45, 0.2], 0.08));
+    return (t) => { k.k.fn.rotation.y = 0.4; k.h.b.rotation.x = 0.7; o(t + 3, 1, 0.8); sp(t + 3, 1, 0.42); dd(t + 3, 1, 0.4); c.orbit([0, 3.3, 0], 12.1, 0, 5, 34);
+      return (g, w, h) => { word2(g, "Mtech", w / 2, h * 0.45, h * 0.27, "#ffffff"); word2(g, "EXPLAINER", w / 2, h * 0.635, h * 0.135, "#ffb43c"); word2(g, "Buyumlar qanday ishlaydi?", w / 2, h * 0.775, h * 0.066, "#ffffff", 0.3); }; }; } },
+]);
