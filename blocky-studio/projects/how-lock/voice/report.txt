@@ -1,0 +1,4 @@
+  0.00  narrator   4.52 s  A simple bolt keeps the door shut. But anyone can slide it open!
+  4.64  narrator   5.29 s  So we hide it behind five little pins. Without the key, the pins block the lock.
+ 10.07  narrator   7.82 s  Every cut in the key lifts one pin to the exact same height. Nothing blocks it now. Turn the key... and it opens!
+18.00 s, 52 words
