@@ -1,0 +1,7 @@
+  0.00  narrator   3.05 s  Gilamni supursangiz, chang havoga ko'tarilib ketadi!
+  3.25  narrator  13.08 s  Keling, yaxshiroq narsa yasaymiz. Quvur ichiga parrak qo'yamiz. U havoni orqa tomondan chiqarib yuboradi. Endi ichkarida havo kam... shuning uchun tashqaridagi havo ichkariga otilib kiradi va changni ham olib ketadi!
+ 16.48  narrator   6.47 s  Lekin gilamning ichidagi kir qolib ketadi. Shuning uchun aylanadigan cho'tka qo'shamiz, u kirni urib chiqaradi!
+ 23.15  narrator   9.26 s  Bitta muammo bor. Shuncha kir parrakka uriladi! Shuning uchun avval havoni konus ichida aylantiramiz. Kir devorga otiladi... va idishga tushadi.
+ 32.60  narrator   5.75 s  Endi faqat eng mayda chang qoldi. Uni burma filtr ushlab qoladi, va toza havo chiqadi.
+ 38.56  narrator   7.73 s  Demak, changyutgich aslida changni so'rmaydi! U havoni tashqariga chiqaradi... tashqaridagi havo esa changni ichkariga itaradi!
+46.38 s, 101 words

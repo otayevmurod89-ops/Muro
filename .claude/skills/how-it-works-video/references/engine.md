@@ -51,3 +51,10 @@ Lines come from a second pass: object borders, folds over about 60 degrees and d
 - Each picture is 8 passes: soft shadows, clean edges, motion blur. Keep spins under half the blade spacing per frame (5 blades: at most about 14 rad/s), or they seem to turn backwards.
 - **The camera circles the thing**: `living(scene)` is a room with four different walls, `c.orbit(look, distance, yaw, pitch, fov)` films it from every side. Turn 60-130 degrees per shot, come closer on the word that matters, keep the distance under 11.5.
 - `swarm(scene, geometry, material, n, colours)` draws hundreds of crumbs, air strokes, carpet strands. `o.userData.soft = true` calms their ink lines. Air = light blue strokes along a path, dirt = brown crumbs along the same path.
+
+## Dubbing a finished film into another language
+Captions are drawn into the frames, so a dub is a new voice plus a new render, not a new soundtrack.
+1. New project folder `projects/<name>-uz/` with `voice/` (narrator.mp3, cut.json, times.json) and a copy of `make_sounds.py` that reads word numbers through `lang.json`.
+2. `lang.json`: `map` = word number used in the shots -> word number in the new script (every number used by a cue, `c.word()` or a sound), `tr` = big on-screen words translated. A missing number stops the render.
+3. `SPEECH=uz LABX=3 bash scripts/toon_voice.sh <name>-uz`, then a board, then `SPEECH=uz LABX=3 bash scripts/toon_film.sh <film> <name>-uz`. Captions longer than 21 characters are split automatically.
+4. The local speech check barely knows Uzbek: "words heard" is low even when the voice is clear. Compare letters, and ask the user to listen.
