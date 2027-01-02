@@ -1,0 +1,7 @@
+  0.00  narrator   3.33 s  Sweep a carpet, and the dust just flies into the air!
+  3.53  narrator  12.09 s  So let's build something better. Start with a fan in a tube. It throws the air out of the back. Now there's less air inside... so the air outside rushes in, and drags the dust along!
+ 15.82  narrator   6.08 s  But the dirt deep in the carpet stays there. So we add a spinning brush, and it beats the dirt loose!
+ 22.15  narrator   9.99 s  One problem. All that dirt would hit the fan! So first, we spin the air inside a cone. The dirt is thrown against the wall... and drops into the bin.
+ 32.30  narrator   5.47 s  Only the finest dust is left. A folded filter catches it, and clean air comes out.
+ 38.01  narrator   6.95 s  So a vacuum cleaner doesn't really suck! It pushes air out... and the air outside pushes the dust in!
+45.07 s, 133 words
