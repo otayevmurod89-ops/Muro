@@ -20,3 +20,4 @@
 - Thin coloured guide lines disappear under the ink line: make them at least 0.07 thick.
 - A falling part sinks into the table for a moment: `settle` swings past 1. Use `Math.abs(1 - settle(x))` when it lands on something.
 - Tiny dark slit where a guide line will appear: a thing scaled to almost nothing still gets an ink line. Hide it (`visible = false`) until it starts.
+- Pieces that drop into place quickly leave ghost copies for a frame or two (8 motion-blur passes). Fine for 2-3 frames; use a slower drop if it lasts longer.
